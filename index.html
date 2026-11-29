@@ -14178,40 +14178,40 @@
 
     // === Roblox Fisch 海洋釣魚遊戲全 11 種魚類圖鑑 ===
     const FISH_CATALOG = [
-      { id: "F_CLOWN", name: "小丑魚 (Nemo)", rarity: "Common", icon: "🐠", lenRange: [12, 22], wtRange: [0.2, 0.5], pts: 10, color: "#f97316", speed: 1.2, desc: "鮮艷橙白條紋小魚，常穿梭於珊瑚海葵之間。" },
-      { id: "F_DAMSEL", name: "藍帶雀鯛", rarity: "Common", icon: "🐟", lenRange: [10, 18], wtRange: [0.15, 0.35], pts: 12, color: "#38bdf8", speed: 1.3, desc: "群游於淺海珊瑚礁的靈巧小魚。" },
-      { id: "F_TUNA", name: "黃鰭金槍魚", rarity: "Rare", icon: "🐟", lenRange: [45, 90], wtRange: [4.0, 12.0], pts: 30, color: "#facc15", speed: 2.0, desc: "大洋巡遊的流線型強健游手！" },
-      { id: "F_EEL", name: "霓虹彩虹鰻", rarity: "Rare", icon: "🐍", lenRange: [60, 120], wtRange: [3.5, 8.5], pts: 35, color: "#a855f7", speed: 2.2, desc: "夜光波瀾中的神秘軟體長鰻。" },
-      { id: "F_ANGLER", name: "深海幽靈鮟鱇", rarity: "Epic", icon: "🐡", lenRange: [80, 150], wtRange: [15, 35], pts: 75, color: "#06b6d4", speed: 2.8, desc: "頭頂自帶發光誘餌的深淵獵手！" },
-      { id: "F_SWORD", name: "極寒破冰劍魚", rarity: "Epic", icon: "🗡️", lenRange: [160, 240], wtRange: [45, 95], pts: 90, color: "#3b82f6", speed: 3.2, desc: "如離弦利箭般撕裂海浪的霸王！" },
-      { id: "F_SHARK", name: "狂暴大白鯊", rarity: "Legendary", icon: "🦈", lenRange: [320, 520], wtRange: [250, 600], pts: 220, color: "#e11d48", speed: 4.2, bonusTicket: 1, desc: "海洋頂級掠食者！★ 釣獲必贈盲盒券！" },
-      { id: "F_OARFISH", name: "深淵幻彩皇帶魚", rarity: "Legendary", icon: "🐉", lenRange: [450, 800], wtRange: [180, 420], pts: 260, color: "#ec4899", speed: 4.5, bonusTicket: 1, desc: "深海地震龍宮使者！體長破紀錄！" },
-      { id: "F_KRAKEN", name: "北海巨妖 Kraken", rarity: "Mythic", icon: "🐙", lenRange: [900, 1600], wtRange: [1200, 3500], pts: 550, color: "#8b5cf6", speed: 5.5, bonusTicket: 2, desc: "神話巨型章魚王！巨腕翻江倒海！" },
-      { id: "F_MOSASAUR", name: "深淵遠古滄龍", rarity: "Mythic", icon: "🐊", lenRange: [1200, 2000], wtRange: [2800, 6500], pts: 700, color: "#10b981", speed: 6.0, bonusTicket: 2, desc: "白堊紀海洋霸主破界復甦！" },
-      { id: "F_LEVIATHAN", name: "亞特蘭提斯海龍神", rarity: "OG", icon: "🔱", lenRange: [2500, 3000], wtRange: [9999, 9999], pts: 1800, color: "#f59e0b", speed: 7.0, bonusTicket: 5, desc: "全服唯一傳奇海神！掌控七海之怒！" },
+      { id: "F_CLOWN", name: "小丑魚 (Nemo)", rarity: "Common", icon: "🐠", img: "assets/fisch/F_CLOWN.png", lenRange: [12, 22], wtRange: [0.2, 0.5], pts: 10, color: "#f97316", speed: 1.2, desc: "鮮艷橙白條紋小魚，常穿梭於珊瑚海葵之間。" },
+      { id: "F_DAMSEL", name: "藍帶雀鯛", rarity: "Common", icon: "🐟", img: "assets/fisch/F_DAMSEL.png", lenRange: [10, 18], wtRange: [0.15, 0.35], pts: 12, color: "#38bdf8", speed: 1.3, desc: "群游於淺海珊瑚礁的靈巧小魚。" },
+      { id: "F_TUNA", name: "黃鰭金槍魚", rarity: "Rare", icon: "🐟", img: "assets/fisch/F_TUNA.png", lenRange: [45, 90], wtRange: [4.0, 12.0], pts: 30, color: "#facc15", speed: 2.0, desc: "大洋巡遊的流線型強健游手！" },
+      { id: "F_EEL", name: "霓虹彩虹鰻", rarity: "Rare", icon: "🐍", img: "assets/fisch/F_EEL.png", lenRange: [60, 120], wtRange: [3.5, 8.5], pts: 35, color: "#a855f7", speed: 2.2, desc: "夜光波瀾中的神秘軟體長鰻。" },
+      { id: "F_ANGLER", name: "深海幽靈鮟鱇", rarity: "Epic", icon: "🐡", img: "assets/fisch/F_ANGLER.png", lenRange: [80, 150], wtRange: [15, 35], pts: 75, color: "#06b6d4", speed: 2.8, desc: "頭頂自帶發光誘餌的深淵獵手！" },
+      { id: "F_SWORD", name: "極寒破冰劍魚", rarity: "Epic", icon: "🗡️", img: "assets/fisch/F_SWORD.png", lenRange: [160, 240], wtRange: [45, 95], pts: 90, color: "#3b82f6", speed: 3.2, desc: "如離弦利箭般撕裂海浪的霸王！" },
+      { id: "F_SHARK", name: "狂暴大白鯊", rarity: "Legendary", icon: "🦈", img: "assets/fisch/F_SHARK.png", lenRange: [320, 520], wtRange: [250, 600], pts: 220, color: "#e11d48", speed: 4.2, bonusTicket: 1, desc: "海洋頂級掠食者！★ 釣獲必贈盲盒券！" },
+      { id: "F_OARFISH", name: "深淵幻彩皇帶魚", rarity: "Legendary", icon: "🐉", img: "assets/fisch/F_OARFISH.png", lenRange: [450, 800], wtRange: [180, 420], pts: 260, color: "#ec4899", speed: 4.5, bonusTicket: 1, desc: "深海地震龍宮使者！體長破紀錄！" },
+      { id: "F_KRAKEN", name: "北海巨妖 Kraken", rarity: "Mythic", icon: "🐙", img: "assets/fisch/F_KRAKEN.png", lenRange: [900, 1600], wtRange: [1200, 3500], pts: 550, color: "#8b5cf6", speed: 5.5, bonusTicket: 2, desc: "神話巨型章魚王！巨腕翻江倒海！" },
+      { id: "F_MOSASAUR", name: "深淵遠古滄龍", rarity: "Mythic", icon: "🐊", img: "assets/fisch/F_MOSASAUR.png", lenRange: [1200, 2000], wtRange: [2800, 6500], pts: 700, color: "#10b981", speed: 6.0, bonusTicket: 2, desc: "白堊紀海洋霸主破界復甦！" },
+      { id: "F_LEVIATHAN", name: "亞特蘭提斯海龍神", rarity: "OG", icon: "🔱", img: "assets/fisch/F_LEVIATHAN.png", lenRange: [2500, 3000], wtRange: [9999, 9999], pts: 1800, color: "#f59e0b", speed: 7.0, bonusTicket: 5, desc: "全服唯一傳奇海神！掌控七海之怒！" },
       // === Roblox Fisch 熱門擴充魚種 (+11種, 合計22種) ===
-      { id: "F_SKIPJACK", name: "太平洋鰹魚 (Skipjack)", rarity: "Common", icon: "🐟", lenRange: [30, 55], wtRange: [1.5, 4.0], pts: 15, color: "#60a5fa", speed: 1.3, desc: "Roblox Fisch 海洋常見的快速群游魚種。" },
-      { id: "F_ALLIGATOR", name: "沼澤短吻鱷 (Alligator)", rarity: "Rare", icon: "🐊", lenRange: [150, 240], wtRange: [35, 85], pts: 35, color: "#4ade80", speed: 1.9, desc: "潛伏於紅樹林淺灘的兇猛掠食者。" },
-      { id: "F_BULLSHARK", name: "牛鯊 (Bull Shark)", rarity: "Rare", icon: "🦈", lenRange: [180, 260], wtRange: [60, 130], pts: 40, color: "#94a3b8", speed: 2.1, desc: "能穿梭於淡水與鹹水海域的強悍鯊魚！" },
-      { id: "F_HAMMERHEAD", name: "雙髻鯊 (Hammerhead)", rarity: "Epic", icon: "🦈", lenRange: [280, 420], wtRange: [150, 320], pts: 75, color: "#a855f7", speed: 2.6, desc: "擁有T字型頭部雷達的史詩級深海獵手。" },
-      { id: "F_WHALESHARK", name: "溫馴鯨鯊 (Whale Shark)", rarity: "Epic", icon: "🐋", lenRange: [600, 950], wtRange: [1200, 3500], pts: 90, color: "#38bdf8", speed: 2.3, desc: "體型龐大但溫馴的濾食性巨無霸！" },
-      { id: "F_GREATWHITE", name: "大白鯊 (Great White)", rarity: "Legendary", icon: "🦈", lenRange: [420, 600], wtRange: [700, 1400], pts: 220, color: "#facc15", speed: 3.3, desc: "海洋頂級掠食者，咬鉤瞬間爆發極高拉力！" },
-      { id: "F_COELACANTH", name: "遠古腔棘魚 (Coelacanth)", rarity: "Legendary", icon: "🐟", lenRange: [140, 200], wtRange: [45, 95], pts: 240, color: "#eab308", speed: 3.1, desc: "活化石級傳奇魚類，見證了億萬年深海歷史。" },
-      { id: "F_ICEBEARD", name: "極地冰鬚鯊 (Icebeard)", rarity: "Mythic", icon: "❄️", lenRange: [380, 520], wtRange: [550, 980], pts: 520, color: "#7dd3fc", speed: 4.0, desc: "Fisch 極寒海域神話巨獸，周身帶着冰霜結晶！" },
-      { id: "F_COLOSSAL_SQUID", name: "巨型大王烏賊 (Colossal Squid)", rarity: "Mythic", icon: "🐙", lenRange: [800, 1200], wtRange: [400, 750], pts: 560, color: "#f43f5e", speed: 4.2, desc: "潛伏於深淵海溝的神話級巨型觸手海怪！" },
-      { id: "F_ABYSSAL_DEV", name: "深淵吞噬者 (Abyssal Devourer)", rarity: "Mythic", icon: "👹", lenRange: [650, 950], wtRange: [850, 1500], pts: 620, color: "#c084fc", speed: 4.5, desc: "來自無光深淵的神秘神話掠食者。" },
-      { id: "F_MYTHIC_FISH", name: "幻影神話魚 (Mythic Fish)", rarity: "OG", icon: "✨", lenRange: [120, 180], wtRange: [25, 60], pts: 1500, color: "#f472b6", speed: 5.5, bonusTicket: 4, desc: "Roblox Fisch 最具代表性的招牌奇蹟之魚！閃耀七彩光輝！" },
+      { id: "F_SKIPJACK", name: "太平洋鰹魚 (Skipjack)", rarity: "Common", icon: "🐟", img: "assets/fisch/F_SKIPJACK.png", lenRange: [30, 55], wtRange: [1.5, 4.0], pts: 15, color: "#60a5fa", speed: 1.3, desc: "Roblox Fisch 海洋常見的快速群游魚種。" },
+      { id: "F_ALLIGATOR", name: "沼澤短吻鱷 (Alligator)", rarity: "Rare", icon: "🐊", img: "assets/fisch/F_ALLIGATOR.png", lenRange: [150, 240], wtRange: [35, 85], pts: 35, color: "#4ade80", speed: 1.9, desc: "潛伏於紅樹林淺灘的兇猛掠食者。" },
+      { id: "F_BULLSHARK", name: "牛鯊 (Bull Shark)", rarity: "Rare", icon: "🦈", img: "assets/fisch/F_BULLSHARK.png", lenRange: [180, 260], wtRange: [60, 130], pts: 40, color: "#94a3b8", speed: 2.1, desc: "能穿梭於淡水與鹹水海域的強悍鯊魚！" },
+      { id: "F_HAMMERHEAD", name: "雙髻鯊 (Hammerhead)", rarity: "Epic", icon: "🦈", img: "assets/fisch/F_HAMMERHEAD.png", lenRange: [280, 420], wtRange: [150, 320], pts: 75, color: "#a855f7", speed: 2.6, desc: "擁有T字型頭部雷達的史詩級深海獵手。" },
+      { id: "F_WHALESHARK", name: "溫馴鯨鯊 (Whale Shark)", rarity: "Epic", icon: "🐋", img: "assets/fisch/F_WHALESHARK.png", lenRange: [600, 950], wtRange: [1200, 3500], pts: 90, color: "#38bdf8", speed: 2.3, desc: "體型龐大但溫馴的濾食性巨無霸！" },
+      { id: "F_GREATWHITE", name: "大白鯊 (Great White)", rarity: "Legendary", icon: "🦈", img: "assets/fisch/F_GREATWHITE.png", lenRange: [420, 600], wtRange: [700, 1400], pts: 220, color: "#facc15", speed: 3.3, desc: "海洋頂級掠食者，咬鉤瞬間爆發極高拉力！" },
+      { id: "F_COELACANTH", name: "遠古腔棘魚 (Coelacanth)", rarity: "Legendary", icon: "🐟", img: "assets/fisch/F_COELACANTH.png", lenRange: [140, 200], wtRange: [45, 95], pts: 240, color: "#eab308", speed: 3.1, desc: "活化石級傳奇魚類，見證了億萬年深海歷史。" },
+      { id: "F_ICEBEARD", name: "極地冰鬚鯊 (Icebeard)", rarity: "Mythic", icon: "❄️", img: "assets/fisch/F_ICEBEARD.png", lenRange: [380, 520], wtRange: [550, 980], pts: 520, color: "#7dd3fc", speed: 4.0, desc: "Fisch 極寒海域神話巨獸，周身帶着冰霜結晶！" },
+      { id: "F_COLOSSAL_SQUID", name: "巨型大王烏賊 (Colossal Squid)", rarity: "Mythic", icon: "🐙", img: "assets/fisch/F_COLOSSAL_SQUID.png", lenRange: [800, 1200], wtRange: [400, 750], pts: 560, color: "#f43f5e", speed: 4.2, desc: "潛伏於深淵海溝的神話級巨型觸手海怪！" },
+      { id: "F_ABYSSAL_DEV", name: "深淵吞噬者 (Abyssal Devourer)", rarity: "Mythic", icon: "👹", img: "assets/fisch/F_ABYSSAL_DEV.png", lenRange: [650, 950], wtRange: [850, 1500], pts: 620, color: "#c084fc", speed: 4.5, desc: "來自無光深淵的神秘神話掠食者。" },
+      { id: "F_MYTHIC_FISH", name: "幻影神話魚 (Mythic Fish)", rarity: "OG", icon: "✨", img: "assets/fisch/F_MYTHIC_FISH.png", lenRange: [120, 180], wtRange: [25, 60], pts: 1500, color: "#f472b6", speed: 5.5, bonusTicket: 4, desc: "Roblox Fisch 最具代表性的招牌奇蹟之魚！閃耀七彩光輝！" },
       // === Hunt Giant Fish 同款超巨型海怪 (+10種, 合計32種) ===
-      { id: "H_AMBER_CHUB", name: "琥珀巨鰱 (Amber Chub Giant)", rarity: "Common", icon: "🐟", lenRange: [90, 140], wtRange: [18, 45], pts: 20, color: "#f59e0b", speed: 1.4, huntZone: "shipwreck", hitsReq: 2, huntCoin: 2, huntGiant: true, desc: "沉船淺海常見的巨型金色魚群。" },
-      { id: "H_AZURE_SPEAR", name: "深藍長旗魚 (Azure Spearfish)", rarity: "Rare", icon: "🗡️", lenRange: [220, 310], wtRange: [85, 160], pts: 45, color: "#38bdf8", speed: 2.2, huntZone: "shipwreck", hitsReq: 2, huntCoin: 4, huntGiant: true, desc: "速度極快的旗魚掠食者，魚叉需精準瞄準！" },
-      { id: "H_REEF_SHARK", name: "沉船巨型礁鯊 (Giant Reef Shark)", rarity: "Rare", icon: "🦈", lenRange: [260, 360], wtRange: [140, 280], pts: 55, color: "#64748b", speed: 2.4, huntZone: "shipwreck", hitsReq: 3, huntCoin: 5, huntGiant: true, desc: "巡邏在古老沉船旁的巨型鯊魚！" },
-      { id: "H_SUNFISH", name: "深海巨型翻車魚 (Giant Sunfish)", rarity: "Epic", icon: "🐠", lenRange: [300, 420], wtRange: [900, 1800], pts: 110, color: "#a855f7", speed: 1.8, huntZone: "trench", hitsReq: 3, huntCoin: 10, huntGiant: true, desc: "體型宛如圓盤太空船的深海巨無霸！" },
-      { id: "H_OARFISH", name: "地震皇帶魚 (Giant Oarfish)", rarity: "Epic", icon: "🐍", lenRange: [700, 1100], wtRange: [220, 450], pts: 130, color: "#ec4899", speed: 2.7, huntZone: "trench", hitsReq: 3, huntCoin: 12, huntGiant: true, desc: "傳說中棲息在熱泉海溝的銀色長龍魚！" },
-      { id: "H_PHANTOM_LEV", name: "幽靈利維坦 (Phantom Leviathan)", rarity: "Legendary", icon: "👻", lenRange: [1200, 1800], wtRange: [2800, 4500], pts: 380, color: "#fde047", speed: 3.4, huntZone: "trench", hitsReq: 4, huntCoin: 32, huntGiant: true, desc: "半透明發光的傳奇海溝幽靈巨獸！" },
-      { id: "H_COLOSSAL_MEG", name: "遠古巨齒鯊王 (Colossal Megalodon)", rarity: "Legendary", icon: "🦈", lenRange: [1600, 2200], wtRange: [18000, 32000], pts: 450, color: "#f97316", speed: 3.8, huntZone: "meteorite", hitsReq: 4, huntCoin: 38, huntGiant: true, desc: "比校車還要巨大的太古霸主！" },
-      { id: "H_METEOR_WHALE", name: "星際隕石鯨 (Meteorite Whale)", rarity: "Mythic", icon: "🐋", lenRange: [2200, 3000], wtRange: [45000, 75000], pts: 880, color: "#38bdf8", speed: 3.6, huntZone: "meteorite", hitsReq: 5, huntCoin: 65, huntGiant: true, desc: "吸收外星隕石能量變異的宇宙巨鯨！" },
-      { id: "H_CTHULHU", name: "克蘇魯深海魔龍 (Cthulhu Kraken)", rarity: "Mythic", icon: "🐙", lenRange: [2500, 3500], wtRange: [55000, 88000], pts: 980, color: "#ef4444", speed: 4.2, huntZone: "meteorite", hitsReq: 5, huntCoin: 75, huntGiant: true, desc: "隕石禁區深處覺醒的恐怖觸手海神！" },
-      { id: "H_VOID_LEV", name: "混沌虛空巨獸 (Void Leviathan)", rarity: "OG", icon: "🌌", lenRange: [3500, 4800], wtRange: [99000, 150000], pts: 2000, color: "#f472b6", speed: 4.8, huntZone: "meteorite", hitsReq: 5, huntCoin: 145, bonusTicket: 4, huntGiant: true, desc: "Hunt Giant Fish 終極始祖巨獸！吞噬星辰的深淵王者！" }
+      { id: "H_AMBER_CHUB", name: "琥珀巨鰱 (Amber Chub Giant)", rarity: "Common", icon: "🐟", img: "assets/fisch/H_AMBER_CHUB.png", lenRange: [90, 140], wtRange: [18, 45], pts: 20, color: "#f59e0b", speed: 1.4, huntZone: "shipwreck", hitsReq: 2, huntCoin: 2, huntGiant: true, desc: "沉船淺海常見的巨型金色魚群。" },
+      { id: "H_AZURE_SPEAR", name: "深藍長旗魚 (Azure Spearfish)", rarity: "Rare", icon: "🗡️", img: "assets/fisch/H_AZURE_SPEAR.png", lenRange: [220, 310], wtRange: [85, 160], pts: 45, color: "#38bdf8", speed: 2.2, huntZone: "shipwreck", hitsReq: 2, huntCoin: 4, huntGiant: true, desc: "速度極快的旗魚掠食者，魚叉需精準瞄準！" },
+      { id: "H_REEF_SHARK", name: "沉船巨型礁鯊 (Giant Reef Shark)", rarity: "Rare", icon: "🦈", img: "assets/fisch/H_REEF_SHARK.png", lenRange: [260, 360], wtRange: [140, 280], pts: 55, color: "#64748b", speed: 2.4, huntZone: "shipwreck", hitsReq: 3, huntCoin: 5, huntGiant: true, desc: "巡邏在古老沉船旁的巨型鯊魚！" },
+      { id: "H_SUNFISH", name: "深海巨型翻車魚 (Giant Sunfish)", rarity: "Epic", icon: "🐠", img: "assets/fisch/H_SUNFISH.png", lenRange: [300, 420], wtRange: [900, 1800], pts: 110, color: "#a855f7", speed: 1.8, huntZone: "trench", hitsReq: 3, huntCoin: 10, huntGiant: true, desc: "體型宛如圓盤太空船的深海巨無霸！" },
+      { id: "H_OARFISH", name: "地震皇帶魚 (Giant Oarfish)", rarity: "Epic", icon: "🐍", img: "assets/fisch/H_OARFISH.png", lenRange: [700, 1100], wtRange: [220, 450], pts: 130, color: "#ec4899", speed: 2.7, huntZone: "trench", hitsReq: 3, huntCoin: 12, huntGiant: true, desc: "傳說中棲息在熱泉海溝的銀色長龍魚！" },
+      { id: "H_PHANTOM_LEV", name: "幽靈利維坦 (Phantom Leviathan)", rarity: "Legendary", icon: "👻", img: "assets/fisch/H_PHANTOM_LEV.png", lenRange: [1200, 1800], wtRange: [2800, 4500], pts: 380, color: "#fde047", speed: 3.4, huntZone: "trench", hitsReq: 4, huntCoin: 32, huntGiant: true, desc: "半透明發光的傳奇海溝幽靈巨獸！" },
+      { id: "H_COLOSSAL_MEG", name: "遠古巨齒鯊王 (Colossal Megalodon)", rarity: "Legendary", icon: "🦈", img: "assets/fisch/H_COLOSSAL_MEG.png", lenRange: [1600, 2200], wtRange: [18000, 32000], pts: 450, color: "#f97316", speed: 3.8, huntZone: "meteorite", hitsReq: 4, huntCoin: 38, huntGiant: true, desc: "比校車還要巨大的太古霸主！" },
+      { id: "H_METEOR_WHALE", name: "星際隕石鯨 (Meteorite Whale)", rarity: "Mythic", icon: "🐋", img: "assets/fisch/H_METEOR_WHALE.png", lenRange: [2200, 3000], wtRange: [45000, 75000], pts: 880, color: "#38bdf8", speed: 3.6, huntZone: "meteorite", hitsReq: 5, huntCoin: 65, huntGiant: true, desc: "吸收外星隕石能量變異的宇宙巨鯨！" },
+      { id: "H_CTHULHU", name: "克蘇魯深海魔龍 (Cthulhu Kraken)", rarity: "Mythic", icon: "🐙", img: "assets/fisch/H_CTHULHU.png", lenRange: [2500, 3500], wtRange: [55000, 88000], pts: 980, color: "#ef4444", speed: 4.2, huntZone: "meteorite", hitsReq: 5, huntCoin: 75, huntGiant: true, desc: "隕石禁區深處覺醒的恐怖觸手海神！" },
+      { id: "H_VOID_LEV", name: "混沌虛空巨獸 (Void Leviathan)", rarity: "OG", icon: "🌌", img: "assets/fisch/H_VOID_LEV.png", lenRange: [3500, 4800], wtRange: [99000, 150000], pts: 2000, color: "#f472b6", speed: 4.8, huntZone: "meteorite", hitsReq: 5, huntCoin: 145, bonusTicket: 4, huntGiant: true, desc: "Hunt Giant Fish 終極始祖巨獸！吞噬星辰的深淵王者！" }
     ];
 
     // 🔱 Hunt Giant Fish 三大深海海域設定
@@ -14223,11 +14223,11 @@
 
     // 🎣 Roblox Fisch 5 大經典釣竿圖鑑 (RODS_CONFIG)
     const RODS_CONFIG = {
-      wood: { id: "wood", name: "簡易木製釣竿", icon: "🎣", cost: 0, barWidth: 26, speedMult: 1.0, mutBonus: 0, luckBonus: 0, color: "#cbd5e1", desc: "新手入門基本木竿（控制框 26%）。" },
-      carbon: { id: "carbon", name: "碳纖維釣竿 (Carbon Rod)", icon: "🪨", cost: 120, barWidth: 30, speedMult: 1.08, mutBonus: 0.03, luckBonus: 5, color: "#38bdf8", desc: "Fisch 人氣入門神竿！輕量高彈力（控制框 30%）。" },
-      titanium: { id: "titanium", name: "傳奇 鈦合金釣竿 (Titanium)", icon: "⚡", cost: 450, barWidth: 34, speedMult: 1.15, mutBonus: 0.08, luckBonus: 12, color: "#facc15", desc: "附帶磁力吸附修正（控制框 34%），對抗大魚超穩！", legacyEqId: "A_TITANIUM_ROD" },
-      prism: { id: "prism", name: "天體稜鏡釣竿 (Ethereal Prism)", icon: "🌌", cost: 900, barWidth: 38, speedMult: 1.25, mutBonus: 0.20, luckBonus: 25, color: "#c084fc", desc: "折射星光！控制框達 38%，且突變率暴增 +20%！" },
-      masterline: { id: "masterline", name: "命運主宰釣竿 (Masterline)", icon: "🔱", cost: 1500, barWidth: 40, speedMult: 1.35, mutBonus: 0.25, luckBonus: 35, color: "#f43f5e", desc: "終極神竿！控制框 40%、收線 +35%，自帶海神雷霆瞬殺！", legacyEqId: "W_TRIDENT" }
+      wood: { id: "wood", name: "簡易木製釣竿", icon: "🎣", img: "assets/fisch/ROD_wood.png", cost: 0, barWidth: 26, speedMult: 1.0, mutBonus: 0, luckBonus: 0, color: "#cbd5e1", desc: "新手入門基本木竿（控制框 26%）。" },
+      carbon: { id: "carbon", name: "碳纖維釣竿 (Carbon Rod)", icon: "🪨", img: "assets/fisch/ROD_carbon.png", cost: 120, barWidth: 30, speedMult: 1.08, mutBonus: 0.03, luckBonus: 5, color: "#38bdf8", desc: "Fisch 人氣入門神竿！輕量高彈力（控制框 30%）。" },
+      titanium: { id: "titanium", name: "傳奇 鈦合金釣竿 (Titanium)", icon: "⚡", img: "assets/fisch/ROD_titanium.png", cost: 450, barWidth: 34, speedMult: 1.15, mutBonus: 0.08, luckBonus: 12, color: "#facc15", desc: "附帶磁力吸附修正（控制框 34%），對抗大魚超穩！", legacyEqId: "A_TITANIUM_ROD" },
+      prism: { id: "prism", name: "天體稜鏡釣竿 (Ethereal Prism)", icon: "🌌", img: "assets/fisch/ROD_prism.png", cost: 900, barWidth: 38, speedMult: 1.25, mutBonus: 0.20, luckBonus: 25, color: "#c084fc", desc: "折射星光！控制框達 38%，且突變率暴增 +20%！" },
+      masterline: { id: "masterline", name: "命運主宰釣竿 (Masterline)", icon: "🔱", img: "assets/fisch/ROD_masterline.png", cost: 1500, barWidth: 40, speedMult: 1.35, mutBonus: 0.25, luckBonus: 35, color: "#f43f5e", desc: "終極神竿！控制框 40%、收線 +35%，自帶海神雷霆瞬殺！", legacyEqId: "W_TRIDENT" }
     };
 
     const BAIT_CONFIG = {
@@ -14235,6 +14235,7 @@
         id: "worm",
         name: "普通蚯蚓餌",
         icon: "🪱",
+        img: "assets/fisch/BAIT_worm.png",
         cost: 25,
         biteMin: 2000,
         biteMax: 3500,
@@ -14246,6 +14247,7 @@
         id: "flakes",
         name: "超級魚餌片 (Super Flakes)",
         icon: "✨",
+        img: "assets/fisch/BAIT_flakes.png",
         cost: 50,
         biteMin: 1600,
         biteMax: 2800,
@@ -14257,6 +14259,7 @@
         id: "shrimp",
         name: "活跳夜間蝦 (Night Shrimp)",
         icon: "🦐",
+        img: "assets/fisch/BAIT_shrimp.png",
         cost: 80,
         biteMin: 1300,
         biteMax: 2300,
@@ -14268,6 +14271,7 @@
         id: "golden",
         name: "狂暴黃金餌",
         icon: "🌟",
+        img: "assets/fisch/BAIT_golden.png",
         cost: 300,
         biteMin: 800,
         biteMax: 1600,
@@ -14279,6 +14283,7 @@
         id: "aurora",
         name: "極光神話餌 (Aurora Bait)",
         icon: "🌌",
+        img: "assets/fisch/BAIT_aurora.png",
         cost: 500,
         biteMin: 600,
         biteMax: 1200,
@@ -14287,6 +14292,46 @@
         rates: { common: 0.05, rare: 0.15, epic: 0.35, legendary: 0.28, mythic: 0.13, og: 0.04 }
       }
     };
+
+    // === REAL GAME PNG ASSET RESOLVER & CANVAS CACHE ===
+    window.__fischCanvasImgCache = window.__fischCanvasImgCache || {};
+    function getFischItemImgPath(item) {
+      if (!item) return '';
+      if (item.img) return item.img;
+      if (item.id) {
+        if (typeof FISH_CATALOG !== 'undefined') {
+          const found = FISH_CATALOG.find(x => x.id === item.id);
+          if (found && found.img) return found.img;
+        }
+        if (typeof RODS_CONFIG !== 'undefined' && RODS_CONFIG[item.id] && RODS_CONFIG[item.id].img) {
+          return RODS_CONFIG[item.id].img;
+        }
+        if (typeof BAIT_CONFIG !== 'undefined' && BAIT_CONFIG[item.id] && BAIT_CONFIG[item.id].img) {
+          return BAIT_CONFIG[item.id].img;
+        }
+      }
+      return '';
+    }
+    function renderFischRealImg(item, sizePx) {
+      const px = sizePx || 44;
+      const src = getFischItemImgPath(item);
+      const fallback = (item && item.icon) || '🐟';
+      if (src) {
+        return `<img src="${src}" alt="${(item && item.name) || ''}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-block';" style="width:${px}px;height:${px}px;object-fit:contain;vertical-align:middle;display:inline-block;filter:drop-shadow(0 3px 6px rgba(15,23,42,0.55));"><span style="display:none;font-size:${Math.round(px * 0.8)}px;line-height:1;">${fallback}</span>`;
+      }
+      return `<span style="font-size:${Math.round(px * 0.8)}px;line-height:1;">${fallback}</span>`;
+    }
+    function getFischCanvasImg(item) {
+      const src = getFischItemImgPath(item);
+      if (!src) return null;
+      let img = window.__fischCanvasImgCache[src];
+      if (!img) {
+        img = new Image();
+        img.src = src;
+        window.__fischCanvasImgCache[src] = img;
+      }
+      return (img.complete && img.naturalWidth > 0) ? img : null;
+    }
 
         // Roblox《競爭者 Rivals》全 32 件武器與戰術道具圖鑑 (依原廠 Standard/Key/Prime 稀有度：Common→Rare→Epic→Legendary→Mythic)
     const EQUIPMENT_CATALOG = [
@@ -26917,7 +26962,7 @@ function submitBreakthroughTrial() {
           const b = BAIT_CONFIG[k];
           const cnt = fs.baits[k] || 0;
           const isAct = (activeB === k);
-          return `<button id="fischQuickBait-${k}" class="fisch-quick-pill ${isAct ? 'active' : ''} ${cnt === 0 ? 'empty' : ''}" onclick="selectFishingBait('${k}')">${b.icon} ${shortNames[k] || b.name} (${cnt})</button>`;
+          return `<button id="fischQuickBait-${k}" class="fisch-quick-pill ${isAct ? 'active' : ''} ${cnt === 0 ? 'empty' : ''}" onclick="selectFishingBait('${k}')">${renderFischRealImg(b, 18)} ${shortNames[k] || b.name} (${cnt})</button>`;
         }).join('');
       }
 
@@ -26929,7 +26974,7 @@ function submitBreakthroughTrial() {
           const r = RODS_CONFIG[k];
           const owned = fs.ownedRods.includes(k);
           const isAct = (activeRodKey === k);
-          return `<button id="fischQuickRod-${k}" class="fisch-quick-pill ${isAct ? 'active' : ''} ${!owned ? 'empty' : ''}" onclick="selectFishingRod('${k}')" title="${r.desc}">${r.icon} ${shortRods[k] || r.name}${owned ? '' : ' 🔒'}</button>`;
+          return `<button id="fischQuickRod-${k}" class="fisch-quick-pill ${isAct ? 'active' : ''} ${!owned ? 'empty' : ''}" onclick="selectFishingRod('${k}')" title="${r.desc}">${renderFischRealImg(r, 18)} ${shortRods[k] || r.name}${owned ? '' : ' 🔒'}</button>`;
         }).join('');
       }
 
@@ -26953,7 +26998,7 @@ function submitBreakthroughTrial() {
               : `<button onclick="buyFishingRod('${k}')" style="width:100%;background:#eab308;border:1px solid #fde047;color:#0f172a;padding:6px;border-radius:10px;font-weight:900;font-size:0.8rem;cursor:pointer;">${r.cost}🪙 解鎖</button>`);
           return `
             <div class="fisch-bait-card ${equipped ? 'selected' : ''}">
-              <div style="font-size:2.3rem;line-height:1;">${r.icon}</div>
+              <div style="height:54px;display:flex;align-items:center;justify-content:center;">${renderFischRealImg(r, 52)}</div>
               <div style="font-weight:900;font-size:0.95rem;color:${r.color};">${r.name}</div>
               <div style="font-size:0.72rem;color:#94a3b8;min-height:32px;">${r.desc}</div>
               ${btnHtml}
@@ -26971,7 +27016,7 @@ function submitBreakthroughTrial() {
           const isAct = (activeB === k);
           return `
             <div class="fisch-bait-card ${isAct ? 'selected' : ''}" id="fischBaitCard-${k}">
-              <div style="font-size:2.4rem;line-height:1;">${b.icon}</div>
+              <div style="height:50px;display:flex;align-items:center;justify-content:center;">${renderFischRealImg(b, 48)}</div>
               <div style="font-weight:900;font-size:1rem;color:#f8fafc;">${b.name}</div>
               <div style="font-size:0.73rem;color:#94a3b8;min-height:32px;">${b.desc}</div>
               <div style="font-size:0.82rem;color:#7dd3fc;font-weight:800;">擁有: <span id="fischOwned-${k}">${cnt}</span> 個</div>
@@ -27029,7 +27074,7 @@ function submitBreakthroughTrial() {
           const mutBadge = rec.hasMutation ? `<span style="font-size:0.65rem;background:#9333ea;color:#fff;padding:1px 6px;border-radius:6px;margin-top:2px;">✨ 突變紀錄</span>` : '';
           return `
             <div class="fisch-fish-card">
-              <div style="font-size:2.2rem;line-height:1;">${f.icon}</div>
+              <div style="height:48px;display:flex;align-items:center;justify-content:center;">${renderFischRealImg(f, 46)}</div>
               <div style="font-weight:900;font-size:0.85rem;color:#f8fafc;margin-top:4px;">${f.name}</div>
               <div class="fisch-rarity-pill rarity-${rLower}">${f.rarity}</div>
               ${mutBadge}
@@ -27459,7 +27504,7 @@ function submitBreakthroughTrial() {
       // Title & Mutation badge
       const mutPrefix = mut ? `${mut.icon} [${mut.name}] ` : '';
       document.getElementById('fischHookedName').textContent = `${mutPrefix}${fish.icon} ${fish.name} (${fish.rarity.toUpperCase()})`;
-      document.getElementById('fischFishTarget').textContent = fish.icon;
+      document.getElementById('fischFishTarget').innerHTML = renderFischRealImg(fish, 24);
       document.getElementById('fischTensionCard').style.display = 'block';
 
       const rod = document.getElementById('fischHandheldRod');
@@ -27783,7 +27828,7 @@ setPierBattleFocusLayout(false);
         const vicCard = document.getElementById('fischVictoryCard');
         if (vicCard) {
           vicCard.style.display = 'block';
-          document.getElementById('fischVictoryIcon').textContent = fish.icon;
+          document.getElementById('fischVictoryIcon').innerHTML = renderFischRealImg(fish, 84);
           document.getElementById('fischVictoryName').textContent = fish.name + ` (${fish.rarity.toUpperCase()})`;
 
           const mutWrap = document.getElementById('fischVictoryMutationWrap');
@@ -28061,7 +28106,7 @@ setPierBattleFocusLayout(false);
           const mutBadge = f.mutation ? `<span style="font-size:0.65rem;background:#9333ea;color:#fff;padding:1px 6px;border-radius:6px;margin-top:2px;">${f.mutation.icon} ${f.mutation.name}</span>` : '';
           return `
             <div class="fisch-fish-card">
-              <div style="font-size:2.1rem;line-height:1;">${f.icon || '🐟'}</div>
+              <div style="height:44px;display:flex;align-items:center;justify-content:center;">${renderFischRealImg(f, 42)}</div>
               <div style="font-weight:900;font-size:0.82rem;color:#f8fafc;margin-top:4px;">${f.name}</div>
               <div class="fisch-rarity-pill rarity-${rLower}">${f.rarity || 'Common'}</div>
               ${mutBadge}
@@ -28084,7 +28129,7 @@ setPierBattleFocusLayout(false);
             const mutTxt = f.mutation ? `${f.mutation.icon}` : '';
             return `
               <div style="min-width:115px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:8px;text-align:center;flex-shrink:0;">
-                <div style="font-size:1.6rem;line-height:1;">${f.icon || '🐟'}${mutTxt}</div>
+                <div style="height:38px;display:flex;align-items:center;justify-content:center;gap:2px;">${renderFischRealImg(f, 34)}${mutTxt ? `<span style="font-size:0.85rem;">${mutTxt}</span>` : ''}</div>
                 <div style="font-size:0.74rem;font-weight:900;color:#f8fafc;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
                 <div style="font-size:0.65rem;color:#fde047;">${f.weight || 1.0}kg · ${f.price || 1}🪙</div>
                 <button onclick="fischMoveBucketToAquarium(${idx})" style="margin-top:5px;width:100%;background:#0284c7;border:1px solid #38bdf8;color:#fff;font-size:0.68rem;font-weight:800;padding:3px 6px;border-radius:7px;cursor:pointer;">
@@ -28437,10 +28482,16 @@ setPierBattleFocusLayout(false);
           const faceDir = (e.vx >= 0) ? -1 : 1; // Emoji fish naturally faces left
           ctx.scale(faceDir, 1);
 
-          ctx.font = `${baseSize}px Arial`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(e.fish.icon || '🐟', 0, 0);
+          const fImg = getFischCanvasImg(e.fish);
+          if (fImg) {
+            const drawSz = baseSize * 1.45;
+            ctx.drawImage(fImg, -drawSz / 2, -drawSz / 2, drawSz, drawSz);
+          } else {
+            ctx.font = `${baseSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(e.fish.icon || '🐟', 0, 0);
+          }
           ctx.restore();
         }
 
@@ -28791,9 +28842,15 @@ setPierBattleFocusLayout(false);
 
           // Flip icon horizontally
           ctx.scale(t.vx >= 0 ? -1 : 1, 1);
-          ctx.font = `${t.size}px Arial`;
-          ctx.textBaseline = 'middle';
-          ctx.fillText(t.fish.icon, 0, 0);
+          const hImg = getFischCanvasImg(t.fish);
+          if (hImg) {
+            const drawSz = t.size * 1.45;
+            ctx.drawImage(hImg, -drawSz / 2, -drawSz / 2, drawSz, drawSz);
+          } else {
+            ctx.font = `${t.size}px Arial`;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(t.fish.icon, 0, 0);
+          }
           ctx.restore();
         }
 
@@ -28927,7 +28984,7 @@ setPierBattleFocusLayout(false);
     function updateHuntQteUI() {
       const f = window.__huntActiveFish;
       if (f) {
-        document.getElementById('huntQteTargetName').textContent = `${f.icon} ${f.name} (${f.rarity})`;
+        document.getElementById('huntQteTargetName').innerHTML = `${renderFischRealImg(f, 24)} ${f.name} (${f.rarity})`;
       }
       document.getElementById('huntQteHearts').textContent = '❤️'.repeat(Math.max(0, window.__huntQteHearts)) + '🖤'.repeat(Math.max(0, 3 - window.__huntQteHearts));
       document.getElementById('huntQteHitsTxt').textContent = `${window.__huntQteHits} / ${window.__huntQteHitsReq} 擊`;
@@ -29017,7 +29074,7 @@ setPierBattleFocusLayout(false);
 
         document.getElementById('huntQteCard').style.display = 'none';
         document.getElementById('huntVictoryCard').style.display = 'block';
-        document.getElementById('huntVicIcon').textContent = fish.icon;
+        document.getElementById('huntVicIcon').innerHTML = renderFischRealImg(fish, 92);
         document.getElementById('huntVicName').textContent = `${fish.name} (${fish.rarity})`;
         document.getElementById('huntVicDetail').textContent = `重量: ${weight.toLocaleString()} kg · 長度: ${length.toLocaleString()} cm · 售價: ${price} 🪙`;
         document.getElementById('huntVicBonus').textContent = bonusMsg;
