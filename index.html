@@ -30702,9 +30702,9 @@ setPierBattleFocusLayout(false);
         const starStr = [1, 2, 3].map(n => n <= stars ? "⭐" : "☆").join("");
         return `
           <div class="dungeon-stage-card ${unlocked ? 'unlocked' : 'locked'}" id="dngStageCard-${st.id}" ${unlocked ? `onclick="launchPhaserDungeonStage(${st.id})"` : ''}>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;font-weight:900;color:#fde047;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;font-weight:900;color:#fde047;white-space:nowrap;gap:4px;">
               <span>STAGE ${st.code}</span>
-              <span>${unlocked ? starStr : '🔒 未解鎖'}</span>
+              <span>${unlocked ? starStr : '🔒未解鎖'}</span>
             </div>
             <img src="${st.bossImg}" alt="${st.bossName}" style="width:58px;height:58px;object-fit:contain;margin:6px 0;filter:${unlocked ? 'drop-shadow(0 0 8px rgba(244,63,94,0.5))' : 'grayscale(1) brightness(0.4)'};">
             <div style="font-size:0.88rem;font-weight:900;color:#fff;">${st.name}</div>
@@ -31079,14 +31079,14 @@ setPierBattleFocusLayout(false);
         }
       }
 
-      ov.innerHTML = `
-        <div style="max-width:620px;margin:0 auto;">
-          <div style="font-size:0.96rem;font-weight:900;color:#fde047;margin-bottom:6px;">${headerTitle}</div>
-          <div style="font-size:0.96rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.9);padding:10px 12px;border-radius:10px;border:1px solid #334155;">${card.stem}</div>
-          <div>${optsHtml}</div>
-          ${postHtml}
-        </div>
-      `;
+      ov.innerHTML = (answered && isRight && (gate.mode === "levelup" || gate.mode === "boss_shield"))
+        ? `<div style="max-width:640px;margin:0 auto;">${postHtml}</div>`
+        : `<div style="max-width:620px;margin:0 auto;">
+            <div style="font-size:0.96rem;font-weight:900;color:#fde047;margin-bottom:6px;">${headerTitle}</div>
+            <div style="font-size:0.96rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.9);padding:10px 12px;border-radius:10px;border:1px solid #334155;">${card.stem}</div>
+            <div>${optsHtml}</div>
+            ${postHtml}
+          </div>`;
     }
 
     function pickDungeonGateAnswer(slotIdx) {
