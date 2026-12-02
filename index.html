@@ -9200,7 +9200,115 @@
       left: 0%;
     }
 
-  </style>
+  
+    /* === 🌟 ALLSTAR_PEDAGOGY_ENGINE_V1 STYLES === */
+    .celebrate-card {
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 70%) !important;
+      color: #f8fafc !important;
+      border: 2.5px solid #fde047 !important;
+      box-shadow: 0 0 45px rgba(250, 204, 21, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.18) !important;
+    }
+    .celebrate-card #celTitle { color: #fde047 !important; text-shadow: 0 2px 10px rgba(250,204,21,0.45); }
+    .celebrate-card #celDesc { color: #cbd5e1 !important; }
+    .celebrate-card .cel-r-box {
+      background: rgba(15, 23, 42, 0.85) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.4) !important;
+      color: #f8fafc !important;
+    }
+    .celebrate-card .cel-r-lbl { color: #94a3b8 !important; }
+    .celebrate-card #celRewardStrip {
+      background: rgba(245, 158, 11, 0.18) !important;
+      color: #fde68a !important;
+      border-color: #f59e0b !important;
+    }
+
+    #rpgBattleArena.hypercharge-active {
+      border: 2.5px solid #c084fc !important;
+      box-shadow: 0 0 32px rgba(192, 132, 252, 0.75), inset 0 0 22px rgba(168, 85, 247, 0.32) !important;
+      animation: hyperchargePulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes hyperchargePulse {
+      from { box-shadow: 0 0 22px rgba(192, 132, 252, 0.55), inset 0 0 14px rgba(168, 85, 247, 0.25); }
+      to   { box-shadow: 0 0 42px rgba(232, 121, 249, 0.95), inset 0 0 28px rgba(217, 70, 239, 0.45); }
+    }
+    .boss-real-portrait {
+      width: 68px; height: 68px; object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.75));
+      animation: bossFloatBreath 2.4s ease-in-out infinite;
+    }
+    @keyframes bossFloatBreath {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.06); }
+    }
+    .allstar-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(8px); z-index: 999998;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .allstar-modal-card {
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 100%);
+      border: 2px solid #38bdf8; border-radius: 20px; padding: 18px;
+      color: #f8fafc; box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+      position: relative;
+    }
+    .starr-tap-stage {
+      cursor: pointer; user-select: none; display: inline-flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 18px;
+      transition: transform 0.14s cubic-bezier(.34,1.56,.64,1);
+    }
+    .starr-tap-stage:active { transform: scale(0.88) rotate(-6deg); }
+    .starr-pop-anim { animation: starrUpgradePop 0.38s ease; }
+    @keyframes starrUpgradePop {
+      0% { transform: scale(0.75) rotate(-12deg); }
+      55% { transform: scale(1.22) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .ptcg-pack-foil {
+      width: 220px; height: 310px; margin: 10px auto; position: relative;
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 45%, #6366f1 100%);
+      border: 3px solid #fde047; border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(236,72,153,0.5);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    .ptcg-tear-strip {
+      position: absolute; top: 0; left: 0; right: 0; height: 46px;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.28), rgba(255,255,255,0.28) 8px, rgba(15,23,42,0.35) 8px, rgba(15,23,42,0.35) 16px);
+      border-bottom: 2.5px dashed #fde047;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 900; color: #fff; text-shadow: 0 1px 4px #000;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .ptcg-tear-strip.ripped {
+      transform: translateX(130%) rotate(14deg); opacity: 0;
+    }
+    .ptcg-crown-card {
+      background: linear-gradient(145deg, #1e1b4b, #311042, #0f172a);
+      border: 2.5px solid #fde047; border-radius: 16px; padding: 14px;
+      box-shadow: 0 0 32px rgba(250,204,21,0.55); text-align: center;
+    }
+    .bpass-track-wrap {
+      display: flex; gap: 10px; overflow-x: auto; padding: 10px 4px 14px;
+    }
+    .bpass-tier-card {
+      min-width: 126px; background: rgba(15,23,42,0.9);
+      border: 1.5px solid #334155; border-radius: 14px; padding: 10px;
+      text-align: center; flex-shrink: 0; position: relative;
+    }
+    .bpass-tier-card.unlocked { border-color: #fde047; background: linear-gradient(180deg, rgba(234,179,8,0.18), rgba(15,23,42,0.95)); }
+    .bpass-tier-card.claimed { border-color: #22c55e; opacity: 0.82; }
+    .drill-opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px;
+      background: rgba(30,41,59,0.92); border: 1.5px solid #475569; border-radius: 12px;
+      color: #f8fafc; font-size: 0.94rem; font-weight: 800; cursor: pointer;
+      transition: all 0.15s; display: flex; align-items: center; gap: 10px;
+    }
+    .drill-opt-btn:hover:not(:disabled) { border-color: #38bdf8; background: rgba(14,165,233,0.22); transform: translateX(3px); }
+    .drill-opt-btn.opt-correct { background: rgba(22,163,74,0.35) !important; border-color: #4ade80 !important; color: #dcfce7 !important; }
+    .drill-opt-btn.opt-wrong { background: rgba(220,38,38,0.35) !important; border-color: #f87171 !important; color: #fee2e2 !important; }
+
+</style>
 </head>
 <body>
 
@@ -9735,6 +9843,7 @@
       <div id="celRewardStrip" style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:6px 10px;font-size:0.84rem;font-weight:900;color:#92400e;margin-bottom:8px;display:none;"></div>
       <p id="celDesc" style="font-size:0.9rem;color:#475569;line-height:1.48;margin-bottom:12px;"></p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button id="celStarrDropBtn" onclick="closeCelebrateModal();openStarrDropModal();" style="display:none;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border:1.5px solid #fde047;padding:9px 15px;border-radius:9px;font-size:0.9rem;font-weight:900;cursor:pointer;box-shadow:0 0 16px rgba(236,72,153,0.55);">⭐ 連點開星妙驚喜！</button>
         <button id="celGachaBtn" onclick="closeCelebrateModal();openRewardModal('gacha');" style="display:none;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;padding:9px 15px;border-radius:9px;font-size:0.9rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(234,88,12,0.35);">🎁 立即抽盲盒！</button>
         <button id="celShopBtn" onclick="closeCelebrateModal();openRewardModal('shop');" style="background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;border:none;padding:9px 15px;border-radius:9px;font-size:0.9rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.35);">🎮 換電動／電視時間</button>
         <button onclick="closeCelebrateModal()" style="background:#2563eb;color:#fff;border:none;padding:9px 18px;border-radius:9px;font-size:0.9rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,0.35);">🔍 核對解析</button>
@@ -14415,6 +14524,12 @@
       // === 深海海神限定裝備 (釣魚海神祭壇專屬) ===
       { id: "W_TRIDENT", slot: "weapon", rarity: "Mythic", keysLabel: "海神神秘寶箱", icon: "🔱", img: "assets/rivals/W_TRIDENT.png", name: "Trident of Ocean 海神三叉戟", cost: 1200, spinOnly: false, atk: 155, critPct: 22, xpPct: 20, coinPct: 15, desc: "【Mythic 海神神器】控御七海波濤與雷電！作答命中時召喚海嘯暴擊！" },
       { id: "A_TITANIUM_ROD", slot: "armor", rarity: "Legendary", keysLabel: "海神神秘寶箱", icon: "🎣", img: "assets/rivals/A_TITANIUM_ROD.png", name: "Titanium Deep Rod 傳奇深海鈦金釣竿", cost: 850, spinOnly: false, atk: 80, critPct: 16, xpPct: 15, coinPct: 15, desc: "【Legendary 釣具神兵】釣魚時接魚控制滑框寬度永久增加 30%！" },
+      // === 🟩 跨界神作限定神兵（Minecraft 麥塊 × 薩爾達傳說 王國之淚） ===
+      { id: "W_MC_NETHERITE", slot: "weapon", rarity: "Mythic", keysLabel: "榮耀戰令/星妙", icon: "🗡️", img: "assets/hitgames/MC_NETHERITE_SWORD.png", name: "Minecraft 獄髓附魔神劍", cost: 920, spinOnly: false, atk: 162, critPct: 32, xpPct: 22, coinPct: 18, desc: "【Minecraft 神話】遠古遺骸鍛造！不怕熔岩焚毀，作答暴擊率大增！" },
+      { id: "W_MC_MACE", slot: "weapon", rarity: "OG", keysLabel: "星妙傳奇/戰令", icon: "🔨", img: "assets/hitgames/MC_MACE.png", name: "Minecraft 1.21 沉重核心風暴重錘", cost: 0, spinOnly: true, atk: 196, critPct: 44, xpPct: 28, coinPct: 25, desc: "【Minecraft 1.21 最強神武】高空跳劈一擊破盾！刷題特訓與榮耀戰令限定！" },
+      { id: "W_ZD_MASTER", slot: "weapon", rarity: "OG", keysLabel: "榮耀戰令終極", icon: "⚔️", img: "assets/hitgames/ZD_MASTER_SWORD.png", name: "薩爾達 退魔大師之劍 (Master Sword)", cost: 0, spinOnly: true, atk: 205, critPct: 46, xpPct: 30, coinPct: 26, desc: "【王國之淚 OG 聖劍】斬斷一切粗心陷阱的傳說退魔之劍！" },
+      { id: "A_ZD_HYLIAN", slot: "armor", rarity: "Mythic", keysLabel: "宿敵懸賞/星妙", icon: "🛡️", img: "assets/hitgames/ZD_HYLIAN_SHIELD.png", name: "薩爾達 海利亞聖盾 (Hylian Shield)", cost: 880, spinOnly: false, atk: 95, critPct: 26, xpPct: 22, coinPct: 18, desc: "【王國之淚 最強聖盾】海拉魯王室傳承絕對防禦！" },
+      { id: "A_MC_ELYTRA", slot: "armor", rarity: "Cosmic", keysLabel: "榮耀戰令限定", icon: "🪽", img: "assets/hitgames/MC_ELYTRA.png", name: "Minecraft 終界滑翔鞘翅 (Elytra)", cost: 960, spinOnly: false, atk: 105, critPct: 28, xpPct: 25, coinPct: 22, desc: "【Minecraft 終界神器】煙火推進翱翔天際！全屬性高速加成！" },
     ];
 
     // Roblox《Steal a Brainrot》全 32 隻原作 8 階稀有度寵物圖鑑 (Common → Rare → Epic → Legendary → Mythic → Brainrot God → Secret → OG)
@@ -14478,7 +14593,11 @@
       { id: "P_TOILET_DRAGON", rarity: "Cosmic", icon: "🐉", img: "assets/brainrot/P_TOILET_DRAGON.png", name: "Skibidi Dragon Prime", cost: 0, eggOnly: false, spinOnly: true, atk: 205, critPct: 45, xpPct: 35, coinPct: 32, desc: "【5 兆級龍神】雙翼燃燒紫電烈焰・終極考場護駕神龍" },
       { id: "P_GUGURUGU", rarity: "Cosmic", icon: "🐊", img: "assets/brainrot/P_GUGURUGU.png", name: "Gugurugu Cocodrillo Prime", cost: 0, eggOnly: false, spinOnly: true, atk: 220, critPct: 48, xpPct: 38, coinPct: 35, desc: "【10 兆級全服霸主】披掛黃金披風的巨型神鱷・戰力極限！" },
       // === 深海海神限定神寵 (釣魚海神祭壇專屬) ===
-      { id: "P_MEGALODON", rarity: "OG", icon: "🦈", img: "assets/brainrot/P_MEGALODON.png", name: "Deepsea Megalodon 深海巨齒霸王鯊", cost: 2000, eggOnly: false, atk: 220, critPct: 28, xpPct: 25, coinPct: 35, desc: "【OG 海洋神皇】遠古深海霸主！自帶深海巨浪氣場，金幣全域加成 ＋35%！" }
+      { id: "P_MEGALODON", rarity: "OG", icon: "🦈", img: "assets/brainrot/P_MEGALODON.png", name: "Deepsea Megalodon 深海巨齒霸王鯊", cost: 2000, eggOnly: false, atk: 220, critPct: 28, xpPct: 25, coinPct: 35, desc: "【OG 海洋神皇】遠古深海霸主！自帶深海巨浪氣場，金幣全域加成 ＋35%！" },
+      // === 🐱《貓咪大戰爭》跨界超激稀有神貓夥伴 ===
+      { id: "P_BC_JIZO", rarity: "Mythic", icon: "🗿", img: "assets/hitgames/BC_JIZO.png", name: "貓咪大戰爭・笠地藏", cost: 720, eggOnly: false, atk: 158, critPct: 34, xpPct: 25, coinPct: 24, desc: "【貓咪大戰爭 超激神角】背著地藏石像拔槍連射！刷題火力超穩！" },
+      { id: "P_BC_BAHAMUT", rarity: "Cosmic", icon: "🐉", img: "assets/hitgames/BC_BAHAMUT.png", name: "貓咪大戰爭・覺醒巴哈姆特貓", cost: 0, eggOnly: false, spinOnly: true, atk: 198, critPct: 44, xpPct: 32, coinPct: 28, desc: "【貓咪大戰爭 狂亂覺醒】極速俯衝連鎖爆破！星妙驚喜與榮耀戰令限定！" },
+      { id: "P_BC_GAO", rarity: "OG", icon: "🦁", img: "assets/hitgames/BC_GAO.png", name: "貓咪大戰爭・皇獸牙王 (Lord Gao)", cost: 0, eggOnly: false, spinOnly: true, atk: 225, critPct: 48, xpPct: 36, coinPct: 35, desc: "【貓咪大戰爭 極祭限定 OG】對全屬性魔王全能暴擊的傳說白獸王！" }
     ];
 
     const BADGE_THEME_CATS = [
@@ -14609,15 +14728,15 @@
     ];
 
     const WEEK_BOSS_CATALOG = {
-      W11: { icon: "⚖️", name: "比值雙胞胎魔像", hp: 1000, desc: "兩量關係 × 明智的抉擇 × 土改與三大岩類" },
-      W12: { icon: "🎡", name: "無限圓周巨輪", hp: 1000, desc: "圓周長 3.14 × 飢渴好火伴 × 礦物硬度" },
-      W13: { icon: "🔥", name: "赤壁烈焰連環王", hp: 1000, desc: "扇形弧長＋2r × 火燒連環船 × 風化化石" },
-      W14: { icon: "🔬", name: "比例尺縮放狂人", hp: 1000, desc: "面積平方倍數 × 戲術聊齋 × 地磁偏轉" },
-      W15: { icon: "🔔", name: "間隔植樹幻象師", hp: 1000, desc: "植樹敲鐘間隔 × 紀念照 × 厄斯特電流" },
-      W16: { icon: "⚡", name: "電磁鐵和差雙煞", hp: 1000, desc: "串聯電磁力 × 少年筆耕 × 永續城鄉" },
-      W17: { icon: "👑", name: "新甲六上期末大魔王", hp: 1000, desc: "五大考科終極總複習大魔王" },
-      W_JOHNDOE: { icon: "👤", name: "【Forsaken】幻影殺手・John Doe", hp: 1500, desc: "初代都市傳說殺手！快速瞬移考驗記憶 ｜ 掉落 Noli 虛空之鐮" },
-      W_1X1X1X1: { icon: "👾", name: "【Forsaken】渾沌代碼魔神・1x1x1x1", hp: 2000, desc: "最強代碼化身！唯有全科滿分答對才能造成爆擊重創 ｜ 必得 1x1x1x1 渾沌之刃" }
+      W11: { icon: "👁️", img: "assets/hitgames/BOSS_SEEK.png", name: "【DOORS】獨眼追逐王・Seek（比值試煉）", hp: 1000, desc: "兩量關係 × 明智的抉擇 × 土改與三大岩類" },
+      W12: { icon: "👹", img: "assets/hitgames/BOSS_FIGURE.png", name: "【DOORS】盲眼圖書館巨怪・Figure（圓周試煉）", hp: 1000, desc: "圓周長 3.14 × 飢渴好火伴 × 礦物硬度" },
+      W13: { icon: "🍩", img: "assets/hitgames/BOSS_DOUGH_KING.png", name: "【Blox Fruits】糯米覺醒魔王・Dough King（扇形試煉）", hp: 1000, desc: "扇形弧長＋2r × 火燒連環船 × 風化化石" },
+      W14: { icon: "💀", img: "assets/hitgames/BOSS_WARDEN.png", name: "【Minecraft】深淵音波伏守者・Warden（比例尺試煉）", hp: 1000, desc: "面積平方倍數 × 戲術聊齋 × 地磁偏轉" },
+      W15: { icon: "🤖", img: "assets/hitgames/BOSS_MECHA_ROBOT.png", name: "【荒野亂鬥】暴走機甲巨神・Boss Robot（植樹試煉）", hp: 1000, desc: "植樹敲鐘間隔 × 紀念照 × 厄斯特電流" },
+      W16: { icon: "🐉", img: "assets/hitgames/BOSS_ENDER_DRAGON.png", name: "【Minecraft】終界滅世巨龍・Ender Dragon（電磁試煉）", hp: 1000, desc: "串聯電磁力 × 少年筆耕 × 永續城鄉" },
+      W17: { icon: "👑", img: "assets/hitgames/BOSS_RIP_INDRA.png", name: "【Blox Fruits】期末神之試煉王・Rip_Indra", hp: 1000, desc: "五大考科終極總複習大魔王" },
+      W_JOHNDOE: { icon: "👤", img: "assets/hitgames/BOSS_JOHNDOE.png", name: "【Forsaken】幻影殺手・John Doe", hp: 1500, desc: "初代都市傳說殺手！快速瞬移考驗記憶 ｜ 掉落 Noli 虛空之鐮" },
+      W_1X1X1X1: { icon: "👾", img: "assets/hitgames/BOSS_1X1X1X1.png", name: "【Forsaken】渾沌代碼魔神・1x1x1x1", hp: 2000, desc: "最強代碼化身！唯有全科滿分答對才能造成爆擊重創 ｜ 必得 1x1x1x1 渾沌之刃" }
     };
 
     const BADGE_DUPE_REFUND = { N: 5, R: 10, SR: 20, SSR: 40 };
@@ -17565,6 +17684,20 @@ function computeHeroTotalStats(g) {
         xpPct += outfit.stats.xpPct || 0;
         coinPct += outfit.stats.coinPct || 0;
       }
+      // Blox Fruits Devil Fruit Slot & Pokémon Crown Card Collection Passives (Lv.10+ for coin/xp so Lv.1 base test stays exact)
+      if (gm.equippedDevilFruitId && typeof DEVIL_FRUITS_CATALOG !== "undefined") {
+        const dfObj = DEVIL_FRUITS_CATALOG.find(f => f.id === gm.equippedDevilFruitId);
+        if (dfObj) {
+          atk += dfObj.atk || 0;
+          critPct += dfObj.critPct || 0;
+          if (lv >= 10) { xpPct += dfObj.xpPct || 0; coinPct += dfObj.coinPct || 0; }
+        }
+      }
+      if (gm.ownedPtcgCards && typeof PTCG_CROWN_CARDS !== "undefined") {
+        const cardCnt = Object.keys(gm.ownedPtcgCards).filter(k => gm.ownedPtcgCards[k] > 0).length;
+        atk += cardCnt * 12;
+        critPct += cardCnt * 2;
+      }
       // Stage 1 Cloze 100% Overcharge Buff (+20% ATK, +20% COINS if lv >= 10)
       if (typeof getDailyQuestStatus === "function") {
         const qStBuff = getDailyQuestStatus();
@@ -19720,7 +19853,9 @@ function enterGameStage(stage) {
                   <span onclick="openRewardModal('clothes')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid #38bdf8;color:#bae6fd;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">${curOutfitObj.icon || '👔'} 時裝：${curOutfitObj.name.split(' ')[0]}</span>
                   <span onclick="openRewardModal('armory')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid #818cf8;color:#e0e7ff;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">🧰 戰術：${hStats.armor ? hStats.armor.name.split(' ')[0] : '未裝備'}</span>
                   <span onclick="openHeroProfileModal('levels')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid ${lvSpecL.ringColor};color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">✨ 光環：${hStats.auraMeta.name}</span>
+                  ${typeof renderLobbyAllStarLoadoutPills === 'function' ? renderLobbyAllStarLoadoutPills(g) : ''}
                 </div>
+                ${typeof renderLobbyLiveEventStrip === 'function' ? renderLobbyLiveEventStrip(g) : ''}
 
                 <div style="margin-top:10px;position:relative;z-index:2;">
                   <div style="font-size:0.86rem;color:#7dd3fc;font-weight:900;">⚡ 當前鎖定島嶼：${sched.dateBadge || ''} ${sched.title || '今日複習挑戰'}</div>
@@ -19741,41 +19876,8 @@ function enterGameStage(stage) {
               </div>
             </div>
 
-            <!-- 4 Giant Holographic Teleport Portals -->
-            <div class="roblox-portals-grid" style="margin-bottom:0;">
-              <div class="roblox-portal-card portal-quest ps99-bevel-btn ${(!qSt.stampLit && !isFutureSel) ? 'uncompleted-pulse' : ''}" onclick="warpToGameStage('notes')" style="position:relative;">
-                ${(!qSt.stampLit && !isFutureSel) ? '<span class="guide-notif-pill" style="top:8px;right:8px;">🔥 待通關</span>' : ''}
-                <div class="portal-vortex-ring green"><span style="font-size:1.75rem;line-height:1;">🌟</span></div>
-                <div class="portal-card-title">今日冒險主線</div>
-                <div class="portal-card-badge" style="background:${qSt.stampLit ? '#dcfce7' : '#fef3c7'};color:${qSt.stampLit ? '#166534' : '#92400e'};font-weight:900;">
-                  ${isFutureSel ? '🔒 未開放' : (qSt.stampLit ? '🏅 今日已通關' : (isPastSel ? '⏳ 補寫50%' : '🔥 滿額100%'))}
-                </div>
-                <div class="portal-card-desc">
-                  ${isFutureSel ? '未來關卡尚未開放' : (qSt.stampLit ? '✔ 今日關卡已完美通關！' : (!qSt.clozeReady ? '👉 第 1 步：點開講義黃金遮擋' : (!qSt.graded ? '👉 第 2 步：進考場答題交卷' : '👉 領取今日通關榮譽金章！')))}
-                </div>
-              </div>
-
-              <div class="roblox-portal-card portal-slots ps99-bevel-btn" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('slotCabinetBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-                <div class="portal-vortex-ring gold"><span style="font-size:1.75rem;line-height:1;">🎰</span></div>
-                <div class="portal-card-title">幸運方塊拉霸</div>
-                <div class="portal-card-badge" style="background:#fef3c7;color:#92400e;">${luckPctL >= 100 ? '🔥 FEVER READY!' : '60 🪙 / 次'}</div>
-                <div class="portal-card-desc">抽取 OG 草莓象、Dominus 神皇與神兵！</div>
-              </div>
-
-              <div class="roblox-portal-card portal-armory ps99-bevel-btn" onclick="openRewardModal('armory')">
-                <div class="portal-vortex-ring cyan"><span style="font-size:1.75rem;line-height:1;">🎒</span></div>
-                <div class="portal-card-title">神兵與腦腐寵</div>
-                <div class="portal-card-badge" style="background:#e0f2fe;color:#0369a1;">已解鎖 ${ownEqL}/${EQUIPMENT_CATALOG.length} 神兵</div>
-                <div class="portal-card-desc">穿戴 Rivals 武器與 40 隻腦腐神寵出戰！</div>
-              </div>
-
-              <div class="roblox-portal-card portal-fuse ps99-bevel-btn" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('fuseMachineBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-                <div class="portal-vortex-ring purple"><span style="font-size:1.75rem;line-height:1;">🔥</span></div>
-                <div class="portal-card-title">4合1神級融合爐</div>
-                <div class="portal-card-badge" style="background:#f3e8ff;color:#6b21a8;">${totalSparesL >= 4 ? `${totalSparesL} 材可融合` : '合成神話'}</div>
-                <div class="portal-card-desc">消耗 4 件重複品升階 GOLDEN & RAINBOW！</div>
-              </div>
-            </div>
+            <!-- 4 Pedagogy-Driven All-Star Portals (Zero Duplication with Left Menu!) -->
+            ${typeof renderLobbyAllStarPortalsGrid === 'function' ? renderLobbyAllStarPortalsGrid(g, mCount) : ''}
 
             ${dailyQuestsBannerHtml}
           </main>
@@ -19819,7 +19921,7 @@ function enterGameStage(stage) {
                 <button onclick="openRewardModal('boss')" style="background:#f59e0b;color:#0f172a;border:none;border-radius:99px;padding:2px 8px;font-size:0.7rem;font-weight:900;cursor:pointer;">詳情 ➔</button>
               </div>
               <div style="display:flex;align-items:center;gap:10px;">
-                <div style="font-size:2.3rem;line-height:1;">${boss.meta.icon}</div>
+                <div style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" style="width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(244,63,94,0.6));">` : `<span style="font-size:2.3rem;line-height:1;">${boss.meta.icon}</span>`}</div>
                 <div style="flex:1;min-width:0;">
                   <div style="font-size:0.92rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${boss.meta.name}</div>
                   <div class="boss-hp-track" style="height:10px;margin:5px 0;"><div class="boss-hp-fill ${boss.defeated ? 'defeated' : ''}" style="width:${boss.defeated ? 100 : boss.hpPct}%;"></div></div>
@@ -19981,6 +20083,7 @@ function enterGameStage(stage) {
             <div style="width:${pct}%;height:100%;background:${ready ? 'linear-gradient(90deg,#fde047,#4ade80)' : 'linear-gradient(90deg,#38bdf8,#818cf8)'};transition:width 0.3s ease;"></div>
           </div>
         </div>
+        ${typeof renderNotesConceptBlitzBar === 'function' ? renderNotesConceptBlitzBar(ready) : ''}
       `;
     }
 
@@ -20053,6 +20156,12 @@ function enterGameStage(stage) {
       const fy = bossRect ? (bossRect.top + bossRect.height / 2 - 20) : (window.innerHeight * 0.35);
 
       if (isCorrectPick) {
+        window.__battleCorrectStreak = (window.__battleCorrectStreak || 0) + 1;
+        if (window.__battleCorrectStreak === 3 && typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("💜", "HYPERCHARGE 極限威能覺醒！", "連對 3 題點燃荒野亂鬥紫焰！魔王破防傷害暴增！");
+        } else if (window.__battleCorrectStreak >= 5 && g.equippedDevilFruitId && typeof triggerDevilFruitCutInToast === "function") {
+          triggerDevilFruitCutInToast(g.equippedDevilFruitId, window.__battleCorrectStreak);
+        }
         // 🎣 答對題目即時贈送 1 個普通蚯蚓魚餌！
         if (typeof awardFishingBait === "function") {
           awardFishingBait("worm", 1, "答題正確");
@@ -20086,6 +20195,15 @@ function enterGameStage(stage) {
           ? "🔥 必殺能量 100% 蓄滿！快按下方交卷轟殺魔王！！"
           : `⚡ 破防命中！攻勢充能 ${qSt.answeredQs}/${qSt.totalQs}`;
       } else {
+        if ((window.__battleCorrectStreak || 0) >= 2 && (g.mcTotems || 0) > 0) {
+          g.mcTotems -= 1;
+          saveProgressState();
+          if (typeof showRobloxBadgeToast === "function") {
+            showRobloxBadgeToast("🛡️", "麥塊【不死圖騰】護體發動！", `保住 ${window.__battleCorrectStreak} 連擊紫焰不斷！（考卷批改仍誠實計分，記得交卷後看解析喔！）`);
+          }
+        } else {
+          window.__battleCorrectStreak = 0;
+        }
         // --- 答錯 / 格擋：防具護盾吸收，保護學生自尊心 ---
         playCombatGuardSound();
         if (heroActor) {
@@ -20217,7 +20335,8 @@ function enterGameStage(stage) {
       const qTypeBadge = isWorkoutQ ? '🧮 數學實戰計算大魔王' : '⚔️ 課後實戰隨堂挑戰';
 
       host.innerHTML = `
-        <div class="rpg-battle-card" id="rpgBattleArena">
+        <div class="rpg-battle-card ${(window.__battleCorrectStreak || 0) >= 3 ? 'hypercharge-active' : ''}" id="rpgBattleArena">
+          ${typeof renderBattleHyperchargeAndLlamaBar === 'function' ? renderBattleHyperchargeAndLlamaBar(qSt, g) : ''}
           <div class="rpg-vs-stage">
             ${__battleAttackFlash && __battleLastBurstText ? `<div class="battle-float-msg">${__battleLastBurstText}</div>` : ''}
             <div class="battle-side">
@@ -20249,7 +20368,7 @@ function enterGameStage(stage) {
                 </div>
                 <div style="font-size:0.7rem;color:#fde68a;font-weight:800;">HP ${boss.hpLeft}/${boss.maxHp} ${boss.defeated ? '👑已擊破!' : ''}</div>
               </div>
-              <div class="battle-boss-actor ${__battleAttackFlash ? 'hit' : ''}">${boss.meta.icon}</div>
+              <div class="battle-boss-actor ${__battleAttackFlash ? 'hit' : ''}">${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" class="boss-real-portrait">` : boss.meta.icon}</div>
             </div>
           </div>
 
@@ -21361,6 +21480,7 @@ function enterGameStage(stage) {
               <button class="retake-inline-btn" style="background:#475569;color:#fff;padding:4px 10px;" onclick="enterGameStage('lobby')">◀ 回遊戲大廳</button>
               ${mistakeQs.length > 0 && !mGraded ? `<button class="retake-inline-btn" style="background:#16a34a;color:#fff;padding:4px 12px;" onclick="gradeDaily()">💯 錯題交卷對答案</button>` : ''}
               ${mistakeQs.length > 0 ? `<button class="retake-inline-btn" style="background:#f59e0b;color:#0f172a;padding:4px 10px;" onclick="retakeCurrentSheet()">🔄 ${mGraded ? '再次閉書重考錯題' : '清空重選'}</button>` : ''}
+              ${mistakeQs.length > 0 ? `<button class="retake-inline-btn" style="background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:4px 12px;box-shadow:0 0 12px rgba(219,39,119,0.45);" onclick="openNemesisShuffleModal()">🎯 觀念急救＋選項洗牌特訓 (${mistakeQs.length}題)</button>` : ''}
             </div>
           </div>
         `;
@@ -22322,6 +22442,9 @@ function enterGameStage(stage) {
       const goldenSpotlightEl = document.getElementById('celGoldenBaitSpotlight');
       if (goldenSpotlightEl) {
         goldenSpotlightEl.style.display = (score === 100) ? 'block' : 'none';
+      }
+      if (typeof onAllStarCelebrateHook === 'function') {
+        onAllStarCelebrateHook(score, newMistakes, rs);
       }
 
       modal.style.display = 'flex';
@@ -29112,6 +29235,1253 @@ setPierBattleFocusLayout(false);
       updateHuntAmmoLabel();
     }
 
+  </script>
+
+
+  <!-- ==================== 🌟 ALLSTAR_PEDAGOGY_ENGINE_V1 MODALS ==================== -->
+  <!-- 1. 🗼 無限刷題特訓塔 (每答對 5 題 + 讀觀念詳解 -> 掉 1 顆荒野亂鬥星妙驚喜!) -->
+  <div class="allstar-modal-backdrop" id="drillTowerModal" onclick="if(event.target===this)closeAllStarModal('drillTowerModal')">
+    <div class="allstar-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="assets/hitgames/BS_STARR_LEGEND.png" alt="Starr" style="width:36px;height:36px;object-fit:contain;">
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fde047;">🗼 無限刷題觀念特訓塔</div>
+            <div style="font-size:0.74rem;color:#94a3b8;">每主動答對 5 題（每題即時看觀念解析）➔ 必掉 1 顆《荒野亂鬥》星妙驚喜 ＋ 50 戰令 XP！</div>
+          </div>
+        </div>
+        <button onclick="closeAllStarModal('drillTowerModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="drillTowerBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 2. 🧠 講義觀念閃電 3 連問 (全對領寶可夢 PTCG 傳說卡包 + 解鎖 Zioles 今日神秘商店) -->
+  <div class="allstar-modal-backdrop" id="conceptCheckModal" onclick="if(event.target===this)closeAllStarModal('conceptCheckModal')">
+    <div class="allstar-modal-card" style="border-color:#fde047;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div>
+          <div style="font-size:1.12rem;font-weight:900;color:#fde047;">🧠 講義核心觀念閃電 3 連問</div>
+          <div style="font-size:0.75rem;color:#bae6fd;">確認真正看懂今日講義重點（選項已隨機洗牌）！3 題全懂立即領【🃏 寶可夢傳說卡包】＋解鎖 Zioles 神秘店！</div>
+        </div>
+        <button onclick="closeAllStarModal('conceptCheckModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="conceptCheckBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. 🎯 錯題宿敵「先讀觀念卡 ＋ ABCD 選項隨機洗牌」防盲猜懸賞特訓 -->
+  <div class="allstar-modal-backdrop" id="nemesisShuffleModal" onclick="if(event.target===this)closeAllStarModal('nemesisShuffleModal')">
+    <div class="allstar-modal-card" style="border-color:#f43f5e;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div>
+          <div style="font-size:1.12rem;font-weight:900;color:#fda4af;">🎯 宿敵懸賞通緝特訓（防背答案洗牌模式）</div>
+          <div style="font-size:0.75rem;color:#cbd5e1;">步驟 1 先讀懂「觀念急救錦囊」➔ 步驟 2 挑戰「ABCD 隨機重新洗牌」重測，真懂才能斬殺領賞金與戰令 XP！</div>
+        </div>
+        <button onclick="closeAllStarModal('nemesisShuffleModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="nemesisShuffleBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. 🦙 Fortnite 彩繪補給羊駝「加碼觀念題」視窗 -->
+  <div class="allstar-modal-backdrop" id="llamaBonusModal" onclick="if(event.target===this)closeAllStarModal('llamaBonusModal')">
+    <div class="allstar-modal-card" style="border-color:#e879f9;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/hitgames/FN_LLAMA.png" alt="Llama" style="width:44px;height:44px;object-fit:contain;">
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#f0abfc;">🦙 Fortnite 彩繪補給羊駝・加碼觀念挑戰！</div>
+            <div style="font-size:0.75rem;color:#e2e8f0;">閱讀下方觀念錦囊並答對這道加碼題，一槌敲爆羊駝領【🍎 麥塊附魔金蘋果 BUFF ＋ 魚餌 ＋ 30 戰令XP】！</div>
+          </div>
+        </div>
+        <button onclick="closeAllStarModal('llamaBonusModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="llamaBonusBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. ⭐《荒野亂鬥》4 連點機率升階「星妙驚喜 (Starr Drop)」視窗 -->
+  <div class="allstar-modal-backdrop" id="starrDropModal" onclick="if(event.target===this)closeAllStarModal('starrDropModal')">
+    <div class="allstar-modal-card" style="max-width:480px;text-align:center;border-color:#fde047;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.8rem;font-weight:900;color:#fde047;" id="starrQueueBadge">⭐ 剩餘星妙驚喜：0</span>
+        <button onclick="closeAllStarModal('starrDropModal')" style="background:#ef4444;color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="starrDropBody" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 6. 🃏《寶可夢 PTCG》手指滑動撕卡包 & 皇冠神卡收藏冊 -->
+  <div class="allstar-modal-backdrop" id="ptcgPackModal" onclick="if(event.target===this)closeAllStarModal('ptcgPackModal')">
+    <div class="allstar-modal-card" style="border-color:#fde047;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="assets/hitgames/PKM_RAYQUAZA_SHINY.png" alt="Rayquaza" style="width:38px;height:38px;object-fit:contain;">
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fde047;">🃏 寶可夢皇冠神卡冊 ＆ 傳說卡包撕封台</div>
+            <div style="font-size:0.74rem;color:#bae6fd;">讀懂講義通過「觀念閃電 3 連問」即可免費領取傳說卡包！集卡永久提升勇者攻擊與暴擊！</div>
+          </div>
+        </div>
+        <button onclick="closeAllStarModal('ptcgPackModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="ptcgPackBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 7. 🎟️ 30 階學期榮耀通行券 (Brawl Pass) & 🎪 Zioles 神秘補給店 -->
+  <div class="allstar-modal-backdrop" id="brawlPassModal" onclick="if(event.target===this)closeAllStarModal('brawlPassModal')">
+    <div class="allstar-modal-card" style="max-width:740px;border-color:#f59e0b;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/hitgames/BS_BRAWLPASS.png" alt="Brawl Pass" style="width:44px;height:32px;object-fit:contain;">
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fde047;">🎟️ S1 學期榮耀通行券（Lv.1 ～ Lv.30 全免費學習解鎖！）</div>
+            <div style="font-size:0.74rem;color:#cbd5e1;">靠「講義觀念驗證、每日考卷、錯題洗牌斬殺、刷題特訓塔」累積戰令 XP，免費領九尾狐果實與大師之劍！</div>
+          </div>
+        </div>
+        <button onclick="closeAllStarModal('brawlPassModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="brawlPassBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="allstar-modal-backdrop" id="ziolesShopModal" onclick="if(event.target===this)closeAllStarModal('ziolesShopModal')">
+    <div class="allstar-modal-card" style="max-width:640px;border-color:#a855f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/hitgames/NPC_ZIOLES.png" alt="Zioles" style="width:42px;height:42px;object-fit:contain;border-radius:8px;">
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#e9d5ff;">🎪 Blox Fruits 神秘商人 Zioles（每日觀念解鎖補給店）</div>
+            <div style="font-size:0.74rem;color:#cbd5e1;">必須先通過今日【🧠 講義觀念閃電 3 連問】，Zioles 才會開放今日限定折扣神物與惡魔果實裝備槽！</div>
+          </div>
+        </div>
+        <button onclick="closeAllStarModal('ziolesShopModal')" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div id="ziolesShopBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       🌟 ALLSTAR_PEDAGOGY_ENGINE_V1 — 8 HIT GAMES × CONCEPT & DRILL FLYWHEEL
+       ========================================================================= */
+    const DEVIL_FRUITS_CATALOG = [
+      { id: "BF_BUDDHA",  name: "大佛果實 (Buddha)",  rarity: "Legendary", img: "assets/hitgames/BF_BUDDHA.png",  atk: 55,  critPct: 10, xpPct: 10, coinPct: 8,  desc: "化身金色巨佛穩紮穩打！刷題特訓最穩護體果實" },
+      { id: "BF_PORTAL",  name: "傳送果實 (Portal)",  rarity: "Legendary", img: "assets/hitgames/BF_PORTAL.png",  atk: 62,  critPct: 14, xpPct: 12, coinPct: 8,  desc: "空間裂隙瞬移破題！迅速看穿題目關鍵字" },
+      { id: "BF_DOUGH",   name: "覺醒糯米果實 (Dough)", rarity: "Mythic",    img: "assets/hitgames/BF_DOUGH.png",   atk: 85,  critPct: 18, xpPct: 15, coinPct: 12, desc: "Blox Fruits 超人氣連段霸主！連對暴擊威力大增" },
+      { id: "BF_GAS",     name: "紫焰瓦斯果實 (Gas)",   rarity: "Mythic",    img: "assets/hitgames/BF_GAS.png",     atk: 88,  critPct: 19, xpPct: 15, coinPct: 12, desc: "新世代變身系強果！紫霧繚繞壓制全場魔王" },
+      { id: "BF_LEOPARD", name: "猛豹果實 (Leopard)", rarity: "Mythic",    img: "assets/hitgames/BF_LEOPARD.png", atk: 96,  critPct: 22, xpPct: 16, coinPct: 14, desc: "音速神豹連環破盾！高速解題王者象徵" },
+      { id: "BF_YETI",    name: "極寒雪怪果實 (Yeti)",  rarity: "Mythic",    img: "assets/hitgames/BF_YETI.png",    atk: 102, critPct: 23, xpPct: 18, coinPct: 15, desc: "冰封海面與魔王護盾的傳說幻獸果實！" },
+      { id: "BF_KITSUNE", name: "九尾妖狐果實 (Kitsune)", rarity: "OG",      img: "assets/hitgames/BF_KITSUNE.png", atk: 135, critPct: 28, xpPct: 22, coinPct: 18, desc: "青焰九尾神狐降臨！國小生最夢寐以求的神話果實！" },
+      { id: "BF_DRAGON",  name: "蒼穹神龍果實 (Dragon)",  rarity: "OG",      img: "assets/hitgames/BF_DRAGON.png",  atk: 150, critPct: 32, xpPct: 25, coinPct: 20, desc: "Blox Fruits 頂點龍皇吐息！制霸全科的終極果實！" }
+    ];
+
+    const PTCG_CROWN_CARDS = [
+      { id: "PKM_LUCARIO",         name: "波導路卡利歐 EX",      rarity: "Epic",      img: "assets/hitgames/PKM_LUCARIO.png",         title: "波導推理家" },
+      { id: "PKM_GENGAR",          name: "暗影耿鬼 EX",          rarity: "Epic",      img: "assets/hitgames/PKM_GENGAR.png",          title: "陷阱看破者" },
+      { id: "PKM_MIMIKYU",         name: "畫皮謎擬Q EX",         rarity: "Epic",      img: "assets/hitgames/PKM_MIMIKYU.png",         title: "細心守護星" },
+      { id: "PKM_GRENINJA",        name: "甲賀忍蛙 EX",          rarity: "Legendary", img: "assets/hitgames/PKM_GRENINJA.png",        title: "飛水手裡劍學霸" },
+      { id: "PKM_KYOGRE",          name: "根源蓋歐卡 EX",        rarity: "Legendary", img: "assets/hitgames/PKM_KYOGRE.png",          title: "深海知識王" },
+      { id: "PKM_GROUDON",         name: "斷崖固拉多 EX",        rarity: "Legendary", img: "assets/hitgames/PKM_GROUDON.png",         title: "大地岩石大師" },
+      { id: "PKM_MEWTWO",          name: "超夢 EX (皇冠全圖)",    rarity: "Mythic",    img: "assets/hitgames/PKM_MEWTWO.png",          title: "超能邏輯宗師" },
+      { id: "PKM_CHARIZARD_SHINY", name: "異色黑噴火龍 EX 👑",    rarity: "Mythic",    img: "assets/hitgames/PKM_CHARIZARD_SHINY.png", title: "烈焰滿分戰神" },
+      { id: "PKM_ARCEUS",          name: "創世阿爾宙斯 EX 👑",    rarity: "OG",        img: "assets/hitgames/PKM_ARCEUS.png",          title: "全科創世神" },
+      { id: "PKM_RAYQUAZA_SHINY",  name: "異色黑烈空坐 EX 👑",    rarity: "OG",        img: "assets/hitgames/PKM_RAYQUAZA_SHINY.png",  title: "天空龍皇學霸" }
+    ];
+
+    const STARR_RARITY_META = [
+      { key: "rare",      name: "稀有 RARE",       color: "#4ade80", bg: "radial-gradient(circle,#14532d,#0f172a)", img: "assets/hitgames/BS_STARR_RARE.png" },
+      { key: "superrare", name: "超稀有 SUPER RARE", color: "#38bdf8", bg: "radial-gradient(circle,#0c4a6e,#0f172a)", img: "assets/hitgames/BS_STARR_SUPER.png" },
+      { key: "epic",      name: "史詩 EPIC",       color: "#c084fc", bg: "radial-gradient(circle,#581c87,#0f172a)", img: "assets/hitgames/BS_STARR_EPIC.png" },
+      { key: "mythic",    name: "神話 MYTHIC",     color: "#f43f5e", bg: "radial-gradient(circle,#881337,#0f172a)", img: "assets/hitgames/BS_STARR_MYTHIC.png" },
+      { key: "legendary", name: "傳奇 LEGENDARY",  color: "#fde047", bg: "radial-gradient(circle,#854d0e,#1e1b4b)", img: "assets/hitgames/BS_STARR_LEGEND.png" }
+    ];
+
+    function ensureAllStarState(g) {
+      if (!g) return {};
+      if (typeof g.brawlPassXp !== "number") g.brawlPassXp = 0;
+      if (!g.brawlPassClaimed) g.brawlPassClaimed = {};
+      if (typeof g.starrDrops !== "number") g.starrDrops = 0;
+      if (typeof g.ptcgPacks !== "number") g.ptcgPacks = 0;
+      if (!g.ownedPtcgCards) g.ownedPtcgCards = {};
+      if (!g.ownedDevilFruits) g.ownedDevilFruits = {};
+      if (typeof g.mcTotems !== "number") g.mcTotems = 0;
+      if (typeof g.mcGoldenApples !== "number") g.mcGoldenApples = 0;
+      if (typeof g.victoryCrowns !== "number") g.victoryCrowns = 0;
+      if (!g.conceptMasteredDates) g.conceptMasteredDates = {};
+      if (!g.dailyStampDropDates) g.dailyStampDropDates = {};
+      if (!g.ziolesBoughtDates) g.ziolesBoughtDates = {};
+      if (typeof g.drillCorrectCount !== "number") g.drillCorrectCount = 0;
+      if (typeof g.drillTotalAnswered !== "number") g.drillTotalAnswered = 0;
+      if (typeof g.drillMilestoneProg !== "number") g.drillMilestoneProg = 0;
+      return g;
+    }
+
+    function getTodayLiveServerEvent() {
+      const dow = new Date().getDay(); // 0=Sun..6=Sat
+      const events = [
+        { title: "👑 週日跨科王座戰：錯題洗牌斬殺戰令 XP ×1.5！", bonusPassMult: 1.5, tag: "週日狂歡" },
+        { title: "☄️ 週一觀念覺醒日：通過講義觀念 3 連問額外多送 +20 戰令 XP！", bonusConceptXp: 20, tag: "觀念加成" },
+        { title: "⚡ 週二特訓衝刺夜：無限刷題特訓塔每題戰令 XP 加成！", bonusPassMult: 1.25, tag: "刷題衝刺" },
+        { title: "🦙 週三羊駝大遷徙：考場敲爆彩繪羊駝額外加送夜蝦魚餌！", bonusLlamaBait: true, tag: "羊駝驚喜" },
+        { title: "💜 週四極限威能日：高正確率開啟星妙驚喜升階率大增！", bonusStarrLuck: true, tag: "升階UP" },
+        { title: "🃏 週五傳說拆包夜：讀懂講義撕開寶可夢皇冠神卡機率提升！", bonusPtcgLuck: true, tag: "皇冠UP" },
+        { title: "🎯 週六宿敵清剿日：消滅洗牌錯題額外推進榮耀戰令！", bonusPassMult: 1.5, tag: "懸賞加倍" }
+      ];
+      return events[dow] || events[1];
+    }
+
+    function addBrawlPassXp(amount, reasonLabel) {
+      if (!userState || !userState.gamification) return;
+      const g = ensureAllStarState(userState.gamification);
+      const ev = getTodayLiveServerEvent();
+      let finalAmt = Math.round(amount * (ev.bonusPassMult || 1));
+      if (g.mcGoldenApples > 0 && amount >= 50) {
+        g.mcGoldenApples -= 1;
+        finalAmt = Math.round(finalAmt * 1.5);
+        if (typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("🍎", "附魔金蘋果生效！", `本次戰令學習經驗提升 1.5 倍（+${finalAmt} XP）！`);
+        }
+      }
+      g.brawlPassXp += finalAmt;
+    }
+
+    function isTodayConceptMastered() {
+      if (!userState || !userState.gamification) return false;
+      const g = ensureAllStarState(userState.gamification);
+      return !!g.conceptMasteredDates[getTodayDateStr()];
+    }
+
+    function renderLobbyAllStarLoadoutPills(g) {
+      ensureAllStarState(g);
+      const df = g.equippedDevilFruitId ? DEVIL_FRUITS_CATALOG.find(x => x.id === g.equippedDevilFruitId) : null;
+      const crownHtml = g.victoryCrowns > 0
+        ? `<span onclick="openBrawlPassModal()" style="cursor:pointer;background:rgba(15,23,42,0.9);border:1px solid #fde047;color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;"><img src="assets/hitgames/FN_CROWN.png" style="width:15px;height:15px;vertical-align:middle;object-fit:contain;"> 滿分皇冠 ×${g.victoryCrowns}</span>`
+        : '';
+      const totemHtml = g.mcTotems > 0
+        ? `<span onclick="openZiolesShopModal()" style="cursor:pointer;background:rgba(15,23,42,0.9);border:1px solid #4ade80;color:#86efac;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;"><img src="assets/hitgames/MC_TOTEM.png" style="width:15px;height:15px;vertical-align:middle;object-fit:contain;"> 不死圖騰 ×${g.mcTotems}</span>`
+        : '';
+      return `
+        <span onclick="openZiolesShopModal()" style="cursor:pointer;background:rgba(15,23,42,0.9);border:1px solid #f472b6;color:#fbcfe8;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">
+          ${df ? `<img src="${df.img}" style="width:16px;height:16px;vertical-align:middle;object-fit:contain;"> 果實：${df.name.split(' ')[0]}` : '🍏 果實：點此裝備'}
+        </span>
+        ${totemHtml}${crownHtml}
+      `;
+    }
+
+    function renderLobbyLiveEventStrip(g) {
+      ensureAllStarState(g);
+      const ev = getTodayLiveServerEvent();
+      const passLv = Math.min(30, Math.floor((g.brawlPassXp || 0) / 100) + 1);
+      const passRem = 100 - ((g.brawlPassXp || 0) % 100);
+      return `
+        <div onclick="openBrawlPassModal()" style="margin-top:8px;cursor:pointer;background:linear-gradient(90deg,rgba(88,28,135,0.65),rgba(15,23,42,0.9),rgba(180,83,9,0.55));border:1px solid #fde047;border-radius:12px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;z-index:2;position:relative;">
+          <span style="font-size:0.75rem;font-weight:900;color:#fde047;">🌐 ${ev.title}</span>
+          <span style="font-size:0.72rem;font-weight:900;color:#7dd3fc;background:rgba(2,6,23,0.7);padding:2px 8px;border-radius:99px;">🎟️ 榮耀戰令 Lv.${passLv}/30（再 ${passRem} XP 升階！）</span>
+        </div>
+      `;
+    }
+
+    function renderLobbyAllStarPortalsGrid(g, mCount) {
+      ensureAllStarState(g);
+      const passLv = Math.min(30, Math.floor((g.brawlPassXp || 0) / 100) + 1);
+      const unclaimedPass = getUnclaimedBrawlPassCount(g);
+      const cardOwned = Object.keys(g.ownedPtcgCards).filter(k => g.ownedPtcgCards[k] > 0).length;
+      const conceptDone = isTodayConceptMastered();
+      return `
+        <div class="roblox-portals-grid" style="margin-bottom:0;">
+          <div class="roblox-portal-card portal-quest ps99-bevel-btn" onclick="openDrillTowerModal()" style="position:relative;border-color:#fde047;">
+            ${g.starrDrops > 0 ? `<span class="guide-notif-pill" style="top:8px;right:8px;">⭐ ${g.starrDrops}顆可開!</span>` : `<span class="guide-notif-pill" style="top:8px;right:8px;background:#7c3aed;">${g.drillMilestoneProg}/5題</span>`}
+            <div class="portal-vortex-ring gold"><img src="assets/hitgames/BS_STARR_LEGEND.png" alt="Starr Drop" style="width:42px;height:42px;object-fit:contain;"></div>
+            <div class="portal-card-title">無限刷題特訓塔</div>
+            <div class="portal-card-badge" style="background:#fef3c7;color:#92400e;font-weight:900;">每對 5 題掉星妙驚喜</div>
+            <div class="portal-card-desc">自選弱科無限練＋逐題看詳解，抽惡魔果實與神武！</div>
+          </div>
+
+          <div class="roblox-portal-card portal-slots ps99-bevel-btn" onclick="openBrawlPassModal()" style="position:relative;">
+            ${unclaimedPass > 0 ? `<span class="guide-notif-pill" style="top:8px;right:8px;">🎁 +${unclaimedPass}待領!</span>` : ''}
+            <div class="portal-vortex-ring cyan"><img src="assets/hitgames/BS_BRAWLPASS.png" alt="Brawl Pass" style="width:44px;height:34px;object-fit:contain;"></div>
+            <div class="portal-card-title">S1 學期榮耀戰令</div>
+            <div class="portal-card-badge" style="background:#e0f2fe;color:#0369a1;font-weight:900;">戰令 Lv.${passLv} / 30</div>
+            <div class="portal-card-desc">累積讀書刷題 XP，免費領大師之劍與九尾狐果實！</div>
+          </div>
+
+          <div class="roblox-portal-card portal-armory ps99-bevel-btn" onclick="openPtcgAlbumModal()" style="position:relative;">
+            ${g.ptcgPacks > 0 ? `<span class="guide-notif-pill" style="top:8px;right:8px;">🃏 ${g.ptcgPacks}包可撕!</span>` : ''}
+            <div class="portal-vortex-ring purple"><img src="assets/hitgames/PKM_RAYQUAZA_SHINY.png" alt="PTCG" style="width:44px;height:44px;object-fit:contain;"></div>
+            <div class="portal-card-title">寶可夢皇冠神卡冊</div>
+            <div class="portal-card-badge" style="background:#f3e8ff;color:#6b21a8;font-weight:900;">已集 ${cardOwned}/${PTCG_CROWN_CARDS.length} 皇冠卡</div>
+            <div class="portal-card-desc">${conceptDone ? '✅ 今日觀念卡包已領！點此鑑賞或撕包' : '👉 去讀講義過「觀念3連問」領卡包！'}</div>
+          </div>
+
+          <div class="roblox-portal-card portal-fuse ps99-bevel-btn" onclick="openZiolesShopModal()" style="position:relative;">
+            <span class="guide-notif-pill" style="top:8px;right:8px;background:${conceptDone ? '#16a34a' : '#475569'};">${conceptDone ? '🔓 已解鎖' : '🔒 觀念解鎖'}</span>
+            <div class="portal-vortex-ring green"><img src="assets/hitgames/NPC_ZIOLES.png" alt="Zioles" style="width:42px;height:42px;object-fit:contain;border-radius:50%;"></div>
+            <div class="portal-card-title">Zioles 果實與補給</div>
+            <div class="portal-card-badge" style="background:#dcfce7;color:#166534;font-weight:900;">惡魔果實 / 麥塊圖騰</div>
+            <div class="portal-card-desc">${mCount > 0 ? `🎯 另有 ${mCount} 題宿敵錯題可洗牌斬殺！` : '穿戴惡魔果實＆購買今日觀念限定折扣！'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeAllStarModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") renderGameLobby();
+      if (typeof renderNotesChargeBanner === "function") renderNotesChargeBanner();
+    }
+
+    // Helper: Shuffle 4 options of any question so students CANNOT memorize A/B/C/D positions!
+    function buildShuffledQuestionCard(qObj) {
+      const parsed = parseQuestionStemAndOpts(qObj.q);
+      const origAnsVal = String(qObj.ans).trim();
+      const tagged = parsed.opts.map(op => ({
+        origVal: op.val,
+        txt: op.txt,
+        isCorrect: (String(op.val) === origAnsVal)
+      }));
+      for (let i = tagged.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = tagged[i]; tagged[i] = tagged[j]; tagged[j] = tmp;
+      }
+      const labels = ["A", "B", "C", "D"];
+      return {
+        id: qObj.id,
+        subj: qObj.subj || "核心觀念",
+        stem: parsed.stem,
+        exp: qObj.exp || "請仔細對照講義重點公式與定義！",
+        shuffledOpts: tagged.map((t, idx) => ({
+          slotIdx: idx,
+          label: labels[idx],
+          txt: t.txt,
+          isCorrect: t.isCorrect
+        }))
+      };
+    }
+
+    // =========================================================================
+    // MODULE 1: 🧠 講義核心觀念閃電 3 連問 -> 領寶可夢傳說卡包 + 解鎖 Zioles 商店
+    // =========================================================================
+    function renderNotesConceptBlitzBar(clozeReady) {
+      const doneToday = isTodayConceptMastered();
+      return `
+        <div style="margin-top:8px;background:linear-gradient(90deg,rgba(30,27,75,0.95),rgba(88,28,135,0.88));border:1.5px solid #fde047;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">
+            <img src="assets/hitgames/PKM_ARCEUS.png" alt="Arceus" style="width:40px;height:40px;object-fit:contain;">
+            <div>
+              <div style="font-size:0.92rem;font-weight:900;color:#fde047;">
+                ${doneToday ? '✅ 今日【講義觀念 3 連問】已精通！傳說卡包已入袋＆Zioles 商店已解鎖！' : '🧠 讀完講義別急著走！挑戰【3 題核心觀念閃電驗證】證明你真懂了！'}
+              </div>
+              <div style="font-size:0.74rem;color:#e2e8f0;">
+                ${doneToday ? '可隨時點擊右側前往撕開寶可夢傳說卡包或再複習一次觀念！' : '選項隨機洗牌防死背！3 題全懂立即送【🃏 寶可夢傳說卡包 ×1 ＋ 60 戰令XP ＋ 解鎖 Zioles 商店】！'}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="stage-cmd-btn" id="btnStartConceptBlitz" style="background:${doneToday ? 'linear-gradient(135deg,#0284c7,#6366f1)' : 'linear-gradient(135deg,#f59e0b,#ec4899)'};padding:8px 16px;font-weight:900;" onclick="${doneToday ? 'openPtcgAlbumModal()' : 'openConceptCheckModal()'}">
+            ${doneToday ? '🃏 前往撕開傳說卡包' : '⚡ 開始 3 題觀念驗證'}
+          </button>
+        </div>
+      `;
+    }
+
+    window.__conceptSession = null;
+    function openConceptCheckModal() {
+      const todayPool = [...(window.currentRenderedQuiz || []), ...(window.currentRenderedWorkouts || [])];
+      const fallbackPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+      const srcPool = todayPool.length >= 3 ? todayPool : [...todayPool, ...fallbackPool];
+      const shuffledSrc = [...srcPool].sort(() => Math.random() - 0.5).slice(0, 3);
+      window.__conceptSession = {
+        cards: shuffledSrc.map(q => buildShuffledQuestionCard(q)),
+        idx: 0,
+        pickedIdx: null,
+        allCorrectSoFar: true
+      };
+      document.getElementById("conceptCheckModal").style.display = "flex";
+      renderConceptCheckStep();
+    }
+
+    function renderConceptCheckStep() {
+      const sess = window.__conceptSession;
+      const body = document.getElementById("conceptCheckBody");
+      if (!sess || !body) return;
+      if (sess.idx >= sess.cards.length) {
+        const g = ensureAllStarState(userState.gamification);
+        const todayStr = getTodayDateStr();
+        let rewardBanner = "";
+        if (!g.conceptMasteredDates[todayStr]) {
+          g.conceptMasteredDates[todayStr] = true;
+          g.ptcgPacks = (g.ptcgPacks || 0) + 1;
+          const ev = getTodayLiveServerEvent();
+          addBrawlPassXp(60 + (ev.bonusConceptXp || 0), "講義觀念精通");
+          saveProgressState();
+          updateTopBar();
+          rewardBanner = `<div style="background:rgba(22,163,74,0.25);border:1.5px solid #4ade80;border-radius:14px;padding:14px;margin:10px 0;">
+            <div style="font-size:1.1rem;font-weight:900;color:#fde047;">🎉 觀念 100% 融會貫通！獲得【🃏 寶可夢傳說卡包 ×1】＋ 戰令 XP！</div>
+            <div style="font-size:0.82rem;color:#dcfce7;margin-top:4px;">🔓 同時已解鎖大廳【🎪 Zioles 神秘果實補給店】今日購買權！</div>
+          </div>`;
+        } else {
+          rewardBanner = `<div style="color:#86efac;font-weight:900;margin:10px 0;">✅ 今日觀念獎勵已領取，做得好！</div>`;
+        }
+        body.innerHTML = `
+          <div style="text-align:center;padding:12px;">
+            <img src="assets/hitgames/PKM_RAYQUAZA_SHINY.png" style="width:96px;height:96px;object-fit:contain;">
+            ${rewardBanner}
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+              <button onclick="closeAllStarModal('conceptCheckModal');openPtcgAlbumModal();" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-weight:900;cursor:pointer;">✂️ 立即手指滑開撕傳說卡包！</button>
+              <button onclick="closeAllStarModal('conceptCheckModal');warpToGameStage('quiz');" style="background:#16a34a;color:#fff;border:none;border-radius:12px;padding:10px 18px;font-weight:900;cursor:pointer;">⚔️ 進入第二關魔王考場</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = sess.cards[sess.idx];
+      const answered = (sess.pickedIdx !== null);
+      const pickedOpt = answered ? card.shuffledOpts[sess.pickedIdx] : null;
+      const isRight = pickedOpt ? pickedOpt.isCorrect : false;
+
+      const optsHtml = card.shuffledOpts.map(op => {
+        let cls = "";
+        if (answered) {
+          if (op.isCorrect) cls = "opt-correct";
+          else if (op.slotIdx === sess.pickedIdx) cls = "opt-wrong";
+        }
+        return `<button type="button" class="drill-opt-btn ${cls}" ${answered ? 'disabled' : ''} onclick="pickConceptCheckOpt(${op.slotIdx})">
+          <span style="background:#334155;color:#fde047;padding:2px 8px;border-radius:6px;font-weight:900;">${op.label}</span>
+          <span>${op.txt}</span>
+        </button>`;
+      }).join("");
+
+      const feedbackHtml = answered ? `
+        <div style="margin-top:12px;padding:12px;border-radius:12px;background:${isRight ? 'rgba(22,163,74,0.22)' : 'rgba(220,38,38,0.24)'};border:1.5px solid ${isRight ? '#4ade80' : '#f87171'};">
+          <div style="font-weight:900;color:${isRight ? '#86efac' : '#fca5a5'};">
+            ${isRight ? '✅ 觀念完全正確！' : '💡 小心陷阱！先把下面這句核心觀念讀懂再重挑戰這題：'}
+          </div>
+          <div style="font-size:0.88rem;color:#f8fafc;margin-top:6px;line-height:1.5;">📘 <strong>核心觀念解析：</strong>${card.exp}</div>
+          <div style="margin-top:10px;text-align:right;">
+            ${isRight
+              ? `<button type="button" onclick="nextConceptCheckStep()" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">${sess.idx + 1 >= sess.cards.length ? '🎁 完成領取傳說卡包！' : '下一題觀念 ➔'}</button>`
+              : `<button type="button" onclick="retryConceptCheckCard()" style="background:#f59e0b;color:#0f172a;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">🔄 我讀懂了，重新洗牌再答這題！</button>`
+            }
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="background:#4f46e5;color:#fff;padding:2px 10px;border-radius:99px;font-size:0.76rem;font-weight:900;">觀念驗證 ${sess.idx + 1} / ${sess.cards.length}</span>
+          <span style="font-size:0.75rem;color:#fde047;font-weight:800;">🔀 選項已隨機洗牌（看懂觀念最重要！）</span>
+        </div>
+        <div style="font-size:1.02rem;font-weight:900;color:#fff;line-height:1.5;background:rgba(15,23,42,0.75);padding:12px;border-radius:12px;border:1px solid #334155;">${card.stem}</div>
+        <div>${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function pickConceptCheckOpt(slotIdx) {
+      if (!window.__conceptSession || window.__conceptSession.pickedIdx !== null) return;
+      window.__conceptSession.pickedIdx = slotIdx;
+      renderConceptCheckStep();
+    }
+    function nextConceptCheckStep() {
+      if (!window.__conceptSession) return;
+      window.__conceptSession.idx += 1;
+      window.__conceptSession.pickedIdx = null;
+      renderConceptCheckStep();
+    }
+    function retryConceptCheckCard() {
+      const sess = window.__conceptSession;
+      if (!sess) return;
+      const curId = sess.cards[sess.idx].id;
+      const origQ = findQuestionById(curId) || { id: curId, q: sess.cards[sess.idx].stem, ans: "1", exp: sess.cards[sess.idx].exp };
+      sess.cards[sess.idx] = buildShuffledQuestionCard(origQ);
+      sess.pickedIdx = null;
+      renderConceptCheckStep();
+    }
+
+    // =========================================================================
+    // MODULE 2: 🎯 錯題宿敵「先讀觀念急救卡 ＋ ABCD 選項隨機洗牌」特訓
+    // =========================================================================
+    window.__nemesisSession = null;
+    function openNemesisShuffleModal() {
+      const mistakeIds = Object.keys((userState && userState.mistakes) || {});
+      const mistakeQs = mistakeIds.map(id => findQuestionById(id)).filter(Boolean);
+      document.getElementById("nemesisShuffleModal").style.display = "flex";
+      const body = document.getElementById("nemesisShuffleBody");
+      if (mistakeQs.length === 0) {
+        body.innerHTML = `<div style="text-align:center;padding:24px;color:#86efac;font-weight:900;">🎉 目前沒有任何待訂正錯題！快去【🗼 無限刷題特訓塔】多刷題拿星妙驚喜吧！</div>`;
+        return;
+      }
+      window.__nemesisSession = {
+        rawList: mistakeQs,
+        idx: 0,
+        phase: "study", // "study" -> must read concept card first; "quiz" -> shuffled options!
+        card: buildShuffledQuestionCard(mistakeQs[0]),
+        pickedIdx: null
+      };
+      renderNemesisShuffleBody();
+    }
+
+    function renderNemesisShuffleBody() {
+      const sess = window.__nemesisSession;
+      const body = document.getElementById("nemesisShuffleBody");
+      if (!sess || !body) return;
+      if (sess.idx >= sess.rawList.length) {
+        body.innerHTML = `
+          <div style="text-align:center;padding:20px;">
+            <img src="assets/hitgames/ZD_HYLIAN_SHIELD.png" style="width:80px;height:80px;object-fit:contain;">
+            <div style="font-size:1.15rem;font-weight:900;color:#4ade80;margin-top:8px;">🏆 本輪宿敵錯題特訓完成！</div>
+            <button onclick="closeAllStarModal('nemesisShuffleModal');renderWorkspace();" style="margin-top:12px;background:#16a34a;color:#fff;border:none;border-radius:10px;padding:9px 20px;font-weight:900;cursor:pointer;">✔ 返回檢視成果</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rawQ = sess.rawList[sess.idx];
+      const card = sess.card;
+      if (sess.phase === "study") {
+        body.innerHTML = `
+          <div style="background:rgba(245,158,11,0.16);border:2px solid #fde047;border-radius:14px;padding:14px;">
+            <div style="font-size:0.82rem;font-weight:900;color:#fde047;">📘 步驟 1 / 2：觀念急救破綻卡（第 ${sess.idx + 1} / ${sess.rawList.length} 題）</div>
+            <div style="font-size:0.98rem;font-weight:800;color:#fff;margin-top:8px;">原題目：${card.stem}</div>
+            <div style="margin-top:10px;padding:10px;background:rgba(15,23,42,0.85);border-left:4px solid #38bdf8;border-radius:8px;font-size:0.9rem;color:#bae6fd;line-height:1.55;">
+              💡 <strong>這題的核心觀念與解題關鍵：</strong><br>${card.exp}
+            </div>
+            <div style="margin-top:12px;text-align:center;">
+              <button type="button" id="btnNemesisReadyQuiz" onclick="startNemesisShuffledQuiz()" style="background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;border:none;border-radius:12px;padding:10px 22px;font-weight:900;cursor:pointer;font-size:0.95rem;">
+                ✅ 我把觀念讀懂了！隱藏提示並開始「選項隨機洗牌」挑戰 ➔
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const answered = (sess.pickedIdx !== null);
+      const pickedOpt = answered ? card.shuffledOpts[sess.pickedIdx] : null;
+      const isRight = pickedOpt ? pickedOpt.isCorrect : false;
+
+      const optsHtml = card.shuffledOpts.map(op => {
+        let cls = "";
+        if (answered) {
+          if (op.isCorrect) cls = "opt-correct";
+          else if (op.slotIdx === sess.pickedIdx) cls = "opt-wrong";
+        }
+        return `<button type="button" class="drill-opt-btn ${cls}" ${answered ? 'disabled' : ''} onclick="pickNemesisShuffleOpt(${op.slotIdx})">
+          <span style="background:#334155;color:#fde047;padding:2px 8px;border-radius:6px;font-weight:900;">${op.label}</span>
+          <span>${op.txt}</span>
+        </button>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="background:#e11d48;color:#fff;padding:2px 10px;border-radius:99px;font-size:0.75rem;font-weight:900;">⚔️ 步驟 2 / 2：閉書洗牌斬殺戰</span>
+          <span style="font-size:0.75rem;color:#fde047;font-weight:900;">🔀 ABCD 順序已重新打亂！</span>
+        </div>
+        <div style="font-size:1rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.8);padding:12px;border-radius:12px;border:1px solid #475569;">${card.stem}</div>
+        <div>${optsHtml}</div>
+        ${answered ? `
+          <div style="margin-top:12px;padding:12px;border-radius:12px;background:${isRight ? 'rgba(22,163,74,0.24)' : 'rgba(220,38,38,0.24)'};border:1.5px solid ${isRight ? '#4ade80' : '#f87171'};">
+            <div style="font-weight:900;color:${isRight ? '#86efac' : '#fca5a5'};">
+              ${isRight ? '💥 BOUNTY CLAIMED！洗牌重測命中！已徹底斬殺這道錯題（+12🪙 ＋ 35 戰令XP）！' : '❌ 還是選錯囉！沒關係，回到步驟 1 再把觀念卡看清楚一次！'}
+            </div>
+            <div style="margin-top:8px;text-align:right;">
+              ${isRight
+                ? `<button type="button" onclick="nextNemesisItem()" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">繼續下一隻宿敵 ➔</button>`
+                : `<button type="button" onclick="resetCurrentNemesisToStudy()" style="background:#f59e0b;color:#0f172a;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">📖 重新閱讀觀念卡</button>`
+              }
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function startNemesisShuffledQuiz() {
+      if (!window.__nemesisSession) return;
+      const rawQ = window.__nemesisSession.rawList[window.__nemesisSession.idx];
+      window.__nemesisSession.card = buildShuffledQuestionCard(rawQ);
+      window.__nemesisSession.phase = "quiz";
+      window.__nemesisSession.pickedIdx = null;
+      renderNemesisShuffleBody();
+    }
+
+    function pickNemesisShuffleOpt(slotIdx) {
+      const sess = window.__nemesisSession;
+      if (!sess || sess.pickedIdx !== null) return;
+      sess.pickedIdx = slotIdx;
+      const opt = sess.card.shuffledOpts[slotIdx];
+      if (opt && opt.isCorrect) {
+        const g = ensureAllStarState(userState.gamification);
+        const qid = sess.rawList[sess.idx].id;
+        if (userState.mistakes && userState.mistakes[qid]) {
+          delete userState.mistakes[qid];
+        }
+        g.coins = (g.coins || 0) + 12;
+        addBrawlPassXp(35, "洗牌錯題斬殺");
+        saveProgressState();
+        updateTopBar();
+      }
+      renderNemesisShuffleBody();
+    }
+
+    function resetCurrentNemesisToStudy() {
+      if (!window.__nemesisSession) return;
+      window.__nemesisSession.phase = "study";
+      window.__nemesisSession.pickedIdx = null;
+      renderNemesisShuffleBody();
+    }
+
+    function nextNemesisItem() {
+      if (!window.__nemesisSession) return;
+      window.__nemesisSession.idx += 1;
+      if (window.__nemesisSession.idx < window.__nemesisSession.rawList.length) {
+        window.__nemesisSession.phase = "study";
+        window.__nemesisSession.card = buildShuffledQuestionCard(window.__nemesisSession.rawList[window.__nemesisSession.idx]);
+        window.__nemesisSession.pickedIdx = null;
+      }
+      renderNemesisShuffleBody();
+    }
+
+    // =========================================================================
+    // MODULE 3: 🗼 無限刷題特訓塔 (每答對 5 題 + 讀觀念解析 -> 掉 1 顆星妙驚喜!)
+    // =========================================================================
+    window.__drillState = { subj: "all", card: null, pickedIdx: null };
+    function openDrillTowerModal(subjFilter) {
+      if (subjFilter) window.__drillState.subj = subjFilter;
+      document.getElementById("drillTowerModal").style.display = "flex";
+      loadNextDrillQuestion();
+    }
+
+    function loadNextDrillQuestion() {
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(window.__drillState.subj) : [];
+      if (pool.length === 0) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      window.__drillState.card = buildShuffledQuestionCard(pick);
+      window.__drillState.pickedIdx = null;
+      renderDrillTowerBody();
+    }
+
+    function renderDrillTowerBody() {
+      const body = document.getElementById("drillTowerBody");
+      if (!body || !window.__drillState.card) return;
+      const g = ensureAllStarState(userState.gamification);
+      const card = window.__drillState.card;
+      const answered = (window.__drillState.pickedIdx !== null);
+      const pickedOpt = answered ? card.shuffledOpts[window.__drillState.pickedIdx] : null;
+      const isRight = pickedOpt ? pickedOpt.isCorrect : false;
+      const accPct = g.drillTotalAnswered > 0 ? Math.round((g.drillCorrectCount / g.drillTotalAnswered) * 100) : 100;
+
+      const subjs = [
+        { k: "all", lbl: "🌟 全科隨機" },
+        { k: "math", lbl: "📐 數學" },
+        { k: "chinese", lbl: "📘 國語" },
+        { k: "science", lbl: "🔬 自然" },
+        { k: "social", lbl: "🌍 社會" },
+        { k: "english", lbl: "🔤 英文" }
+      ];
+      const filterHtml = subjs.map(s => `
+        <button type="button" onclick="openDrillTowerModal('${s.k}')" style="background:${window.__drillState.subj === s.k ? '#0284c7' : '#1e293b'};color:#fff;border:1px solid ${window.__drillState.subj === s.k ? '#7dd3fc' : '#475569'};border-radius:99px;padding:4px 11px;font-size:0.75rem;font-weight:900;cursor:pointer;">${s.lbl}</button>
+      `).join("");
+
+      const optsHtml = card.shuffledOpts.map(op => {
+        let cls = "";
+        if (answered) {
+          if (op.isCorrect) cls = "opt-correct";
+          else if (op.slotIdx === window.__drillState.pickedIdx) cls = "opt-wrong";
+        }
+        return `<button type="button" class="drill-opt-btn ${cls}" ${answered ? 'disabled' : ''} onclick="pickDrillTowerOpt(${op.slotIdx})">
+          <span style="background:#334155;color:#fde047;padding:2px 8px;border-radius:6px;font-weight:900;">${op.label}</span>
+          <span>${op.txt}</span>
+        </button>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">${filterHtml}</div>
+        <div style="background:rgba(15,23,42,0.85);border:1.5px solid #fde047;border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:0.82rem;font-weight:900;color:#fde047;">⭐ 星妙驚喜充能：已答對 ${g.drillMilestoneProg} / 5 題（累計答對 ${g.drillCorrectCount} 題・正確率 ${accPct}%）</span>
+          ${g.starrDrops > 0 ? `<button type="button" onclick="closeAllStarModal('drillTowerModal');openStarrDropModal();" style="background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border:1px solid #fde047;border-radius:99px;padding:4px 12px;font-size:0.76rem;font-weight:900;cursor:pointer;">⭐ 開啟星妙驚喜 (${g.starrDrops})</button>` : ''}
+        </div>
+        <div style="font-size:0.76rem;color:#7dd3fc;font-weight:900;margin-bottom:4px;">【${card.subj}】選項隨機洗牌特訓</div>
+        <div style="font-size:1rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.75);padding:12px;border-radius:12px;border:1px solid #334155;">${card.stem}</div>
+        <div>${optsHtml}</div>
+        ${answered ? `
+          <div style="margin-top:12px;padding:12px;border-radius:12px;background:${isRight ? 'rgba(22,163,74,0.22)' : 'rgba(220,38,38,0.22)'};border:1.5px solid ${isRight ? '#4ade80' : '#f87171'};">
+            <div style="font-weight:900;color:${isRight ? '#86efac' : '#fca5a5'};">
+              ${isRight ? '✅ 答對了！觀念進度 +1（+4🪙 ＋ 10 戰令XP）！' : '❌ 答錯不扣分，但一定要把下面這句觀念解析讀懂喔！'}
+            </div>
+            <div style="font-size:0.88rem;color:#f8fafc;margin-top:6px;line-height:1.5;">💡 <strong>觀念詳解：</strong>${card.exp}</div>
+            <div style="margin-top:10px;text-align:right;">
+              <button type="button" id="btnDrillNextQ" onclick="loadNextDrillQuestion()" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">下一題特訓 ➔</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function pickDrillTowerOpt(slotIdx) {
+      if (!window.__drillState.card || window.__drillState.pickedIdx !== null) return;
+      window.__drillState.pickedIdx = slotIdx;
+      const g = ensureAllStarState(userState.gamification);
+      g.drillTotalAnswered += 1;
+      const opt = window.__drillState.card.shuffledOpts[slotIdx];
+      if (opt && opt.isCorrect) {
+        g.drillCorrectCount += 1;
+        g.drillMilestoneProg += 1;
+        g.coins = (g.coins || 0) + 4;
+        addBrawlPassXp(10, "刷題特訓");
+        if (typeof awardFishingBait === "function") awardFishingBait("worm", 1, "特訓答對");
+        if (g.drillMilestoneProg >= 5) {
+          g.drillMilestoneProg -= 5;
+          g.starrDrops = (g.starrDrops || 0) + 1;
+          addBrawlPassXp(40, "5題特訓里程碑");
+          if (typeof showRobloxBadgeToast === "function") {
+            showRobloxBadgeToast("⭐", "滿 5 題正確！獲得星妙驚喜！", "點擊上方紫色按鈕立即連點 4 下升階開獎！");
+          }
+        }
+        saveProgressState();
+        updateTopBar();
+      } else {
+        saveProgressState();
+      }
+      renderDrillTowerBody();
+    }
+
+    // =========================================================================
+    // MODULE 4: ⚔️ 考場 HYPERCHARGE 橫條 ＆ 🦙 FORTNITE 彩繪羊駝「加碼觀念題」
+    // =========================================================================
+    window.__llamaSolvedSheetKeys = window.__llamaSolvedSheetKeys || {};
+    function renderBattleHyperchargeAndLlamaBar(qSt, g) {
+      ensureAllStarState(g);
+      const streak = window.__battleCorrectStreak || 0;
+      const sheetKey = `${userState.activeWeek || 'W13'}_${userState.activeKey || 'mon'}`;
+      const showLlama = (qSt && qSt.answeredQs >= 5 && !window.__llamaSolvedSheetKeys[sheetKey]);
+      if (streak < 3 && !showLlama) return '';
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:6px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(126,34,206,0.55),rgba(219,39,119,0.45));border:1px solid #e879f9;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${streak >= 3 ? `<img src="assets/hitgames/BS_HYPERCHARGE.png" style="width:24px;height:24px;object-fit:contain;"><span style="font-size:0.8rem;font-weight:900;color:#f5d0fe;">💜 HYPERCHARGE 極限威能啟動中（${streak} 連對狂暴！）</span>` : `<span style="font-size:0.8rem;font-weight:900;color:#fde047;">🦙 考場隨機彩蛋降臨！</span>`}
+          </div>
+          ${showLlama ? `<button type="button" onclick="openLlamaBonusModal()" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:1.5px solid #fde047;border-radius:99px;padding:4px 12px;font-size:0.76rem;font-weight:900;cursor:pointer;"><img src="assets/hitgames/FN_LLAMA.png" style="width:18px;height:18px;vertical-align:middle;object-fit:contain;"> 敲爆彩繪羊駝（加碼1題領金蘋果！）</button>` : ''}
+        </div>
+      `;
+    }
+
+    function triggerDevilFruitCutInToast(dfId, streak) {
+      const df = DEVIL_FRUITS_CATALOG.find(x => x.id === dfId);
+      if (df && typeof showRobloxBadgeToast === "function") {
+        showRobloxBadgeToast("🍏", `${df.name} ${streak}連擊必殺！`, "惡魔果實 × 神兵合體破盾轟擊大魔王！");
+      }
+    }
+
+    window.__llamaCard = null;
+    window.__llamaPicked = null;
+    function openLlamaBonusModal() {
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+      if (pool.length === 0) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      window.__llamaCard = buildShuffledQuestionCard(pick);
+      window.__llamaPicked = null;
+      document.getElementById("llamaBonusModal").style.display = "flex";
+      renderLlamaBonusBody();
+    }
+
+    function renderLlamaBonusBody() {
+      const body = document.getElementById("llamaBonusBody");
+      const card = window.__llamaCard;
+      if (!body || !card) return;
+      const answered = (window.__llamaPicked !== null);
+      const isRight = answered ? card.shuffledOpts[window.__llamaPicked].isCorrect : false;
+
+      const optsHtml = card.shuffledOpts.map(op => {
+        let cls = "";
+        if (answered) {
+          if (op.isCorrect) cls = "opt-correct";
+          else if (op.slotIdx === window.__llamaPicked) cls = "opt-wrong";
+        }
+        return `<button type="button" class="drill-opt-btn ${cls}" ${answered ? 'disabled' : ''} onclick="pickLlamaBonusOpt(${op.slotIdx})">
+          <span style="background:#334155;color:#fde047;padding:2px 8px;border-radius:6px;font-weight:900;">${op.label}</span>
+          <span>${op.txt}</span>
+        </button>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div style="background:rgba(245,158,11,0.16);border:1px dashed #fde047;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:0.84rem;color:#fde68a;">
+          💡 <strong>羊駝解題觀念錦囊：</strong>${card.exp}
+        </div>
+        <div style="font-size:1rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.8);padding:12px;border-radius:12px;">${card.stem}</div>
+        <div>${optsHtml}</div>
+        ${answered ? `
+          <div style="margin-top:12px;padding:12px;border-radius:12px;background:${isRight ? 'rgba(22,163,74,0.25)' : 'rgba(220,38,38,0.25)'};border:1.5px solid ${isRight ? '#4ade80' : '#f87171'};text-align:center;">
+            ${isRight
+              ? `<div style="font-weight:900;color:#fde047;font-size:1.02rem;">💥 羊駝敲爆大成功！獲得【🍎 附魔金蘋果 ×1 ＋ 🦐 夜蝦魚餌 ×2 ＋ 20🪙 ＋ 30 戰令XP】！</div>
+                 <button type="button" onclick="closeAllStarModal('llamaBonusModal');renderQuizBattleArena();" style="margin-top:8px;background:#16a34a;color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">🎉 收下寶物繼續考場作答</button>`
+              : `<div style="font-weight:900;color:#fca5a5;">差一點點！再看一次上方黃色「觀念錦囊」，重新洗牌再敲一次！</div>
+                 <button type="button" onclick="openLlamaBonusModal()" style="margin-top:8px;background:#f59e0b;color:#0f172a;border:none;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">🔄 換一道羊駝題再挑戰</button>`
+            }
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function pickLlamaBonusOpt(slotIdx) {
+      if (!window.__llamaCard || window.__llamaPicked !== null) return;
+      window.__llamaPicked = slotIdx;
+      const opt = window.__llamaCard.shuffledOpts[slotIdx];
+      if (opt && opt.isCorrect) {
+        const g = ensureAllStarState(userState.gamification);
+        const sheetKey = `${userState.activeWeek || 'W13'}_${userState.activeKey || 'mon'}`;
+        window.__llamaSolvedSheetKeys[sheetKey] = true;
+        g.mcGoldenApples = (g.mcGoldenApples || 0) + 1;
+        g.coins = (g.coins || 0) + 20;
+        addBrawlPassXp(30, "敲爆觀念羊駝");
+        if (typeof awardFishingBait === "function") awardFishingBait("shrimp", 2, "敲爆羊駝");
+        saveProgressState();
+        updateTopBar();
+      }
+      renderLlamaBonusBody();
+    }
+
+    // =========================================================================
+    // MODULE 5: ⭐《荒野亂鬥》4 連點升階 STARR DROP ＆ 🃏 寶可夢滑動撕卡包
+    // =========================================================================
+    function onAllStarCelebrateHook(score, newMistakes, rs) {
+      if (!userState || !userState.gamification) return;
+      const g = ensureAllStarState(userState.gamification);
+      const todayStr = getTodayDateStr();
+      if (score === 100) {
+        g.victoryCrowns = (g.victoryCrowns || 0) + 1;
+      }
+      if (rs && rs.questStatus && rs.questStatus.stampLit && !g.dailyStampDropDates[todayStr]) {
+        g.dailyStampDropDates[todayStr] = true;
+        g.starrDrops = (g.starrDrops || 0) + 1;
+        addBrawlPassXp(score >= 95 ? 130 : 90, "今日金章完課");
+        saveProgressState();
+      }
+      const starrBtn = document.getElementById("celStarrDropBtn");
+      if (starrBtn) {
+        starrBtn.style.display = (g.starrDrops > 0) ? "inline-block" : "none";
+        starrBtn.textContent = `⭐ 連點開星妙驚喜 (${g.starrDrops})`;
+      }
+    }
+
+    window.__starrTapSession = null;
+    function openStarrDropModal() {
+      const g = ensureAllStarState(userState.gamification);
+      document.getElementById("starrDropModal").style.display = "flex";
+      startSingleStarrDrop();
+    }
+
+    function startSingleStarrDrop() {
+      const g = ensureAllStarState(userState.gamification);
+      document.getElementById("starrQueueBadge").textContent = `⭐ 剩餘星妙驚喜：${g.starrDrops}`;
+      if ((g.starrDrops || 0) <= 0) {
+        document.getElementById("starrDropBody").innerHTML = `
+          <div style="padding:20px;">
+            <img src="assets/hitgames/BS_STARR_RARE.png" style="width:84px;height:84px;object-fit:contain;opacity:0.65;">
+            <div style="font-size:1.05rem;font-weight:900;color:#cbd5e1;margin-top:8px;">目前沒有待開啟的星妙驚喜！</div>
+            <div style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">前往【🗼 無限刷題特訓塔】每答對 5 題就免費送 1 顆！</div>
+            <button type="button" onclick="closeAllStarModal('starrDropModal');openDrillTowerModal();" style="margin-top:14px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-weight:900;cursor:pointer;">🗼 立即去刷 5 題拿星妙驚喜！</button>
+          </div>
+        `;
+        return;
+      }
+      window.__starrTapSession = { tierIdx: 0, tapsDone: 0, openedReward: null };
+      renderStarrDropStage();
+    }
+
+    function tapStarrDropUpgrade() {
+      const sess = window.__starrTapSession;
+      if (!sess || sess.openedReward) return;
+      const g = ensureAllStarState(userState.gamification);
+      if (sess.tapsDone < 4) {
+        sess.tapsDone += 1;
+        const acc = g.drillTotalAnswered >= 5 ? (g.drillCorrectCount / g.drillTotalAnswered) : 0.88;
+        const ev = getTodayLiveServerEvent();
+        const upgradeChance = (acc >= 0.85 ? 0.44 : 0.28) + (ev.bonusStarrLuck ? 0.08 : 0);
+        if (sess.tierIdx < 4 && Math.random() < upgradeChance) {
+          sess.tierIdx += 1;
+          if (typeof playCombatCritHeavySound === "function") playCombatCritHeavySound();
+        } else {
+          if (typeof playCombatSlashSound === "function") playCombatSlashSound();
+        }
+        renderStarrDropStage();
+      } else {
+        // 5th tap -> Burst open & grant reward!
+        g.starrDrops = Math.max(0, (g.starrDrops || 0) - 1);
+        sess.openedReward = grantStarrDropRewardByTier(g, sess.tierIdx);
+        saveProgressState();
+        updateTopBar();
+        if (typeof playVictoryFanfare === "function") playVictoryFanfare("normal");
+        renderStarrDropStage();
+      }
+    }
+
+    function grantStarrDropRewardByTier(g, tierIdx) {
+      if (tierIdx >= 4) {
+        // LEGENDARY: Devil Fruit (Kitsune/Dragon/Leopard) or OG Cross-game Weapon/Pet!
+        const pool = [
+          { kind: "df", item: DEVIL_FRUITS_CATALOG[6] },
+          { kind: "df", item: DEVIL_FRUITS_CATALOG[7] },
+          { kind: "eq", id: "W_ZD_MASTER", name: "薩爾達 退魔大師之劍", img: "assets/hitgames/ZD_MASTER_SWORD.png" },
+          { kind: "eq", id: "W_MC_MACE", name: "Minecraft 1.21 風暴重錘", img: "assets/hitgames/MC_MACE.png" },
+          { kind: "pet", id: "P_BC_GAO", name: "貓咪大戰爭・皇獸牙王", img: "assets/hitgames/BC_GAO.png" }
+        ];
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick.kind === "df") {
+          g.ownedDevilFruits[pick.item.id] = true;
+          g.equippedDevilFruitId = pick.item.id;
+          return { title: `🌈 傳奇爆出【${pick.item.name}】！`, desc: "已自動裝備至大廳惡魔果實能力槽！", img: pick.item.img };
+        } else if (pick.kind === "eq") {
+          g.ownedEquip = g.ownedEquip || {}; g.ownedEquip[pick.id] = (g.ownedEquip[pick.id] || 0) + 1;
+          return { title: `🌈 傳奇神武【${pick.name}】！`, desc: "已收入神兵軍械庫！", img: pick.img };
+        } else {
+          g.ownedPets = g.ownedPets || {}; g.ownedPets[pick.id] = (g.ownedPets[pick.id] || 0) + 1;
+          return { title: `🌈 傳奇神寵【${pick.name}】！`, desc: "已收入神寵背包！", img: pick.img };
+        }
+      }
+      if (tierIdx === 3) {
+        const df = DEVIL_FRUITS_CATALOG[Math.floor(Math.random() * 6)];
+        g.ownedDevilFruits[df.id] = true;
+        if (!g.equippedDevilFruitId) g.equippedDevilFruitId = df.id;
+        g.mcTotems = (g.mcTotems || 0) + 1;
+        return { title: `🔴 神話雙響【${df.name} ＋ 麥塊不死圖騰 ×1】！`, desc: "已解鎖惡魔果實並獲得考場連擊保護圖騰！", img: df.img };
+      }
+      if (tierIdx === 2) {
+        g.mcTotems = (g.mcTotems || 0) + 1;
+        if (typeof awardFishingBait === "function") awardFishingBait("golden", 1, "史詩星妙驚喜");
+        return { title: "🟣 史詩補給【麥塊不死圖騰 ×1 ＋ 狂暴黃金餌 ×1】！", desc: "考場失誤自動保連擊＋深海狩獵巨獸彈藥！", img: "assets/hitgames/MC_TOTEM.png" };
+      }
+      if (tierIdx === 1) {
+        g.coins = (g.coins || 0) + 35;
+        if (typeof awardFishingBait === "function") awardFishingBait("shrimp", 2, "超稀有星妙");
+        return { title: "🔵 超稀有補給【+35 🪙 金幣 ＋ 夜蝦魚餌 ×2】！", desc: "繼續刷題特訓挑戰傳奇彩金星妙！", img: "assets/fisch/BAIT_shrimp.png" };
+      }
+      g.coins = (g.coins || 0) + 20;
+      if (typeof awardFishingBait === "function") awardFishingBait("flakes", 2, "稀有星妙");
+      return { title: "🟢 稀有補給【+20 🪙 金幣 ＋ 超級魚餌片 ×2】！", desc: "保持 85%+ 答題正確率可大幅提高升階機率喔！", img: "assets/fisch/BAIT_flakes.png" };
+    }
+
+    function renderStarrDropStage() {
+      const sess = window.__starrTapSession;
+      const body = document.getElementById("starrDropBody");
+      const g = ensureAllStarState(userState.gamification);
+      document.getElementById("starrQueueBadge").textContent = `⭐ 剩餘星妙驚喜：${g.starrDrops}`;
+      if (!sess || !body) return;
+      const meta = STARR_RARITY_META[sess.tierIdx];
+
+      if (sess.openedReward) {
+        body.innerHTML = `
+          <div style="background:${meta.bg};border:2px solid ${meta.color};border-radius:18px;padding:20px;">
+            <div style="font-size:0.85rem;font-weight:900;color:${meta.color};">✨ ${meta.name} DROP OPENED! ✨</div>
+            <img src="${sess.openedReward.img}" style="width:104px;height:104px;object-fit:contain;margin:12px 0;filter:drop-shadow(0 0 18px ${meta.color});">
+            <div style="font-size:1.08rem;font-weight:900;color:#fff;">${sess.openedReward.title}</div>
+            <div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;">${sess.openedReward.desc}</div>
+            <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;">
+              ${g.starrDrops > 0 ? `<button type="button" onclick="startSingleStarrDrop()" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;border-radius:12px;padding:9px 20px;font-weight:900;cursor:pointer;">⭐ 再開下一顆 (${g.starrDrops})</button>` : ''}
+              <button type="button" onclick="closeAllStarModal('starrDropModal')" style="background:#334155;color:#fff;border:none;border-radius:12px;padding:9px 18px;font-weight:900;cursor:pointer;">收下獎勵</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const dots = [1, 2, 3, 4].map(n => `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${sess.tapsDone >= n ? meta.color : '#334155'};border:1.5px solid #fff;"></span>`).join(" ");
+      body.innerHTML = `
+        <div style="background:${meta.bg};border:2px solid ${meta.color};border-radius:18px;padding:18px;">
+          <div style="font-size:1.1rem;font-weight:900;color:${meta.color};letter-spacing:1px;">${meta.name}</div>
+          <div id="starrTapBtn" class="starr-tap-stage starr-pop-anim" onclick="tapStarrDropUpgrade()">
+            <img src="${meta.img}" alt="Starr Drop" style="width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 0 24px ${meta.color});">
+          </div>
+          <div style="margin:6px 0;">${dots}</div>
+          <div style="font-size:0.9rem;font-weight:900;color:#fde047;">
+            ${sess.tapsDone < 4 ? `👆 快點星妙驚喜！（第 ${sess.tapsDone} / 4 次升階判定）` : '💥 能量滿載！再點最後 1 下炸開大獎！！'}
+          </div>
+          <div style="font-size:0.74rem;color:#bae6fd;margin-top:4px;">✨ 答題正確率 ≥ 85% 享有高機率升階加成！</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MODULE 6: 🃏 寶可夢 PTCG 手指滑動撕卡包 ＆ 皇冠神卡收藏冊
+    // =========================================================================
+    window.__lastRippedCard = null;
+    function openPtcgAlbumModal() {
+      document.getElementById("ptcgPackModal").style.display = "flex";
+      window.__lastRippedCard = null;
+      renderPtcgModalBody();
+    }
+
+    function ripOpenOnePtcgPack() {
+      const g = ensureAllStarState(userState.gamification);
+      if ((g.ptcgPacks || 0) <= 0) return;
+      const strip = document.getElementById("ptcgTearStripEl");
+      if (strip) strip.classList.add("ripped");
+      g.ptcgPacks -= 1;
+      const ev = getTodayLiveServerEvent();
+      const roll = Math.random() + (ev.bonusPtcgLuck ? 0.12 : 0);
+      let pool = PTCG_CROWN_CARDS.filter(c => c.rarity === "Epic");
+      if (roll > 0.85) pool = PTCG_CROWN_CARDS.filter(c => c.rarity === "OG");
+      else if (roll > 0.62) pool = PTCG_CROWN_CARDS.filter(c => c.rarity === "Mythic");
+      else if (roll > 0.32) pool = PTCG_CROWN_CARDS.filter(c => c.rarity === "Legendary");
+      const card = pool[Math.floor(Math.random() * pool.length)] || PTCG_CROWN_CARDS[0];
+      g.ownedPtcgCards[card.id] = (g.ownedPtcgCards[card.id] || 0) + 1;
+      window.__lastRippedCard = card;
+      saveProgressState();
+      updateTopBar();
+      if (typeof playVictoryFanfare === "function") playVictoryFanfare("normal");
+      setTimeout(renderPtcgModalBody, 320);
+    }
+
+    function renderPtcgModalBody() {
+      const body = document.getElementById("ptcgPackBody");
+      if (!body) return;
+      const g = ensureAllStarState(userState.gamification);
+      const ownedCnt = Object.keys(g.ownedPtcgCards).filter(k => g.ownedPtcgCards[k] > 0).length;
+
+      let topSection = "";
+      if (window.__lastRippedCard) {
+        const c = window.__lastRippedCard;
+        topSection = `
+          <div class="ptcg-crown-card" style="max-width:300px;margin:0 auto 16px;">
+            <div style="font-size:0.8rem;font-weight:900;color:#fde047;">✨ 皇冠神卡降臨 (${c.rarity}) ✨</div>
+            <img src="${c.img}" alt="${c.name}" style="width:136px;height:136px;object-fit:contain;margin:8px 0;">
+            <div style="font-size:1.1rem;font-weight:900;color:#fff;">${c.name}</div>
+            <div style="font-size:0.78rem;color:#7dd3fc;margin-top:4px;">學霸榮譽封號：【${c.title}】（永久 +12 攻擊 / +2% 暴擊）</div>
+            ${g.ptcgPacks > 0 ? `<button type="button" onclick="window.__lastRippedCard=null;renderPtcgModalBody();" style="margin-top:10px;background:#f59e0b;color:#0f172a;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">繼續撕下一包 (${g.ptcgPacks})</button>` : ''}
+          </div>
+        `;
+      } else if ((g.ptcgPacks || 0) > 0) {
+        topSection = `
+          <div style="text-align:center;margin-bottom:16px;">
+            <div style="font-size:0.9rem;font-weight:900;color:#fde047;">你有 ${g.ptcgPacks} 包【傳說皇冠卡包】待拆封！</div>
+            <div class="ptcg-pack-foil" id="ptcgFoilPackBox" onpointerdown="this.dataset.dragX=event.clientX" onpointerup="if(Math.abs(event.clientX-(Number(this.dataset.dragX)||0))>30)ripOpenOnePtcgPack()">
+              <div class="ptcg-tear-strip" id="ptcgTearStripEl" onclick="ripOpenOnePtcgPack()">✂️ 手指橫向滑過封條 或 點此撕開卡包 ➔</div>
+              <img src="assets/hitgames/PKM_RAYQUAZA_SHINY.png" style="width:118px;height:118px;object-fit:contain;margin-top:26px;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.6));">
+              <div style="font-weight:900;font-size:1rem;color:#fff;margin-top:8px;text-shadow:0 2px 6px #000;">PTCG 觀念大師皇冠包</div>
+            </div>
+            <button type="button" id="btnRipPtcgPackNow" onclick="ripOpenOnePtcgPack()" style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;border-radius:12px;padding:9px 22px;font-weight:900;cursor:pointer;">✂️ 立即撕開傳說卡包！</button>
+          </div>
+        `;
+      } else {
+        topSection = `
+          <div style="background:rgba(15,23,42,0.8);border:1px dashed #38bdf8;border-radius:12px;padding:12px;text-align:center;margin-bottom:14px;">
+            <div style="font-size:0.88rem;font-weight:900;color:#bae6fd;">目前待撕卡包：0 包 ｜ 已收集皇冠神卡：${ownedCnt} / ${PTCG_CROWN_CARDS.length}（總加成 +${ownedCnt * 12} 攻）</div>
+            ${!isTodayConceptMastered() ? `<button type="button" onclick="closeAllStarModal('ptcgPackModal');enterGameStage('notes');" style="margin-top:8px;background:#16a34a;color:#fff;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">📖 前往看講義過「觀念 3 連問」免費領 1 包！</button>` : `<div style="font-size:0.76rem;color:#86efac;margin-top:4px;">✅ 今日講義卡包已領取，明天讀新講義可再領喔！</div>`}
+          </div>
+        `;
+      }
+
+      const gridHtml = PTCG_CROWN_CARDS.map(c => {
+        const cnt = g.ownedPtcgCards[c.id] || 0;
+        return `
+          <div style="background:rgba(15,23,42,0.9);border:1.5px solid ${cnt > 0 ? '#fde047' : '#334155'};border-radius:12px;padding:10px;text-align:center;opacity:${cnt > 0 ? 1 : 0.48};">
+            <img src="${c.img}" alt="${c.name}" style="width:64px;height:64px;object-fit:contain;filter:${cnt > 0 ? 'none' : 'grayscale(1) brightness(0.4)'};">
+            <div style="font-size:0.78rem;font-weight:900;color:#fff;margin-top:4px;">${cnt > 0 ? c.name : '？？？未解鎖'}</div>
+            <div style="font-size:0.68rem;color:#fde047;">${c.rarity} ${cnt > 0 ? `×${cnt}` : ''}</div>
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `${topSection}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">${gridHtml}</div>`;
+    }
+
+    // =========================================================================
+    // MODULE 7: 🎟️ 30 階學期榮耀通行券 (BRAWL PASS) ＆ 🎪 ZIOLES 神秘補給店
+    // =========================================================================
+    function getBrawlPassTierReward(lv) {
+      if (lv === 30) return { type: "df", id: "BF_DRAGON", label: "蒼穹神龍果實", img: "assets/hitgames/BF_DRAGON.png" };
+      if (lv === 25) return { type: "eq", id: "W_ZD_MASTER", label: "退魔大師之劍", img: "assets/hitgames/ZD_MASTER_SWORD.png" };
+      if (lv === 20) return { type: "df", id: "BF_KITSUNE", label: "九尾妖狐果實", img: "assets/hitgames/BF_KITSUNE.png" };
+      if (lv === 15) return { type: "pet", id: "P_BC_BAHAMUT", label: "覺醒巴哈姆特貓", img: "assets/hitgames/BC_BAHAMUT.png" };
+      if (lv === 10) return { type: "df", id: "BF_DOUGH", label: "覺醒糯米果實", img: "assets/hitgames/BF_DOUGH.png" };
+      if (lv === 5)  return { type: "df", id: "BF_BUDDHA", label: "大佛果實", img: "assets/hitgames/BF_BUDDHA.png" };
+      if (lv % 4 === 0) return { type: "pack", amt: 1, label: "寶可夢傳說卡包 ×1", img: "assets/hitgames/PKM_ARCEUS.png" };
+      if (lv % 3 === 0) return { type: "starr", amt: 1, label: "星妙驚喜 ×1", img: "assets/hitgames/BS_STARR_EPIC.png" };
+      if (lv % 2 === 0) return { type: "totem", amt: 1, label: "麥塊不死圖騰 ×1", img: "assets/hitgames/MC_TOTEM.png" };
+      return { type: "coins", amt: 30, label: "學習獎學金 +30🪙", img: "assets/hitgames/MC_GOLDEN_APPLE.png" };
+    }
+
+    function getUnclaimedBrawlPassCount(g) {
+      ensureAllStarState(g);
+      const curLv = Math.min(30, Math.floor((g.brawlPassXp || 0) / 100) + 1);
+      let cnt = 0;
+      for (let lv = 1; lv <= curLv; lv++) {
+        if (lv === 1 && (g.brawlPassXp || 0) < 30) continue; // Lv.1 requires first 30 learning XP!
+        if (!g.brawlPassClaimed[lv]) cnt++;
+      }
+      return cnt;
+    }
+
+    function openBrawlPassModal() {
+      document.getElementById("brawlPassModal").style.display = "flex";
+      renderBrawlPassBody();
+    }
+
+    function claimBrawlPassTier(lv) {
+      const g = ensureAllStarState(userState.gamification);
+      const curLv = Math.min(30, Math.floor((g.brawlPassXp || 0) / 100) + 1);
+      if (lv > curLv || (lv === 1 && g.brawlPassXp < 30) || g.brawlPassClaimed[lv]) return;
+      g.brawlPassClaimed[lv] = true;
+      const rw = getBrawlPassTierReward(lv);
+      if (rw.type === "coins") g.coins = (g.coins || 0) + rw.amt;
+      else if (rw.type === "totem") g.mcTotems = (g.mcTotems || 0) + rw.amt;
+      else if (rw.type === "starr") g.starrDrops = (g.starrDrops || 0) + rw.amt;
+      else if (rw.type === "pack") g.ptcgPacks = (g.ptcgPacks || 0) + rw.amt;
+      else if (rw.type === "df") { g.ownedDevilFruits[rw.id] = true; g.equippedDevilFruitId = rw.id; }
+      else if (rw.type === "eq") { g.ownedEquip = g.ownedEquip || {}; g.ownedEquip[rw.id] = (g.ownedEquip[rw.id] || 0) + 1; }
+      else if (rw.type === "pet") { g.ownedPets = g.ownedPets || {}; g.ownedPets[rw.id] = (g.ownedPets[rw.id] || 0) + 1; }
+      saveProgressState();
+      updateTopBar();
+      if (typeof showRobloxBadgeToast === "function") showRobloxBadgeToast("🎟️", `領取戰令 Lv.${lv} 獎勵！`, rw.label);
+      renderBrawlPassBody();
+    }
+
+    function renderBrawlPassBody() {
+      const body = document.getElementById("brawlPassBody");
+      if (!body) return;
+      const g = ensureAllStarState(userState.gamification);
+      const xp = g.brawlPassXp || 0;
+      const curLv = Math.min(30, Math.floor(xp / 100) + 1);
+      const barPct = xp % 100;
+
+      let cardsHtml = "";
+      for (let lv = 1; lv <= 30; lv++) {
+        const rw = getBrawlPassTierReward(lv);
+        const unlocked = (lv < curLv) || (lv === curLv && (lv > 1 || xp >= 30));
+        const claimed = !!g.brawlPassClaimed[lv];
+        cardsHtml += `
+          <div class="bpass-tier-card ${unlocked ? 'unlocked' : ''} ${claimed ? 'claimed' : ''}">
+            <div style="font-size:0.74rem;font-weight:900;color:#fde047;">TIER ${lv}</div>
+            <img src="${rw.img}" alt="${rw.label}" style="width:52px;height:52px;object-fit:contain;margin:6px 0;">
+            <div style="font-size:0.74rem;font-weight:900;color:#fff;min-height:32px;">${rw.label}</div>
+            ${claimed
+              ? `<button disabled style="width:100%;background:#15803d;color:#fff;border:none;border-radius:8px;padding:5px;font-size:0.72rem;font-weight:900;">✅ 已領取</button>`
+              : (unlocked
+                ? `<button type="button" onclick="claimBrawlPassTier(${lv})" style="width:100%;background:#eab308;color:#0f172a;border:none;border-radius:8px;padding:5px;font-size:0.74rem;font-weight:900;cursor:pointer;">🎁 領取</button>`
+                : `<button disabled style="width:100%;background:#334155;color:#94a3b8;border:none;border-radius:8px;padding:5px;font-size:0.7rem;font-weight:800;">需 ${(lv - 1) * 100 || 30} XP</button>`)
+            }
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div style="background:rgba(15,23,42,0.85);border:1.5px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:0.96rem;font-weight:900;color:#fde047;">當前榮耀戰令：Lv.${curLv} / 30（累積學習戰令經驗：${xp} XP）</span>
+            <span style="font-size:0.76rem;color:#7dd3fc;">講義觀念驗證 +60XP ｜ 每日完課 +90~130XP ｜ 錯題洗牌 +35XP ｜ 特訓5題 +50XP</span>
+          </div>
+          <div style="width:100%;height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:8px;">
+            <div style="width:${barPct}%;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047);"></div>
+          </div>
+        </div>
+        <div class="bpass-track-wrap">${cardsHtml}</div>
+      `;
+    }
+
+    // Zioles Daily Concept-Locked Shop + Devil Fruit Equip Switcher
+    function openZiolesShopModal() {
+      document.getElementById("ziolesShopModal").style.display = "flex";
+      renderZiolesShopBody();
+    }
+
+    function equipDevilFruit(dfId) {
+      const g = ensureAllStarState(userState.gamification);
+      if (!g.ownedDevilFruits[dfId]) return;
+      g.equippedDevilFruitId = dfId;
+      saveProgressState();
+      updateTopBar();
+      renderZiolesShopBody();
+    }
+
+    function buyZiolesDailyDeal(dealKey) {
+      if (!isTodayConceptMastered()) {
+        alert("🔒 請先完成今日第一關【🧠 講義觀念閃電 3 連問】，才能解鎖 Zioles 今日神秘折扣交易喔！");
+        return false;
+      }
+      const g = ensureAllStarState(userState.gamification);
+      const todayKey = `${getTodayDateStr()}_${dealKey}`;
+      if (g.ziolesBoughtDates[todayKey]) return false;
+
+      const costs = { totem: 65, goldenBait: 120, fruitRoll: 180 };
+      const cost = costs[dealKey] || 100;
+      if ((g.coins || 0) < cost) {
+        alert(`金幣不足（需要 ${cost} 🪙）！快去完成今日考卷或刷題特訓賺金幣吧！`);
+        return false;
+      }
+      g.coins -= cost;
+      g.ziolesBoughtDates[todayKey] = true;
+      if (dealKey === "totem") {
+        g.mcTotems = (g.mcTotems || 0) + 1;
+        g.mcGoldenApples = (g.mcGoldenApples || 0) + 1;
+      } else if (dealKey === "goldenBait") {
+        if (typeof awardFishingBait === "function") awardFishingBait("golden", 1, "Zioles 半價補給");
+      } else if (dealKey === "fruitRoll") {
+        const df = DEVIL_FRUITS_CATALOG[Math.floor(Math.random() * DEVIL_FRUITS_CATALOG.length)];
+        g.ownedDevilFruits[df.id] = true;
+        g.equippedDevilFruitId = df.id;
+        if (typeof showRobloxBadgeToast === "function") showRobloxBadgeToast("🍏", `Zioles 抽出【${df.name}】！`, df.desc);
+      }
+      saveProgressState();
+      updateTopBar();
+      renderZiolesShopBody();
+      return true;
+    }
+
+    function renderZiolesShopBody() {
+      const body = document.getElementById("ziolesShopBody");
+      if (!body) return;
+      const g = ensureAllStarState(userState.gamification);
+      const unlocked = isTodayConceptMastered();
+      const tStr = getTodayDateStr();
+
+      const deals = [
+        { key: "totem", name: "麥塊【不死圖騰＋附魔金蘋果】組", cost: 65, img: "assets/hitgames/MC_TOTEM.png", desc: "考場失誤保住連擊不斷 ＋ 下次戰令 XP 1.5 倍！" },
+        { key: "goldenBait", name: "觀念學霸特惠：狂暴黃金魚餌 ×1", cost: 120, img: "assets/fisch/BAIT_golden.png", desc: "原價 300🪙，讀懂今日講義享 4 折特惠！" },
+        { key: "fruitRoll", name: "Zioles 隨機傳奇／神話惡魔果實箱", cost: 180, img: "assets/hitgames/BF_KITSUNE.png", desc: "每日限抽 1 次！必出大佛、糯米、豹、九尾狐或神龍果實！" }
+      ];
+
+      const dealsHtml = deals.map(d => {
+        const bought = !!g.ziolesBoughtDates[`${tStr}_${d.key}`];
+        return `
+          <div style="background:rgba(15,23,42,0.9);border:1.5px solid ${unlocked ? '#a855f7' : '#475569'};border-radius:14px;padding:12px;text-align:center;">
+            <img src="${d.img}" alt="${d.name}" style="width:56px;height:56px;object-fit:contain;">
+            <div style="font-size:0.86rem;font-weight:900;color:#fff;margin-top:6px;">${d.name}</div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin:4px 0 8px;min-height:32px;">${d.desc}</div>
+            ${bought
+              ? `<button disabled style="width:100%;background:#15803d;color:#fff;border:none;border-radius:9px;padding:7px;font-weight:900;font-size:0.78rem;">✅ 今日已購買</button>`
+              : (unlocked
+                ? `<button type="button" id="btnZiolesBuy-${d.key}" onclick="buyZiolesDailyDeal('${d.key}')" style="width:100%;background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:7px;font-weight:900;font-size:0.8rem;cursor:pointer;">🪙 ${d.cost} 搶購</button>`
+                : `<button type="button" onclick="closeAllStarModal('ziolesShopModal');enterGameStage('notes');" style="width:100%;background:#334155;color:#fde047;border:1px dashed #fde047;border-radius:9px;padding:7px;font-weight:900;font-size:0.75rem;cursor:pointer;">🔒 先去讀講義過觀念3連問</button>`)
+            }
+          </div>
+        `;
+      }).join("");
+
+      const fruitsHtml = DEVIL_FRUITS_CATALOG.map(df => {
+        const own = !!g.ownedDevilFruits[df.id];
+        const eq = (g.equippedDevilFruitId === df.id);
+        return `
+          <div style="background:rgba(15,23,42,0.85);border:1.5px solid ${eq ? '#4ade80' : (own ? '#f472b6' : '#334155')};border-radius:12px;padding:8px;text-align:center;opacity:${own ? 1 : 0.45};">
+            <img src="${df.img}" alt="${df.name}" style="width:46px;height:46px;object-fit:contain;">
+            <div style="font-size:0.74rem;font-weight:900;color:#fff;margin-top:3px;">${df.name.split(' ')[0]}</div>
+            <div style="font-size:0.66rem;color:#fde047;">+${df.atk}攻 / +${df.critPct}%暴</div>
+            ${own
+              ? `<button type="button" onclick="equipDevilFruit('${df.id}')" style="margin-top:5px;width:100%;background:${eq ? '#16a34a' : '#0284c7'};color:#fff;border:none;border-radius:7px;padding:3px;font-size:0.7rem;font-weight:900;cursor:pointer;">${eq ? '✅ 裝備中' : '裝備'}</button>`
+              : `<div style="font-size:0.65rem;color:#64748b;margin-top:5px;">戰令/星妙解鎖</div>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        ${!unlocked ? `<div style="background:rgba(220,38,38,0.22);border:1.5px solid #f87171;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:0.84rem;color:#fecaca;font-weight:800;">🔒 Zioles 提示：你今天還沒通過第一關講義的【🧠 3 題觀念閃電驗證】喔！把觀念讀懂就能立即解鎖下方特惠！</div>` : `<div style="background:rgba(22,163,74,0.22);border:1.5px solid #4ade80;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#bbf7d0;font-weight:800;">🔓 今日講義觀念已通過！Zioles 神秘補給特惠已為你敞開！（目前金幣：${g.coins || 0} 🪙）</div>`}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px;">${dealsHtml}</div>
+        <div style="font-size:0.9rem;font-weight:900;color:#fbcfe8;margin-bottom:6px;">🍏 我的《Blox Fruits》惡魔果實收藏櫃</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;">${fruitsHtml}</div>
+      `;
+    }
   </script>
 
 </body>
