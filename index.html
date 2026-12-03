@@ -9374,19 +9374,27 @@
     }
 
 
-    /* === 🌐 THREEJS_LOBBY_3D_HUB_V1 STYLES === */
+    /* === 🏝️ GODOT_OVERWORLD_HUB_V2 (Godot 4 晴空浮空群島全景大廳 & 懸浮戰術 HUD) === */
+    .godot-overworld-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 6px 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .lobby-3d-stage-shell {
       position: relative;
       width: 100%;
-      height: 286px;
-      margin-top: 8px;
-      border-radius: 18px;
+      height: 468px;
+      border-radius: 22px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 85%);
-      border: 2px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(56, 189, 248, 0.16);
+      background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 58%, #e0f2fe 100%);
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.35);
       touch-action: none;
       user-select: none;
+      -webkit-user-select: none;
     }
     #lobby3dMount {
       width: 100%;
@@ -9396,58 +9404,284 @@
     #lobby3dMount:active {
       cursor: grabbing;
     }
-    .lobby-3d-hud-corner {
+    /* Floating Diegetic Glass HUD Corners inside 3D Overworld */
+    .gd-hud-top-left {
       position: absolute;
-      top: 8px;
-      z-index: 4;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      border-radius: 12px;
-      padding: 5px 8px;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-      max-width: 165px;
-    }
-    .lobby-3d-hud-corner:hover {
-      transform: scale(1.04);
-      border-color: #fde047;
-    }
-    .lobby-3d-hud-corner.left { left: 8px; }
-    .lobby-3d-hud-corner.right { right: 8px; border-color: rgba(192, 132, 252, 0.65); }
-    .lobby-3d-bottom-hint {
-      position: absolute;
-      bottom: 6px;
-      left: 8px;
-      right: 8px;
-      z-index: 4;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 340px;
       pointer-events: none;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #bae6fd;
-      text-shadow: 0 1px 4px #000;
     }
-    .lobby-3d-cam-btn {
-      pointer-events: auto;
+    .gd-hud-top-left > * { pointer-events: auto; }
+    .gd-hero-card-pill {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(125, 211, 252, 0.75);
+      border-radius: 14px;
+      padding: 6px 11px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .gd-equip-mini-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gd-equip-chip {
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 11px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .gd-hud-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 295px;
+      pointer-events: none;
+    }
+    .gd-hud-top-right > * { pointer-events: auto; }
+    .gd-quest-tracker-hud {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #38bdf8;
-      color: #fde047;
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #fde047;
+      border-radius: 14px;
+      padding: 7px 11px;
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.38);
+    }
+    .gd-sky-bar {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .gd-sky-btn {
+      background: rgba(15, 23, 42, 0.82);
+      color: #fef08a;
+      border: 1.5px solid rgba(255,255,255,0.45);
       border-radius: 99px;
-      padding: 2px 9px;
-      font-size: 0.68rem;
+      padding: 3px 9px;
+      font-size: 0.7rem;
       font-weight: 900;
       cursor: pointer;
     }
-    @media (max-width: 640px) {
-      .lobby-3d-stage-shell { height: 240px; }
-      .lobby-3d-hud-corner { padding: 3px 6px; max-width: 132px; }
+    .gd-sky-btn.active {
+      background: #eab308;
+      color: #0f172a;
+      border-color: #fff;
     }
-
+    .gd-hud-bottom-left {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .gd-hud-bottom-left > * { pointer-events: auto; }
+    .gd-emote-strip {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .gd-emote-mini-btn {
+      background: rgba(15, 23, 42, 0.82);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .gd-emote-mini-btn:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+    .gd-hud-bottom-right {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .gd-hud-bottom-right > * { pointer-events: auto; }
+    .gd-jump-action-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+      border: 3.5px solid #ffffff;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s;
+    }
+    .gd-jump-action-btn:active {
+      transform: scale(0.92);
+    }
+    /* Virtual Joystick inside Lobby 3D Hub */
+    .gd-joy-ring {
+      display: none;
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      margin-left: -44px;
+      margin-top: -44px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.75);
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .gd-joy-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.92);
+      border: 2px solid #fff;
+    }
+    /* In-Stage Zero-Scroll 3D Concept Question Block Card Overlay */
+    .gd-qblock-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      background: rgba(9, 13, 24, 0.84);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .gd-qblock-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 94%;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+      border: 3px solid #fde047;
+      border-radius: 20px;
+      padding: 14px 16px;
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+    }
+    /* Clean Quick-Action Horizontal Icon Dock below Stage */
+    .gd-quick-icon-dock {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 10px;
+    }
+    .gd-dock-tile {
+      position: relative;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(148, 163, 184, 0.38);
+      border-radius: 13px;
+      padding: 8px 6px;
+      color: #f8fafc;
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .gd-dock-tile:hover {
+      transform: translateY(-2px);
+      border-color: #fde047;
+    }
+    .gd-dock-badge {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 99px;
+      border: 1.5px solid #fff;
+      white-space: nowrap;
+    }
+    /* 7-Day Horizontal Adventure Strip */
+    .gd-week-strip-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      border-radius: 18px;
+      padding: 10px 12px;
+      color: #fff;
+    }
+    .gd-week-nodes-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    @media (max-width: 820px) {
+      .lobby-3d-stage-shell { height: 410px; }
+      .gd-week-nodes-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .gd-hud-top-right { max-width: 175px; }
+      .gd-hud-top-left { max-width: 175px; }
+    }
+    @media (max-width: 520px) {
+      .lobby-3d-stage-shell { height: 375px; }
+      .gd-quest-tracker-hud { display: none; }
+      .gd-equip-mini-row { display: none; }
+      .gd-hud-top-left { max-width: 172px; top: 8px; left: 8px; }
+      .gd-hero-card-pill { padding: 4px 8px; border-radius: 11px; }
+      .gd-hud-top-right { max-width: 162px; top: 8px; right: 8px; }
+      .gd-sky-btn { padding: 2px 6px; font-size: 0.62rem; }
+      .gd-emote-strip { display: none; }
+      .gd-jump-action-btn { width: 64px; height: 64px; font-size: 0.68rem; }
+      .gd-week-nodes-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
 
     /* === 🌱 BLOOMGUARD_3D_ENGINE_V1 (花園守護者 1.0 完美復刻 HUD & STYLES) === */
     .bg3d-stage-wrap {
@@ -19915,6 +20149,11 @@ function enterGameStage(stage) {
       window.scrollTo(0, 0);
     }
 
+    function toggleLobbyQuestDetail() {
+      window.__lobbyQuestExpanded = !window.__lobbyQuestExpanded;
+      renderGameLobby();
+    }
+
     function renderGameLobby() {
       const lobby = document.getElementById("gameLobbyScreen");
       if (!lobby) return;
@@ -19933,7 +20172,6 @@ function enterGameStage(stage) {
       const qSt = getDailyQuestStatus();
       const mCount = Object.keys(userState.mistakes || {}).length;
       const tkCount = (g.gachaTickets || 0) + (g.srGoldTickets || 0);
-      const dispStreak = getDisplayStreakInfo(g);
       const selTimeRel = getDayTimeRelation(wk, ak);
       const isFutureSel = isCurrentSheetFutureLocked(wk, ak);
       const isPastSel = !isFutureSel && selTimeRel.rel === "past";
@@ -19948,15 +20186,15 @@ function enterGameStage(stage) {
         const tRel = getDayTimeRelation(wk, dk);
         const isFut = tRel.locked;
         const isPst = tRel.rel === "past";
-        const tagTxt = isFut ? "🔒未開放" : (isDone ? "🎁已通關" : (tRel.rel === "today" ? "🔥今日100%" : (isPst ? "⏳補寫50%" : daySubjMap[dk])));
-        const nodeIcon = isFut ? "🔒" : (isDone ? "🎁" : (tRel.rel === "today" ? "⚔️" : (idx >= 5 ? "👹" : "⚔️")));
+        const tagTxt = isFut ? "🔒未開放" : (isDone ? "🚩已插旗" : (tRel.rel === "today" ? "🔥今日100%" : (isPst ? "⏳補寫50%" : daySubjMap[dk])));
+        const nodeIcon = isFut ? "🔒" : (isDone ? "🚩" : (tRel.rel === "today" ? "⚔️" : (idx >= 5 ? "👹" : "🏝️")));
         return `
-          <button class="map-node-btn ${isDone ? 'done' : ''} ${isSel ? 'active' : ''} ${isFut ? 'future-locked' : ''}" onclick="selectLobbyDay('${dk}')">
-            ${isSel ? `<span class="duo-hero-pin">${isFut ? '🔒 鎖定中' : '🏃 勇者在這裡!'}</span>` : ''}
-            <span style="font-size:1.35rem;line-height:1;">${nodeIcon}</span>
-            <span style="font-weight:900;font-size:0.82rem;">${dayTitleMap[dk]}</span>
-            <span style="font-size:0.7rem;color:#475569;font-weight:700;">${dtStr}</span>
-            <span style="font-size:0.68rem;color:${isFut ? '#64748b' : (isDone ? '#b45309' : (isPst ? '#c2410c' : '#2563eb'))};font-weight:800;">${tagTxt}</span>
+          <button class="map-node-btn ${isDone ? 'done' : ''} ${isSel ? 'active' : ''} ${isFut ? 'future-locked' : ''}" onclick="selectLobbyDay('${dk}')" style="padding:7px 4px;">
+            ${isSel ? `<span class="duo-hero-pin">${isFut ? '🔒 鎖定' : '🏃 當前島'}</span>` : ''}
+            <span style="font-size:1.22rem;line-height:1;">${nodeIcon}</span>
+            <span style="font-weight:900;font-size:0.78rem;">${dayTitleMap[dk]}</span>
+            <span style="font-size:0.66rem;color:#475569;font-weight:700;">${dtStr}</span>
+            <span style="font-size:0.64rem;color:${isFut ? '#64748b' : (isDone ? '#b45309' : (isPst ? '#c2410c' : '#2563eb'))};font-weight:800;">${tagTxt}</span>
           </button>
         `;
       }).join("");
@@ -19972,306 +20210,261 @@ function enterGameStage(stage) {
             ? `✅ 本關已交卷對答案（點此核對詳解）`
             : `已作答 ${qSt.answeredQs}/${qSt.totalQs} 題 ｜ ${isPastSel ? '⏳ 補寫獎勵 50% (不累連勝)' : (qSt.timerStarted ? '⏱️ 計時已啟動' : '記得按下開始計時領＋70🪙')}`);
       const statusBadgeHtml = isFutureSel
-        ? `<span style="background:#e2e8f0;color:#475569;border:1.5px solid #94a3b8;padding:4px 12px;border-radius:99px;font-weight:900;font-size:0.84rem;">🔒 ${selTimeRel.mmdd} 尚未開放（請切換回今日）</span>`
+        ? `<span style="background:#e2e8f0;color:#475569;border:1.5px solid #94a3b8;padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">🔒 ${selTimeRel.mmdd} 尚未開放</span>`
         : (isPastSel
-            ? `<span style="background:#ffedd5;color:#9a3412;border:1.5px solid #fb923c;padding:4px 12px;border-radius:99px;font-weight:900;font-size:0.84rem;">⏳ 補寫過去關卡：獎勵減半 50%・不計入🔥連勝</span>`
-            : `<span style="background:${qSt.stampLit ? '#dcfce7' : '#fef3c7'};color:${qSt.stampLit ? '#166534' : '#92400e'};border:1.5px solid ${qSt.stampLit ? '#22c55e' : '#f59e0b'};padding:4px 12px;border-radius:99px;font-weight:900;font-size:0.84rem;">${qSt.stampLit ? '🏅 今日金章已點亮！' : '🔥 今日主線滿額 100% 獎勵＋累計連勝！'}</span>`);
+            ? `<span style="background:#ffedd5;color:#9a3412;border:1.5px solid #fb923c;padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">⏳ 補寫關卡：獎勵 50%</span>`
+            : `<span style="background:${qSt.stampLit ? '#dcfce7' : '#fef3c7'};color:${qSt.stampLit ? '#166534' : '#92400e'};border:1.5px solid ${qSt.stampLit ? '#22c55e' : '#f59e0b'};padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">${qSt.stampLit ? '🏅 今日金章已點亮！' : '🔥 今日主線滿額 100% 獎勵＋連勝'}</span>`);
 
       const heroLevelInfo = getHeroLevelInfo(g.xp || 0);
       const curHeroLv = heroLevelInfo.cur.lv;
       const heroLvTitle = heroLevelInfo.cur.title || "見習小書生";
       const luckPctL = Math.min(100, g.slotLuckPct || 0);
       const totalSparesL = typeof getTotalFuseSparesCount === "function" ? getTotalFuseSparesCount(g) : 0;
-      
-  // Daily Quests Banner in Lobby with Claimable Chest & Visual Guidance
-  const qStateG6 = getTodayQuestsState();
-  const qStateG6Done = (qStateG6.chore.completed ? 1 : 0) + (qStateG6.sports.completed ? 1 : 0) + (qStateG6.quiz.completed ? 1 : 0);
-  const isChestClaimable = qStateG6Done === 3 && !qStateG6.chestClaimed;
-  const dailyQuestsBannerHtml = isChestClaimable ? `
-    <div class="daily-quests-banner claimable-pulse" onclick="claimDailyQuestsChest()" style="background:linear-gradient(135deg,rgba(16,185,129,0.35),rgba(245,158,11,0.35));border:2px solid #fde047;cursor:pointer;">
-      <div style="font-size:2.6rem;">🎁</div>
-      <div style="flex:1;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <h3 style="font-size:1.06rem;color:#fde047;margin:0;font-weight:900;">
-            🎉 太棒了！今日 3 項任務全部達成！全勤大寶箱已解鎖！
-          </h3>
-          <span class="guide-notif-pill" style="font-size:0.72rem;padding:2px 8px;">🎁 點我立即領取！</span>
-        </div>
-        <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;font-weight:800;">
-          全勤獎勵：+60 🪙 金幣 ＋ 1 張盲盒抽獎券！點此一秒領取！
-        </div>
-      </div>
-      <button class="hud-btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:900;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;" onclick="event.stopPropagation();claimDailyQuestsChest()">🎁 立即領取</button>
-    </div>
-  ` : `
-    <div class="daily-quests-banner" onclick="openDailyQuestsModal()">
-      <div style="font-size:2.4rem;">📋</div>
-      <div style="flex:1;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <h3 style="font-size:1.02rem;color:#fde047;margin:0;display:flex;align-items:center;gap:6px;">
-            <span>📋</span> 今日隨機任務・加賺金幣（做家務・體能運動・出考卷！）
-          </h3>
-          <span class="rarity-pill rarity-Legendary" id="dailyQuestProgressPill" style="position:relative;">
-            ${qStateG6Done} / 3 達成
-            ${qStateG6Done < 3 ? '<span class="guide-notif-dot" style="top:-3px;right:-3px;" title="今日尚有任務未完成"></span>' : ''}
-          </span>
-        </div>
-        <div style="font-size:0.76rem;color:#cbd5e1;margin-top:4px;">
-          💡 每日關卡挑戰完成後還想賺金幣？完成今日隨機家務、體能運動與加分小考卷，每天都能領取大寶箱！
-        </div>
-      </div>
-      <button class="hud-btn" style="background:#f59e0b;color:#000;font-weight:900;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;" onclick="event.stopPropagation();openDailyQuestsModal()">前往任務</button>
-    </div>
-  `;
 
-  const readyAchL = (typeof HERO_ACHIEVEMENTS !== "undefined" && typeof getHeroAchievementsEval === "function") ? getHeroAchievementsEval(g).filter(a => a.done && !a.claimed).length : 0;
-      const ownEqL = Object.keys(g.ownedEquip || {}).filter(k => g.ownedEquip[k]).length;
-      const ownPetL = Object.keys(g.ownedPets || {}).filter(k => g.ownedPets[k] > 0).length;
-      const themeMeta = { cyber: "🌌 賽博太空", lava: "🌋 熔岩地獄塔", candy: "🍬 腦腐糖果樂園" };
-      const curThemeLbl = themeMeta[(userState && userState.robloxTheme) || "cyber"] || "🌌 賽博太空";
+      const qStateG6 = getTodayQuestsState();
+      const qStateG6Done = (qStateG6.chore.completed ? 1 : 0) + (qStateG6.sports.completed ? 1 : 0) + (qStateG6.quiz.completed ? 1 : 0);
+      const isChestClaimable = qStateG6Done === 3 && !qStateG6.chestClaimed;
+
+      const readyAchL = (typeof HERO_ACHIEVEMENTS !== "undefined" && typeof getHeroAchievementsEval === "function") ? getHeroAchievementsEval(g).filter(a => a.done && !a.claimed).length : 0;
       const userMeta = (typeof getCurrentUserMeta === "function") ? getCurrentUserMeta() : { displayName: "勇者", role: "student" };
       const heroDisplayName = userMeta.displayName || "勇者";
       const isVip = userMeta.role === "vip";
-      const tickerText = `[SERVER 🟢 ONLINE] ${heroDisplayName} Lv.${curHeroLv} ｜ ⚔️ 總戰力 ${hStats.atk}（爆擊 ${hStats.critPct}%）｜ 🔫 已解鎖 Rivals ${ownEqL}/${EQUIPMENT_CATALOG.length} ｜ 🦈 已收服腦腐 ${ownPetL}/${BRAINROT_PETS_CATALOG.length} ｜ ${luckPctL >= 100 ? '🔥 GOLDEN FEVER 拉霸 100% READY！必爆大獎！' : `🎰 拉霸幸運條 ${luckPctL}%・只要 60🪙 抽 OG 草莓象/Skibidi！`} ${totalSparesL >= 4 ? '⚗️ 融合爐 4 材料已備齊・快去 FUSE 升階！' : ''}`;
 
-            const lvSpecL = getHeroLevelVisualSpec(curHeroLv);
-            const curOutfitObj = (typeof ROBLOX_OUTFITS_CATALOG !== "undefined")
-              ? (ROBLOX_OUTFITS_CATALOG.find(o => o.id === (g.equippedOutfitId || "O_DEFAULT")) || ROBLOX_OUTFITS_CATALOG[0])
-              : { name: "預設勇者裝", icon: "🥋" };
+      const curSky = (userState && userState.godotSkyPreset) || "day";
+      const skyBtnsHtml = [
+        { k: "day", lbl: "☀️ 晴空島" },
+        { k: "sunset", lbl: "🌅 夕陽島" },
+        { k: "night", lbl: "🌌 星夜島" }
+      ].map(s => `<button type="button" class="gd-sky-btn ${curSky === s.k ? 'active' : ''}" onclick="setGodotLobbySky('${s.k}')">${s.lbl}</button>`).join("");
 
-            lobby.innerHTML = `
-        <div class="roblox-server-ticker">
-          <span class="roblox-live-dot">🟢 LIVE</span>
-          <div class="roblox-ticker-track"><span class="roblox-ticker-inner">${tickerText} &nbsp;&nbsp;&nbsp;&nbsp; ${tickerText}</span></div>
-        </div>
+      const questProgNum = (qSt.clozeReady ? 1 : 0) + (qSt.timerStarted ? 1 : 0) + (qSt.quizReady ? 1 : 0) + (qSt.graded ? 1 : 0);
+      const showQuestSteps = !!window.__lobbyQuestExpanded;
+      const qBlocksSolvedToday = (g.lobbyQBlocksToday && g.lobbyQBlocksToday[getTodayDateStr()]) || 0;
 
-        <div class="rbx-viewport-shell">
-          <!-- LEFT COLUMN: Pet Simulator 99 Glossy 2x5 Icon Grid -->
-          <aside class="rbx-left-sidebar">
-            <div class="rbx-sidebar-hdr">🎮 Simulator Menu</div>
-            <div class="roblox-sim-dock">
-              <button class="sim-dock-btn" id="simBtnBloomguard" onclick="openBloomguardModal()" style="grid-column:span 2;background:linear-gradient(135deg,#16a34a,#0284c7);border-color:#86efac;box-shadow:0 0 18px rgba(74,222,128,0.45);">
-                <span class="sim-badge" style="background:#fde047;color:#052e16;">3D連踩1.0</span>
-                <span style="font-size:1.5rem;line-height:1;">🌱</span>
-                <span>螢光島守護者 3D (連踩/俯衝)</span>
-              </button>
-              <button class="sim-dock-btn" id="simBtnDungeon" onclick="openDungeonCampaignModal()" style="grid-column:span 2;background:linear-gradient(135deg,#dc2626,#7c3aed);border-color:#fde047;box-shadow:0 0 16px rgba(250,204,21,0.35);">
-                <span class="sim-badge" style="background:#fde047;color:#0f172a;">Phaser 3</span>
-                <span style="font-size:1.5rem;line-height:1;">🏰</span>
-                <span>勇者破關地下城 (1-1~1-10)</span>
-              </button>
-              <button class="sim-dock-btn c-slot" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('slotCabinetBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-                ${luckPctL >= 100 ? '<span class="sim-badge">🔥FEVER!</span>' : ((g.coins || 0) >= 60 ? '<span class="sim-badge" style="background:#f59e0b;color:#0f172a;">60🪙抽!</span>' : '')}
-                <span style="font-size:1.55rem;line-height:1;">🎰</span>
-                <span>幸運拉霸</span>
-              </button>
-              <button class="sim-dock-btn c-fuse" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('fuseMachineBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-                ${totalSparesL >= 4 ? `<span class="sim-badge" style="background:#10b981;">${totalSparesL}材可融!</span>` : ''}
-                <span style="font-size:1.55rem;line-height:1;">⚗️</span>
-                <span>FUSE融合</span>
-              </button>
-              <button class="sim-dock-btn c-egg" onclick="openRewardModal('armory');setTimeout(()=>document.querySelector('.pet-egg-box')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-                <span style="font-size:1.55rem;line-height:1;">🥚</span>
-                <span>腦腐神蛋</span>
-              </button>
-              <button class="sim-dock-btn c-clothes" onclick="openRewardModal('clothes')">
-                <span style="font-size:1.55rem;line-height:1;">👔</span>
-                <span>時裝商城</span>
-              </button>
-              <button class="sim-dock-btn c-fish" onclick="openFishingPierModal()" style="border-color:#38bdf8;background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(3,105,161,0.45));">
-                <span class="sim-badge" style="background:#0284c7;color:#fff;">Fisch</span>
-                <span style="font-size:1.55rem;line-height:1;">🎣</span>
-                <span>釣魚碼頭</span>
-              </button>
-              <button class="sim-dock-btn c-ach" onclick="openHeroProfileModal('achievements')">
-                ${readyAchL > 0 ? `<span class="sim-badge">🎁+${readyAchL}可領!</span>` : ''}
-                <span style="font-size:1.55rem;line-height:1;">🏆</span>
-                <span>成就賞金</span>
-              </button>
-              <button class="sim-dock-btn c-gacha" onclick="openRewardModal('gacha')">
-                ${tkCount > 0 ? `<span class="sim-badge">🎟️${tkCount}張</span>` : ''}
-                <span style="font-size:1.55rem;line-height:1;">🎁</span>
-                <span>百大盲盒</span>
-              </button>
-              <button class="sim-dock-btn c-leaderboard" onclick="openLeaderboardModal('level')" style="border-color:#f59e0b;">
-                <span class="sim-badge" style="background:#f59e0b;color:#0f172a;">TOP</span>
-                <span style="font-size:1.55rem;line-height:1;">🏅</span>
-                <span>班級榮譽榜</span>
-              </button>
-              <button class="sim-dock-btn" onclick="openSocialHubModal('friends')" style="background:linear-gradient(145deg,#ec4899,#7c3aed);border-color:#f472b6;">
-                <span style="font-size:1.55rem;line-height:1;">👥</span>
-                <span>好友/信箱</span>
-              </button>
-              <button class="sim-dock-btn c-account" onclick="openAccountModal()" style="border-color:#38bdf8;">
-                <span class="sim-badge" style="background:#0284c7;color:#fff;">帳號</span>
-                <span style="font-size:1.55rem;line-height:1;">👤</span>
-                <span>切換玩家</span>
-              </button>
-              <button class="sim-dock-btn c-theme" onclick="cycleRobloxTheme()">
-                <span style="font-size:1.55rem;line-height:1;">🎨</span>
-                <span>${curThemeLbl}</span>
-              </button>
+      lobby.innerHTML = `
+        <div class="godot-overworld-wrapper">
+          <!-- Top Compact Classmates & Live Event Bar -->
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.84);border:1px solid rgba(56,189,248,0.45);border-radius:14px;padding:6px 12px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" id="lobbyClassmatesStrip">
+              <span style="font-size:0.74rem;font-weight:900;color:#4ade80;">🟢 島嶼連線勇者：</span>
+              ${getAllKnownClassmates().map(cm => {
+                const curU = (typeof getCurrentUsername === "function" && getCurrentUsername()) ? getCurrentUsername().toLowerCase() : "";
+                const isMeCm = cm.username.toLowerCase() === curU;
+                return `
+                  <span class="rbx-classmate-pill ${isMeCm ? 'is-me' : ''}" onclick="${isMeCm ? "triggerCustomAvatarUpload()" : `openSocialHubModal('friends')`}" title="${isMeCm ? '點我更換個人照片小頭像！' : `點擊與 ${escapeSocialHtml(cm.displayName)} 互動`}">
+                    ${renderUserSmallAvatarHtml(cm, 22, isMeCm ? "#22c55e" : "#38bdf8")}
+                    <span>${escapeSocialHtml(cm.displayName)}</span>
+                    <span style="color:#67e8f9;font-size:0.66rem;">Lv.${cm.lv}</span>
+                  </span>
+                `;
+              }).join("")}
             </div>
-          </aside>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:0.74rem;font-weight:900;color:#fde047;background:rgba(234,179,8,0.18);border:1px solid #fde047;border-radius:99px;padding:2px 10px;">
+                🧱 今日已頂破觀念問號磚：${qBlocksSolvedToday} 顆
+              </span>
+              <button type="button" onclick="respawnLobbyQuestionBlocks(true)" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;border-radius:99px;padding:3px 10px;font-size:0.72rem;font-weight:900;cursor:pointer;" title="在 3D 跳台上重新召喚 3 顆全新洗牌觀念問號磚！">🔄 召喚新觀念磚</button>
+            </div>
+          </div>
 
-          <!-- CENTER COLUMN: 3D Hero Pedestal Stage (Sol's RNG Aura + Orbiting Gear) & 4 Portals -->
-          <main class="rbx-center-stage">
-            <div class="roblox-spawn-area">
-              <div class="roblox-spawn-pedestal" style="width:100%;max-width:640px;">
-                <!-- Online Classmates Avatar Strip (Click to interact in Social Hub) -->
-                <div class="rbx-classmates-online-strip" id="lobbyClassmatesStrip">
-                  <span style="font-size:0.74rem;font-weight:900;color:#fde047;">🟢 全班勇者連線中：</span>
-                  ${getAllKnownClassmates().map(cm => {
-                    const curU = (typeof getCurrentUsername === "function" && getCurrentUsername()) ? getCurrentUsername().toLowerCase() : "";
-                    const isMeCm = cm.username.toLowerCase() === curU;
-                    return `
-                      <span class="rbx-classmate-pill ${isMeCm ? 'is-me' : ''}" onclick="${isMeCm ? "triggerCustomAvatarUpload()" : `openSocialHubModal('friends')`}" title="${isMeCm ? '點我更換個人照片小頭像！' : `點擊與 ${escapeSocialHtml(cm.displayName)} 加好友或互動`}">
-                        ${renderUserSmallAvatarHtml(cm, 24, isMeCm ? "#22c55e" : "#38bdf8")}
-                        <span>${escapeSocialHtml(cm.displayName)}</span>
-                        <span style="color:#67e8f9;font-size:0.68rem;">Lv.${cm.lv}</span>
-                      </span>
-                    `;
-                  }).join("")}
-                  <button type="button" onclick="triggerCustomAvatarUpload()" style="background:rgba(6,182,212,0.22);border:1px solid #38bdf8;color:#7dd3fc;border-radius:99px;padding:2px 9px;font-size:0.7rem;font-weight:900;cursor:pointer;">📷 換頭像</button>
+          <!-- ==================== FULL-STAGE GODOT 4 3D OVERWORLD ISLAND HUB ==================== -->
+          <div class="lobby-3d-stage-shell" id="lobbyHeroStageActor">
+            <!-- Top-Left Diegetic Hero & Equipped Gear HUD -->
+            <div class="gd-hud-top-left">
+              <div class="gd-hero-card-pill" onclick="openHeroProfileModal()" title="點擊查看勇者 1~99 級進化展示櫃">
+                <span style="font-size:1.35rem;">${isVip ? '👑' : '🛡️'}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:0.8rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    ${heroDisplayName} <span style="color:#fde047;">Lv.${curHeroLv} ${g.equippedTitle || heroLvTitle}</span>
+                  </div>
+                  <div style="font-size:0.68rem;color:#bae6fd;font-weight:800;">
+                    ⚔️ 戰力 ${hStats.atk} ｜ 💥 爆擊 ${hStats.critPct}% ｜ 🪙 +${hStats.coinPct}%
+                  </div>
                 </div>
-
-                <div class="roblox-overhead-tag" onclick="openHeroProfileModal()" style="cursor:pointer;" title="點擊打開勇者 1~99 級進化與展示櫃">
-                  <span>${isVip ? '👑 [VIP]' : '🛡️ [勇者]'} ${heroDisplayName}</span>
-                  <span style="color:#fde047;">Lv.${curHeroLv} ${g.equippedTitle || heroLvTitle}</span>
-                  <span>｜ ⚔️ ${hStats.atk} ｜ 💥 ${hStats.critPct}% ｜ 🪙+${hStats.coinPct}%</span>
+              </div>
+              <div class="gd-equip-mini-row">
+                <div class="gd-equip-chip" onclick="stageHeroClickBurst(event, 'weapon')" title="點擊試射主武器">
+                  ${hStats.weapon ? renderAssetVisual(hStats.weapon, 22, '🔫', 'static') : '<span>🔫</span>'}
+                  <span>${hStats.weapon ? hStats.weapon.name.split(' ')[0] : '裝武器'}</span>
                 </div>
+                <div class="gd-equip-chip" style="border-color:#c084fc;" onclick="${hStats.pet ? "stageHeroClickBurst(event, 'pet')" : "openRewardModal('armory')"}" title="點擊互動出戰神寵">
+                  ${hStats.pet ? renderAssetVisual(hStats.pet, 22, '🦈', 'static') : '<span>🦈</span>'}
+                  <span style="color:#fde047;">${hStats.pet ? hStats.pet.name.split(' ')[0] : '帶神寵'}</span>
+                </div>
+              </div>
+            </div>
 
-                <div class="lobby-3d-stage-shell" id="lobbyHeroStageActor">
-                  <!-- Floating Top-Left Equipped Weapon Chip -->
-                  <div class="lobby-3d-hud-corner left" onclick="stageHeroClickBurst(event, 'weapon')" title="點擊試射主武器（雙擊開啟軍械庫）">
-                    ${hStats.weapon ? renderAssetVisual(hStats.weapon, 32, '🔫', 'static') : '<span style="font-size:1.2rem;">🔫</span>'}
-                    <div style="min-width:0;text-align:left;">
-                      <div style="font-size:0.6rem;color:#7dd3fc;font-weight:900;">⚔️ 主武器</div>
-                      <div style="font-size:0.68rem;color:#fff;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${hStats.weapon ? hStats.weapon.name : '裝武器'}</div>
+            <!-- Top-Right Sky Switcher + Collapsible 4-Step Stamp Tracker & Weekly Boss -->
+            <div class="gd-hud-top-right">
+              <div class="gd-sky-bar">
+                ${skyBtnsHtml}
+                <button type="button" class="gd-sky-btn" onclick="resetLobby3dCamera()" title="回到主島中央出生點">🎥 復位</button>
+              </div>
+              <div class="gd-quest-tracker-hud">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;" onclick="toggleLobbyQuestDetail()">
+                  <span style="font-size:0.76rem;font-weight:900;color:#fde047;">🎯 今日金章 (${questProgNum}/4)</span>
+                  <span style="font-size:0.68rem;background:${qSt.stampLit ? '#16a34a' : '#0284c7'};padding:1px 7px;border-radius:99px;font-weight:900;">
+                    ${qSt.stampLit ? '🏅已獲章' : (showQuestSteps ? '收合 ▴' : '展開步驟 ▾')}
+                  </span>
+                </div>
+                ${showQuestSteps ? `
+                  <div class="gd-quest-steps-detail" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
+                    <div onclick="warpToGameStage('notes')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.clozeReady ? '#86efac' : '#fff'};">
+                      <span>${qSt.clozeReady ? '✅' : '①'} 正面講義遮擋</span><span>${qSt.clozesDone}/${qSt.clozesTotal}</span>
+                    </div>
+                    <div onclick="warpToGameStage('notes')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.timerStarted ? '#86efac' : '#fff'};">
+                      <span>${qSt.timerStarted ? '✅' : '②'} 20分專注計時</span><span>${qSt.timerStarted ? '已啟動' : '+40🪙'}</span>
+                    </div>
+                    <div onclick="warpToGameStage('quiz')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.quizReady ? '#86efac' : '#fff'};">
+                      <span>${qSt.quizReady ? '✅' : '③'} 考場作答題數</span><span>${qSt.answeredQs}/${qSt.totalQs}</span>
+                    </div>
+                    <div onclick="warpToGameStage('quiz')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.stampLit ? '#fde047' : '#fff'};">
+                      <span>${qSt.stampLit ? '🏅' : '④'} 交卷點亮金章</span><span>${qSt.stampLit ? '完成!' : '+70~300🪙'}</span>
                     </div>
                   </div>
-
-                  <!-- Floating Top-Right Equipped Pet Chip -->
-                  <div class="lobby-3d-hud-corner right" onclick="${hStats.pet ? "stageHeroClickBurst(event, 'pet')" : "openRewardModal('armory')"}" title="點擊互動或更換出戰神寵">
-                    ${hStats.pet ? renderAssetVisual(hStats.pet, 32, '🦈', 'static') : '<span style="font-size:1.2rem;">🦈</span>'}
-                    <div style="min-width:0;text-align:left;">
-                      <div style="font-size:0.6rem;color:#e9d5ff;font-weight:900;">🐾 出戰神寵</div>
-                      <div style="font-size:0.68rem;color:#fde047;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${hStats.pet ? hStats.pet.name : '帶神寵'}</div>
+                ` : ''}
+                <div onclick="openRewardModal('boss')" style="margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.16);display:flex;align-items:center;gap:6px;cursor:pointer;" title="點擊查看本週守關大魔王">
+                  ${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" style="width:26px;height:26px;object-fit:contain;">` : `<span>${boss.meta.icon}</span>`}
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:0.68rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">👹 ${boss.meta.name}</div>
+                    <div style="height:6px;background:#090d16;border-radius:99px;overflow:hidden;margin-top:2px;">
+                      <div style="height:100%;width:${boss.defeated ? 100 : boss.hpPct}%;background:${boss.defeated ? '#22c55e' : 'linear-gradient(90deg,#ef4444,#f59e0b)'};"></div>
                     </div>
                   </div>
-
-                  <!-- Real-Time Three.js WebGL 3D Sky-Island Hub Mount -->
-                  <div id="lobby3dMount"></div>
-
-                  <div class="lobby-3d-bottom-hint">
-                    <span>🕹️ 點擊 3D 島嶼跑動／走進傳送門 ｜ 左右拖曳 360° 旋轉視角</span>
-                    <button type="button" class="lobby-3d-cam-btn" onclick="resetLobby3dCamera()">🎥 重置 3D 視角</button>
-                  </div>
-                </div>
-
-                <!-- Elementary School Kid Dopamine Booster: Hero Emote Action Bar -->
-                <div class="rbx-emote-action-bar" id="heroEmoteActionBar">
-                  <button type="button" class="rbx-emote-btn" onclick="triggerHeroStageEmote('dance', event)">💃 街舞旋轉</button>
-                  <button type="button" class="rbx-emote-btn" onclick="triggerHeroStageEmote('slash', event)">⚔️ 揮劍必殺</button>
-                  <button type="button" class="rbx-emote-btn" onclick="triggerHeroStageEmote('cheer', event)">🎉 勝利歡呼</button>
-                  <button type="button" class="rbx-emote-btn" onclick="triggerHeroStageEmote('aura', event)">🔥 覺醒爆氣</button>
-                </div>
-
-                <!-- Equipped Loadout Quick Strip -->
-                <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px;z-index:2;position:relative;">
-                  <span onclick="openRewardModal('clothes')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid #38bdf8;color:#bae6fd;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">${curOutfitObj.icon || '👔'} 時裝：${curOutfitObj.name.split(' ')[0]}</span>
-                  <span onclick="openRewardModal('armory')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid #818cf8;color:#e0e7ff;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">🧰 戰術：${hStats.armor ? hStats.armor.name.split(' ')[0] : '未裝備'}</span>
-                  <span onclick="openHeroProfileModal('levels')" style="cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid ${lvSpecL.ringColor};color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">✨ 光環：${hStats.auraMeta.name}</span>
-                  ${typeof renderLobbyAllStarLoadoutPills === 'function' ? renderLobbyAllStarLoadoutPills(g) : ''}
-                </div>
-                ${typeof renderLobbyLiveEventStrip === 'function' ? renderLobbyLiveEventStrip(g) : ''}
-
-                <div style="margin-top:10px;position:relative;z-index:2;">
-                  <div style="font-size:0.86rem;color:#7dd3fc;font-weight:900;">⚡ 當前鎖定島嶼：${sched.dateBadge || ''} ${sched.title || '今日複習挑戰'}</div>
-                  <div style="margin-top:5px;">${statusBadgeHtml}</div>
-                </div>
-
-                <!-- Dual Primary Stage Launch Buttons (Notes & Quiz) -->
-                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;width:100%;position:relative;z-index:2;">
-                  <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnNotes" style="margin-top:0;flex:1;min-width:210px;padding:13px 20px;font-size:1.08rem;" onclick="warpToGameStage('notes')">
-                    <span>▶ 第一關：看秘密講義 (PLAY)</span>
-                    <span class="roblox-play-subtext">${notesSub}</span>
-                  </button>
-                  <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnQuiz" style="margin-top:0;flex:1;min-width:210px;padding:13px 20px;font-size:1.08rem;background:linear-gradient(180deg,#f97316 0%,#dc2626 55%,#991b1b 100%);border-bottom-color:#7f1d1d;box-shadow:0 8px 24px rgba(220,38,38,0.45);" onclick="warpToGameStage('quiz')">
-                    <span>⚔️ 第二關：魔王考場開戰</span>
-                    <span class="roblox-play-subtext">${quizSub}</span>
-                  </button>
                 </div>
               </div>
             </div>
 
-            <!-- 4 Pedagogy-Driven All-Star Portals (Zero Duplication with Left Menu!) -->
-            ${typeof renderLobbyAllStarPortalsGrid === 'function' ? renderLobbyAllStarPortalsGrid(g, mCount) : ''}
-
-            ${dailyQuestsBannerHtml}
-          </main>
-
-          <!-- RIGHT COLUMN: Blox Fruits Quest Tracker + Weekly Boss Raid + 7-Day Map -->
-          <aside class="rbx-right-tracker">
-            <!-- Card 1: Live 4-Step Daily Stamp Quest Tracker -->
-            <div class="rbx-tracker-card">
-              <div class="rbx-tracker-title">
-                <span>🎯 今日金章任務追蹤</span>
-                <span style="font-size:0.74rem;background:${qSt.stampLit ? '#16a34a' : '#f59e0b'};color:${qSt.stampLit ? '#fff' : '#0f172a'};padding:2px 8px;border-radius:99px;">
-                  ${qSt.stampLit ? '🏅 已獲金章' : `進度 ${(qSt.clozeReady?1:0)+(qSt.timerStarted?1:0)+(qSt.quizReady?1:0)+(qSt.graded?1:0)}/4`}
-                </span>
+            <!-- Bottom-Left Controls Hint & Emote Strip -->
+            <div class="gd-hud-bottom-left">
+              <div class="gd-emote-strip" id="heroEmoteActionBar">
+                <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('dance', event)">💃 街舞</button>
+                <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('slash', event)">⚔️ 揮劍</button>
+                <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('cheer', event)">🎉 歡呼</button>
+                <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('aura', event)">🔥 爆氣</button>
               </div>
-              <div class="rbx-quest-step-row ${qSt.clozeReady ? 'done' : 'active-step'}" onclick="warpToGameStage('notes')">
-                <span>${qSt.clozeReady ? '✅' : '①'} 點開正面講義遮擋</span>
-                <span>${qSt.clozesDone}/${qSt.clozesTotal}</span>
-              </div>
-              <div class="rbx-quest-step-row ${qSt.timerStarted ? 'done' : (qSt.clozeReady ? 'active-step' : '')}" onclick="warpToGameStage('notes')">
-                <span>${qSt.timerStarted ? '✅' : '②'} 啟動 20 分鐘專注計時</span>
-                <span>${qSt.timerStarted ? '已啟動' : '+40🪙'}</span>
-              </div>
-              <div class="rbx-quest-step-row ${qSt.quizReady ? 'done' : (qSt.clozeReady && qSt.timerStarted ? 'active-step' : '')}" onclick="warpToGameStage('quiz')">
-                <span>${qSt.quizReady ? '✅' : '③'} 完成考場所有題目</span>
-                <span>${qSt.answeredQs}/${qSt.totalQs} 題</span>
-              </div>
-              <div class="rbx-quest-step-row ${qSt.stampLit ? 'done' : (qSt.allPrereqDone ? 'active-step' : '')}" onclick="warpToGameStage('quiz')">
-                <span>${qSt.stampLit ? '🏅' : '④'} 交卷對答案點亮金章</span>
-                <span>${qSt.stampLit ? '已點亮!' : '+70~300🪙'}</span>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
-                <button class="side-quest-btn" style="padding:7px 6px;font-size:0.75rem;" onclick="enterGameStage('mistake')">📕 錯題本 (${mCount})</button>
-                <button class="side-quest-btn" style="padding:7px 6px;font-size:0.75rem;" onclick="enterGameStage('a4')">📄 A4雙面/列印</button>
+              <div style="background:rgba(15,23,42,0.78);color:#fef08a;border:1px solid rgba(250,204,21,0.55);border-radius:99px;padding:3px 10px;font-size:0.68rem;font-weight:900;">
+                🕹️ WASD/左半螢幕搖桿跑酷 ｜ 空白鍵/右鈕【二段跳頂開 🧱 觀念問號磚】賺金幣！
               </div>
             </div>
 
-            <!-- Card 2: Weekly Boss Raid Mini Card -->
-            <div class="rbx-tracker-card" style="background:linear-gradient(135deg,rgba(30,27,75,0.92),rgba(76,29,149,0.88));border-color:#a855f7;">
-              <div class="rbx-tracker-title" style="margin-bottom:6px;">
-                <span>👹 ${wObj.label} 守關大魔王</span>
-                <button onclick="openRewardModal('boss')" style="background:#f59e0b;color:#0f172a;border:none;border-radius:99px;padding:2px 8px;font-size:0.7rem;font-weight:900;cursor:pointer;">詳情 ➔</button>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" style="width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(244,63,94,0.6));">` : `<span style="font-size:2.3rem;line-height:1;">${boss.meta.icon}</span>`}</div>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-size:0.92rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${boss.meta.name}</div>
-                  <div class="boss-hp-track" style="height:10px;margin:5px 0;"><div class="boss-hp-fill ${boss.defeated ? 'defeated' : ''}" style="width:${boss.defeated ? 100 : boss.hpPct}%;"></div></div>
-                  <div style="font-size:0.72rem;color:#fde68a;font-weight:800;">HP ${boss.hpLeft}/${boss.maxHp} ${boss.defeated ? '👑已討伐!' : '｜擊破送黃金券'}</div>
-                </div>
-              </div>
-              <div style="margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,0.18);font-size:0.74rem;color:#bae6fd;font-weight:800;display:flex;justify-content:space-between;">
-                <span>🔥 本週集章：${doneCount}/7</span>
-                <span>🎯 大目標：${gPct}%</span>
-              </div>
+            <!-- Bottom-Right Tactile Double-Jump Button -->
+            <div class="gd-hud-bottom-right">
+              <button type="button" class="gd-jump-action-btn" id="lobby3dJumpBtn" onpointerdown="event.stopPropagation();triggerLobby3dJump()">
+                <span style="font-size:1.45rem;line-height:1;">🦘</span>
+                <span>二段跳</span>
+              </button>
             </div>
 
-            <!-- Card 3: 7-Day Adventure Island Nodes -->
-            <div class="lobby-map-card" style="margin-bottom:0;background:rgba(15,23,42,0.88);border-color:#38bdf8;color:#fff;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-                <span style="font-weight:900;color:#38bdf8;font-size:0.84rem;">🗺️ ${wObj.label}・7 日冒險島嶼</span>
-                <button onclick="toggleGameMenu()" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid #38bdf8;border-radius:7px;padding:2px 8px;font-size:0.72rem;font-weight:900;cursor:pointer;">換週次/列印 ▾</button>
+            <!-- Virtual Touch Joystick Visual -->
+            <div class="gd-joy-ring" id="lobby3dJoyRing"><div class="gd-joy-knob" id="lobby3dJoyKnob"></div></div>
+
+            <!-- Real-Time Godot 4 Asset Overworld WebGL Canvas Mount -->
+            <div id="lobby3dMount"></div>
+
+            <!-- Zero-Scroll In-Place 3D Question Block Concept Quiz Overlay -->
+            <div class="gd-qblock-overlay" id="lobbyQBlockOverlay"></div>
+          </div>
+
+          <!-- ==================== PRIMARY STUDY LAUNCHERS (1-CLICK ZERO-SCROLL) ==================== -->
+          <div style="background:rgba(15,23,42,0.88);border:2px solid rgba(56,189,248,0.55);border-radius:20px;padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:0.92rem;font-weight:900;color:#fde047;">⚡ 當前挑戰島嶼：${sched.dateBadge || ''} ${sched.title || '今日複習挑戰'}</span>
+                ${statusBadgeHtml}
               </div>
-              <div class="lobby-map-nodes" style="grid-template-columns:repeat(2,1fr);gap:6px;">${nodesHtml}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${typeof renderLobbyAllStarLoadoutPills === 'function' ? renderLobbyAllStarLoadoutPills(g) : ''}
+              </div>
             </div>
-          </aside>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;">
+              <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnNotes" style="margin-top:0;padding:12px 18px;font-size:1.05rem;" onclick="warpToGameStage('notes')">
+                <span>📖 第一關：進入秘密講義學院 (PLAY)</span>
+                <span class="roblox-play-subtext">${notesSub}</span>
+              </button>
+              <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnQuiz" style="margin-top:0;padding:12px 18px;font-size:1.05rem;background:linear-gradient(180deg,#f97316 0%,#dc2626 55%,#991b1b 100%);border-bottom-color:#7f1d1d;box-shadow:0 8px 24px rgba(220,38,38,0.45);" onclick="warpToGameStage('quiz')">
+                <span>⚔️ 第二關：魔王試煉競技場開戰</span>
+                <span class="roblox-play-subtext">${quizSub}</span>
+              </button>
+            </div>
+            ${typeof renderLobbyLiveEventStrip === 'function' ? renderLobbyLiveEventStrip(g) : ''}
+          </div>
+
+          <!-- ==================== CLEAN HORIZONTAL QUICK-ACTION DOCK ==================== -->
+          <div class="gd-quick-icon-dock">
+            <button type="button" class="gd-dock-tile" id="simBtnBloomguard" style="border-color:#4ade80;background:linear-gradient(160deg,#064e3b,#0f172a);" onclick="openBloomguardModal()">
+              <span class="gd-dock-badge" style="background:#16a34a;">3D連踩</span>
+              <span style="font-size:1.45rem;">🌱</span>
+              <span>螢光島 3D</span>
+            </button>
+            <button type="button" class="gd-dock-tile" id="simBtnDungeon" style="border-color:#c084fc;background:linear-gradient(160deg,#3b0764,#0f172a);" onclick="openDungeonCampaignModal()">
+              <span class="gd-dock-badge" style="background:#7c3aed;">1-1~10</span>
+              <span style="font-size:1.45rem;">🏰</span>
+              <span>破關地下城</span>
+            </button>
+            <button type="button" class="gd-dock-tile" style="border-color:#38bdf8;" onclick="openFishingPierModal()">
+              <span class="gd-dock-badge" style="background:#0284c7;">Fisch</span>
+              <span style="font-size:1.45rem;">🎣</span>
+              <span>釣魚碼頭</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="${isChestClaimable ? 'claimDailyQuestsChest()' : 'openDailyQuestsModal()'}" style="${isChestClaimable ? 'border-color:#fde047;box-shadow:0 0 14px rgba(250,204,21,0.45);' : ''}">
+              <span class="gd-dock-badge" style="background:${isChestClaimable ? '#eab308;color:#0f172a' : '#f59e0b;color:#0f172a'};">${isChestClaimable ? '🎁可領!' : `${qStateG6Done}/3`}</span>
+              <span style="font-size:1.45rem;">📋</span>
+              <span>每日任務</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('slotCabinetBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
+              ${luckPctL >= 100 ? '<span class="gd-dock-badge">🔥FEVER</span>' : ((g.coins || 0) >= 60 ? '<span class="gd-dock-badge" style="background:#f59e0b;color:#0f172a;">60🪙</span>' : '')}
+              <span style="font-size:1.45rem;">🎰</span>
+              <span>幸運拉霸</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('fuseMachineBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
+              ${totalSparesL >= 4 ? `<span class="gd-dock-badge" style="background:#10b981;">${totalSparesL}可融</span>` : ''}
+              <span style="font-size:1.45rem;">⚗️</span>
+              <span>FUSE融合</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openRewardModal('gacha')">
+              ${tkCount > 0 ? `<span class="gd-dock-badge">🎟️${tkCount}</span>` : ''}
+              <span style="font-size:1.45rem;">🎁</span>
+              <span>百大盲盒</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openRewardModal('clothes')">
+              <span style="font-size:1.45rem;">👔</span>
+              <span>時裝商城</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="enterGameStage('mistake')">
+              ${mCount > 0 ? `<span class="gd-dock-badge">${mCount}題</span>` : ''}
+              <span style="font-size:1.45rem;">📕</span>
+              <span>錯題宿敵</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openHeroProfileModal('achievements')">
+              ${readyAchL > 0 ? `<span class="gd-dock-badge">+${readyAchL}獎</span>` : ''}
+              <span style="font-size:1.45rem;">🏆</span>
+              <span>成就賞金</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openLeaderboardModal('level')">
+              <span style="font-size:1.45rem;">🏅</span>
+              <span>班級榮譽榜</span>
+            </button>
+            <button type="button" class="gd-dock-tile" onclick="openAccountModal()">
+              <span style="font-size:1.45rem;">👤</span>
+              <span>切換玩家</span>
+            </button>
+          </div>
+
+          <!-- ==================== 7-DAY ADVENTURE STEPPING ISLANDS STRIP ==================== -->
+          <div class="gd-week-strip-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-weight:900;color:#fde047;font-size:0.88rem;">🗺️ ${wObj.label}・7 日冒險島嶼進度（已插旗 ${doneCount}/7 座島 ｜ 週末大獎目標 ${gPct}%）</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" onclick="enterGameStage('a4')" style="background:rgba(148,163,184,0.2);color:#e2e8f0;border:1px solid #94a3b8;border-radius:8px;padding:3px 9px;font-size:0.72rem;font-weight:900;cursor:pointer;">📄 A4雙面列印</button>
+                <button type="button" onclick="toggleGameMenu()" style="background:rgba(56,189,248,0.22);color:#7dd3fc;border:1px solid #38bdf8;border-radius:8px;padding:3px 9px;font-size:0.72rem;font-weight:900;cursor:pointer;">切換週次 ▾</button>
+              </div>
+            </div>
+            <div class="gd-week-nodes-row">${nodesHtml}</div>
+          </div>
+
+          <!-- ==================== 4 ALL-STAR PEDAGOGY PORTAL CARDS ==================== -->
+          ${typeof renderLobbyAllStarPortalsGrid === 'function' ? renderLobbyAllStarPortalsGrid(g, mCount) : ''}
         </div>
       `;
     }
@@ -31443,126 +31636,219 @@ setPierBattleFocusLayout(false);
   </script>
 
 
-  <!-- ==================== 🌐 THREEJS_LOBBY_3D_HUB_V1 ==================== -->
+  <!-- ==================== 🏝️ GODOT_OVERWORLD_HUB_V2 (Official Godot 4 Starter Kit GLB + ACES Sky + Concept Blocks) ==================== -->
   <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/gltf_loader_r160.js"></script>
+  <script src="assets/vendor/godot_kit_bundle.js"></script>
   <script>
     /* =========================================================================
-       🌐 THREEJS_LOBBY_3D_HUB_V1 — 3-STAGE 3D PRODUCTION PIPELINE
-       Stage 1: Explicit Character & World Specification (LOBBY_3D_SPEC)
-       Stage 2: 6-Axis Articulated Roblox R6 Blocky Hero Rig + 5-Portal Sky Island
-       Stage 3: PBR/Toon Lighting, 360° Orbit + Walk/Raycast Portals, & 0% GPU Hibernation
+       🏝️ GODOT_OVERWORLD_HUB_V2
+       - Ready-Made Official Godot 4 Starter Kit CC0 .glb Models & Skeletal Animations
+       - Godot main-environment.tres ACESFilmicToneMapping + Procedural Sky Presets
+       - Godot player.gd Double-Jump, Lerp Acceleration, Squash-and-Stretch & Blob Shadow
+       - Pedagogy Core: 3D Concept Question Blocks (block_coin.glb) -> Jump & Bump from
+         below (or click) to answer 1 shuffled curriculum concept question for 3D Coin Rain!
        ========================================================================= */
 
-    // ---------------- STAGE 1: SPECIFICATION SHEET ----------------
     const LOBBY_3D_SPEC = {
-      heroProportions: {
-        head:  [0.82, 0.82, 0.82],
-        torso: [1.10, 1.22, 0.56],
-        arm:   [0.44, 1.12, 0.44],
-        leg:   [0.48, 1.12, 0.48]
+      skyPresets: {
+        day:    { bgTop: "#38bdf8", bgBot: "#e0f2fe", fog: 0xbAe6fd, hemiSky: 0xffffff, hemiGnd: 0x86efac, sun: 0xfffbeb, sunInt: 1.55, exposure: 1.02 },
+        sunset: { bgTop: "#7c2d12", bgBot: "#fdba74", fog: 0xfdba74, hemiSky: 0xfef08a, hemiGnd: 0x7c2d12, sun: 0xfb923c, sunInt: 1.65, exposure: 0.98 },
+        night:  { bgTop: "#0f172a", bgBot: "#312e81", fog: 0x1e1b4b, hemiSky: 0x93c5fd, hemiGnd: 0x1e1b4b, sun: 0xc4b5fd, sunInt: 1.15, exposure: 0.95 }
       },
-      outfitPalettes: {
-        O_DEFAULT:  { torso: 0x2563eb, legs: 0x1e293b, arms: 0xfacc15, head: 0xfde047, cape: 0xef4444 },
-        O_NOOB:     { torso: 0x0284c7, legs: 0x65a30d, arms: 0xfacc15, head: 0xfacc15, cape: null },
-        O_CYBER:    { torso: 0x0f172a, legs: 0x0891b2, arms: 0x38bdf8, head: 0xe2e8f0, cape: 0x06b6d4 },
-        O_GALAXY:   { torso: 0x4c1d95, legs: 0x1e1b4b, arms: 0xc084fc, head: 0xf5d0fe, cape: 0x9333ea },
-        O_DOMINUS:  { torso: 0x18181b, legs: 0x09090b, arms: 0xf59e0b, head: 0x18181b, cape: 0xdc2626, dominus: true },
-        O_VALKYRIE: { torso: 0xbe185d, legs: 0x311042, arms: 0xfde047, head: 0xfef08a, cape: 0xf472b6 },
-        O_KORBLOX:  { torso: 0x0f172a, legs: 0x0284c7, arms: 0x38bdf8, head: 0x93c5fd, cape: 0x1d4ed8 }
-      },
+      // Multi-elevation Floating Archipelago Platforms (x, surfaceY, z, radiusX, radiusZ, modelKey, scale)
+      islands: [
+        { id: "hub_center", x:  0.0, y: 0.00, z:  0.0, rx: 4.5, rz: 4.5, model: "platform_grass_large_round", scale: 1.80 },
+        // Stepping platforms leading to Satellite Landmark Islands
+        { id: "step_nw",    x: -4.6, y: 0.35, z: -2.8, rx: 1.3, rz: 1.3, model: "platform_small",  scale: 1.15 },
+        { id: "isl_notes",  x: -7.4, y: 0.70, z: -4.6, rx: 2.5, rz: 2.5, model: "platform_medium", scale: 1.65, landmark: "building_academy", lmScale: 2.35 },
+        { id: "step_n",     x:  0.0, y: 0.45, z: -5.2, rx: 1.4, rz: 1.4, model: "platform_small",  scale: 1.20 },
+        { id: "isl_quiz",   x:  0.0, y: 0.95, z: -8.2, rx: 2.7, rz: 2.7, model: "platform_large",  scale: 1.08, landmark: "building_arena",   lmScale: 2.25 },
+        { id: "step_ne",    x:  4.6, y: 0.35, z: -2.8, rx: 1.3, rz: 1.3, model: "platform_small",  scale: 1.15 },
+        { id: "isl_drill",  x:  7.4, y: 0.70, z: -4.6, rx: 2.5, rz: 2.5, model: "platform_medium", scale: 1.65, landmark: "building_tower",   lmScale: 2.35 },
+        { id: "isl_dng",    x: -6.4, y: 0.30, z:  3.2, rx: 2.3, rz: 2.3, model: "platform_medium", scale: 1.50, landmark: "grass_trees_tall", lmScale: 2.20 },
+        { id: "isl_fish",   x:  6.4, y: 0.20, z:  3.2, rx: 2.3, rz: 2.3, model: "platform_falling", scale: 2.00, landmark: "grass_trees_tall", lmScale: 1.95 }
+      ],
+      // 5 Interactive Landmark Portals (Backward-compatible IDs: notes, quiz, drill, dungeon, fishing)
       portals: [
-        { id: "notes",   label: "📖 秘密講義塔", sub: "觀念3連問", x: -3.5, z: -2.1, color: 0x22c55e, hex: "#4ade80", action: () => warpToGameStage("notes") },
-        { id: "quiz",    label: "⚔️ 魔王考場門", sub: "今日主線戰", x:  0.0, z: -3.7, color: 0xef4444, hex: "#f87171", action: () => warpToGameStage("quiz") },
-        { id: "drill",   label: "⭐ 刷題特訓碑", sub: "5題掉星妙", x:  3.5, z: -2.1, color: 0xf59e0b, hex: "#fde047", action: () => openDrillTowerModal() },
-        { id: "dungeon", label: "🏰 破關地下城", sub: "1-1~1-10",  x: -3.8, z:  1.6, color: 0xa855f7, hex: "#e879f9", action: () => openDungeonCampaignModal() },
-        { id: "fishing", label: "🎣 深海釣魚台", sub: "巨獸狩獵",  x:  3.8, z:  1.6, color: 0x06b6d4, hex: "#67e8f9", action: () => openFishingPierModal() }
+        { id: "notes",   label: "📖 秘密講義學院", sub: "第一關・解遮擋", x: -5.8, y: 0.70, z: -3.6, color: 0x22c55e, hex: "#4ade80", action: () => warpToGameStage("notes") },
+        { id: "quiz",    label: "⚔️ 魔王試煉競技場", sub: "第二關・打BOSS", x:  0.0, y: 0.95, z: -6.8, color: 0xef4444, hex: "#f87171", action: () => warpToGameStage("quiz") },
+        { id: "drill",   label: "⭐ 無限刷題特訓塔", sub: "5題掉星妙驚喜", x:  5.8, y: 0.70, z: -3.6, color: 0xf59e0b, hex: "#fde047", action: () => openDrillTowerModal() },
+        { id: "dungeon", label: "🏰 破關地下城島",   sub: "1-1~1-10闖關",  x: -4.9, y: 0.30, z:  2.2, color: 0xa855f7, hex: "#e879f9", action: () => openDungeonCampaignModal() },
+        { id: "fishing", label: "🎣 蔚藍釣魚碼頭",   sub: "深海巨獸狩獵",  x:  4.9, y: 0.20, z:  2.2, color: 0x06b6d4, hex: "#67e8f9", action: () => openFishingPierModal() }
+      ],
+      // 3 Overhead 3D Concept Question Blocks (block_coin.glb) — Jump underneath or click to answer!
+      questionBlocks: [
+        { idx: 0, x: -2.4, baseY: 2.35, z: -1.5, subj: "math",    badge: "📐 數學觀念磚" },
+        { idx: 1, x:  0.0, baseY: 2.55, z: -2.8, subj: "all",     badge: "🌟 綜合觀念磚" },
+        { idx: 2, x:  2.4, baseY: 2.35, z: -1.5, subj: "science", badge: "🔬 自然/語文磚" }
+      ],
+      // Collectible 3D Spinning Coins guiding players across the stepping stones!
+      coinSpots: [
+        [-3.5, 0.85, -2.1], [-5.6, 1.15, -3.5],
+        [ 0.0, 0.95, -4.2], [ 0.0, 1.35, -6.1],
+        [ 3.5, 0.85, -2.1], [ 5.6, 1.15, -3.5],
+        [-4.2, 0.70,  2.1], [ 4.2, 0.65,  2.1]
       ]
     };
 
     window.__lobby3dEngine = null;
     window.__lobby3dPaused = false;
+    window.__godotGlbTemplates = null;
+    window.__godotGlbLoadingPromise = null;
+
+    function loadAllGodotKitTemplatesOnce() {
+      if (window.__godotGlbTemplates) return Promise.resolve(window.__godotGlbTemplates);
+      if (window.__godotGlbLoadingPromise) return window.__godotGlbLoadingPromise;
+      if (typeof THREE === "undefined" || !THREE.GLTFLoader || !window.GODOT_KIT_BUNDLE) {
+        return Promise.resolve({});
+      }
+      const loader = new THREE.GLTFLoader();
+      const keys = Object.keys(window.GODOT_KIT_BUNDLE.models || {});
+      window.__godotGlbLoadingPromise = Promise.all(keys.map(k => {
+        return new Promise(resolve => {
+          const buf = window.decodeGodotGlbBuffer(k);
+          if (!buf) return resolve([k, null]);
+          loader.parse(buf, "", gltf => {
+            gltf.scene.traverse(n => {
+              if (n.isMesh && n.material) {
+                n.castShadow = false;
+                n.receiveShadow = false;
+                if (n.material.map) {
+                  n.material.map.colorSpace = THREE.SRGBColorSpace;
+                  n.material.roughness = 0.72;
+                  n.material.metalness = 0.04;
+                  n.material.needsUpdate = true;
+                }
+              }
+            });
+            resolve([k, gltf]);
+          }, () => resolve([k, null]));
+        });
+      })).then(entries => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        window.__godotGlbTemplates = map;
+        return map;
+      });
+      return window.__godotGlbLoadingPromise;
+    }
+
+    function instantiateGodotModel(key, scaleVal) {
+      const tpls = window.__godotGlbTemplates;
+      if (!tpls || !tpls[key]) return null;
+      const srcScene = tpls[key].scene;
+      const clone = (key === "character" && THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+        ? THREE.SkeletonUtils.clone(srcScene)
+        : srcScene.clone(true);
+      if (scaleVal && scaleVal !== 1) clone.scale.setScalar(scaleVal);
+      return clone;
+    }
 
     function make3dBillboardTexture(titleText, subText, borderHex) {
       const c = document.createElement("canvas");
-      c.width = 256;
-      c.height = 96;
+      c.width = 320;
+      c.height = 108;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "rgba(9, 13, 24, 0.88)";
-      ctx.strokeStyle = borderHex || "#38bdf8";
-      ctx.lineWidth = 5;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.strokeStyle = borderHex || "#fde047";
+      ctx.lineWidth = 6;
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(6, 6, 244, 84, 18);
-      else ctx.rect(6, 6, 244, 84);
+      if (ctx.roundRect) ctx.roundRect(6, 6, 308, 96, 22);
+      else ctx.rect(6, 6, 308, 96);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "900 26px 'Microsoft JhengHei', sans-serif";
+      ctx.font = "900 28px 'Microsoft JhengHei', sans-serif";
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
-      ctx.fillText(titleText, 128, 44);
+      ctx.fillText(titleText, 160, 48);
 
-      ctx.font = "800 20px 'Microsoft JhengHei', sans-serif";
+      ctx.font = "800 21px 'Microsoft JhengHei', sans-serif";
       ctx.fillStyle = borderHex || "#fde047";
-      ctx.fillText(subText, 128, 74);
+      ctx.fillText(subText, 160, 82);
 
       const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
       tex.needsUpdate = true;
       return tex;
     }
 
-    function makeRobloxFaceTexture(isDominus) {
-      const c = document.createElement("canvas");
-      c.width = 128;
-      c.height = 128;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = isDominus ? "#09090b" : "#fde047";
-      ctx.fillRect(0, 0, 128, 128);
+    function playGodotHubTone(freq, dur, type, vol) {
+      try {
+        if (userState && userState.bgmEnabled === false) return;
+        const ctx = (typeof getGlobalAudioContext === "function") ? getGlobalAudioContext() : null;
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (window.__lastGodotToneAt && (now - window.__lastGodotToneAt) < 0.045) return;
+        window.__lastGodotToneAt = now;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol || 0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.12));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + (dur || 0.12));
+      } catch (e) {}
+    }
 
-      if (isDominus) {
-        // Glowing crimson Dominus eyes inside dark hood
-        ctx.fillStyle = "#ef4444";
-        ctx.shadowColor = "#f87171";
-        ctx.shadowBlur = 12;
-        ctx.fillRect(32, 50, 20, 10);
-        ctx.fillRect(76, 50, 20, 10);
-      } else {
-        // Iconic Roblox Blocky Confident Smile + Visor Eyes
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(44, 50, 8, 0, Math.PI * 2);
-        ctx.arc(84, 50, 8, 0, Math.PI * 2);
-        ctx.fill();
-        // Eye shine catchlights
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(46, 47, 3, 0, Math.PI * 2);
-        ctx.arc(86, 47, 3, 0, Math.PI * 2);
-        ctx.fill();
-        // Confident smile
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 6;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.arc(64, 68, 20, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
+    function setGodotLobbySky(presetKey) {
+      if (typeof userState !== "undefined" && userState) {
+        userState.godotSkyPreset = presetKey;
+        if (typeof saveProgressState === "function") saveProgressState();
       }
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
+      applyGodotSkyEnvironment(presetKey);
+      if (typeof renderGameLobby === "function") renderGameLobby();
     }
 
-    // ---------------- STAGE 2: 3D MESH & 6-AXIS SKELETAL RIGGING ----------------
+    function applyGodotSkyEnvironment(presetKey) {
+      const eng = window.__lobby3dEngine;
+      const p = LOBBY_3D_SPEC.skyPresets[presetKey] || LOBBY_3D_SPEC.skyPresets.day;
+      const shell = document.getElementById("lobbyHeroStageActor");
+      if (shell) {
+        shell.style.background = `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBot} 100%)`;
+      }
+      if (!eng) return;
+      eng.scene.fog.color.setHex(p.fog);
+      eng.hemi.color.setHex(p.hemiSky);
+      eng.hemi.groundColor.setHex(p.hemiGnd);
+      eng.dirLight.color.setHex(p.sun);
+      eng.dirLight.intensity = p.sunInt;
+      eng.renderer.toneMappingExposure = p.exposure;
+    }
+
+    // Compute exact ground height at (x, z) across multi-elevation islands
+    function sampleArchipelagoGroundY(x, z, curY) {
+      let bestY = -999;
+      for (const isl of LOBBY_3D_SPEC.islands) {
+        const nx = (x - isl.x) / isl.rx;
+        const nz = (z - isl.z) / isl.rz;
+        if ((nx * nx + nz * nz) <= 1.06) {
+          if (curY === undefined || curY >= isl.y - 0.65) {
+            if (isl.y > bestY) bestY = isl.y;
+          }
+        }
+      }
+      return bestY;
+    }
+
     function initLobby3dEngineOnce() {
       if (window.__lobby3dEngine || typeof THREE === "undefined") return window.__lobby3dEngine;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x090d18, 0.042);
+      scene.fog = new THREE.FogExp2(0xbae6fd, 0.018);
 
-      const camera = new THREE.PerspectiveCamera(44, 2.0, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(44, 2.0, 0.1, 140);
       let renderer = null;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.02;
       } catch (e) {
         return null;
       }
@@ -31571,318 +31857,475 @@ setPierBattleFocusLayout(false);
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";
 
-      // Stage 3 Lighting Setup
-      const hemi = new THREE.HemisphereLight(0x7dd3fc, 0x1e1b4b, 1.15);
+      // Godot 4 main-environment.tres Lighting Setup (Sky Hemisphere + Warm Sun + Soft Rim)
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x86efac, 1.25);
       scene.add(hemi);
-      const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
-      dirLight.position.set(5, 9, 6);
+      const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
+      dirLight.position.set(9, 16, 11);
       scene.add(dirLight);
-      const rimLight = new THREE.DirectionalLight(0xc084fc, 0.65);
-      rimLight.position.set(-6, 4, -5);
+      const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
+      rimLight.position.set(-8, 6, -7);
       scene.add(rimLight);
 
-      // 1. Build Hexagonal Floating Sky-Island Hub
-      const islandGroup = new THREE.Group();
-      const grassGeo = new THREE.CylinderGeometry(5.35, 5.05, 0.48, 6);
-      const grassMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.25 });
-      const islandTop = new THREE.Mesh(grassGeo, grassMat);
-      islandTop.position.y = -0.24;
-      islandTop.name = "islandWalkFloor";
-      islandGroup.add(islandTop);
+      const worldGroup = new THREE.Group();
+      scene.add(worldGroup);
 
-      // Neon hexagonal trim ring on plaza floor
-      const trimGeo = new THREE.RingGeometry(4.78, 4.95, 6);
-      const trimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide });
-      const trimMesh = new THREE.Mesh(trimGeo, trimMat);
-      trimMesh.rotation.x = -Math.PI / 2;
-      trimMesh.rotation.z = Math.PI / 6;
-      trimMesh.position.y = 0.01;
-      islandGroup.add(trimMesh);
+      // Invisible wide raycast plane + island clickable floors
+      const floorHitMeshes = [];
+      LOBBY_3D_SPEC.islands.forEach(isl => {
+        const hitCyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(isl.rx, isl.rx, 0.4, 20),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitCyl.position.set(isl.x, isl.y - 0.2, isl.z);
+        hitCyl.userData.islandId = isl.id;
+        hitCyl.userData.surfaceY = isl.y;
+        worldGroup.add(hitCyl);
+        floorHitMeshes.push(hitCyl);
+      });
 
-      // Underside rocky crystal cone
-      const rockGeo = new THREE.ConeGeometry(4.6, 2.8, 6);
-      const rockMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8, flatShading: true });
-      const rockUnder = new THREE.Mesh(rockGeo, rockMat);
-      rockUnder.rotation.x = Math.PI;
-      rockUnder.position.y = -1.85;
-      islandGroup.add(rockUnder);
-      scene.add(islandGroup);
-
-      // Floating 3D Star Particles around Sky Island
-      const starGeo = new THREE.BufferGeometry();
-      const starPts = new Float32Array(120 * 3);
-      for (let i = 0; i < 120; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const rad = 5.8 + Math.random() * 8.0;
-        starPts[i * 3]     = Math.cos(ang) * rad;
-        starPts[i * 3 + 1] = -2.5 + Math.random() * 7.5;
-        starPts[i * 3 + 2] = Math.sin(ang) * rad;
-      }
-      starGeo.setAttribute("position", new THREE.BufferAttribute(starPts, 3));
-      const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.14 }));
-      scene.add(starField);
-
-      // 2. Build 5 Interactive 3D Portal Arches
+      // Portal Landmark Groups & Click Hitboxes
       const portalObjs = [];
       const portalHitMeshes = [];
       LOBBY_3D_SPEC.portals.forEach(pSpec => {
         const pGrp = new THREE.Group();
-        pGrp.position.set(pSpec.x, 0, pSpec.z);
-        pGrp.lookAt(0, 0, 0);
+        pGrp.position.set(pSpec.x, pSpec.y, pSpec.z);
+        pGrp.lookAt(0, pSpec.y, 0);
 
-        const pMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.55 });
         const glowMat = new THREE.MeshBasicMaterial({ color: pSpec.color });
-
-        const leftPillar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.85, 0.26), pMat);
-        leftPillar.position.set(-0.68, 0.92, 0);
-        const rightPillar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.85, 0.26), pMat);
-        rightPillar.position.set(0.68, 0.92, 0);
-        const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.28, 0.34), glowMat);
-        lintel.position.set(0, 1.92, 0);
-
-        const vortex = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.065, 10, 24), glowMat);
-        vortex.position.set(0, 0.95, 0);
-
-        // Floor pad ring
-        const pad = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.78, 24), new THREE.MeshBasicMaterial({ color: pSpec.color, side: THREE.DoubleSide }));
+        const pad = new THREE.Mesh(
+          new THREE.RingGeometry(0.75, 1.05, 28),
+          new THREE.MeshBasicMaterial({ color: pSpec.color, side: THREE.DoubleSide })
+        );
         pad.rotation.x = -Math.PI / 2;
-        pad.position.y = 0.02;
+        pad.position.y = 0.03;
 
-        // Invisible clickable hitbox covering the whole arch
-        const hitBox = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.3, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
-        hitBox.position.set(0, 1.15, 0);
+        const vortex = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.075, 10, 28), glowMat);
+        vortex.position.set(0, 1.05, 0);
+
+        const hitBox = new THREE.Mesh(
+          new THREE.BoxGeometry(2.3, 2.8, 1.8),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitBox.position.set(0, 1.35, 0);
         hitBox.userData.portalId = pSpec.id;
         portalHitMeshes.push(hitBox);
 
-        // 3D Floating Billboard Label Sprite
-        const spriteMat = new THREE.SpriteMaterial({ map: make3dBillboardTexture(pSpec.label, pSpec.sub, pSpec.hex), transparent: true });
+        const spriteMat = new THREE.SpriteMaterial({
+          map: make3dBillboardTexture(pSpec.label, pSpec.sub, pSpec.hex),
+          transparent: true,
+          depthTest: false
+        });
         const sprite = new THREE.Sprite(spriteMat);
-        sprite.scale.set(2.35, 0.88, 1);
-        sprite.position.set(0, 2.62, 0);
+        sprite.scale.set(2.25, 0.78, 1);
+        sprite.position.set(0, 2.55, 0);
+        sprite.renderOrder = 10;
 
-        pGrp.add(leftPillar, rightPillar, lintel, vortex, pad, hitBox, sprite);
-        scene.add(pGrp);
+        pGrp.add(pad, vortex, hitBox, sprite);
+        worldGroup.add(pGrp);
         portalObjs.push({ spec: pSpec, group: pGrp, vortex });
       });
 
-      // 3. Build 6-Axis Articulated Roblox R6 Blocky Hero Rig
+      // 3D Concept Question Blocks Group (block_coin.glb + Floating Badge)
+      const qBlockObjs = [];
+      const qBlockHitMeshes = [];
+      LOBBY_3D_SPEC.questionBlocks.forEach(qb => {
+        const grp = new THREE.Group();
+        grp.position.set(qb.x, qb.baseY, qb.z);
+
+        // Fallback golden cube until GLB attaches in 1 tick
+        const fallbackBox = new THREE.Mesh(
+          new THREE.BoxGeometry(0.95, 0.95, 0.95),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.25 })
+        );
+        fallbackBox.position.y = 0.48;
+        grp.add(fallbackBox);
+
+        const hitMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(1.45, 1.45, 1.45),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitMesh.position.y = 0.5;
+        hitMesh.userData.qBlockIdx = qb.idx;
+        grp.add(hitMesh);
+        qBlockHitMeshes.push(hitMesh);
+
+        const lblSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: make3dBillboardTexture("❓ " + qb.badge, "跳起頂磚塊答題 +15🪙!", "#fde047"),
+          transparent: true,
+          depthTest: false
+        }));
+        lblSprite.scale.set(2.35, 0.80, 1);
+        lblSprite.position.set(0, 1.68, 0);
+        lblSprite.renderOrder = 11;
+        grp.add(lblSprite);
+
+        worldGroup.add(grp);
+        qBlockObjs.push({
+          spec: qb,
+          group: grp,
+          fallbackBox,
+          glbMesh: null,
+          lblSprite,
+          solved: false,
+          needsRetry: false,
+          bumpOffset: 0,
+          bumpVel: 0
+        });
+      });
+
+      // Collectible 3D Coins & Burst Particles Group
+      const coinsGroup = new THREE.Group();
+      const cloudsGroup = new THREE.Group();
+      const flagsGroup = new THREE.Group();
+      const fxGroup = new THREE.Group();
+      worldGroup.add(coinsGroup, cloudsGroup, flagsGroup, fxGroup);
+
+      // Hero Root + Squash/Stretch Pivot + Blob Shadow + Backward-compatible rig keys
       const heroRoot = new THREE.Group();
-      const hips = new THREE.Group();
-      hips.position.y = 1.12;
-      heroRoot.add(hips);
+      heroRoot.position.set(0, 0, 1.1);
+      const modelPivot = new THREE.Group();
+      heroRoot.add(modelPivot);
 
-      const matHeadFace = new THREE.MeshStandardMaterial({ map: makeRobloxFaceTexture(false), roughness: 0.35 });
-      const matHeadSide = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.35 });
-      const matTorso = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4, metalness: 0.2 });
-      const matArm   = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
-      const matLeg   = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+      // Contact Blob Shadow right on ground surface beneath Hero (Godot Starter Kitblob_shadow.png!)
+      const shadowTex = new THREE.TextureLoader().load(
+        (window.GODOT_KIT_BUNDLE && window.GODOT_KIT_BUNDLE.sprites && window.GODOT_KIT_BUNDLE.sprites.blob_shadow) || ""
+      );
+      const blobShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.35, 1.35),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.55, depthWrite: false })
+      );
+      blobShadow.rotation.x = -Math.PI / 2;
+      blobShadow.position.set(0, 0.03, 1.1);
+      scene.add(blobShadow);
 
-      const pr = LOBBY_3D_SPEC.heroProportions;
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(...pr.torso), matTorso);
-      torso.position.y = pr.torso[1] / 2;
-      hips.add(torso);
+      // Accessories mounted onto Godot Character (Crown, Mythic Wings, Companion Pet, Aura Rings)
+      const headSocket = new THREE.Group();
+      headSocket.position.set(0, 1.48, 0);
+      modelPivot.add(headSocket);
 
-      // Glowing chest core crystal
-      const coreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-      coreMesh.position.set(0, 0.12, pr.torso[2] / 2 + 0.04);
-      torso.add(coreMesh);
-
-      // Head (6 materials so +Z front face displays the Roblox expression!)
-      const headMats = [matHeadSide, matHeadSide, matHeadSide, matHeadSide, matHeadFace, matHeadSide];
-      const head = new THREE.Mesh(new THREE.BoxGeometry(...pr.head), headMats);
-      head.position.y = pr.torso[1] + pr.head[1] / 2 + 0.04;
-      hips.add(head);
-
-      // 3D Golden Victory Crown on top of Head
       const crown = new THREE.Group();
-      const crownBase = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 0.22, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75, roughness: 0.2 }));
+      const crownBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.26, 0.22, 0.16, 8),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.7, roughness: 0.25 })
+      );
       crown.add(crownBase);
-      for (let cIdx = 0; cIdx < 4; cIdx++) {
-        const ang = (cIdx / 4) * Math.PI * 2;
-        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 4), new THREE.MeshStandardMaterial({ color: 0xfde047, metalness: 0.8, roughness: 0.2 }));
-        spike.position.set(Math.cos(ang) * 0.26, 0.2, Math.sin(ang) * 0.26);
-        crown.add(spike);
-      }
-      crown.position.y = pr.head[1] / 2 + 0.12;
-      head.add(crown);
+      headSocket.add(crown);
 
-      // Back Wings / Cape
+      const torsoSocket = new THREE.Group();
+      torsoSocket.position.set(0, 0.78, 0);
+      modelPivot.add(torsoSocket);
+
       const wings = new THREE.Group();
       const wingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-      const leftWing = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.95, 0.06), wingMat);
-      leftWing.position.set(-0.55, 0.15, -0.34);
-      leftWing.rotation.z = 0.28;
-      leftWing.rotation.y = -0.3;
-      const rightWing = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.95, 0.06), wingMat);
-      rightWing.position.set(0.55, 0.15, -0.34);
-      rightWing.rotation.z = -0.28;
-      rightWing.rotation.y = 0.3;
-      wings.add(leftWing, rightWing);
-      torso.add(wings);
+      const lw = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.72, 0.05), wingMat);
+      lw.position.set(-0.42, 0.1, -0.26); lw.rotation.set(0, -0.3, 0.28);
+      const rw = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.72, 0.05), wingMat);
+      rw.position.set(0.42, 0.1, -0.26); rw.rotation.set(0, 0.3, -0.28);
+      wings.add(lw, rw);
+      torsoSocket.add(wings);
 
-      // Left & Right Arm Pivots (at shoulder height!)
+      // Keep articulated sub-pivots exposed on eng.rig for Invariant 14 compatibility!
       const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-(pr.torso[0] / 2 + pr.arm[0] / 2 + 0.05), pr.torso[1] - 0.12, 0);
-      const leftArmMesh = new THREE.Mesh(new THREE.BoxGeometry(...pr.arm), matArm);
-      leftArmMesh.position.y = -pr.arm[1] / 2 + 0.12;
-      leftArmPivot.add(leftArmMesh);
-
-      // Left-hand 3D Hylian/Tactical Shield
-      const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.72, 0.58), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.25 }));
-      shieldMesh.position.set(-0.26, -0.45, 0.15);
-      leftArmPivot.add(shieldMesh);
-      hips.add(leftArmPivot);
-
       const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(pr.torso[0] / 2 + pr.arm[0] / 2 + 0.05, pr.torso[1] - 0.12, 0);
-      const rightArmMesh = new THREE.Mesh(new THREE.BoxGeometry(...pr.arm), matArm);
-      rightArmMesh.position.y = -pr.arm[1] / 2 + 0.12;
-      rightArmPivot.add(rightArmMesh);
-
-      // Right-hand 3D Mythic Energy Sword
-      const swordGroup = new THREE.Group();
-      const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.36, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
-      hilt.rotation.x = Math.PI / 2;
-      const guard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.1, 0.12), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-      guard.position.z = 0.18;
-      const bladeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 1.35), bladeMat);
-      blade.position.z = 0.88;
-      swordGroup.add(hilt, guard, blade);
-      swordGroup.position.set(0, -0.82, 0.22);
-      rightArmPivot.add(swordGroup);
-      hips.add(rightArmPivot);
-
-      // Left & Right Leg Pivots (at hip height!)
       const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.28, 0, 0);
-      const leftLegMesh = new THREE.Mesh(new THREE.BoxGeometry(...pr.leg), matLeg);
-      leftLegMesh.position.y = -pr.leg[1] / 2;
-      leftLegPivot.add(leftLegMesh);
-      hips.add(leftLegPivot);
-
       const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.28, 0, 0);
-      const rightLegMesh = new THREE.Mesh(new THREE.BoxGeometry(...pr.leg), matLeg);
-      rightLegMesh.position.y = -pr.leg[1] / 2;
-      rightLegPivot.add(rightLegMesh);
-      hips.add(rightLegPivot);
+      const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.52, 0.42), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+      shieldMesh.position.set(-0.48, 0.72, 0.12);
+      leftArmPivot.add(shieldMesh);
+      modelPivot.add(leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot);
 
-      // Dual Sol's RNG 3D Floor Aura Rings under Hero
-      const auraOuter = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.12, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
-      auraOuter.rotation.x = -Math.PI / 2;
-      auraOuter.position.y = 0.03;
-      const auraInner = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.72, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
-      auraInner.rotation.x = -Math.PI / 2;
-      auraInner.position.y = 0.04;
+      const auraOuter = new THREE.Mesh(new THREE.RingGeometry(0.82, 0.98, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
+      auraOuter.rotation.x = -Math.PI / 2; auraOuter.position.y = 0.03;
+      const auraInner = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.62, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
+      auraInner.rotation.x = -Math.PI / 2; auraInner.position.y = 0.04;
       heroRoot.add(auraOuter, auraInner);
 
-      // 3D Orbiting Companion Pet Block
-      const petCompanion = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.48, 0.48), new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.3, metalness: 0.3 }));
-      petCompanion.position.set(1.2, 1.65, 0.3);
+      const petCompanion = new THREE.Group();
+      const petCube = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 }));
+      petCompanion.add(petCube);
+      petCompanion.position.set(1.15, 1.35, 0.2);
       heroRoot.add(petCompanion);
 
-      // Awakening Aura Light Pillar (shown on 'aura' emote!)
-      const auraBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 5.5, 18, 1, true), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0, side: THREE.DoubleSide }));
-      auraBeam.position.y = 2.6;
+      const auraBeam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.85, 0.85, 4.8, 18, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+      );
+      auraBeam.position.y = 2.4;
       heroRoot.add(auraBeam);
 
       scene.add(heroRoot);
 
-      // Target Walk Ring on Floor
-      const walkRing = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.36, 20), new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide }));
+      // Click-to-Walk Target Ring
+      const walkRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.26, 0.40, 22),
+        new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide })
+      );
       walkRing.rotation.x = -Math.PI / 2;
-      walkRing.position.y = 0.03;
       walkRing.visible = false;
       scene.add(walkRing);
 
       const state = {
-        scene, camera, renderer,
-        islandTop, starField, portalObjs, portalHitMeshes, walkRing,
+        scene, camera, renderer, hemi, dirLight, rimLight,
+        worldGroup, floorHitMeshes, portalObjs, portalHitMeshes,
+        qBlockObjs, qBlockHitMeshes, coinsGroup, cloudsGroup, flagsGroup, fxGroup,
+        coinEntities: [],
+        cloudEntities: [],
+        dustParticles: [],
+        coinBursts: [],
+        walkRing, blobShadow,
+        godotAssetsLoaded: false,
+        loadedGlbKeys: [],
+        mixer: null,
+        animActions: {},
+        activeAnimName: "",
+        // Godot player.gd physics state
+        velX: 0,
+        velY: 0,
+        velZ: 0,
+        onFloor: true,
+        groundY: 0,
+        jumpsLeft: 2,
+        squashScale: new THREE.Vector3(1, 1, 1),
         rig: {
-          heroRoot, hips, torso, head, crown, wings, wingMat,
+          heroRoot,
+          modelPivot,
+          hips: modelPivot,
+          head: headSocket,
+          torso: torsoSocket,
+          crown, wings, wingMat,
           leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot,
-          swordGroup, bladeMat, shieldMesh, auraOuter, auraInner, petCompanion, auraBeam,
-          matTorso, matArm, matLeg, matHeadSide, matHeadFace
+          shieldMesh, auraOuter, auraInner, petCompanion, auraBeam
         },
         camYaw: 0,
-        camPitch: 0.46,
-        camDist: 7.4,
+        camDist: 8.6,
         walkTarget: null,
         portalCooldownUntil: 0,
+        qBlockQuizOpen: false,
+        activeQBlockCard: null,
         emote: { type: null, until: 0, startAt: 0 },
         keys: { w: false, a: false, s: false, d: false },
-        lastDominus: null
+        joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0 }
       };
 
-      // ---------------- STAGE 3: ORBIT + RAYCAST WALK/PORTAL CONTROLS ----------------
+      // Populate Genuine Godot 4 Starter Kit GLB Models into the Overworld!
+      loadAllGodotKitTemplatesOnce().then(tpls => {
+        state.loadedGlbKeys = Object.keys(tpls);
+        if (state.loadedGlbKeys.length === 0) return;
+
+        // 1) Populate Floating Archipelago Islands & Landmarks
+        LOBBY_3D_SPEC.islands.forEach(isl => {
+          const mesh = instantiateGodotModel(isl.model, isl.scale);
+          if (mesh) {
+            const topOffset = (isl.model === "platform_grass_large_round" || isl.model === "platform_falling") ? 0.50 : 0.55;
+            mesh.position.set(isl.x, isl.y - topOffset * isl.scale, isl.z);
+            worldGroup.add(mesh);
+          }
+          if (isl.landmark) {
+            const lm = instantiateGodotModel(isl.landmark, isl.lmScale || 2.0);
+            if (lm) {
+              lm.position.set(isl.x * 1.08, isl.y, isl.z * 1.08);
+              lm.lookAt(0, isl.y, 0);
+              worldGroup.add(lm);
+            }
+          }
+        });
+
+        // Central Hub Fountain + Decorative Grass Tufts
+        const fountain = instantiateGodotModel("pavement_fountain", 1.75);
+        if (fountain) {
+          fountain.position.set(0, 0.0, -2.15);
+          worldGroup.add(fountain);
+        }
+        [[-2.6, 1.8], [2.7, 1.7], [-3.1, -0.5], [3.2, -0.4], [-1.5, 2.9], [1.6, 2.8]].forEach(([gx, gz], idx) => {
+          const gr = instantiateGodotModel("grass", 1.55);
+          if (gr) {
+            gr.position.set(gx, 0.0, gz);
+            gr.rotation.y = idx * 1.1;
+            worldGroup.add(gr);
+          }
+        });
+
+        // 2) Populate Overhead 3D Concept Question Blocks (block_coin.glb)
+        qBlockObjs.forEach(qbObj => {
+          const bm = instantiateGodotModel("block_coin", 1.05);
+          if (bm) {
+            qbObj.fallbackBox.visible = false;
+            qbObj.glbMesh = bm;
+            qbObj.group.add(bm);
+          }
+        });
+
+        // 3) Populate Collectible Spinning 3D Coins (coin.glb)
+        LOBBY_3D_SPEC.coinSpots.forEach(([cx, cy, cz], idx) => {
+          const cm = instantiateGodotModel("coin", 1.55);
+          if (cm) {
+            cm.position.set(cx, cy, cz);
+            coinsGroup.add(cm);
+            state.coinEntities.push({ mesh: cm, baseY: cy, collectedUntil: 0, phase: idx * 0.7 });
+          }
+        });
+
+        // 4) Populate Drifting Stylized 3D Sky Clouds (cloud.glb)
+        [
+          [-11, 4.8, -9, 2.1], [11, 5.2, -8, 2.3], [0, 6.2, -14, 2.6],
+          [-12, 4.2, 4, 1.8],  [12, 4.5, 5, 1.9]
+        ].forEach(([cx, cy, cz, sc], idx) => {
+          const cl = instantiateGodotModel("cloud", sc);
+          if (cl) {
+            cl.position.set(cx, cy, cz);
+            cloudsGroup.add(cl);
+            state.cloudEntities.push({ mesh: cl, baseX: cx, baseY: cy, phase: idx * 1.3 });
+          }
+        });
+
+        // 5) Attach Rigged & Animated Godot Character (character.glb with idle, walk, jump!)
+        const charGltf = tpls["character"];
+        const charClone = instantiateGodotModel("character", 1.32);
+        if (charGltf && charClone) {
+          modelPivot.add(charClone);
+          const mixer = new THREE.AnimationMixer(charClone);
+          charGltf.animations.forEach(clip => {
+            state.animActions[clip.name] = mixer.clipAction(clip);
+          });
+          state.mixer = mixer;
+          playCharacterGlbAnim(state, "idle");
+        }
+
+        state.godotAssetsLoaded = true;
+        syncWeekFlagsOnHub(state);
+      });
+
+      // ---------------- POINTER: LEFT-SIDE JOYSTICK / RIGHT-SIDE ORBIT / TAP-TO-WALK & TAP-QBLOCK ----------------
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
-      let isDragging = false, dragMoved = false, downX = 0, downY = 0, startYaw = 0;
+      let orbitActive = false, pointerMoved = false, downX = 0, downY = 0, startYaw = 0;
 
       const dom = renderer.domElement;
       dom.addEventListener("pointerdown", e => {
-        isDragging = true;
-        dragMoved = false;
+        if (state.qBlockQuizOpen) return;
+        const rect = dom.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        const relY = e.clientY - rect.top;
         downX = e.clientX;
         downY = e.clientY;
-        startYaw = state.camYaw;
+        pointerMoved = false;
+
+        // Left 38% of bottom-half acts as smooth Virtual Joystick when dragged!
+        if (relX < rect.width * 0.38 && relY > rect.height * 0.35) {
+          state.joy.active = true;
+          state.joy.id = e.pointerId;
+          state.joy.sx = relX;
+          state.joy.sy = relY;
+          state.joy.dx = 0;
+          state.joy.dy = 0;
+        } else {
+          orbitActive = true;
+          startYaw = state.camYaw;
+        }
         try { dom.setPointerCapture(e.pointerId); } catch (err) {}
       });
+
       dom.addEventListener("pointermove", e => {
-        if (!isDragging) return;
         const dx = e.clientX - downX;
         const dy = e.clientY - downY;
-        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dragMoved = true;
-        if (dragMoved) {
-          state.camYaw = startYaw - dx * 0.0085;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) pointerMoved = true;
+
+        if (state.joy.active && e.pointerId === state.joy.id) {
+          if (pointerMoved) {
+            const maxR = 36;
+            const dist = Math.hypot(dx, dy) || 1;
+            const clamped = Math.min(maxR, dist);
+            state.joy.dx = (dx / dist) * (clamped / maxR);
+            state.joy.dy = (dy / dist) * (clamped / maxR);
+            const ring = document.getElementById("lobby3dJoyRing");
+            const knob = document.getElementById("lobby3dJoyKnob");
+            if (ring && knob) {
+              ring.style.display = "block";
+              ring.style.left = state.joy.sx + "px";
+              ring.style.top = state.joy.sy + "px";
+              knob.style.transform = `translate3d(${(dx / dist) * clamped}px, ${(dy / dist) * clamped}px, 0)`;
+            }
+          }
+          return;
+        }
+        if (orbitActive && pointerMoved) {
+          state.camYaw = startYaw - dx * 0.0082;
         }
       });
-      dom.addEventListener("pointerup", e => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (!dragMoved) {
+
+      const endPointer = e => {
+        const wasJoy = state.joy.active && e.pointerId === state.joy.id;
+        if (wasJoy) {
+          state.joy.active = false;
+          state.joy.dx = 0;
+          state.joy.dy = 0;
+          const ring = document.getElementById("lobby3dJoyRing");
+          if (ring) ring.style.display = "none";
+        }
+        const wasOrbit = orbitActive;
+        orbitActive = false;
+
+        if ((wasJoy || wasOrbit) && !pointerMoved && !state.qBlockQuizOpen) {
           const rect = dom.getBoundingClientRect();
           ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(ndc, camera);
 
-          // 1. Check if user clicked directly on one of the 5 3D Portals
-          const pHits = raycaster.intersectObjects(portalHitMeshes, false);
-          if (pHits.length > 0) {
-            const pid = pHits[0].object.userData.portalId;
-            const pObj = portalObjs.find(p => p.spec.id === pid);
-            if (pObj) {
-              // Walk toward portal & trigger warp!
-              state.walkTarget = { x: pObj.spec.x * 0.76, z: pObj.spec.z * 0.76, forcePortal: pObj.spec };
-              state.walkRing.position.set(pObj.spec.x * 0.76, 0.03, pObj.spec.z * 0.76);
+          // 1) Clicked directly on a 3D Concept Question Block? Walk underneath & auto-jump bump it!
+          const qbHits = raycaster.intersectObjects(qBlockHitMeshes, false);
+          if (qbHits.length > 0) {
+            const qIdx = qbHits[0].object.userData.qBlockIdx;
+            const qbObj = qBlockObjs[qIdx];
+            if (qbObj) {
+              state.walkTarget = { x: qbObj.spec.x, z: qbObj.spec.z, forcePortal: null, autoBumpIdx: qIdx };
+              state.walkRing.position.set(qbObj.spec.x, 0.05, qbObj.spec.z);
               state.walkRing.visible = true;
               return;
             }
           }
 
-          // 2. Check if user clicked on the 3D Sky-Island Floor
-          const fHits = raycaster.intersectObject(islandTop, false);
+          // 2) Clicked on one of the 5 Landmark Portals?
+          const pHits = raycaster.intersectObjects(portalHitMeshes, false);
+          if (pHits.length > 0) {
+            const pid = pHits[0].object.userData.portalId;
+            const pObj = portalObjs.find(p => p.spec.id === pid);
+            if (pObj) {
+              state.walkTarget = { x: pObj.spec.x, z: pObj.spec.z, forcePortal: pObj.spec, autoBumpIdx: null };
+              state.walkRing.position.set(pObj.spec.x, pObj.spec.y + 0.05, pObj.spec.z);
+              state.walkRing.visible = true;
+              return;
+            }
+          }
+
+          // 3) Clicked on any Island Floor?
+          const fHits = raycaster.intersectObjects(floorHitMeshes, false);
           if (fHits.length > 0) {
             const pt = fHits[0].point;
-            const r = Math.hypot(pt.x, pt.z);
-            const maxR = 4.35;
-            const tx = r > maxR ? (pt.x / r) * maxR : pt.x;
-            const tz = r > maxR ? (pt.z / r) * maxR : pt.z;
-            state.walkTarget = { x: tx, z: tz, forcePortal: null };
-            state.walkRing.position.set(tx, 0.03, tz);
+            const surfY = fHits[0].object.userData.surfaceY || 0;
+            state.walkTarget = { x: pt.x, z: pt.z, forcePortal: null, autoBumpIdx: null };
+            state.walkRing.position.set(pt.x, surfY + 0.04, pt.z);
             state.walkRing.visible = true;
           }
         }
-      });
+      };
+      dom.addEventListener("pointerup", endPointer);
+      dom.addEventListener("pointercancel", endPointer);
 
+      // Keyboard WASD + Spacebar Double-Jump!
       window.addEventListener("keydown", e => {
-        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+        const curStage = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
+        if (curStage !== "lobby" || window.__heavyModalActive || state.qBlockQuizOpen) return;
         const k = e.key.toLowerCase();
         if (k === "w" || e.key === "ArrowUp") state.keys.w = true;
         if (k === "s" || e.key === "ArrowDown") state.keys.s = true;
         if (k === "a" || e.key === "ArrowLeft") state.keys.a = true;
         if (k === "d" || e.key === "ArrowRight") state.keys.d = true;
+        if (e.code === "Space") {
+          e.preventDefault();
+          triggerLobby3dJump();
+        }
       });
       window.addEventListener("keyup", e => {
         const k = e.key.toLowerCase();
@@ -31892,10 +32335,10 @@ setPierBattleFocusLayout(false);
         if (k === "d" || e.key === "ArrowRight") state.keys.d = false;
       });
 
-      // Animation Loop with Strict 0% GPU Hibernation when away from Lobby!
+      // Main 60fps Godot Overworld Simulation Loop (0% GPU Hibernation when away from Lobby!)
       let lastT = performance.now();
-      function animate3d(now) {
-        requestAnimationFrame(animate3d);
+      function animateGodotHub(now) {
+        requestAnimationFrame(animateGodotHub);
         const curStage = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
         const shouldHibernate = document.hidden || window.__heavyModalActive || curStage !== "lobby" || !renderer.domElement.isConnected;
         window.__lobby3dPaused = shouldHibernate;
@@ -31906,153 +32349,603 @@ setPierBattleFocusLayout(false);
 
         const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
         lastT = now;
-        const tSec = now * 0.001;
-        const rig = state.rig;
+        stepGodotHubPhysics(state, dt, now);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animateGodotHub);
 
-        // Resize canvas cleanly if container size changed
-        const parent = renderer.domElement.parentElement;
-        if (parent) {
-          const pw = parent.clientWidth || 560;
-          const ph = parent.clientHeight || 280;
-          if (Math.abs(renderer.domElement.width - Math.round(pw * renderer.getPixelRatio())) > 4) {
-            renderer.setSize(pw, ph, false);
-            camera.aspect = pw / Math.max(1, ph);
-            camera.updateProjectionMatrix();
-          }
+      window.__lobby3dEngine = state;
+      const initSky = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
+      applyGodotSkyEnvironment(initSky);
+      return state;
+    }
+
+    function playCharacterGlbAnim(state, animName) {
+      if (!state.mixer || !state.animActions[animName] || state.activeAnimName === animName) return;
+      const nextAct = state.animActions[animName];
+      const prevAct = state.animActions[state.activeAnimName];
+      nextAct.reset().play();
+      if (prevAct && prevAct !== nextAct) {
+        prevAct.crossFadeTo(nextAct, 0.14, false);
+      }
+      state.activeAnimName = animName;
+    }
+
+    function spawnGodotDustPuff(state, x, y, z, count) {
+      for (let i = 0; i < (count || 5); i++) {
+        const mesh = instantiateGodotModel("dust", 0.65) || new THREE.Mesh(
+          new THREE.SphereGeometry(0.12, 6, 6),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        const ang = (i / (count || 5)) * Math.PI * 2 + Math.random() * 0.5;
+        mesh.position.set(x + Math.cos(ang) * 0.25, y + 0.12, z + Math.sin(ang) * 0.25);
+        state.fxGroup.add(mesh);
+        state.dustParticles.push({
+          mesh,
+          vx: Math.cos(ang) * 1.6,
+          vy: 0.9 + Math.random() * 0.8,
+          vz: Math.sin(ang) * 1.6,
+          life: 0.42
+        });
+      }
+    }
+
+    function spawnGodotCoinFountain(state, x, y, z, count) {
+      for (let i = 0; i < (count || 8); i++) {
+        const cm = instantiateGodotModel("coin", 1.45) || new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.22, 0.08, 12),
+          new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+        );
+        const ang = (i / (count || 8)) * Math.PI * 2;
+        cm.position.set(x, y + 0.4, z);
+        state.fxGroup.add(cm);
+        state.coinBursts.push({
+          mesh: cm,
+          vx: Math.cos(ang) * (2.1 + Math.random() * 1.2),
+          vy: 5.8 + Math.random() * 2.5,
+          vz: Math.sin(ang) * (2.1 + Math.random() * 1.2),
+          life: 0.95
+        });
+      }
+    }
+
+    function triggerLobby3dJump() {
+      const state = window.__lobby3dEngine;
+      if (!state || state.qBlockQuizOpen) return;
+      if (state.jumpsLeft <= 0) return;
+
+      const isDoubleJump = !state.onFloor && state.jumpsLeft === 1;
+      state.velY = isDoubleJump ? 9.6 : 10.4;
+      state.onFloor = false;
+      state.jumpsLeft -= 1;
+
+      // Godot Starter Kit Squash & Stretch on Jump!
+      state.squashScale.set(0.82, 1.26, 0.82);
+      playCharacterGlbAnim(state, "jump");
+      spawnGodotDustPuff(state, state.rig.heroRoot.position.x, state.rig.heroRoot.position.y, state.rig.heroRoot.position.z, isDoubleJump ? 6 : 4);
+      playGodotHubTone(isDoubleJump ? 680 : 520, 0.11, "triangle", 0.09);
+    }
+
+    function stepGodotHubPhysics(state, dt, now) {
+      const tSec = now * 0.001;
+      const rig = state.rig;
+      const pos = rig.heroRoot.position;
+
+      // Keep canvas responsive to container resize
+      const parent = state.renderer.domElement.parentElement;
+      if (parent) {
+        const pw = parent.clientWidth || 720;
+        const ph = parent.clientHeight || 460;
+        if (Math.abs(state.renderer.domElement.width - Math.round(pw * state.renderer.getPixelRatio())) > 4) {
+          state.renderer.setSize(pw, ph, false);
+          state.camera.aspect = pw / Math.max(1, ph);
+          state.camera.updateProjectionMatrix();
+        }
+      }
+
+      // Pause character motion cleanly while answering a Question Block card
+      if (!state.qBlockQuizOpen) {
+        let inX = (state.keys.d ? 1 : 0) - (state.keys.a ? 1 : 0);
+        let inZ = (state.keys.s ? 1 : 0) - (state.keys.w ? 1 : 0);
+        if (state.joy.active && (Math.abs(state.joy.dx) > 0.08 || Math.abs(state.joy.dy) > 0.08)) {
+          inX = state.joy.dx;
+          inZ = state.joy.dy;
         }
 
-        // Hero Movement (WASD or Click-to-Walk)
-        let mvX = (state.keys.d ? 1 : 0) - (state.keys.a ? 1 : 0);
-        let mvZ = (state.keys.s ? 1 : 0) - (state.keys.w ? 1 : 0);
-        let isMoving = false;
+        let targetVx = 0, targetVz = 0;
+        const maxSpeed = 5.6;
 
-        if (mvX !== 0 || mvZ !== 0) {
+        if (Math.hypot(inX, inZ) > 0.05) {
           state.walkTarget = null;
           state.walkRing.visible = false;
-          const len = Math.hypot(mvX, mvZ);
-          mvX /= len; mvZ /= len;
-          // Rotate movement vector by camera yaw
+          const len = Math.min(1, Math.hypot(inX, inZ));
+          const nx = inX / Math.hypot(inX, inZ);
+          const nz = inZ / Math.hypot(inX, inZ);
           const cosY = Math.cos(state.camYaw), sinY = Math.sin(state.camYaw);
-          const wx = mvX * cosY + mvZ * sinY;
-          const wz = -mvX * sinY + mvZ * cosY;
-          rig.heroRoot.position.x += wx * 3.8 * dt;
-          rig.heroRoot.position.z += wz * 3.8 * dt;
-          rig.heroRoot.rotation.y = Math.atan2(wx, wz);
-          isMoving = true;
+          const wx = nx * cosY + nz * sinY;
+          const wz = -nx * sinY + nz * cosY;
+          targetVx = wx * maxSpeed * len;
+          targetVz = wz * maxSpeed * len;
         } else if (state.walkTarget) {
-          const dx = state.walkTarget.x - rig.heroRoot.position.x;
-          const dz = state.walkTarget.z - rig.heroRoot.position.z;
+          const dx = state.walkTarget.x - pos.x;
+          const dz = state.walkTarget.z - pos.z;
           const dist = Math.hypot(dx, dz);
-          if (dist > 0.14) {
-            rig.heroRoot.position.x += (dx / dist) * 4.2 * dt;
-            rig.heroRoot.position.z += (dz / dist) * 4.2 * dt;
-            rig.heroRoot.rotation.y = Math.atan2(dx, dz);
-            isMoving = true;
+          if (dist > 0.18) {
+            targetVx = (dx / dist) * maxSpeed;
+            targetVz = (dz / dist) * maxSpeed;
+            // Auto-hop onto elevated stepping islands when walking via click!
+            const aheadGround = sampleArchipelagoGroundY(pos.x + (dx / dist) * 0.9, pos.z + (dz / dist) * 0.9, pos.y + 1.2);
+            if (state.onFloor && aheadGround > pos.y + 0.15) {
+              triggerLobby3dJump();
+            }
           } else {
             const fp = state.walkTarget.forcePortal;
+            const bumpIdx = state.walkTarget.autoBumpIdx;
             state.walkTarget = null;
             state.walkRing.visible = false;
-            if (fp && now > state.portalCooldownUntil) {
+            if (bumpIdx !== null && bumpIdx !== undefined) {
+              if (state.onFloor) triggerLobby3dJump();
+            } else if (fp && now > state.portalCooldownUntil) {
               state.portalCooldownUntil = now + 1200;
-              rig.heroRoot.position.set(0, 0, 0.5);
+              pos.set(0, 0, 1.1);
+              state.velX = 0; state.velY = 0; state.velZ = 0;
               fp.action();
               return;
             }
           }
         }
 
-        // Clamp hero to hexagonal island radius & check Portal Proximity Warp!
-        const hr = Math.hypot(rig.heroRoot.position.x, rig.heroRoot.position.z);
-        if (hr > 4.45) {
-          rig.heroRoot.position.x = (rig.heroRoot.position.x / hr) * 4.45;
-          rig.heroRoot.position.z = (rig.heroRoot.position.z / hr) * 4.45;
+        // Godot player.gd velocity lerp (snappy 10x acceleration)
+        const lerpAmt = Math.min(1, dt * 11);
+        state.velX += (targetVx - state.velX) * lerpAmt;
+        state.velZ += (targetVz - state.velZ) * lerpAmt;
+
+        pos.x += state.velX * dt;
+        pos.z += state.velZ * dt;
+
+        // Smooth facing angle lerp
+        const horizSpeed = Math.hypot(state.velX, state.velZ);
+        if (horizSpeed > 0.25) {
+          const targetAngle = Math.atan2(state.velX, state.velZ);
+          let diff = targetAngle - rig.heroRoot.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          rig.heroRoot.rotation.y += diff * Math.min(1, dt * 12);
         }
-        if (now > state.portalCooldownUntil && isMoving) {
-          for (const pObj of portalObjs) {
-            const pd = Math.hypot(rig.heroRoot.position.x - pObj.spec.x, rig.heroRoot.position.z - pObj.spec.z);
-            if (pd < 1.15) {
+
+        // Vertical Gravity & Multi-Island Floor Landing
+        const prevY = pos.y;
+        const wasOnFloor = state.onFloor;
+        state.velY -= 25.0 * dt;
+        pos.y += state.velY * dt;
+
+        const supportY = sampleArchipelagoGroundY(pos.x, pos.z, prevY);
+        if (supportY > -100 && pos.y <= supportY && state.velY <= 0) {
+          pos.y = supportY;
+          if (!wasOnFloor && state.velY < -3.5) {
+            // Godot player.gd landing Squash-and-Stretch!
+            state.squashScale.set(1.25, 0.75, 1.25);
+            spawnGodotDustPuff(state, pos.x, pos.y, pos.z, 5);
+            playGodotHubTone(280, 0.07, "sine", 0.06);
+          }
+          state.velY = 0;
+          state.onFloor = true;
+          state.jumpsLeft = 2;
+          state.groundY = supportY;
+        } else {
+          state.onFloor = false;
+          if (supportY > -100) state.groundY = supportY;
+        }
+
+        // Fell into the sky sea? Friendly instant cloud-rescue back to center island!
+        if (pos.y < -4.5) {
+          pos.set(0, 1.8, 1.1);
+          state.velX = 0; state.velY = 0; state.velZ = 0;
+          state.walkTarget = null;
+          state.walkRing.visible = false;
+          spawnGodotDustPuff(state, 0, 0.2, 1.1, 7);
+        }
+
+        // Check Head-Bump Collision with Overhead 3D Concept Question Blocks (block_coin.glb)!
+        const heroHeadY = pos.y + 1.48;
+        if (state.velY > 0) {
+          for (const qbObj of state.qBlockObjs) {
+            const dxz = Math.hypot(pos.x - qbObj.spec.x, pos.z - qbObj.spec.z);
+            if (dxz < 1.08 && heroHeadY >= qbObj.spec.baseY - 0.15 && pos.y < qbObj.spec.baseY + 0.65) {
+              state.velY = -2.2; // Classic Mario/Godot head-bonk bounce down!
+              bumpLobbyQuestionBlock(state, qbObj.spec.idx);
+              break;
+            }
+          }
+        }
+
+        // Check Collectible 3D Coins along the bridges!
+        for (const cEnt of state.coinEntities) {
+          if (now < cEnt.collectedUntil) continue;
+          const dc = Math.hypot(pos.x - cEnt.mesh.position.x, pos.z - cEnt.mesh.position.z);
+          const dy = Math.abs((pos.y + 0.7) - cEnt.mesh.position.y);
+          if (dc < 0.92 && dy < 1.05) {
+            cEnt.collectedUntil = now + 15000;
+            cEnt.mesh.visible = false;
+            playGodotHubTone(880, 0.12, "sine", 0.09);
+            if (userState && userState.gamification) {
+              userState.gamification.coins = (userState.gamification.coins || 0) + 2;
+              if (typeof updateGameHudValues === "function") updateGameHudValues();
+            }
+            spawnGodotDustPuff(state, cEnt.mesh.position.x, cEnt.mesh.position.y, cEnt.mesh.position.z, 4);
+          }
+        }
+
+        // Check Landmark Portal Proximity Warp
+        if (now > state.portalCooldownUntil && (horizSpeed > 0.2 || !state.onFloor)) {
+          for (const pObj of state.portalObjs) {
+            const pd = Math.hypot(pos.x - pObj.spec.x, pos.z - pObj.spec.z);
+            const pdy = Math.abs(pos.y - pObj.spec.y);
+            if (pd < 1.18 && pdy < 1.2) {
               state.portalCooldownUntil = now + 1400;
               state.walkTarget = null;
               state.walkRing.visible = false;
-              rig.heroRoot.position.set(0, 0, 0.6);
+              pos.set(0, 0, 1.1);
+              state.velX = 0; state.velY = 0; state.velZ = 0;
               pObj.spec.action();
               return;
             }
           }
         }
 
-        // Skeletal Rig Animation State Machine (Emote > Walk > Idle Breath)
-        rig.auraBeam.material.opacity = 0;
-        rig.hips.rotation.set(0, 0, 0);
-        if (state.emote.type && now < state.emote.until) {
-          const ep = (now - state.emote.startAt) / 1000;
-          if (state.emote.type === "dance") {
-            rig.hips.rotation.y = ep * 9.5;
-            rig.hips.position.y = 1.12 + Math.abs(Math.sin(ep * 10)) * 0.35;
-            rig.leftArmPivot.rotation.z = 2.4 + Math.sin(ep * 14) * 0.4;
-            rig.rightArmPivot.rotation.z = -2.4 - Math.sin(ep * 14) * 0.4;
-            rig.leftLegPivot.rotation.x = Math.sin(ep * 14) * 0.5;
-            rig.rightLegPivot.rotation.x = -Math.sin(ep * 14) * 0.5;
-          } else if (state.emote.type === "slash") {
-            rig.hips.position.y = 1.12 + Math.sin(Math.min(Math.PI, ep * 5)) * 0.42;
-            rig.rightArmPivot.rotation.x = -2.5 + Math.min(3.4, ep * 7.5);
-            rig.leftArmPivot.rotation.x = 0.5;
-            rig.rightArmPivot.rotation.z = 0;
-            rig.leftArmPivot.rotation.z = 0;
-          } else if (state.emote.type === "cheer") {
-            rig.hips.position.y = 1.12 + Math.abs(Math.sin(ep * 11)) * 0.45;
-            rig.leftArmPivot.rotation.x = -2.8;
-            rig.rightArmPivot.rotation.x = -2.8;
-            rig.leftArmPivot.rotation.z = 0.25 * Math.sin(ep * 15);
-            rig.rightArmPivot.rotation.z = -0.25 * Math.sin(ep * 15);
-          } else if (state.emote.type === "aura") {
-            rig.hips.position.y = 1.42 + Math.sin(ep * 16) * 0.08;
-            rig.leftArmPivot.rotation.z = 0.65;
-            rig.rightArmPivot.rotation.z = -0.65;
-            rig.auraBeam.material.opacity = 0.36 + 0.18 * Math.sin(ep * 20);
-          }
-        } else if (isMoving) {
-          const sw = Math.sin(tSec * 13);
-          rig.hips.position.y = 1.12 + Math.abs(Math.cos(tSec * 13)) * 0.09;
-          rig.leftLegPivot.rotation.x = sw * 0.72;
-          rig.rightLegPivot.rotation.x = -sw * 0.72;
-          rig.leftArmPivot.rotation.x = -sw * 0.65;
-          rig.rightArmPivot.rotation.x = sw * 0.65;
-          rig.leftArmPivot.rotation.z = 0;
-          rig.rightArmPivot.rotation.z = 0;
+        // Select Godot Skeletal Animation (jump / walk / idle)
+        if (!state.onFloor) {
+          playCharacterGlbAnim(state, "jump");
+        } else if (horizSpeed > 0.35) {
+          playCharacterGlbAnim(state, "walk");
         } else {
-          // Crisp Idle Breathing Pose
-          rig.hips.position.y = 1.12 + Math.sin(tSec * 2.6) * 0.04;
-          rig.leftArmPivot.rotation.x = Math.sin(tSec * 2.0) * 0.08;
-          rig.rightArmPivot.rotation.x = -0.22 + Math.cos(tSec * 2.0) * 0.08;
-          rig.leftArmPivot.rotation.z = 0.06;
-          rig.rightArmPivot.rotation.z = -0.06;
-          rig.leftLegPivot.rotation.x = 0;
-          rig.rightLegPivot.rotation.x = 0;
+          playCharacterGlbAnim(state, "idle");
         }
-
-        // Ambient 3D World Animations (Aura Rings, Pet Orbit, Portal Vortexes)
-        rig.auraOuter.rotation.z = tSec * 0.8;
-        rig.auraInner.rotation.z = -tSec * 1.4;
-        rig.petCompanion.position.set(Math.cos(tSec * 1.8) * 1.25, 1.55 + Math.sin(tSec * 3.6) * 0.16, Math.sin(tSec * 1.8) * 1.25);
-        rig.petCompanion.rotation.y = tSec * 2.2;
-        starField.rotation.y = tSec * 0.05;
-        portalObjs.forEach((po, idx) => {
-          po.vortex.rotation.z = tSec * 2.2 + idx;
-        });
-
-        // Smooth Orbit Camera Follow
-        const camX = Math.sin(state.camYaw) * state.camDist;
-        const camZ = Math.cos(state.camYaw) * state.camDist;
-        camera.position.set(camX, 3.85, camZ);
-        camera.lookAt(0, 1.25, -0.4);
-
-        renderer.render(scene, camera);
       }
-      requestAnimationFrame(animate3d);
 
-      window.__lobby3dEngine = state;
-      return state;
+      if (state.mixer) state.mixer.update(dt);
+
+      // Recover Squash & Stretch back to (1, 1, 1) + Emote Overrides
+      state.squashScale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 10));
+      rig.auraBeam.material.opacity = 0;
+      rig.modelPivot.rotation.set(0, 0, 0);
+      rig.modelPivot.position.y = 0;
+
+      if (state.emote.type && now < state.emote.until) {
+        const ep = (now - state.emote.startAt) * 0.001;
+        if (state.emote.type === "dance") {
+          rig.modelPivot.rotation.y = ep * 9.5;
+          rig.modelPivot.position.y = Math.abs(Math.sin(ep * 10)) * 0.32;
+        } else if (state.emote.type === "slash") {
+          rig.modelPivot.rotation.y = Math.sin(ep * 12) * 0.65;
+          rig.modelPivot.position.y = Math.sin(Math.min(Math.PI, ep * 5)) * 0.38;
+        } else if (state.emote.type === "cheer") {
+          rig.modelPivot.position.y = Math.abs(Math.sin(ep * 11)) * 0.42;
+        } else if (state.emote.type === "aura") {
+          rig.modelPivot.position.y = 0.26 + Math.sin(ep * 16) * 0.08;
+          rig.auraBeam.material.opacity = 0.38 + 0.18 * Math.sin(ep * 20);
+        }
+      }
+      rig.modelPivot.scale.copy(state.squashScale);
+
+      // Contact Blob Shadow tracks ground below hero & shrinks smoothly with jump height!
+      const heightAboveGnd = Math.max(0, pos.y - state.groundY);
+      const shScale = Math.max(0.38, 1.0 - heightAboveGnd * 0.16);
+      state.blobShadow.position.set(pos.x, state.groundY + 0.03, pos.z);
+      state.blobShadow.scale.setScalar(shScale);
+      state.blobShadow.material.opacity = Math.max(0.18, 0.55 - heightAboveGnd * 0.08);
+
+      // Animate Question Blocks (bobbing + bump spring), Spinning Coins, Clouds & Portals
+      state.qBlockObjs.forEach((qb, idx) => {
+        if (qb.bumpOffset > 0 || qb.bumpVel !== 0) {
+          qb.bumpOffset += qb.bumpVel * dt;
+          qb.bumpVel -= 18.0 * dt;
+          if (qb.bumpOffset <= 0) { qb.bumpOffset = 0; qb.bumpVel = 0; }
+        }
+        const idleBob = qb.solved ? 0 : Math.sin(tSec * 3.0 + idx) * 0.08;
+        qb.group.position.y = qb.spec.baseY + idleBob + qb.bumpOffset;
+        if (qb.glbMesh) qb.glbMesh.rotation.y = qb.solved ? 0 : Math.sin(tSec * 1.6 + idx) * 0.28;
+      });
+
+      state.coinEntities.forEach(cEnt => {
+        if (cEnt.collectedUntil && now >= cEnt.collectedUntil) {
+          cEnt.collectedUntil = 0;
+          cEnt.mesh.visible = true;
+        }
+        if (cEnt.mesh.visible) {
+          cEnt.mesh.rotation.y = tSec * 3.2 + cEnt.phase;
+          cEnt.mesh.position.y = cEnt.baseY + Math.sin(tSec * 3.5 + cEnt.phase) * 0.09;
+        }
+      });
+
+      state.cloudEntities.forEach(cl => {
+        cl.mesh.position.x = cl.baseX + Math.sin(tSec * 0.25 + cl.phase) * 1.4;
+      });
+
+      state.portalObjs.forEach((po, idx) => {
+        po.vortex.rotation.z = tSec * 2.2 + idx;
+      });
+
+      // Step Dust & 3D Coin Fountain Particles
+      for (let i = state.dustParticles.length - 1; i >= 0; i--) {
+        const p = state.dustParticles[i];
+        p.life -= dt;
+        if (p.life <= 0) {
+          state.fxGroup.remove(p.mesh);
+          state.dustParticles.splice(i, 1);
+        } else {
+          p.mesh.position.x += p.vx * dt;
+          p.mesh.position.y += p.vy * dt;
+          p.mesh.position.z += p.vz * dt;
+          p.mesh.scale.setScalar(Math.max(0.05, p.life * 1.6));
+        }
+      }
+      for (let i = state.coinBursts.length - 1; i >= 0; i--) {
+        const c = state.coinBursts[i];
+        c.life -= dt;
+        if (c.life <= 0) {
+          state.fxGroup.remove(c.mesh);
+          state.coinBursts.splice(i, 1);
+        } else {
+          c.vy -= 16.0 * dt;
+          c.mesh.position.x += c.vx * dt;
+          c.mesh.position.y += c.vy * dt;
+          c.mesh.position.z += c.vz * dt;
+          c.mesh.rotation.y += 10 * dt;
+        }
+      }
+
+      // Aura Rings & Companion Pet Orbit
+      rig.auraOuter.rotation.z = tSec * 0.85;
+      rig.auraInner.rotation.z = -tSec * 1.45;
+      rig.petCompanion.position.set(Math.cos(tSec * 1.9) * 1.15, 1.15 + Math.sin(tSec * 3.8) * 0.14, Math.sin(tSec * 1.9) * 1.15);
+      rig.petCompanion.rotation.y = tSec * 2.4;
+
+      // Godot View.gd Smooth Third-Person SpringArm Camera Tracking Hero (auto-widens on portrait mobile!)
+      const aspect = state.camera.aspect || 1.6;
+      const effDist = aspect < 0.85 ? state.camDist * 1.34 : state.camDist;
+      const targetLookX = pos.x * 0.65;
+      const targetLookY = pos.y * 0.55 + 1.25;
+      const targetLookZ = pos.z * 0.65 - 0.8;
+      const camX = targetLookX + Math.sin(state.camYaw) * effDist;
+      const camZ = targetLookZ + Math.cos(state.camYaw) * effDist;
+      const camY = targetLookY + (aspect < 0.85 ? 4.35 : 3.65);
+      state.camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 8));
+      state.camera.lookAt(targetLookX, targetLookY, targetLookZ);
+    }
+
+    // =========================================================================
+    // 🧱 3D CONCEPT QUESTION BLOCKS — JUMP & BUMP TO MASTER CONCEPTS!
+    // =========================================================================
+    window.__recentLobbyQBlockIds = new Set();
+
+    function pickQuestionForBlock(subjPref) {
+      const todayQs = [...(window.currentRenderedQuiz || []), ...(window.currentRenderedWorkouts || [])];
+      let pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subjPref || "all") : [];
+      if (!pool || pool.length === 0) {
+        pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+      }
+      const combined = (subjPref === "all" && todayQs.length > 0) ? [...todayQs, ...pool] : [...pool, ...todayQs];
+      let fresh = combined.filter(q => q && !window.__recentLobbyQBlockIds.has(q.id));
+      if (fresh.length === 0) {
+        window.__recentLobbyQBlockIds.clear();
+        fresh = combined;
+      }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return null;
+      window.__recentLobbyQBlockIds.add(chosen.id);
+      return buildShuffledQuestionCard(chosen);
+    }
+
+    function bumpLobbyQuestionBlock(state, blockIdx) {
+      const qbObj = state && state.qBlockObjs && state.qBlockObjs[blockIdx];
+      if (!qbObj || state.qBlockQuizOpen) return;
+
+      qbObj.bumpVel = 4.8;
+      playGodotHubTone(740, 0.13, "square", 0.08);
+      spawnGodotDustPuff(state, qbObj.spec.x, qbObj.spec.baseY, qbObj.spec.z, 6);
+
+      // Keep retry card if student missed this block earlier so they genuinely master it!
+      const card = (qbObj.needsRetry && qbObj.retryCard) ? qbObj.retryCard : pickQuestionForBlock(qbObj.spec.subj);
+      if (!card) return;
+
+      state.qBlockQuizOpen = true;
+      state.keys = { w: false, a: false, s: false, d: false };
+      state.activeQBlockSession = {
+        blockIdx,
+        card,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null
+      };
+      renderLobbyQBlockOverlay();
+    }
+
+    function renderLobbyQBlockOverlay() {
+      const ov = document.getElementById("lobbyQBlockOverlay");
+      const state = window.__lobby3dEngine;
+      if (!ov || !state || !state.activeQBlockSession) return;
+
+      const sess = state.activeQBlockSession;
+      const qbObj = state.qBlockObjs[sess.blockIdx];
+      const c = sess.card;
+      ov.style.display = "flex";
+
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 41, 59, 0.95)";
+        let bd = "#475569";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.38)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.38)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" class="qblock-opt-btn" data-slot="${op.slotIdx}"
+                  ${sess.answered ? "disabled" : ""}
+                  onclick="answerLobbyQBlock(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:12px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (sess.answered) {
+        if (sess.isCorrect) {
+          feedbackHtml = `
+            <div style="margin-top:10px;background:rgba(22,163,74,0.22);border:1.5px solid #4ade80;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#86efac;font-size:0.9rem;">🎉 頂磚大成功！觀念完全正確！獲得【+15 🪙 金幣 ＋ 🪱 蚯蚓釣餌 ×1 ＋ ☀️ 陽光種子 ×1】！</div>
+              <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;line-height:1.45;">💡 <strong>觀念解析</strong>：${c.exp}</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" id="btnCloseQBlock" onclick="closeLobbyQBlockOverlay()" style="background:#22c55e;color:#052e16;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">🪙 收下金幣繼續冒險！</button>
+              </div>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div style="margin-top:10px;background:rgba(220,38,38,0.22);border:1.5px solid #f87171;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#fca5a5;font-size:0.9rem;">💪 差一點點！別灰心，看懂詳解再頂一次這顆磚就能拿滿獎勵！</div>
+              <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;line-height:1.45;">📖 <strong>正確觀念詳解</strong>：${c.exp}</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" id="btnRetryQBlockNow" onclick="retrySameLobbyQBlockNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！立即重洗選項再答一次</button>
+                <button type="button" onclick="closeLobbyQBlockOverlay()" style="background:#475569;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;">稍後再頂</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="gd-qblock-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.76rem;font-weight:900;">
+              🧱 ${qbObj.spec.badge} ｜ ${c.subj}（選項隨機洗牌）
+            </span>
+            <button type="button" onclick="closeLobbyQBlockOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.95rem;font-weight:900;color:#f8fafc;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function answerLobbyQBlock(slotIdx) {
+      const state = window.__lobby3dEngine;
+      if (!state || !state.activeQBlockSession || state.activeQBlockSession.answered) return;
+      const sess = state.activeQBlockSession;
+      const qbObj = state.qBlockObjs[sess.blockIdx];
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      if (sess.isCorrect) {
+        qbObj.solved = true;
+        qbObj.needsRetry = false;
+        qbObj.retryCard = null;
+        qbObj.lblSprite.material.map = make3dBillboardTexture("✅ 已精通！", "點上方🔄可召喚新題", "#4ade80");
+        qbObj.lblSprite.material.needsUpdate = true;
+
+        // Honest reward payout + 3D Coin Fountain!
+        const g = (userState && userState.gamification) || getDefaultGamification();
+        ensureAllStarState(g);
+        g.coins = (g.coins || 0) + 15;
+        g.xp = (g.xp || 0) + 15;
+        g.brawlPassXp = (g.brawlPassXp || 0) + 12;
+        g.sunlightSeeds = (g.sunlightSeeds || 0) + 1;
+        if (typeof getFishingState === "function") {
+          const fs = getFishingState(g);
+          fs.baits.worm = (fs.baits.worm || 0) + 1;
+        }
+        if (!g.lobbyQBlocksToday) g.lobbyQBlocksToday = {};
+        const dKey = getTodayDateStr();
+        g.lobbyQBlocksToday[dKey] = (g.lobbyQBlocksToday[dKey] || 0) + 1;
+
+        spawnGodotCoinFountain(state, qbObj.spec.x, qbObj.spec.baseY + 0.5, qbObj.spec.z, 10);
+        playGodotHubTone(988, 0.18, "triangle", 0.11);
+        if (typeof saveProgressState === "function") saveProgressState();
+        if (typeof updateGameHudValues === "function") updateGameHudValues();
+      } else {
+        // Honest feedback: NO reward on wrong answer; re-shuffle options for retry mastery!
+        qbObj.needsRetry = true;
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === sess.card.id);
+        qbObj.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+        qbObj.lblSprite.material.map = make3dBillboardTexture("🔄 觀念重練磚", "再頂一次把它學會!", "#fb923c");
+        qbObj.lblSprite.material.needsUpdate = true;
+        playGodotHubTone(220, 0.18, "sawtooth", 0.08);
+      }
+
+      renderLobbyQBlockOverlay();
+    }
+
+    function retrySameLobbyQBlockNow() {
+      const state = window.__lobby3dEngine;
+      if (!state || !state.activeQBlockSession) return;
+      const idx = state.activeQBlockSession.blockIdx;
+      const qbObj = state.qBlockObjs[idx];
+      if (!qbObj || !qbObj.retryCard) return;
+      state.activeQBlockSession = {
+        blockIdx: idx,
+        card: qbObj.retryCard,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null
+      };
+      renderLobbyQBlockOverlay();
+    }
+
+    function closeLobbyQBlockOverlay() {
+      const ov = document.getElementById("lobbyQBlockOverlay");
+      if (ov) ov.style.display = "none";
+      const state = window.__lobby3dEngine;
+      if (state) {
+        state.qBlockQuizOpen = false;
+        state.activeQBlockSession = null;
+      }
+      // Refresh top counter badge if all 3 blocks solved -> auto-respawn fresh set!
+      if (state && state.qBlockObjs.every(q => q.solved)) {
+        respawnLobbyQuestionBlocks(false);
+      }
+    }
+
+    function respawnLobbyQuestionBlocks(showToast) {
+      const state = window.__lobby3dEngine;
+      if (!state) return;
+      state.qBlockObjs.forEach(qb => {
+        qb.solved = false;
+        qb.needsRetry = false;
+        qb.retryCard = null;
+        qb.bumpVel = 3.5;
+        qb.lblSprite.material.map = make3dBillboardTexture("❓ " + qb.spec.badge, "跳起頂磚塊答題 +15🪙!", "#fde047");
+        qb.lblSprite.material.needsUpdate = true;
+      });
+      playGodotHubTone(660, 0.12, "triangle", 0.09);
+      if (showToast && typeof spawnFloatingDamageNumber === "function") {
+        spawnFloatingDamageNumber(window.innerWidth / 2, 160, "🧱 已在 3D 島嶼召喚 3 顆全新觀念問號磚！", true);
+      }
+    }
+
+    function syncWeekFlagsOnHub(state) {
+      if (!state || !state.godotAssetsLoaded || typeof getWeekStamps !== "function") return;
+      while (state.flagsGroup.children.length > 0) {
+        state.flagsGroup.remove(state.flagsGroup.children[0]);
+      }
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) ? userState.activeWeek : getAutoWeekByDate();
+      const stamps = getWeekStamps(wk) || [];
+      stamps.forEach((done, idx) => {
+        if (!done) return;
+        const fl = instantiateGodotModel("flag", 1.35);
+        if (fl) {
+          const ang = -Math.PI * 0.75 + (idx / 6) * Math.PI * 1.5;
+          fl.position.set(Math.cos(ang) * 3.55, 0.0, Math.sin(ang) * 3.55);
+          fl.rotation.y = -ang;
+          state.flagsGroup.add(fl);
+        }
+      });
     }
 
     function mountOrSyncLobby3dHub() {
@@ -32065,43 +32958,32 @@ setPierBattleFocusLayout(false);
         mount.innerHTML = "";
         mount.appendChild(eng.renderer.domElement);
       }
-      const pw = mount.clientWidth || 560;
-      const ph = mount.clientHeight || 280;
+      const pw = mount.clientWidth || 720;
+      const ph = mount.clientHeight || 460;
       eng.renderer.setSize(pw, ph, false);
       eng.camera.aspect = pw / Math.max(1, ph);
       eng.camera.updateProjectionMatrix();
 
-      // Sync 3D Rig Appearance with Player's Live Level, Outfit, Gear, & Victory Crowns!
+      const curSky = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
+      applyGodotSkyEnvironment(curSky);
+
       const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : {};
       const lvInfo = getHeroLevelInfo(g.xp || 0);
       const lv = lvInfo.cur.lv;
       const lvSpec = getHeroLevelVisualSpec(lv);
-      const outfitId = g.equippedOutfitId || "O_DEFAULT";
-      const pal = LOBBY_3D_SPEC.outfitPalettes[outfitId] || LOBBY_3D_SPEC.outfitPalettes.O_DEFAULT;
 
-      const rig = eng.rig;
-      rig.matTorso.color.setHex(pal.torso);
-      rig.matArm.color.setHex(pal.arms);
-      rig.matLeg.color.setHex(pal.legs);
-      rig.matHeadSide.color.setHex(pal.head);
-
-      const wantDominus = !!pal.dominus;
-      if (eng.lastDominus !== wantDominus) {
-        eng.lastDominus = wantDominus;
-        rig.matHeadFace.map = makeRobloxFaceTexture(wantDominus);
-        rig.matHeadFace.needsUpdate = true;
-      }
-
-      rig.crown.visible = ((g.victoryCrowns || 0) > 0 || lv >= 30 || wantDominus);
-      rig.wings.visible = (lv >= 15 || g.equippedArmorId === "A_MC_ELYTRA" || wantDominus);
-      rig.shieldMesh.visible = !!g.equippedArmorId;
-      rig.petCompanion.visible = !!g.equippedPetId;
+      eng.rig.crown.visible = ((g.victoryCrowns || 0) > 0 || lv >= 30 || g.equippedOutfitId === "O_DOMINUS");
+      eng.rig.wings.visible = (lv >= 15 || g.equippedArmorId === "A_MC_ELYTRA" || g.equippedOutfitId === "O_DOMINUS");
+      eng.rig.shieldMesh.visible = !!g.equippedArmorId;
+      eng.rig.petCompanion.visible = !!g.equippedPetId;
 
       try {
-        rig.auraOuter.material.color.set(lvSpec.ringColor);
-        rig.auraInner.material.color.set(lvSpec.accentColor);
-        rig.wingMat.color.set(lvSpec.accentColor);
+        eng.rig.auraOuter.material.color.set(lvSpec.ringColor);
+        eng.rig.auraInner.material.color.set(lvSpec.accentColor);
+        eng.rig.wingMat.color.set(lvSpec.accentColor);
       } catch (e) {}
+
+      syncWeekFlagsOnHub(eng);
     }
 
     function triggerLobby3dHeroEmote(emoteType) {
@@ -32115,20 +32997,21 @@ setPierBattleFocusLayout(false);
       const eng = window.__lobby3dEngine;
       if (!eng) return;
       eng.camYaw = 0;
-      eng.rig.heroRoot.position.set(0, 0, 0.5);
+      eng.rig.heroRoot.position.set(0, 0, 1.1);
       eng.rig.heroRoot.rotation.y = 0;
+      eng.velX = 0; eng.velY = 0; eng.velZ = 0;
+      eng.onFloor = true;
+      eng.jumpsLeft = 2;
       eng.walkTarget = null;
       eng.walkRing.visible = false;
     }
 
-    // Ensure initial mount once DOM is ready
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", () => setTimeout(mountOrSyncLobby3dHub, 120));
     } else {
       setTimeout(mountOrSyncLobby3dHub, 120);
     }
   </script>
-
 
   <!-- ==================== 🌱 BLOOMGUARD_3D_ENGINE_V1 MODAL ==================== -->
   <div class="allstar-modal-backdrop" id="bloomguardModal" style="backdrop-filter:none;background:rgba(2,6,23,0.95);" onclick="if(event.target===this)closeBloomguardModal()">
