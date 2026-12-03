@@ -9448,6 +9448,192 @@
       .lobby-3d-hud-corner { padding: 3px 6px; max-width: 132px; }
     }
 
+
+    /* === 🌱 BLOOMGUARD_3D_ENGINE_V1 (花園守護者 1.0 完美復刻 HUD & STYLES) === */
+    .bg3d-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 470px;
+      background: #102a45;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid #4ade80;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #fischStreakBadge {
+      white-space: nowrap !important;
+      font-size: 0.72rem !important;
+    }
+    @media (max-width: 680px) {
+      .bg3d-stage-wrap { height: 390px; }
+      .fisch-tension-card { padding: 11px !important; margin-top: 6px !important; }
+      .fisch-tension-track-wrap { margin: 8px 0 !important; height: 42px !important; }
+    }
+    #bloomguardCanvasMount {
+      width: 100%;
+      height: 100%;
+    }
+    /* 1.0 Top Full-Width Cyan XP Bar (matching night.jpg & leap.jpg!) */
+    .bg3d-top-hud {
+      position: absolute;
+      top: 10px; left: 14px; right: 14px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .bg3d-xp-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bg3d-lv-label {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #a5f3fc;
+      text-shadow: -2px -2px 0 #0f172a, 2px -2px 0 #0f172a, -2px 2px 0 #0f172a, 2px 2px 0 #0f172a;
+      min-width: 54px;
+    }
+    .bg3d-xp-bar-track {
+      flex: 1;
+      height: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+      overflow: hidden;
+    }
+    .bg3d-xp-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #67e8f9, #38bdf8);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.15s ease;
+    }
+    .bg3d-sub-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 8px;
+    }
+    .bg3d-blessings-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: 52%;
+    }
+    .bg3d-blessing-chip {
+      position: relative;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid #fde047;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .bg3d-blessing-lv {
+      position: absolute;
+      bottom: -4px; right: -4px;
+      background: #0f172a;
+      color: #67e8f9;
+      border: 1.5px solid #38bdf8;
+      border-radius: 99px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 0 4px;
+      line-height: 1.2;
+    }
+    .bg3d-center-timer {
+      position: absolute;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: -2.5px -2.5px 0 #0f172a, 2.5px -2.5px 0 #0f172a, -2.5px 2.5px 0 #0f172a, 2.5px 2.5px 0 #0f172a;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .bg3d-counters-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .bg3d-counter-pill {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: -2px -2px 0 #0f172a, 2px -2px 0 #0f172a, -2px 2px 0 #0f172a, 2px 2px 0 #0f172a;
+      display: flex; align-items: center; gap: 4px;
+    }
+    /* World-space Hero HP Bar & Stomp Combo Banner */
+    .bg3d-hero-hp-float {
+      position: absolute;
+      width: 58px; height: 9px;
+      background: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
+    }
+    .bg3d-hero-hp-fill {
+      width: 100%; height: 100%;
+      background: #4ade80;
+      transform-origin: left center;
+    }
+    /* Touch Controls: Left Floating Virtual Joystick + Bottom-Right Big Jump/Slam Button */
+    .bg3d-jump-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 8;
+      width: 86px; height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a);
+      border: 3.5px solid #ffffff;
+      color: #052e16;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      touch-action: none;
+      transition: transform 0.08s, background 0.12s;
+    }
+    .bg3d-jump-btn.slam-ready {
+      background: radial-gradient(circle at 35% 30%, #fde047, #ea580c);
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .bg3d-jump-btn:active { transform: scale(0.9); }
+    .bg3d-joy-ring {
+      position: absolute;
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(255,255,255,0.65);
+      background: rgba(15, 23, 42, 0.32);
+      pointer-events: none;
+      z-index: 7;
+      display: none;
+      transform: translate(-50%, -50%);
+    }
+    .bg3d-joy-knob {
+      position: absolute;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(103, 232, 249, 0.88);
+      border: 2px solid #fff;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
 </style>
 </head>
 <body>
@@ -19864,6 +20050,11 @@ function enterGameStage(stage) {
           <aside class="rbx-left-sidebar">
             <div class="rbx-sidebar-hdr">🎮 Simulator Menu</div>
             <div class="roblox-sim-dock">
+              <button class="sim-dock-btn" id="simBtnBloomguard" onclick="openBloomguardModal()" style="grid-column:span 2;background:linear-gradient(135deg,#16a34a,#0284c7);border-color:#86efac;box-shadow:0 0 18px rgba(74,222,128,0.45);">
+                <span class="sim-badge" style="background:#fde047;color:#052e16;">3D連踩1.0</span>
+                <span style="font-size:1.5rem;line-height:1;">🌱</span>
+                <span>螢光島守護者 3D (連踩/俯衝)</span>
+              </button>
               <button class="sim-dock-btn" id="simBtnDungeon" onclick="openDungeonCampaignModal()" style="grid-column:span 2;background:linear-gradient(135deg,#dc2626,#7c3aed);border-color:#fde047;box-shadow:0 0 16px rgba(250,204,21,0.35);">
                 <span class="sim-badge" style="background:#fde047;color:#0f172a;">Phaser 3</span>
                 <span style="font-size:1.5rem;line-height:1;">🏰</span>
@@ -30784,6 +30975,13 @@ setPierBattleFocusLayout(false);
       }).join("");
 
       view.innerHTML = `
+        <div onclick="closeDungeonCampaignModal();openBloomguardModal();" style="cursor:pointer;background:linear-gradient(90deg,#064e3b,#0f766e,#1e3a8a);border:2px solid #4ade80;border-radius:14px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 0 20px rgba(74,222,128,0.3);">
+          <div>
+            <div style="font-size:0.96rem;font-weight:900;color:#86efac;">🌱 【全新 1.0 上架級真 3D 破關】螢光島守護者（復刻《花園守護者》踩頭連踩 × 空中俯衝 × 白色落點圈！）</div>
+            <div style="font-size:0.74rem;color:#e2e8f0;">跳在怪頭上一路連踩彈跳、二段空白鍵俯衝震飛、答對觀念題選自然祝福、陽光種子永久升級！</div>
+          </div>
+          <span style="background:#fde047;color:#052e16;padding:6px 14px;border-radius:99px;font-weight:900;font-size:0.82rem;">▶ 立即進入 3D 螢光島</span>
+        </div>
         <div style="background:linear-gradient(90deg,rgba(30,27,75,0.9),rgba(124,58,237,0.35));border:1.5px solid #38bdf8;border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span style="font-size:0.88rem;font-weight:900;color:#fde047;">⭐ 累積破關星數：${totalStars} / 30 星（引擎：Phaser ${typeof Phaser !== 'undefined' ? Phaser.VERSION : '3.80'} 實時物理）</span>
           <span style="font-size:0.76rem;color:#dcfce7;font-weight:800;">🎁 每關首次達成 ⭐⭐⭐（本關觀念題 100% 全對）必送【星妙驚喜 ×1 ＋ 80 戰令XP】！</span>
@@ -31928,6 +32126,1318 @@ setPierBattleFocusLayout(false);
       document.addEventListener("DOMContentLoaded", () => setTimeout(mountOrSyncLobby3dHub, 120));
     } else {
       setTimeout(mountOrSyncLobby3dHub, 120);
+    }
+  </script>
+
+
+  <!-- ==================== 🌱 BLOOMGUARD_3D_ENGINE_V1 MODAL ==================== -->
+  <div class="allstar-modal-backdrop" id="bloomguardModal" style="backdrop-filter:none;background:rgba(2,6,23,0.95);" onclick="if(event.target===this)closeBloomguardModal()">
+    <div class="allstar-modal-card" style="max-width:880px;border-color:#4ade80;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #334155;padding-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:1.45rem;">🌱</span>
+          <div>
+            <div style="font-size:1.08rem;font-weight:900;color:#86efac;">螢光島守護者 3D（完美復刻《花園守護者》1.0 連踩俯衝生存肉鴿）</div>
+            <div style="font-size:0.72rem;color:#bae6fd;">WASD/拖曳走位 ＋ 空白鍵/右下鈕【跳躍踩頭連踩・空中再按俯衝震飛】！升等答對洗牌觀念題領祝福與☀️陽光種子！</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="bg3dVerSelect" onchange="switchBloomguardVersion(this.value)" style="background:#1e293b;color:#fde047;border:1px solid #4ade80;border-radius:8px;padding:4px 8px;font-size:0.75rem;font-weight:900;cursor:pointer;" title="體驗影片中從 0.1 一句話原型進化到 1.0 上架版的差異！">
+            <option value="1.0" selected>✨ 1.0 上架正式版 (描邊+連踩+落點圈)</option>
+            <option value="0.3">🔥 0.3 連踩與俯衝版 (無落點圈)</option>
+            <option value="0.2">🦘 0.2 斜視跳躍版 (單跳無連踩)</option>
+            <option value="0.1">⚪ 0.1 一句話小白球版 (俯視無跳躍)</option>
+          </select>
+          <button onclick="closeBloomguardModal()" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+      </div>
+
+      <!-- Menu & Permanent Sun-Seed Upgrades View -->
+      <div id="bloomguardMenuView" style="margin-top:10px;"></div>
+
+      <!-- Live 3D Gameplay View -->
+      <div id="bloomguardPlayView" style="display:none;margin-top:10px;">
+        <div class="bg3d-stage-wrap" id="bg3dStageWrap">
+          <!-- 1.0 Top HUD -->
+          <div class="bg3d-top-hud">
+            <div class="bg3d-xp-row">
+              <span class="bg3d-lv-label" id="bg3dLvText">Lv 1</span>
+              <div class="bg3d-xp-bar-track"><div class="bg3d-xp-bar-fill" id="bg3dXpFill"></div></div>
+              <button type="button" onclick="returnBloomguardToMenu()" style="pointer-events:auto;background:rgba(99,102,241,0.88);color:#fff;border:2px solid #0f172a;border-radius:10px;width:34px;height:30px;font-weight:900;cursor:pointer;" title="返回升級選單">||</button>
+            </div>
+            <div class="bg3d-sub-hud">
+              <div class="bg3d-blessings-row" id="bg3dBlessingsRow"></div>
+              <div class="bg3d-counters-right">
+                <span class="bg3d-counter-pill" id="bg3dPhaseBadge" style="font-size:0.78rem;background:rgba(15,23,42,0.75);padding:2px 8px;border-radius:99px;color:#86efac;">🌅 暮光</span>
+                <span class="bg3d-counter-pill">👾 <span id="bg3dKillsText">0</span></span>
+                <span class="bg3d-counter-pill" style="color:#fde047;">☀️ <span id="bg3dSeedsText">0</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg3d-center-timer" id="bg3dTimerText">00:00</div>
+
+          <!-- World-tracked Hero Green HP Bar -->
+          <div class="bg3d-hero-hp-float" id="bg3dHeroHpWrap"><div class="bg3d-hero-hp-fill" id="bg3dHeroHpFill"></div></div>
+
+          <!-- Stomp Combo Toast -->
+          <div id="bg3dComboBanner" style="display:none;position:absolute;top:78px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;font-size:1.15rem;font-weight:900;color:#fde047;text-shadow:0 2px 8px #000;">🦘 連踩 COMBO x2!</div>
+
+          <!-- Boss HP Bar (Act 3 Dawn: Miasma Heart) -->
+          <div id="bg3dBossBarWrap" style="display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:56%;max-width:380px;z-index:6;pointer-events:none;text-align:center;">
+            <div style="font-size:0.8rem;font-weight:900;color:#f5d0fe;text-shadow:0 1px 4px #000;" id="bg3dBossNameLbl">💜 黎明首領：瘴之心 (Miasma Heart)</div>
+            <div style="height:12px;background:#0f172a;border:2px solid #e879f9;border-radius:99px;overflow:hidden;margin-top:2px;">
+              <div id="bg3dBossHpFill" style="width:100%;height:100%;background:linear-gradient(90deg,#c084fc,#ec4899);"></div>
+            </div>
+          </div>
+
+          <!-- Virtual Joystick Visual -->
+          <div class="bg3d-joy-ring" id="bg3dJoyRing"><div class="bg3d-joy-knob" id="bg3dJoyKnob"></div></div>
+
+          <!-- Bottom-Right Big Jump / Slam Button -->
+          <button type="button" class="bg3d-jump-btn" id="bg3dJumpBtn"
+                  onpointerdown="event.stopPropagation();triggerBloomJumpOrSlam()">
+            <span style="font-size:1.45rem;line-height:1;" id="bg3dJumpIcon">🦘</span>
+            <span id="bg3dJumpLbl">跳躍連踩</span>
+          </button>
+
+          <!-- Three.js 3D Canvas Mount -->
+          <div id="bloomguardCanvasMount"></div>
+
+          <!-- 0-Scroll Shuffled Concept Quiz & Blessing / Victory Overlay -->
+          <div id="bg3dQuizOverlay" style="display:none;position:absolute;inset:0;background:rgba(2,6,23,0.92);z-index:15;padding:16px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       🌱 BLOOMGUARD_3D_ENGINE_V1 — 1:1 REPLICATION OF BLOOMGUARD 1.0 IN THREE.JS
+       ========================================================================= */
+    const BLOOM_BLESSINGS = [
+      { id: "leaf",   icon: "🍃", name: "飛葉迴旋刃", desc: "自動發射的翠綠飛葉數量 +1、飛行速度提升！" },
+      { id: "sunorb", icon: "🌻", name: "烈日花環球", desc: "召喚環繞小芽旋轉的金色太陽花光球，灼燒靠近瘴靈！" },
+      { id: "stomp",  icon: "🥾", name: "連踩巨震波", desc: "踩頭連踩與空中俯衝的衝擊波半徑 +35%、傷害 +45%！" },
+      { id: "petal",  icon: "🌸", name: "櫻花散射彈", desc: "每次跳躍或連踩彈起時，向四周綻放追蹤櫻花彈！" },
+      { id: "haste",  icon: "⏳", name: "晨露加速瓶", desc: "所有自然武器發射冷卻縮短 25%，並回復 35% 生命！" },
+      { id: "magnet", icon: "☀️", name: "陽光種子冠", desc: "經驗珠吸收距離翻倍，且答對題目額外多拿 +3 陽光種子！" }
+    ];
+
+    const BLOOM_PERM_UPGRADES = [
+      { key: "hpLv",    icon: "🌱", name: "守護生命根基", baseCost: 12, maxLv: 8, desc: "每級永久提升初始最大生命 +25" },
+      { key: "stompLv", icon: "🥾", name: "彈跳連踩力道", baseCost: 15, maxLv: 8, desc: "每級永久提升踩頭連踩與俯衝傷害 +20%" },
+      { key: "atkLv",   icon: "🍃", name: "自然飛葉攻速", baseCost: 15, maxLv: 8, desc: "每級永久提升自動武器傷害與射速 +15%" },
+      { key: "seedLv",  icon: "☀️", name: "陽光豐收祝福", baseCost: 18, maxLv: 8, desc: "每級永久提升經驗獲取與陽光種子產量 +20%" }
+    ];
+
+    window.__bg3d = null; // Persistent Three.js engine + active run state
+
+    function ensureBloomState(g) {
+      ensureAllStarState(g);
+      if (typeof g.sunlightSeeds !== "number") g.sunlightSeeds = 15; // Starter seeds so kids can try 1 upgrade after first quiz!
+      if (!g.bloomUpgrades) g.bloomUpgrades = { hpLv: 0, stompLv: 0, atkLv: 0, seedLv: 0 };
+      if (typeof g.bloomClears !== "number") g.bloomClears = 0;
+      return g;
+    }
+
+    // Helper: Add authentic Cel-Shaded Black Inverted-Hull Outline to any 3D Geometry!
+    function createToonOutlinedMesh(geo, fillColorHex, outlineScale, emissiveHex) {
+      const grp = new THREE.Group();
+      const mainMat = new THREE.MeshToonMaterial({
+        color: fillColorHex,
+        emissive: emissiveHex || 0x000000,
+        emissiveIntensity: emissiveHex ? 0.22 : 0.0
+      });
+      const mainMesh = new THREE.Mesh(geo, mainMat);
+      grp.add(mainMesh);
+
+      const outMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.BackSide });
+      const outMesh = new THREE.Mesh(geo, outMat);
+      const sc = outlineScale || 1.09;
+      outMesh.scale.set(sc, sc, sc);
+      outMesh.name = "toonOutline";
+      grp.add(outMesh);
+
+      grp.userData.mainMat = mainMat;
+      grp.userData.outMat = outMat;
+      grp.userData.outMesh = outMesh;
+      return grp;
+    }
+
+    function openBloomguardModal() {
+      window.__heavyModalActive = true;
+      document.getElementById("bloomguardModal").style.display = "flex";
+      returnBloomguardToMenu();
+    }
+
+    function closeBloomguardModal() {
+      if (window.__bg3d) window.__bg3d.running = false;
+      window.__heavyModalActive = false;
+      document.getElementById("bloomguardModal").style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") renderGameLobby();
+    }
+
+    function returnBloomguardToMenu() {
+      if (window.__bg3d) window.__bg3d.running = false;
+      document.getElementById("bloomguardPlayView").style.display = "none";
+      document.getElementById("bloomguardMenuView").style.display = "block";
+      renderBloomguardMenu();
+    }
+
+    function buyBloomPermanentUpgrade(uKey) {
+      const g = ensureBloomState(userState.gamification);
+      const spec = BLOOM_PERM_UPGRADES.find(u => u.key === uKey);
+      if (!spec) return false;
+      const curLv = g.bloomUpgrades[uKey] || 0;
+      if (curLv >= spec.maxLv) return false;
+      const cost = spec.baseCost + curLv * 10;
+      if ((g.sunlightSeeds || 0) < cost) {
+        alert(`☀️ 陽光種子不足（需要 ${cost} 顆）！快進入螢光島連踩打怪、答對觀念題賺取陽光種子吧！`);
+        return false;
+      }
+      g.sunlightSeeds -= cost;
+      g.bloomUpgrades[uKey] = curLv + 1;
+      saveProgressState();
+      renderBloomguardMenu();
+      return true;
+    }
+
+    function renderBloomguardMenu() {
+      const view = document.getElementById("bloomguardMenuView");
+      if (!view) return;
+      const g = ensureBloomState(userState.gamification);
+
+      const upgHtml = BLOOM_PERM_UPGRADES.map(u => {
+        const lv = g.bloomUpgrades[u.key] || 0;
+        const isMax = lv >= u.maxLv;
+        const cost = u.baseCost + lv * 10;
+        const canAfford = (g.sunlightSeeds || 0) >= cost;
+        return `
+          <div style="background:rgba(15,23,42,0.9);border:1.5px solid ${canAfford && !isMax ? '#fde047' : '#334155'};border-radius:14px;padding:12px;text-align:center;">
+            <div style="font-size:1.8rem;">${u.icon}</div>
+            <div style="font-size:0.88rem;font-weight:900;color:#fff;margin-top:4px;">${u.name} (Lv.${lv}/${u.maxLv})</div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin:4px 0 8px;min-height:30px;">${u.desc}</div>
+            ${isMax
+              ? `<button disabled style="width:100%;background:#15803d;color:#fff;border:none;border-radius:8px;padding:6px;font-weight:900;font-size:0.76rem;">✅ 已滿級</button>`
+              : `<button type="button" id="btnBloomUpg-${u.key}" onclick="buyBloomPermanentUpgrade('${u.key}')" style="width:100%;background:${canAfford ? '#eab308' : '#334155'};color:${canAfford ? '#0f172a' : '#94a3b8'};border:none;border-radius:8px;padding:6px;font-weight:900;font-size:0.78rem;cursor:pointer;">☀️ ${cost} 種子升級</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      const subjs = [
+        { k: "all", lbl: "🌟 五科綜合守護戰" },
+        { k: "math", lbl: "📐 數學專精島" },
+        { k: "chinese", lbl: "📘 國語專精島" },
+        { k: "science", lbl: "🔬 自然專精島" },
+        { k: "social", lbl: "🌍 社會專精島" },
+        { k: "english", lbl: "🔤 英文專精島" }
+      ];
+      const curSubj = (window.__bgSelectedSubj || "all");
+      const subjPills = subjs.map(s => `
+        <button type="button" onclick="window.__bgSelectedSubj='${s.k}';renderBloomguardMenu();" style="background:${curSubj === s.k ? '#16a34a' : '#1e293b'};color:#fff;border:1.5px solid ${curSubj === s.k ? '#86efac' : '#475569'};border-radius:99px;padding:5px 12px;font-size:0.78rem;font-weight:900;cursor:pointer;">${s.lbl}</button>
+      `).join("");
+
+      view.innerHTML = `
+        <div style="background:linear-gradient(135deg,#064e3b,#0f172a 65%,#3b0764);border:2px solid #4ade80;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:260px;">
+            <div style="font-size:1.15rem;font-weight:900;color:#fde047;">🌙 夜幕降臨螢光島・跳起來踩著瘴靈腦袋一路連踩過去！</div>
+            <div style="font-size:0.8rem;color:#dcfce7;margin-top:4px;line-height:1.5;">
+              • <strong>走位</strong>：電腦 WASD／方向鍵；平板手機按住左半螢幕任意處拖曳搖桿<br>
+              • <strong>連踩＆俯衝</strong>：按【空白鍵／右下跳躍鈕】落在怪頭上自動<strong>無限連踩彈跳</strong>；半空再按一下<strong>極速俯衝震飛</strong>！<br>
+              • <strong>觀念祝福</strong>：每升 1 級與擊破黎明首領「瘴之心」護盾時，答對洗牌觀念題選 1 個自然祝福！
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">${subjPills}</div>
+          </div>
+          <div style="text-align:center;min-width:190px;">
+            <div style="font-size:0.9rem;font-weight:900;color:#fde047;margin-bottom:6px;">☀️ 擁有陽光種子：${g.sunlightSeeds} ｜ 淨化通關：${g.bloomClears} 次</div>
+            <button type="button" id="btnStartBloomguardRun" onclick="startBloomguard3dRun()" style="width:100%;background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border:3px solid #fff;border-radius:14px;padding:12px 22px;font-size:1.12rem;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(34,197,94,0.5);">
+              🌱 開始守護螢光島 (PLAY)
+            </button>
+          </div>
+        </div>
+        <div style="font-size:0.9rem;font-weight:900;color:#fde047;margin-bottom:8px;">☀️ 陽光種子永久天賦工坊（多做題目賺種子，小芽永久變強！）</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">${upgHtml}</div>
+      `;
+    }
+
+    function switchBloomguardVersion(ver) {
+      if (!window.__bg3d) return;
+      window.__bg3d.ver = ver;
+      applyBloomVersionVisuals();
+    }
+
+    function initBloomguard3dEngineOnce() {
+      if (window.__bg3d && window.__bg3d.renderer) return window.__bg3d;
+      if (typeof THREE === "undefined") return null;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1b4d89);
+
+      const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.5, 120);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.domElement.id = "bloomguard3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      // Bright, vivid lighting (Guaranteed ZERO black monsters — lesson #1 from Mia's video!)
+      const ambLight = new THREE.AmbientLight(0xdbeafe, 1.05);
+      scene.add(ambLight);
+      const hemiLight = new THREE.HemisphereLight(0xa7f3d0, 0x312e81, 0.95);
+      scene.add(hemiLight);
+      const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.25);
+      sunLight.position.set(8, 18, 10);
+      scene.add(sunLight);
+
+      // 1. Ocean Water + Animated White Foam Waves + White Sandy Beach + Emerald Meadow Island
+      const oceanMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(90, 90),
+        new THREE.MeshBasicMaterial({ color: 0x1e56a0 })
+      );
+      oceanMesh.rotation.x = -Math.PI / 2;
+      oceanMesh.position.y = -0.22;
+      scene.add(oceanMesh);
+
+      // White foam wave ring + ocean foam flecks pulsing around shoreline (matching night.jpg!)
+      const waveFoam = new THREE.Group();
+      const foamMain = new THREE.Mesh(
+        new THREE.RingGeometry(16.55, 17.25, 56),
+        new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.88, side: THREE.DoubleSide })
+      );
+      foamMain.rotation.x = -Math.PI / 2;
+      waveFoam.add(foamMain);
+      for (let f = 0; f < 36; f++) {
+        const fang = (f / 36) * Math.PI * 2;
+        const frad = 18.2 + (f % 3) * 1.4;
+        const fleck = new THREE.Mesh(new THREE.CircleGeometry(0.28 + (f % 2) * 0.16, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+        fleck.rotation.x = -Math.PI / 2;
+        fleck.position.set(Math.cos(fang) * frad, 0.01, Math.sin(fang) * frad);
+        waveFoam.add(fleck);
+      }
+      waveFoam.position.y = -0.18;
+      scene.add(waveFoam);
+
+      // Curved White Sandy Beach (matching night.jpg!)
+      const beachMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(16.4, 16.9, 0.24, 48),
+        new THREE.MeshToonMaterial({ color: 0xe2e8f0 })
+      );
+      beachMesh.position.y = -0.12;
+      scene.add(beachMesh);
+
+      // Rich Emerald-Teal Grass Meadow Island
+      const grassMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(14.2, 14.6, 0.28, 48),
+        new THREE.MeshToonMaterial({ color: 0x4d8b6f })
+      );
+      grassMesh.position.y = -0.08;
+      scene.add(grassMesh);
+
+      // Subtle darker grass patches & 3D grass tufts for depth (matching night.jpg & leap.jpg!)
+      const propsGroup = new THREE.Group();
+      const tuftGeo = new THREE.ConeGeometry(0.14, 0.42, 4);
+      const tuftMat = new THREE.MeshBasicMaterial({ color: 0x6ab089 });
+      for (let gIdx = 0; gIdx < 55; gIdx++) {
+        const ga = (gIdx * 2.39996); // golden angle distribution across meadow!
+        const gr = 1.6 + Math.sqrt(gIdx / 55) * 11.8;
+        const t1 = new THREE.Mesh(tuftGeo, tuftMat);
+        t1.position.set(Math.cos(ga) * gr, 0.18, Math.sin(ga) * gr);
+        t1.rotation.z = 0.18;
+        propsGroup.add(t1);
+      }
+      const occludableTrees = [];
+      const treeSpots = [
+        [-6.5, -5.5, "pine"], [-3.2, -7.8, "round"], [4.5, -7.2, "pine"], [8.2, -4.5, "gold"],
+        [-8.8, 1.5, "round"], [-5.5, 5.8, "pine"], [6.8, 5.2, "round"], [9.5, 1.2, "pine"],
+        [-1.8, -3.5, "pine"], [3.6, -2.8, "gold"], [-4.2, 2.2, "mush"], [5.0, 2.8, "mush"], [-7.2, -1.8, "mush"]
+      ];
+      treeSpots.forEach(([tx, tz, kind]) => {
+        if (kind === "mush") {
+          const mGrp = new THREE.Group();
+          const stem = createToonOutlinedMesh(new THREE.CylinderGeometry(0.22, 0.28, 0.55, 10), 0xfef3c7, 1.12);
+          stem.position.y = 0.28;
+          const cap = createToonOutlinedMesh(new THREE.SphereGeometry(0.58, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), 0xf59e0b, 1.1, 0xd97706);
+          cap.position.y = 0.52;
+          mGrp.add(stem, cap);
+          mGrp.position.set(tx, 0, tz);
+          propsGroup.add(mGrp);
+        } else if (kind === "pine") {
+          const tGrp = new THREE.Group();
+          const trunk = createToonOutlinedMesh(new THREE.CylinderGeometry(0.24, 0.32, 0.9, 8), 0x451a03, 1.12);
+          trunk.position.y = 0.45;
+          const c1 = createToonOutlinedMesh(new THREE.ConeGeometry(1.35, 1.6, 9), 0x1f6f78, 1.08);
+          c1.position.y = 1.35;
+          const c2 = createToonOutlinedMesh(new THREE.ConeGeometry(1.02, 1.4, 9), 0x28838e, 1.08);
+          c2.position.y = 2.25;
+          tGrp.add(trunk, c1, c2);
+          tGrp.position.set(tx, 0, tz);
+          propsGroup.add(tGrp);
+          occludableTrees.push(tGrp);
+        } else {
+          const tGrp = new THREE.Group();
+          const trunk = createToonOutlinedMesh(new THREE.CylinderGeometry(0.26, 0.36, 1.1, 8), 0x451a03, 1.12);
+          trunk.position.y = 0.55;
+          const col = kind === "gold" ? 0xd4cb7a : 0x4d9b6a;
+          const crown = createToonOutlinedMesh(new THREE.DodecahedronGeometry(1.35, 1), col, 1.07);
+          crown.position.y = 1.85;
+          tGrp.add(trunk, crown);
+          tGrp.position.set(tx, 0, tz);
+          propsGroup.add(tGrp);
+          occludableTrees.push(tGrp);
+        }
+      });
+      scene.add(propsGroup);
+
+      // 2. Protagonist "小芽勇者 (Sprout Guardian)" + v0.1 White Sphere + Yellow Foot Ring
+      const heroGroup = new THREE.Group();
+      const sproutModel = new THREE.Group();
+      const bodyMesh = createToonOutlinedMesh(new THREE.SphereGeometry(0.66, 18, 16), 0x7ee058, 1.1, 0x22c55e);
+      bodyMesh.position.y = 0.66;
+      // Cute cream face belly patch + dark eyes
+      const facePatch = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 12), new THREE.MeshBasicMaterial({ color: 0xd9f99d }));
+      facePatch.position.set(0, 0.62, 0.32);
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+      eyeL.position.set(-0.16, 0.68, 0.74);
+      const eyeR = eyeL.clone();
+      eyeR.position.set(0.16, 0.68, 0.74);
+
+      // Twin-leaf propeller on head
+      const leafPivot = new THREE.Group();
+      leafPivot.position.y = 1.34;
+      const leafGeo = new THREE.SphereGeometry(0.32, 10, 8);
+      leafGeo.scale(1.4, 0.25, 0.65);
+      const leaf1 = createToonOutlinedMesh(leafGeo, 0x86efac, 1.12);
+      leaf1.position.x = 0.32;
+      const leaf2 = createToonOutlinedMesh(leafGeo, 0x86efac, 1.12);
+      leaf2.position.x = -0.32;
+      leafPivot.add(leaf1, leaf2);
+      sproutModel.add(bodyMesh, facePatch, eyeL, eyeR, leafPivot);
+      heroGroup.add(sproutModel);
+
+      // v0.1 Plain White Ball fallback (for the version-switcher Easter egg!)
+      const v01WhiteBall = new THREE.Mesh(new THREE.SphereGeometry(0.58, 14, 14), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      v01WhiteBall.position.y = 0.58;
+      v01WhiteBall.visible = false;
+      heroGroup.add(v01WhiteBall);
+
+      scene.add(heroGroup);
+
+      // Ground Foot Indicator Ring (Crisp Black-Bordered Yellow Circle always visible around Sprout's base!)
+      const footRing = new THREE.Group();
+      const footBlack = new THREE.Mesh(new THREE.RingGeometry(0.86, 1.22, 32), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
+      footBlack.rotation.x = -Math.PI / 2;
+      const footYellow = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.15, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
+      footYellow.rotation.x = -Math.PI / 2;
+      footYellow.position.y = 0.005;
+      footRing.add(footBlack, footYellow);
+      footRing.position.y = 0.04;
+      scene.add(footRing);
+
+      // 3. v1.0 Signature Airborne White Segmented Dashed Landing Ring + Drop Line (matching leap.jpg!)
+      const landingIndicator = new THREE.Group();
+      const segCount = 16;
+      const outerRad = 2.05;
+      for (let i = 0; i < segCount; i++) {
+        const ang = (i / segCount) * Math.PI * 2;
+        const seg = new THREE.Group();
+        const whiteBox = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.18), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        const blackRim = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.03, 0.24), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+        blackRim.position.y = -0.01;
+        seg.add(blackRim, whiteBox);
+        seg.position.set(Math.cos(ang) * outerRad, 0.04, Math.sin(ang) * outerRad);
+        seg.rotation.y = -ang + Math.PI / 2;
+        landingIndicator.add(seg);
+      }
+      const innerTargetRing = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.84, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+      innerTargetRing.rotation.x = -Math.PI / 2;
+      innerTargetRing.position.y = 0.04;
+      const centerDot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+      centerDot.rotation.x = -Math.PI / 2;
+      centerDot.position.y = 0.05;
+      landingIndicator.add(innerTargetRing, centerDot);
+
+      // Vertical Drop Dots from airborne hero down to ground
+      const dropDots = [];
+      for (let d = 0; d < 5; d++) {
+        const dd = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        landingIndicator.add(dd);
+        dropDots.push(dd);
+      }
+      landingIndicator.visible = false;
+      scene.add(landingIndicator);
+
+      // Dynamic entity groups
+      const monstersGroup = new THREE.Group();
+      const bulletsGroup = new THREE.Group();
+      const gemsGroup = new THREE.Group();
+      const hazardsGroup = new THREE.Group();
+      const fxGroup = new THREE.Group();
+      const sunOrbsGroup = new THREE.Group();
+      scene.add(monstersGroup, bulletsGroup, gemsGroup, hazardsGroup, fxGroup, sunOrbsGroup);
+
+      const eng = {
+        scene, camera, renderer,
+        ambLight, hemiLight, sunLight, oceanMesh, waveFoam, grassMesh,
+        heroGroup, sproutModel, leafPivot, v01WhiteBall, footRing,
+        landingIndicator, dropDots, occludableTrees,
+        monstersGroup, bulletsGroup, gemsGroup, hazardsGroup, fxGroup, sunOrbsGroup,
+        ver: "1.0",
+        running: false,
+        pausedForQuiz: false,
+        keys: { w: false, a: false, s: false, d: false },
+        joy: { active: false, pointerId: null, startX: 0, startY: 0, dx: 0, dy: 0 },
+        run: null
+      };
+
+      // Keyboard WASD + Spacebar (Jump / Double-tap Slam!)
+      window.addEventListener("keydown", e => {
+        if (!eng.running || eng.pausedForQuiz) return;
+        const k = e.key.toLowerCase();
+        if (k === "w" || e.key === "ArrowUp") eng.keys.w = true;
+        if (k === "s" || e.key === "ArrowDown") eng.keys.s = true;
+        if (k === "a" || e.key === "ArrowLeft") eng.keys.a = true;
+        if (k === "d" || e.key === "ArrowRight") eng.keys.d = true;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!e.repeat) triggerBloomJumpOrSlam();
+        }
+      });
+      window.addEventListener("keyup", e => {
+        const k = e.key.toLowerCase();
+        if (k === "w" || e.key === "ArrowUp") eng.keys.w = false;
+        if (k === "s" || e.key === "ArrowDown") eng.keys.s = false;
+        if (k === "a" || e.key === "ArrowLeft") eng.keys.a = false;
+        if (k === "d" || e.key === "ArrowRight") eng.keys.d = false;
+      });
+
+      // Touch / Drag Virtual Joystick anywhere on the 3D stage
+      const wrap = document.getElementById("bg3dStageWrap");
+      const joyRing = document.getElementById("bg3dJoyRing");
+      const joyKnob = document.getElementById("bg3dJoyKnob");
+      wrap.addEventListener("pointerdown", e => {
+        if (!eng.running || eng.pausedForQuiz) return;
+        if (e.target.closest("button") || e.target.closest("#bg3dQuizOverlay")) return;
+        const rect = wrap.getBoundingClientRect();
+        eng.joy.active = true;
+        eng.joy.pointerId = e.pointerId;
+        eng.joy.startX = e.clientX - rect.left;
+        eng.joy.startY = e.clientY - rect.top;
+        eng.joy.dx = 0; eng.joy.dy = 0;
+        joyRing.style.display = "block";
+        joyRing.style.left = eng.joy.startX + "px";
+        joyRing.style.top = eng.joy.startY + "px";
+        joyKnob.style.transform = "translate(-50%, -50%)";
+      });
+      wrap.addEventListener("pointermove", e => {
+        if (!eng.joy.active || e.pointerId !== eng.joy.pointerId) return;
+        const rect = wrap.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        let dx = cx - eng.joy.startX;
+        let dy = cy - eng.joy.startY;
+        const dist = Math.hypot(dx, dy);
+        const maxR = 36;
+        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+        joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+        eng.joy.dx = dx / maxR;
+        eng.joy.dy = dy / maxR;
+      });
+      const endJoy = e => {
+        if (eng.joy.active && e.pointerId === eng.joy.pointerId) {
+          eng.joy.active = false;
+          eng.joy.dx = 0; eng.joy.dy = 0;
+          joyRing.style.display = "none";
+        }
+      };
+      wrap.addEventListener("pointerup", endJoy);
+      wrap.addEventListener("pointercancel", endJoy);
+
+      // Master 60FPS Delta-Time Loop
+      let lastTs = performance.now();
+      function tickBloom3d(now) {
+        requestAnimationFrame(tickBloom3d);
+        if (!eng.running || document.hidden) { lastTs = now; return; }
+        const dt = Math.min(0.05, Math.max(0.004, (now - lastTs) / 1000));
+        lastTs = now;
+        if (!eng.pausedForQuiz) {
+          updateBloomSimulation(eng, dt, now * 0.001);
+        }
+        eng.renderer.render(eng.scene, eng.camera);
+      }
+      requestAnimationFrame(tickBloom3d);
+
+      window.__bg3d = eng;
+      return eng;
+    }
+
+    function clearThreeGroup(grp) {
+      while (grp.children.length > 0) grp.remove(grp.children[0]);
+    }
+
+    function applyBloomVersionVisuals() {
+      const eng = window.__bg3d;
+      if (!eng) return;
+      const is01 = (eng.ver === "0.1");
+      eng.sproutModel.visible = !is01;
+      eng.v01WhiteBall.visible = is01;
+      eng.footRing.visible = !is01;
+      const jumpBtn = document.getElementById("bg3dJumpBtn");
+      if (jumpBtn) jumpBtn.style.display = is01 ? "none" : "flex";
+    }
+
+    function startBloomguard3dRun() {
+      const eng = initBloomguard3dEngineOnce();
+      if (!eng) return;
+      const g = ensureBloomState(userState.gamification);
+      const upg = g.bloomUpgrades;
+
+      document.getElementById("bloomguardMenuView").style.display = "none";
+      document.getElementById("bloomguardPlayView").style.display = "block";
+      document.getElementById("bg3dQuizOverlay").style.display = "none";
+      document.getElementById("bg3dBossBarWrap").style.display = "none";
+      document.getElementById("bg3dComboBanner").style.display = "none";
+
+      const mount = document.getElementById("bloomguardCanvasMount");
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 780;
+      const ph = mount.clientHeight || 460;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+
+      clearThreeGroup(eng.monstersGroup);
+      clearThreeGroup(eng.bulletsGroup);
+      clearThreeGroup(eng.gemsGroup);
+      clearThreeGroup(eng.hazardsGroup);
+      clearThreeGroup(eng.fxGroup);
+      clearThreeGroup(eng.sunOrbsGroup);
+
+      const maxHp = 100 + (upg.hpLv || 0) * 25;
+      eng.run = {
+        subj: window.__bgSelectedSubj || "all",
+        elapsed: 0,
+        lv: 1,
+        xp: 0,
+        xpNext: 45,
+        hp: maxHp,
+        maxHp: maxHp,
+        x: 0, y: 0, z: 2.0,
+        vy: 0,
+        slamming: false,
+        stompCombo: 0,
+        kills: 0,
+        seedsEarned: 0,
+        qAnswered: 0,
+        qCorrect: 0,
+        blessings: { leaf: 1, sunorb: 0, stomp: 0, petal: 0, haste: 0, magnet: 0 },
+        permStompMult: 1 + (upg.stompLv || 0) * 0.2,
+        permAtkMult: 1 + (upg.atkLv || 0) * 0.15,
+        permSeedMult: 1 + (upg.seedLv || 0) * 0.2,
+        monsters: [],
+        bullets: [],
+        gems: [],
+        hazards: [],
+        waves: [],
+        lastShot: 0,
+        lastSpawn: 0,
+        lastSpitter: 0,
+        invulnUntil: 0,
+        boss: null,
+        bossShieldUsed: false,
+        bossShieldActive: false
+      };
+
+      eng.ver = document.getElementById("bg3dVerSelect").value || "1.0";
+      applyBloomVersionVisuals();
+      eng.pausedForQuiz = false;
+      eng.running = true;
+
+      // Spawn initial purple Miasma Spirits so action starts immediately!
+      for (let i = 0; i < 6; i++) spawnBloomMonster(eng, false);
+      syncBloomHudDom();
+    }
+
+    function triggerBloomJumpOrSlam() {
+      const eng = window.__bg3d;
+      if (!eng || !eng.running || eng.pausedForQuiz || !eng.run) return;
+      if (eng.ver === "0.1") return; // 0.1 had no jump!
+      const r = eng.run;
+
+      if (r.y <= 0.05) {
+        // Ground Jump!
+        r.y = 0.08;
+        r.vy = 14.2;
+        r.slamming = false;
+        r.stompCombo = 0;
+        if (r.blessings.petal > 0) firePetalNova(eng, r.x, r.z, r.blessings.petal * 4);
+        if (typeof playFischSound === "function") playFischSound("cast");
+      } else if (r.y > 0.7 && !r.slamming && (eng.ver === "1.0" || eng.ver === "0.3")) {
+        // Mid-Air Second Press -> GROUND SLAM (俯衝重砸！)
+        r.vy = -34.0;
+        r.slamming = true;
+        if (typeof playFischSound === "function") playFischSound("shake");
+      }
+    }
+
+    function spawnBloomMonster(eng, isSpitter) {
+      const r = eng.run;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 10.5 + Math.random() * 3.0;
+      const mx = Math.cos(ang) * dist;
+      const mz = Math.sin(ang) * dist;
+
+      // Iconic Purple Horned Miasma Spirit (matching night.jpg!)
+      const mGrp = new THREE.Group();
+      const bodyCol = isSpitter ? 0x9333ea : 0x6342ff;
+      const body = createToonOutlinedMesh(new THREE.SphereGeometry(isSpitter ? 0.68 : 0.56, 14, 12), bodyCol, 1.11, 0x3b0764);
+      body.position.y = isSpitter ? 0.68 : 0.56;
+
+      // Little white horns + worried cute white eyes
+      const hornGeo = new THREE.ConeGeometry(0.11, 0.3, 6);
+      const hornMat = new THREE.MeshBasicMaterial({ color: 0xddd6fe });
+      const hL = new THREE.Mesh(hornGeo, hornMat); hL.position.set(-0.28, 1.08, 0); hL.rotation.z = 0.35;
+      const hR = new THREE.Mesh(hornGeo, hornMat); hR.position.set(0.28, 1.08, 0); hR.rotation.z = -0.35;
+      const eMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const eL = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), eMat); eL.position.set(-0.18, 0.65, 0.48);
+      const eR = eL.clone(); eR.position.set(0.18, 0.65, 0.48);
+
+      mGrp.add(body, hL, hR, eL, eR);
+      mGrp.position.set(mx, 0, mz);
+      eng.monstersGroup.add(mGrp);
+
+      r.monsters.push({
+        mesh: mGrp,
+        x: mx, z: mz,
+        hp: (isSpitter ? 55 : 36) + r.lv * 8,
+        radius: isSpitter ? 0.72 : 0.62,
+        speed: isSpitter ? 2.1 : (2.75 + Math.random() * 0.6),
+        isSpitter: !!isSpitter,
+        isBoss: false,
+        spitCd: 2.2 + Math.random() * 1.5
+      });
+    }
+
+    function spawnMiasmaHeartBoss(eng) {
+      const r = eng.run;
+      if (r.boss) return;
+      const bGrp = new THREE.Group();
+      const core = createToonOutlinedMesh(new THREE.OctahedronGeometry(1.45, 1), 0xa855f7, 1.1, 0xec4899);
+      core.position.y = 1.6;
+      const shieldRing = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.1, 10, 32), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+      shieldRing.rotation.x = Math.PI / 2;
+      shieldRing.position.y = 1.4;
+      shieldRing.visible = false;
+      bGrp.add(core, shieldRing);
+      bGrp.position.set(0, 0, -8.5);
+      eng.monstersGroup.add(bGrp);
+
+      const bossObj = {
+        mesh: bGrp, shieldRing,
+        x: 0, z: -8.5,
+        hp: 560 + r.lv * 40,
+        maxHp: 560 + r.lv * 40,
+        radius: 1.55,
+        speed: 2.05,
+        isSpitter: false,
+        isBoss: true
+      };
+      r.boss = bossObj;
+      r.monsters.push(bossObj);
+      document.getElementById("bg3dBossBarWrap").style.display = "block";
+      if (typeof showRobloxBadgeToast === "function") {
+        showRobloxBadgeToast("🌅", "黎明破曉！【瘴之心】甦醒！", "善用踩頭連踩與俯衝擊破牠，淨化整座螢光島！");
+      }
+    }
+
+    function spawnShockwaveRing(eng, x, z, maxRad, colorHex) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.3, 0.58, 32),
+        new THREE.MeshBasicMaterial({ color: colorHex || 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.06, z);
+      eng.fxGroup.add(ring);
+      eng.run.waves.push({ mesh: ring, scale: 1, maxScale: maxRad * 1.7, life: 1.0 });
+    }
+
+    function firePetalNova(eng, x, z, count) {
+      const r = eng.run;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        const bMesh = createToonOutlinedMesh(new THREE.SphereGeometry(0.2, 8, 8), 0xf472b6, 1.15);
+        bMesh.position.set(x, 0.6, z);
+        eng.bulletsGroup.add(bMesh);
+        r.bullets.push({ mesh: bMesh, x, z, vx: Math.cos(ang) * 11, vz: Math.sin(ang) * 11, dmg: 22 * r.permAtkMult, life: 1.3 });
+      }
+    }
+
+    function damageBloomMonster(eng, m, dmg) {
+      const r = eng.run;
+      if (m.isBoss && r.bossShieldActive) return;
+      m.hp -= dmg;
+
+      if (m.isBoss) {
+        const pct = Math.max(0, Math.min(100, (m.hp / m.maxHp) * 100));
+        document.getElementById("bg3dBossHpFill").style.width = pct + "%";
+        if (!r.bossShieldUsed && m.hp <= m.maxHp * 0.5 && m.hp > 0) {
+          r.bossShieldUsed = true;
+          r.bossShieldActive = true;
+          m.shieldRing.visible = true;
+          openBloomConceptGate("boss_shield");
+          return;
+        }
+      }
+
+      if (m.hp <= 0) {
+        eng.monstersGroup.remove(m.mesh);
+        const idx = r.monsters.indexOf(m);
+        if (idx !== -1) r.monsters.splice(idx, 1);
+        r.kills += 1;
+
+        if (m.isBoss) {
+          completeBloomguardVictory();
+          return;
+        }
+
+        // Drop glowing green XP gem (matching night.jpg!)
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+        gem.position.set(m.x, 0.35, m.z);
+        eng.gemsGroup.add(gem);
+        r.gems.push({ mesh: gem, x: m.x, z: m.z });
+
+        if (r.kills % 5 === 0) {
+          r.seedsEarned += Math.round(1 * r.permSeedMult);
+        }
+        syncBloomHudDom();
+      }
+    }
+
+    function updateBloomSimulation(eng, dt, tSec) {
+      const r = eng.run;
+      if (!r) return;
+      r.elapsed += dt;
+
+      // 1. Three-Act Day/Night Lighting Progression (Dusk -> Glowing Night -> Dawn Boss!)
+      const phaseBadge = document.getElementById("bg3dPhaseBadge");
+      if (r.elapsed < 28) {
+        eng.scene.background.setHex(0x1e4e79);
+        eng.sunLight.intensity = 1.25;
+        if (phaseBadge) phaseBadge.textContent = "🌅 第一幕：暮光海風";
+      } else if (r.elapsed < 65) {
+        eng.scene.background.setHex(0x13294b);
+        eng.sunLight.intensity = 0.98;
+        if (phaseBadge) phaseBadge.textContent = "🌙 第二幕：螢光夜潮";
+      } else {
+        eng.scene.background.setHex(0x2e1a47);
+        eng.sunLight.intensity = 1.3;
+        if (phaseBadge) phaseBadge.textContent = "☀️ 第三幕：黎明瘴之心";
+        if (!r.boss) spawnMiasmaHeartBoss(eng);
+      }
+
+      // Ocean foam gentle pulse
+      eng.waveFoam.scale.setScalar(1 + Math.sin(tSec * 2.2) * 0.018);
+
+      // 2. Hero Horizontal Movement (WASD or Touch Virtual Joystick)
+      let mx = (eng.keys.d ? 1 : 0) - (eng.keys.a ? 1 : 0);
+      let mz = (eng.keys.s ? 1 : 0) - (eng.keys.w ? 1 : 0);
+      if (eng.joy.active) { mx = eng.joy.dx; mz = eng.joy.dy; }
+      const mLen = Math.hypot(mx, mz);
+      if (mLen > 1) { mx /= mLen; mz /= mLen; }
+
+      const moveSpd = 6.8;
+      r.x += mx * moveSpd * dt;
+      r.z += mz * moveSpd * dt;
+      const radFromCenter = Math.hypot(r.x, r.z);
+      if (radFromCenter > 13.8) {
+        r.x = (r.x / radFromCenter) * 13.8;
+        r.z = (r.z / radFromCenter) * 13.8;
+      }
+      if (mLen > 0.08) {
+        eng.heroGroup.rotation.y = Math.atan2(mx, mz);
+      }
+
+      // 3. Z/Y-Axis Jump, Chain-Stomp Bounce & Mid-Air Ground Slam Physics!
+      const jumpBtn = document.getElementById("bg3dJumpBtn");
+      const jumpLbl = document.getElementById("bg3dJumpLbl");
+      const jumpIcon = document.getElementById("bg3dJumpIcon");
+
+      if (r.y > 0 || r.vy !== 0) {
+        r.y += r.vy * dt;
+        r.vy -= 30.0 * dt;
+        eng.leafPivot.rotation.y += 18 * dt;
+
+        if (jumpBtn && (eng.ver === "1.0" || eng.ver === "0.3") && !r.slamming && r.y > 0.7) {
+          jumpBtn.classList.add("slam-ready");
+          jumpIcon.textContent = "💥";
+          jumpLbl.textContent = "二段俯衝!";
+        }
+
+        // Check Chain-Stomp on Monster Heads while descending!
+        if ((eng.ver === "1.0" || eng.ver === "0.3") && r.vy < 0 && !r.slamming && r.y <= 1.25 && r.y >= 0.15) {
+          const stompRad = 1.45 * (1 + r.blessings.stomp * 0.35);
+          let stompedAny = false;
+          for (let i = r.monsters.length - 1; i >= 0; i--) {
+            const m = r.monsters[i];
+            if (Math.hypot(m.x - r.x, m.z - r.z) <= stompRad + m.radius * 0.5) {
+              stompedAny = true;
+              damageBloomMonster(eng, m, (48 + r.stompCombo * 12) * r.permStompMult * (1 + r.blessings.stomp * 0.45));
+            }
+          }
+          if (stompedAny && eng.running && !eng.pausedForQuiz) {
+            r.vy = 12.8; // BOUNCE RIGHT BACK UP!
+            r.stompCombo += 1;
+            spawnShockwaveRing(eng, r.x, r.z, stompRad, 0x86efac);
+            if (r.blessings.petal > 0) firePetalNova(eng, r.x, r.z, r.blessings.petal * 4);
+            if (typeof playFischSound === "function") playFischSound("streak");
+            const cb = document.getElementById("bg3dComboBanner");
+            if (cb) {
+              cb.style.display = "block";
+              cb.textContent = `🦘 踩頭連踩 COMBO ×${r.stompCombo}！！`;
+            }
+          }
+        }
+
+        // Touchdown on Island Ground
+        if (r.y <= 0) {
+          r.y = 0;
+          r.vy = 0;
+          if (r.slamming) {
+            // GROUND SLAM SHOCKWAVE AoE + KNOCKBACK!
+            r.slamming = false;
+            const slamRad = 3.8 * (1 + r.blessings.stomp * 0.35);
+            spawnShockwaveRing(eng, r.x, r.z, slamRad, 0xfde047);
+            for (let i = r.monsters.length - 1; i >= 0; i--) {
+              const m = r.monsters[i];
+              const dx = m.x - r.x, dz = m.z - r.z;
+              const d = Math.hypot(dx, dz) || 0.1;
+              if (d <= slamRad) {
+                if (!m.isBoss) {
+                  m.x += (dx / d) * 3.2;
+                  m.z += (dz / d) * 3.2;
+                }
+                damageBloomMonster(eng, m, 65 * r.permStompMult * (1 + r.blessings.stomp * 0.45));
+              }
+            }
+          }
+          r.stompCombo = 0;
+          const cb = document.getElementById("bg3dComboBanner");
+          if (cb) cb.style.display = "none";
+          if (jumpBtn) {
+            jumpBtn.classList.remove("slam-ready");
+            jumpIcon.textContent = "🦘";
+            jumpLbl.textContent = "跳躍連踩";
+          }
+        }
+      } else {
+        eng.leafPivot.rotation.y += 2.5 * dt;
+      }
+
+      eng.heroGroup.position.set(r.x, r.y, r.z);
+      eng.footRing.position.set(r.x, 0.03, r.z);
+
+      // Update v1.0 White Segmented Dashed Landing Ring & Vertical Drop Dots!
+      const showLanding = (eng.ver === "1.0" && r.y > 0.12);
+      eng.landingIndicator.visible = showLanding;
+      if (showLanding) {
+        eng.landingIndicator.position.set(r.x, 0, r.z);
+        eng.landingIndicator.rotation.y = tSec * 0.9;
+        for (let i = 0; i < eng.dropDots.length; i++) {
+          const frac = (i + 1) / (eng.dropDots.length + 1);
+          eng.dropDots[i].position.set(0, r.y * frac, 0);
+        }
+      }
+
+      // 4. Camera Framing (v0.1 top-down vs v0.2~v1.0 tilted 45° isometric + Tree Occlusion Fade!)
+      if (eng.ver === "0.1") {
+        eng.camera.position.set(r.x, 19.5, r.z + 0.01);
+        eng.camera.lookAt(r.x, 0, r.z);
+      } else {
+        eng.camera.position.set(r.x + 1.8, 12.6, r.z + 10.8);
+        eng.camera.lookAt(r.x, 0.4, r.z - 0.5);
+      }
+
+      // Project Hero Ground Position to Position the Green Floating HP Bar accurately!
+      const hpWrap = document.getElementById("bg3dHeroHpWrap");
+      if (hpWrap) {
+        const proj = new THREE.Vector3(r.x, 0.05, r.z + 0.85).project(eng.camera);
+        const cw = eng.renderer.domElement.clientWidth || 780;
+        const ch = eng.renderer.domElement.clientHeight || 460;
+        hpWrap.style.left = ((proj.x * 0.5 + 0.5) * cw) + "px";
+        hpWrap.style.top  = ((-proj.y * 0.5 + 0.5) * ch) + "px";
+        document.getElementById("bg3dHeroHpFill").style.transform = `scaleX(${Math.max(0, r.hp / r.maxHp)})`;
+      }
+
+      // Dither/Transparent Tree Occlusion when player walks behind a tree (1.0 polish!)
+      eng.occludableTrees.forEach(tGrp => {
+        const blocking = (tGrp.position.z > r.z - 0.4 && tGrp.position.z < r.z + 6.5 && Math.abs(tGrp.position.x - r.x) < 2.6);
+        tGrp.traverse(ch => {
+          if (ch.isMesh && ch.name !== "toonOutline") {
+            ch.material.transparent = blocking;
+            ch.material.opacity = blocking ? 0.32 : 1.0;
+          } else if (ch.name === "toonOutline") {
+            ch.visible = !blocking;
+          }
+        });
+      });
+
+      // 5. Auto-Fire Homing Leaf Blades + Rotating Sun Orbs!
+      const fireInterval = Math.max(0.24, (0.72 / r.permAtkMult) * Math.pow(0.78, r.blessings.haste));
+      if (tSec - r.lastShot >= fireInterval && r.monsters.length > 0) {
+        r.lastShot = tSec;
+        const sorted = [...r.monsters].sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
+        const leafCount = r.blessings.leaf || 1;
+        for (let s = 0; s < leafCount; s++) {
+          const target = sorted[s % sorted.length];
+          const ang = Math.atan2(target.z - r.z, target.x - r.x) + (s - (leafCount - 1) / 2) * 0.16;
+          const bGeo = new THREE.SphereGeometry(0.24, 8, 8);
+          bGeo.scale(1.6, 0.35, 0.8);
+          const bMesh = createToonOutlinedMesh(bGeo, 0x86efac, 1.15, 0x22c55e);
+          bMesh.position.set(r.x, 0.7, r.z);
+          bMesh.rotation.y = -ang;
+          eng.bulletsGroup.add(bMesh);
+          r.bullets.push({ mesh: bMesh, x: r.x, z: r.z, vx: Math.cos(ang) * 14.5, vz: Math.sin(ang) * 14.5, dmg: 24 * r.permAtkMult, life: 1.5 });
+        }
+      }
+
+      // Rotating Sunflower Orbs
+      const desiredOrbs = r.blessings.sunorb * 2;
+      while (eng.sunOrbsGroup.children.length < desiredOrbs) {
+        eng.sunOrbsGroup.add(createToonOutlinedMesh(new THREE.SphereGeometry(0.3, 10, 10), 0xfde047, 1.15, 0xf59e0b));
+      }
+      for (let i = 0; i < eng.sunOrbsGroup.children.length; i++) {
+        const orb = eng.sunOrbsGroup.children[i];
+        const ang = tSec * 3.4 + (i / Math.max(1, desiredOrbs)) * Math.PI * 2;
+        const ox = r.x + Math.cos(ang) * 2.35;
+        const oz = r.z + Math.sin(ang) * 2.35;
+        orb.position.set(ox, 0.65, oz);
+        for (let j = r.monsters.length - 1; j >= 0; j--) {
+          const m = r.monsters[j];
+          if (Math.hypot(m.x - ox, m.z - oz) < m.radius + 0.4) {
+            damageBloomMonster(eng, m, 36 * dt * r.permAtkMult);
+          }
+        }
+      }
+
+      // Update Projectiles
+      for (let i = r.bullets.length - 1; i >= 0; i--) {
+        const b = r.bullets[i];
+        b.x += b.vx * dt; b.z += b.vz * dt; b.life -= dt;
+        b.mesh.position.set(b.x, 0.68, b.z);
+        let hit = false;
+        for (let j = r.monsters.length - 1; j >= 0; j--) {
+          const m = r.monsters[j];
+          if (Math.hypot(m.x - b.x, m.z - b.z) < m.radius + 0.35) {
+            damageBloomMonster(eng, m, b.dmg);
+            hit = true;
+            break;
+          }
+        }
+        if (hit || b.life <= 0) {
+          eng.bulletsGroup.remove(b.mesh);
+          r.bullets.splice(i, 1);
+        }
+      }
+
+      // 6. Monster Chase + Spitter Red Telegraphed Sludge Zones!
+      if (tSec - r.lastSpawn > 1.35 && r.monsters.length < 22) {
+        r.lastSpawn = tSec;
+        const makeSpitter = (r.elapsed > 15 && Math.random() < 0.25);
+        spawnBloomMonster(eng, makeSpitter);
+      }
+
+      for (let i = r.monsters.length - 1; i >= 0; i--) {
+        const m = r.monsters[i];
+        const dx = r.x - m.x, dz = r.z - m.z;
+        const d = Math.hypot(dx, dz) || 0.01;
+        m.x += (dx / d) * m.speed * dt;
+        m.z += (dz / d) * m.speed * dt;
+        // Cute hop bounce as Miasma Spirits swarm!
+        const hop = Math.abs(Math.sin(tSec * 7 + i)) * 0.18;
+        m.mesh.position.set(m.x, hop, m.z);
+        m.mesh.lookAt(r.x, hop, r.z);
+
+        // Spitter launches red-circle warning AoE!
+        if (m.isSpitter) {
+          m.spitCd -= dt;
+          if (m.spitCd <= 0) {
+            m.spitCd = 3.8;
+            const redRing = new THREE.Mesh(
+              new THREE.RingGeometry(0.15, 1.35, 24),
+              new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+            );
+            redRing.rotation.x = -Math.PI / 2;
+            redRing.position.set(r.x, 0.035, r.z);
+            eng.hazardsGroup.add(redRing);
+            r.hazards.push({ mesh: redRing, x: r.x, z: r.z, timer: 1.25 });
+          }
+        }
+
+        // Ground contact damage (ONLY if hero is NOT jumping over them!)
+        if (r.y < 0.55 && d < m.radius + 0.52 && tSec > r.invulnUntil) {
+          r.invulnUntil = tSec + 0.65;
+          r.hp = Math.max(12, r.hp - 10);
+        }
+      }
+
+      // Red Warning Circles detonate
+      for (let i = r.hazards.length - 1; i >= 0; i--) {
+        const hz = r.hazards[i];
+        hz.timer -= dt;
+        hz.mesh.material.opacity = 0.35 + 0.35 * Math.abs(Math.sin(hz.timer * 10));
+        if (hz.timer <= 0) {
+          if (r.y < 0.6 && Math.hypot(r.x - hz.x, r.z - hz.z) < 1.35 && tSec > r.invulnUntil) {
+            r.invulnUntil = tSec + 0.65;
+            r.hp = Math.max(12, r.hp - 14);
+          }
+          eng.hazardsGroup.remove(hz.mesh);
+          r.hazards.splice(i, 1);
+        }
+      }
+
+      // Expanding Shockwave FX
+      for (let i = r.waves.length - 1; i >= 0; i--) {
+        const w = r.waves[i];
+        w.life -= dt * 2.6;
+        const sc = 1 + (1 - w.life) * w.maxScale;
+        w.mesh.scale.set(sc, sc, 1);
+        w.mesh.material.opacity = Math.max(0, w.life);
+        if (w.life <= 0) {
+          eng.fxGroup.remove(w.mesh);
+          r.waves.splice(i, 1);
+        }
+      }
+
+      // XP Gems Magnet & Level-Up Concept Quiz Trigger!
+      const magDist = 2.6 * (1 + r.blessings.magnet * 0.65);
+      for (let i = r.gems.length - 1; i >= 0; i--) {
+        const gm = r.gems[i];
+        const dx = r.x - gm.x, dz = r.z - gm.z;
+        const d = Math.hypot(dx, dz) || 0.01;
+        if (d < magDist) {
+          gm.x += (dx / d) * 12.5 * dt;
+          gm.z += (dz / d) * 12.5 * dt;
+          gm.mesh.position.set(gm.x, 0.35, gm.z);
+        }
+        if (d < 0.85) {
+          eng.gemsGroup.remove(gm.mesh);
+          r.gems.splice(i, 1);
+          gainBloomXp(Math.round(16 * r.permSeedMult));
+        }
+      }
+
+      // Timer display
+      const mm = String(Math.floor(r.elapsed / 60)).padStart(2, "0");
+      const ss = String(Math.floor(r.elapsed % 60)).padStart(2, "0");
+      const tEl = document.getElementById("bg3dTimerText");
+      if (tEl) tEl.textContent = `${mm}:${ss}`;
+    }
+
+    function gainBloomXp(amt) {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run || eng.pausedForQuiz) return;
+      const r = eng.run;
+      r.xp += amt;
+      if (r.xp >= r.xpNext) {
+        r.xp -= r.xpNext;
+        r.lv += 1;
+        r.xpNext = Math.round(r.xpNext * 1.25);
+        openBloomConceptGate("blessing");
+      }
+      syncBloomHudDom();
+    }
+
+    function syncBloomHudDom() {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run) return;
+      const r = eng.run;
+      document.getElementById("bg3dLvText").textContent = `Lv ${r.lv}`;
+      document.getElementById("bg3dXpFill").style.transform = `scaleX(${Math.min(1, r.xp / Math.max(1, r.xpNext))})`;
+      document.getElementById("bg3dKillsText").textContent = r.kills;
+      document.getElementById("bg3dSeedsText").textContent = r.seedsEarned;
+
+      const row = document.getElementById("bg3dBlessingsRow");
+      if (row) {
+        row.innerHTML = BLOOM_BLESSINGS.filter(b => (r.blessings[b.id] || 0) > 0).map(b => `
+          <div class="bg3d-blessing-chip" title="${b.name}">
+            <span>${b.icon}</span>
+            <span class="bg3d-blessing-lv">${r.blessings[b.id]}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function openBloomConceptGate(mode) {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run) return;
+      eng.pausedForQuiz = true;
+      const pool = getAllVerifiedQuestionsPool(eng.run.subj);
+      const src = pool.length > 0 ? pool : getAllVerifiedQuestionsPool("all");
+      const rawQ = src[Math.floor(Math.random() * src.length)];
+      eng.activeGate = {
+        mode, // "blessing" | "boss_shield"
+        card: buildShuffledQuestionCard(rawQ),
+        pickedIdx: null,
+        choices: [...BLOOM_BLESSINGS].sort(() => Math.random() - 0.5).slice(0, 3)
+      };
+      const ov = document.getElementById("bg3dQuizOverlay");
+      ov.style.display = "block";
+      renderBloomConceptOverlay();
+    }
+
+    function renderBloomConceptOverlay() {
+      const eng = window.__bg3d;
+      const ov = document.getElementById("bg3dQuizOverlay");
+      if (!eng || !eng.activeGate || !ov) return;
+      const gate = eng.activeGate;
+      const card = gate.card;
+      const answered = (gate.pickedIdx !== null);
+      const isRight = answered ? card.shuffledOpts[gate.pickedIdx].isCorrect : false;
+
+      if (answered && isRight && gate.mode === "blessing") {
+        const cardsHtml = gate.choices.map(ch => `
+          <div class="dungeon-skill-card" style="border-color:#4ade80;" onclick="pickBloomBlessingAndResume('${ch.id}')">
+            <div style="font-size:2.1rem;">${ch.icon}</div>
+            <div style="font-size:0.92rem;font-weight:900;color:#86efac;margin-top:4px;">${ch.name}</div>
+            <div style="font-size:0.74rem;color:#cbd5e1;margin-top:4px;">${ch.desc}</div>
+          </div>
+        `).join("");
+        ov.innerHTML = `
+          <div style="max-width:640px;margin:0 auto;">
+            <div style="padding:12px;border-radius:14px;background:rgba(22,163,74,0.24);border:1.5px solid #4ade80;">
+              <div style="font-size:0.86rem;color:#dcfce7;">✅ <strong>觀念正確！（獲得 +5 ☀️ 陽光種子 ＋ 20 戰令XP）秒懂複習：</strong>${card.exp}</div>
+              <div style="font-size:0.96rem;font-weight:900;color:#fde047;margin:10px 0 8px;text-align:center;">🌱 請挑選 1 個螢光島自然守護祝福：</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">${cardsHtml}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (answered && isRight && gate.mode === "boss_shield") {
+        ov.innerHTML = `
+          <div style="max-width:540px;margin:20px auto;padding:18px;border-radius:16px;background:rgba(168,85,247,0.28);border:2px solid #fde047;text-align:center;">
+            <div style="font-size:1.15rem;font-weight:900;color:#fde047;">💥 觀念破盾大成功！【瘴之心】的無敵結界碎裂了！</div>
+            <div style="font-size:0.85rem;color:#f8fafc;margin-top:6px;">💡 觀念複習：${card.exp}</div>
+            <button type="button" onclick="shatterBloomBossShieldAndResume()" style="margin-top:12px;background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16;border:none;border-radius:10px;padding:9px 22px;font-weight:900;cursor:pointer;">🌱 繼續連踩淨化瘴之心！</button>
+          </div>
+        `;
+        return;
+      }
+
+      const optsHtml = card.shuffledOpts.map(op => {
+        let cls = "";
+        if (answered) {
+          if (op.isCorrect) cls = "opt-correct";
+          else if (op.slotIdx === gate.pickedIdx) cls = "opt-wrong";
+        }
+        return `<button type="button" class="drill-opt-btn ${cls}" ${answered ? 'disabled' : ''} onclick="answerBloomConceptGate(${op.slotIdx})">
+          <span style="background:#334155;color:#fde047;padding:2px 8px;border-radius:6px;font-weight:900;">${op.label}</span>
+          <span>${op.txt}</span>
+        </button>`;
+      }).join("");
+
+      ov.innerHTML = `
+        <div style="max-width:620px;margin:0 auto;">
+          <div style="font-size:0.96rem;font-weight:900;color:#86efac;margin-bottom:6px;">
+            ${gate.mode === 'boss_shield' ? '🔮 【黎明瘴之心・觀念結界】答對立即震碎無敵護盾！' : `🌱 【升至 Lv.${eng.run.lv} 守護祝福】答對洗牌觀念題挑選自然祝福！`}
+          </div>
+          <div style="font-size:0.96rem;font-weight:900;color:#fff;background:rgba(15,23,42,0.92);padding:10px 12px;border-radius:10px;border:1px solid #334155;">${card.stem}</div>
+          <div>${optsHtml}</div>
+          ${answered ? `
+            <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(220,38,38,0.25);border:1.5px solid #f87171;">
+              <div style="font-weight:900;color:#fca5a5;">📘 觀念急救錦囊（讀懂這句重點再繼續守護螢光島！）：</div>
+              <div style="font-size:0.86rem;color:#fff;margin-top:5px;">${card.exp}</div>
+              <div style="text-align:right;margin-top:8px;">
+                <button type="button" onclick="${gate.mode === 'boss_shield' ? "openBloomConceptGate('boss_shield')" : "pickBloomBlessingAndResume(null)"}" style="background:#f59e0b;color:#0f172a;border:none;border-radius:9px;padding:7px 16px;font-weight:900;cursor:pointer;">
+                  ${gate.mode === 'boss_shield' ? '🔄 我讀懂了，再答一題破盾！' : '✅ 我學會了，繼續戰鬥 ➔'}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function answerBloomConceptGate(slotIdx) {
+      const eng = window.__bg3d;
+      if (!eng || !eng.activeGate || eng.activeGate.pickedIdx !== null) return;
+      eng.activeGate.pickedIdx = slotIdx;
+      eng.run.qAnswered += 1;
+      if (eng.activeGate.card.shuffledOpts[slotIdx].isCorrect) {
+        eng.run.qCorrect += 1;
+        const seedBonus = Math.round((5 + (eng.run.blessings.magnet || 0) * 3) * eng.run.permSeedMult);
+        eng.run.seedsEarned += seedBonus;
+        addBrawlPassXp(20, "螢光島觀念祝福");
+        syncBloomHudDom();
+      }
+      renderBloomConceptOverlay();
+    }
+
+    function pickBloomBlessingAndResume(bId) {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run) return;
+      if (bId && typeof eng.run.blessings[bId] === "number") {
+        eng.run.blessings[bId] += 1;
+        if (bId === "haste") {
+          eng.run.hp = Math.min(eng.run.maxHp, eng.run.hp + Math.round(eng.run.maxHp * 0.35));
+        }
+      }
+      eng.pausedForQuiz = false;
+      document.getElementById("bg3dQuizOverlay").style.display = "none";
+      syncBloomHudDom();
+    }
+
+    function shatterBloomBossShieldAndResume() {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run) return;
+      eng.run.bossShieldActive = false;
+      if (eng.run.boss && eng.run.boss.shieldRing) eng.run.boss.shieldRing.visible = false;
+      spawnShockwaveRing(eng, eng.run.x, eng.run.z, 6.0, 0xfde047);
+      eng.pausedForQuiz = false;
+      document.getElementById("bg3dQuizOverlay").style.display = "none";
+    }
+
+    function completeBloomguardVictory() {
+      const eng = window.__bg3d;
+      if (!eng || !eng.run) return;
+      eng.pausedForQuiz = true;
+      eng.running = false;
+      const r = eng.run;
+      const g = ensureBloomState(userState.gamification);
+
+      const clearSeeds = 18 + r.qCorrect * 4;
+      r.seedsEarned += clearSeeds;
+      g.sunlightSeeds = (g.sunlightSeeds || 0) + r.seedsEarned;
+      g.bloomClears = (g.bloomClears || 0) + 1;
+      g.coins = (g.coins || 0) + 45;
+      g.starrDrops = (g.starrDrops || 0) + 1;
+      addBrawlPassXp(90, "淨化螢光島瘴之心");
+      saveProgressState();
+      updateTopBar();
+
+      const ov = document.getElementById("bg3dQuizOverlay");
+      ov.style.display = "block";
+      ov.innerHTML = `
+        <div style="max-width:500px;margin:16px auto;padding:20px;border-radius:18px;background:radial-gradient(circle,#064e3b,#0f172a);border:2.5px solid #fde047;text-align:center;">
+          <div style="font-size:1.3rem;font-weight:900;color:#fde047;">🌅 黎明降臨！【瘴之心】徹底淨化！！</div>
+          <div style="font-size:0.92rem;color:#dcfce7;margin-top:8px;font-weight:800;">
+            本局擊退瘴靈：${r.kills} 隻 ｜ 觀念題答對：${r.qCorrect}/${r.qAnswered} 題
+          </div>
+          <div style="margin-top:10px;padding:10px;background:rgba(15,23,42,0.8);border-radius:12px;color:#fde047;font-weight:900;">
+            ☀️ 獲得陽光種子 +${r.seedsEarned} 顆 ｜ ⭐ 星妙驚喜 ×1 ｜ 🪙 +45 金幣
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" onclick="returnBloomguardToMenu()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:9px 20px;font-weight:900;cursor:pointer;">☀️ 回工坊購買永久升級</button>
+            <button type="button" onclick="startBloomguard3dRun()" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:9px 18px;font-weight:900;cursor:pointer;">🌱 再玩一局</button>
+          </div>
+        </div>
+      `;
     }
   </script>
 
