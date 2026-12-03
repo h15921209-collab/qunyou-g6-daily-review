@@ -9374,6 +9374,157 @@
     }
 
 
+
+    /* === ⛵ GODOT_FISCH_3D_HARBOR_V2 STYLES === */
+    .fisch-ocean-box {
+      height: 318px !important;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #0284c7 100%);
+      border: 2.5px solid rgba(125, 211, 252, 0.75) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(255, 255, 255, 0.25) !important;
+    }
+    #fischOceanBox #fischBobberIcon {
+      display: none !important; /* Replaced by genuine 3D buoy_flag.glb bobber & 3D splash ring! */
+    }
+    #fischOceanBox #fischHandheldRod {
+      opacity: 0.0 !important; /* Replaced by genuine 3D rod in angler's hand while keeping DOM bounds for legacy layout check! */
+    }
+    #fisch3dStageMount {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: pointer;
+    }
+    .fisch-water-wave {
+      display: none !important; /* Replaced by genuine 3D animated wave ocean & shoreline foam! */
+    }
+    .fisch-3d-top-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .fisch-3d-top-hud > * {
+      pointer-events: auto;
+    }
+    .fisch-fleet-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      border-radius: 12px;
+      padding: 3px 6px;
+    }
+    .fisch-boat-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .fisch-boat-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #fde047;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+    }
+    .fisch-boat-btn.locked {
+      opacity: 0.68;
+      border-style: dashed;
+    }
+    .fisch-sky-mini-bar {
+      display: flex;
+      gap: 3px;
+      flex-wrap: nowrap;
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      border-radius: 99px;
+      padding: 3px 5px;
+    }
+    .fisch-sky-pill {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 99px;
+      padding: 2px 6px;
+      font-size: 0.64rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fisch-sky-pill.active {
+      background: #eab308;
+      color: #0f172a;
+    }
+    .fisch-bottle-hint-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .fisch-bottle-quiz-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(9, 13, 24, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .fisch-bottle-quiz-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 98%;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 9px 12px;
+      color: #fff;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.75);
+    }
+    @media (max-width: 640px) {
+      .fisch-ocean-box {
+        height: 205px !important;
+      }
+      .fisch-boat-lbl-txt {
+        display: none;
+      }
+      .fisch-bottle-hint-pill {
+        font-size: 0.62rem;
+        padding: 2px 7px;
+      }
+    }
+
     /* === 🏝️ GODOT_OVERWORLD_HUB_V2 (Godot 4 晴空浮空群島全景大廳 & 懸浮戰術 HUD) === */
     .godot-overworld-wrapper {
       max-width: 1240px;
@@ -10529,9 +10680,26 @@
           </div>
         </div>
 
-        <!-- 水域動態舞台 (2.5D Roblox Fisch 沉浸式海景) -->
+        <!-- 水域動態舞台 (Godot 4 風格真 3D 航海漁港 × 可解鎖 3D 船隊 × 海面 3D 觀念漂流瓶) -->
         <div class="fisch-ocean-box" id="fischOceanBox">
-          <!-- 粒子與動態物理魚線 Canvas -->
+          <!-- 真實 Three.js + Kenney CC0 .glb 3D 漁港與海洋掛載層 -->
+          <div id="fisch3dStageMount"></div>
+
+          <!-- 頂部懸浮：答題解鎖 3D 船隊切換列 & 海洋三時段光影 -->
+          <div class="fisch-3d-top-hud">
+            <div class="fisch-fleet-bar" id="fisch3dFleetBar"></div>
+            <div class="fisch-sky-mini-bar" id="fisch3dSkyBar"></div>
+          </div>
+
+          <!-- 左下角：點擊直接開啟或召喚海面 3D 觀念漂流瓶／海盜藏寶箱 -->
+          <div class="fisch-bottle-hint-pill" id="fischBottleHintBtn" onclick="event.stopPropagation();openFisch3dBottleQuiz(0)" title="點擊海面上的 3D 漂流瓶或寶箱答對 1 題送夜蝦餌＋蚯蚓餌！">
+            🍾 點海面【3D觀念漂流瓶/寶箱】秒答1題領蝦餌！
+          </div>
+
+          <!-- 原位免捲動：3D 觀念漂流瓶／海盜藏寶箱快問快答覆蓋層 -->
+          <div class="fisch-bottle-quiz-overlay" id="fischBottleQuizOverlay" onclick="event.stopPropagation()"></div>
+
+          <!-- 粒子與輔助動態特效 Canvas -->
           <canvas id="fischOceanCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
 
           <!-- 咬鉤警示驚嘆號 -->
@@ -27486,6 +27654,7 @@ function submitBreakthroughTrial() {
       renderFishingUI();
       switchFishingTab('pier');
       initOceanCanvasLoop();
+      if (typeof mountOrSyncFisch3dHarbor === 'function') mountOrSyncFisch3dHarbor();
     }
 
     function closeFishingPierModal() {
@@ -27496,6 +27665,8 @@ function submitBreakthroughTrial() {
       modal.classList.remove('active');
       stopAquariumLoop();
       if (typeof stopHuntLoop === 'function') stopHuntLoop();
+      if (typeof closeFisch3dBottleOverlay === 'function') closeFisch3dBottleOverlay();
+      window.__fisch3dPaused = true;
       fischCancelSession();
     }
 
@@ -27514,6 +27685,9 @@ function submitBreakthroughTrial() {
       }
       if (tabId === 'quiz' && (!window.__fischQuizSession || !window.__fischQuizSession.questions || window.__fischQuizSession.questions.length === 0)) {
         generateFishingQuiz();
+      }
+      if (tabId === 'pier' && typeof mountOrSyncFisch3dHarbor === 'function') {
+        mountOrSyncFisch3dHarbor();
       }
       if (tabId === 'hunt') {
         startHuntLoop();
@@ -27637,6 +27811,8 @@ function submitBreakthroughTrial() {
       const rodShaft = document.getElementById('rodShaftLine');
       const rodTip = document.getElementById('rodTipRing');
       if (rodShaft) rodShaft.setAttribute('stroke', activeRod.color || '#78350f');
+      if (typeof syncFisch3dActiveBoat === 'function') syncFisch3dActiveBoat();
+      if (typeof renderFisch3dHudControls === 'function') renderFisch3dHudControls();
       if (rodTip) rodTip.setAttribute('fill', activeRodKey === 'masterline' ? '#ef4444' : (activeRodKey === 'prism' ? '#e879f9' : '#38bdf8'));
 
       // Render Dynamic Rod Shop
@@ -27779,10 +27955,10 @@ function submitBreakthroughTrial() {
         }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Draw Dynamic Physics Fishing Line from Rod Tip to Bobber
+        // Draw Dynamic Physics Fishing Line ONLY as fallback if 3D Harbor Engine is unavailable
         const rodElem = document.getElementById('fischHandheldRod');
         const bobberElem = document.getElementById('fischBobberWrap');
-        if (rodElem && bobberElem && window.__fischStage !== 'idle' && window.__fischStage !== 'power_meter') {
+        if (!window.__fisch3dEngine && rodElem && bobberElem && window.__fischStage !== 'idle' && window.__fischStage !== 'power_meter') {
           const rRect = rodElem.getBoundingClientRect();
           const bRect = bobberElem.getBoundingClientRect();
           const pRect = canvas.getBoundingClientRect();
@@ -27950,6 +28126,7 @@ function submitBreakthroughTrial() {
       }
 
       if (bobberIcon) bobberIcon.textContent = '🌊';
+      if (window.__fisch3dEngine) window.__fisch3dEngine.castAnimProgress = 0.0;
       window.__fischStage = 'waiting';
 
       // Spawn [SHAKE!] button after 0.8s
@@ -28156,7 +28333,10 @@ function submitBreakthroughTrial() {
       const hasTrident = (rodKey === 'masterline') || (g?.equipped?.weapon === 'W_TRIDENT') || (g?.inventory && g.inventory.includes('W_TRIDENT'));
       const hasTitanium = (rodKey === 'titanium' || rodKey === 'prism' || rodKey === 'masterline') || (g?.equipped?.accessory === 'A_TITANIUM_ROD');
 
-      const barWidth = rodCfg.barWidth || (hasTitanium ? 34 : 26);
+      const activeBoatSpec = (typeof FISCH_3D_FLEET_SPEC !== 'undefined' && fs && fs.selectedBoat)
+        ? (FISCH_3D_FLEET_SPEC.find(b => b.id === fs.selectedBoat && getFischTotalQuestionsAnswered(g) >= b.reqCorrect) || FISCH_3D_FLEET_SPEC[0])
+        : { barBonus: 0 };
+      const barWidth = (rodCfg.barWidth || (hasTitanium ? 34 : 26)) + (activeBoatSpec.barBonus || 0);
       window.__fischRodSpeedMult = rodCfg.speedMult || 1.0;
       const catchBar = document.getElementById('fischCatchBar');
       if (catchBar) {
@@ -29344,7 +29524,11 @@ setPierBattleFocusLayout(false);
       const wrongCount = total - correctCount;
       const score = Math.round((correctCount / total) * 100);
 
-      // Award fishing baits based on honest score
+      // Track total correct answers for 3D Boat Fleet Unlock & award baits honestly
+      if (correctCount > 0 && userState && userState.gamification) {
+        const fsTrack = getFishingState(userState.gamification);
+        fsTrack.quizCorrectTotal = (fsTrack.quizCorrectTotal || 0) + correctCount;
+      }
       if (correctCount > 0 && typeof awardFishingBait === 'function') {
         awardFishingBait('worm', correctCount, '獨立刷題獎勵');
       }
@@ -33012,6 +33196,845 @@ setPierBattleFocusLayout(false);
       setTimeout(mountOrSyncLobby3dHub, 120);
     }
   </script>
+
+  <!-- ==================== ⛵ GODOT_FISCH_3D_HARBOR_V2 (Official Kenney CC0 Pirate & Watercraft GLB Harbor + 3D Concept Bottles) ==================== -->
+  <script src="assets/vendor/godot_fisch_bundle.js"></script>
+  <script>
+    /* =========================================================================
+       ⛵ GODOT_FISCH_3D_HARBOR_V2
+       - 16 Official Kenney CC0 Pirate Kit & Watercraft Pack 3D (.glb) Models
+       - Godot ACESFilmic 3-Time-of-Day Ocean Environment (Day / Sunset / Aurora)
+       - Answer-to-Unlock 3D Fleet (Wooden Dock -> Rowboat -> Fishing Boat -> Pirate Ship)
+       - 3D Parabolic Bobber Cast, 3D Curved Tension Fishing Line, Underwater Fish Shadow
+       - Pedagogy Core: Floating 3D Concept Bottles (bottle_concept.glb) & Pirate Chests
+         (chest_treasure.glb) -> Click to answer 1 shuffled question for Shrimp/Golden Bait!
+       - Strict 0% GPU Hibernation when modal closed, on other tabs, or during Reeling!
+       ========================================================================= */
+
+    const FISCH_3D_FLEET_SPEC = [
+      { id: "dock",    icon: "🪵", name: "木碼頭", reqCorrect: 0,  luckBonus: 0,    barBonus: 0, model: null,                 heroPos: [0, 1.28, 3.15], rodTipBase: [0.55, 2.55, 2.25] },
+      { id: "rowboat", icon: "🚣", name: "木划艇", reqCorrect: 3,  luckBonus: 0.05, barBonus: 1, model: "boat_row_small",     scale: 1.35, boatPos: [0, 0.02, 1.45], heroLocal: [0, 0.32, 0.15] },
+      { id: "proboat", icon: "🚤", name: "海釣船", reqCorrect: 8,  luckBonus: 0.10, barBonus: 3, model: "boat_fishing_small", scale: 1.28, boatPos: [0, 0.02, 1.35], heroLocal: [0, 0.52, 0.35] },
+      { id: "pirate",  icon: "🏴‍☠️", name: "海盜船", reqCorrect: 15, luckBonus: 0.18, barBonus: 5, model: "ship_pirate_small",  scale: 0.56, boatPos: [0, -0.06, 1.10], heroLocal: [0, 1.32, 0.55] }
+    ];
+
+    const FISCH_3D_SKY_PRESETS = {
+      day:    { lbl: "☀️晴空", bgTop: "#0284c7", bgBot: "#bae6fd", fog: 0x7dd3fc, water: 0x0284c7, deep: 0x0369a1, hemiSky: 0xffffff, hemiGnd: 0x38bdf8, sun: 0xfffbeb, sunInt: 1.55 },
+      sunset: { lbl: "🌅晚霞", bgTop: "#7c2d12", bgBot: "#fdba74", fog: 0xfb923c, water: 0x0369a1, deep: 0x1e1b4b, hemiSky: 0xfef08a, hemiGnd: 0x9a3412, sun: 0xf97316, sunInt: 1.65 },
+      aurora: { lbl: "🌌極光", bgTop: "#090d16", bgBot: "#312e81", fog: 0x1e1b4b, water: 0x0f172a, deep: 0x020617, hemiSky: 0x67e8f9, hemiGnd: 0x3b0764, sun: 0xc084fc, sunInt: 1.25 }
+    };
+
+    window.__fisch3dEngine = null;
+    window.__fisch3dPaused = true;
+    window.__godotFischTemplates = null;
+    window.__godotFischLoadingPromise = null;
+    window.__recentFischBottleQIds = new Set();
+
+    function getFischTotalQuestionsAnswered(g) {
+      if (!g) g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = getFishingState(g);
+      const bottleSolved = fs.bottleSolvedCount || 0;
+      const lobbyBlocks = g.lobbyQBlocksToday ? Object.values(g.lobbyQBlocksToday).reduce((a, b) => a + (b || 0), 0) : 0;
+      const drillProg = (g.drillTotalSolved || 0) + (g.drillMilestoneProg || 0);
+      const sheetCount = (userState && userState.gradedSheets) ? Object.keys(userState.gradedSheets).length * 5 : 0;
+      return bottleSolved + lobbyBlocks + drillProg + sheetCount + (fs.quizCorrectTotal || 0);
+    }
+
+    function ensureFisch3dState(fs) {
+      if (!fs.selectedBoat) fs.selectedBoat = "dock";
+      if (!fs.oceanSky) fs.oceanSky = "day";
+      if (typeof fs.bottleSolvedCount !== "number") fs.bottleSolvedCount = 0;
+      if (typeof fs.bottleStreak !== "number") fs.bottleStreak = 0;
+      return fs;
+    }
+
+    function loadAllGodotFischTemplatesOnce() {
+      if (window.__godotFischTemplates) return Promise.resolve(window.__godotFischTemplates);
+      if (window.__godotFischLoadingPromise) return window.__godotFischLoadingPromise;
+      if (typeof THREE === "undefined" || !THREE.GLTFLoader || !window.GODOT_FISCH_BUNDLE) {
+        return Promise.resolve({});
+      }
+      const loader = new THREE.GLTFLoader();
+      const keys = Object.keys(window.GODOT_FISCH_BUNDLE.models || {});
+      const p1 = Promise.all(keys.map(k => new Promise(resolve => {
+        const buf = window.decodeGodotFischGlbBuffer(k);
+        if (!buf) return resolve([k, null]);
+        loader.parse(buf, "", gltf => {
+          gltf.scene.traverse(n => {
+            if (n.isMesh && n.material && n.material.map) {
+              n.material.map.colorSpace = THREE.SRGBColorSpace;
+              n.material.roughness = 0.68;
+              n.material.metalness = 0.05;
+              n.material.needsUpdate = true;
+            }
+          });
+          resolve([k, gltf]);
+        }, () => resolve([k, null]));
+      })));
+      const p2 = (typeof loadAllGodotKitTemplatesOnce === "function") ? loadAllGodotKitTemplatesOnce() : Promise.resolve({});
+      window.__godotFischLoadingPromise = Promise.all([p1, p2]).then(([entries, lobbyTpls]) => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        if (lobbyTpls && lobbyTpls["character"]) map["character"] = lobbyTpls["character"];
+        window.__godotFischTemplates = map;
+        return map;
+      });
+      return window.__godotFischLoadingPromise;
+    }
+
+    function instantiateFischGlb(key, scaleVal) {
+      const tpls = window.__godotFischTemplates;
+      if (!tpls || !tpls[key]) return null;
+      const src = tpls[key].scene;
+      const clone = (key === "character" && THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+        ? THREE.SkeletonUtils.clone(src)
+        : src.clone(true);
+      if (scaleVal && scaleVal !== 1) clone.scale.setScalar(scaleVal);
+      return clone;
+    }
+
+    function renderFisch3dHudControls() {
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      const totalAns = getFischTotalQuestionsAnswered(g);
+
+      const fleetBar = document.getElementById("fisch3dFleetBar");
+      if (fleetBar) {
+        fleetBar.innerHTML = FISCH_3D_FLEET_SPEC.map(b => {
+          const unlocked = totalAns >= b.reqCorrect;
+          const isAct = fs.selectedBoat === b.id;
+          const lockTxt = unlocked ? "" : `🔒${totalAns}/${b.reqCorrect}題`;
+          return `
+            <button type="button" id="fischBoatBtn-${b.id}"
+                    class="fisch-boat-btn ${isAct ? 'active' : ''} ${unlocked ? '' : 'locked'}"
+                    onclick="event.stopPropagation();selectFisch3dBoat('${b.id}')"
+                    title="${unlocked ? `${b.name}（已解鎖！幸運+${Math.round(b.luckBonus*100)}%・綠框+${b.barBonus}%）` : `累積答對 ${b.reqCorrect} 題免費解鎖【${b.name}】（目前 ${totalAns}/${b.reqCorrect} 題）`}">
+              <span>${b.icon}</span>
+              <span class="fisch-boat-lbl-txt">${b.name}</span>
+              ${lockTxt ? `<span style="color:#fde047;font-size:0.62rem;">${lockTxt}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      const skyBar = document.getElementById("fisch3dSkyBar");
+      if (skyBar) {
+        skyBar.innerHTML = Object.entries(FISCH_3D_SKY_PRESETS).map(([k, v]) => `
+          <button type="button" class="fisch-sky-pill ${fs.oceanSky === k ? 'active' : ''}"
+                  onclick="event.stopPropagation();setFisch3dSky('${k}')">${v.lbl}</button>
+        `).join("");
+      }
+
+      const hintBtn = document.getElementById("fischBottleHintBtn");
+      if (hintBtn) {
+        const remForGolden = 3 - ((fs.bottleStreak || 0) % 3);
+        hintBtn.innerHTML = `🍾 點海面【3D漂流瓶/寶箱】答題領蝦餌！（再對 ${remForGolden} 瓶送🌟黃金餌）`;
+      }
+    }
+
+    function selectFisch3dBoat(boatId) {
+      if (window.__fischStage === "reeling") return;
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      const spec = FISCH_3D_FLEET_SPEC.find(b => b.id === boatId);
+      if (!spec) return;
+      const totalAns = getFischTotalQuestionsAnswered(g);
+      if (totalAns < spec.reqCorrect) {
+        openFisch3dBottleQuiz(0);
+        if (typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("⛵", `再答對 ${spec.reqCorrect - totalAns} 題解鎖【${spec.name}】！`, "已為你打開海面 3D 觀念漂流瓶，答對立即累積題數＋送釣餌！");
+        }
+        return;
+      }
+      fs.selectedBoat = boatId;
+      saveProgressState();
+      renderFisch3dHudControls();
+      syncFisch3dActiveBoat();
+    }
+
+    function setFisch3dSky(skyKey) {
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      fs.oceanSky = skyKey;
+      saveProgressState();
+      renderFisch3dHudControls();
+      applyFisch3dSkyVisuals(skyKey);
+    }
+
+    function applyFisch3dSkyVisuals(skyKey) {
+      const p = FISCH_3D_SKY_PRESETS[skyKey] || FISCH_3D_SKY_PRESETS.day;
+      const box = document.getElementById("fischOceanBox");
+      if (box) box.style.background = `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBot} 100%)`;
+      const eng = window.__fisch3dEngine;
+      if (!eng) return;
+      eng.scene.fog.color.setHex(p.fog);
+      eng.hemi.color.setHex(p.hemiSky);
+      eng.hemi.groundColor.setHex(p.hemiGnd);
+      eng.sunLight.color.setHex(p.sun);
+      eng.sunLight.intensity = p.sunInt;
+      eng.waterMat.color.setHex(p.water);
+    }
+
+    function initFisch3dHarborOnce() {
+      if (window.__fisch3dEngine || typeof THREE === "undefined") return window.__fisch3dEngine;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x7dd3fc, 0.022);
+
+      const camera = new THREE.PerspectiveCamera(42, 2.2, 0.1, 120);
+      camera.position.set(2.4, 3.35, 6.9);
+      camera.lookAt(0, 0.85, -2.2);
+
+      let renderer = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.04;
+      } catch (e) {
+        return null;
+      }
+      renderer.domElement.id = "fisch3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x38bdf8, 1.25);
+      scene.add(hemi);
+      const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
+      sunLight.position.set(8, 15, 9);
+      scene.add(sunLight);
+
+      // Animated 3D Vertex-Wave Ocean Mesh
+      const waterGeo = new THREE.PlaneGeometry(64, 54, 28, 24);
+      waterGeo.rotateX(-Math.PI / 2);
+      const waterBaseY = new Float32Array(waterGeo.attributes.position.count);
+      for (let i = 0; i < waterBaseY.length; i++) {
+        waterBaseY[i] = waterGeo.attributes.position.getY(i);
+      }
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        roughness: 0.22,
+        metalness: 0.18,
+        transparent: true,
+        opacity: 0.90,
+        flatShading: true
+      });
+      const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.position.set(0, 0, -8);
+      scene.add(waterMesh);
+
+      const harborGroup = new THREE.Group();
+      scene.add(harborGroup);
+
+      // Active Boat Mount + Angler Character + 3D Rod Group
+      const boatPivot = new THREE.Group();
+      scene.add(boatPivot);
+
+      const anglerPivot = new THREE.Group();
+      anglerPivot.position.set(0, 1.28, 3.15);
+      anglerPivot.rotation.y = Math.PI; // Face out toward the open ocean (-Z)
+      scene.add(anglerPivot);
+
+      // 3D Fishing Rod attached to Angler's right hand
+      const rodPivot = new THREE.Group();
+      rodPivot.position.set(0.38, 0.72, 0.18);
+      const rodShaftMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.35, metalness: 0.35 });
+      const rodShaftMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.055, 2.35, 8), rodShaftMat);
+      rodShaftMesh.position.set(0, 1.05, 0.65);
+      rodShaftMesh.rotation.x = 0.58;
+      const rodTipMarker = new THREE.Object3D();
+      rodTipMarker.position.set(0, 2.02, 1.30);
+      rodPivot.add(rodShaftMesh, rodTipMarker);
+      anglerPivot.add(rodPivot);
+
+      // 3D Buoy-Flag Bobber + Splash Ripple Rings + Underwater Fish Shadow
+      const bobberPivot = new THREE.Group();
+      bobberPivot.position.set(0, 0.05, -3.2);
+      bobberPivot.visible = false;
+      const fallbackBobber = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 12, 10),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 })
+      );
+      bobberPivot.add(fallbackBobber);
+      scene.add(bobberPivot);
+
+      const splashRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.28, 0.45, 24),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+      );
+      splashRing.rotation.x = -Math.PI / 2;
+      splashRing.position.y = 0.06;
+      scene.add(splashRing);
+
+      // Dark Mysterious 3D Underwater Fish Silhouette swimming around bobber!
+      const fishShadowGrp = new THREE.Group();
+      const fsBody = new THREE.Mesh(
+        new THREE.SphereGeometry(0.36, 12, 8),
+        new THREE.MeshBasicMaterial({ color: 0x041e3a, transparent: true, opacity: 0.68 })
+      );
+      fsBody.scale.set(0.65, 0.35, 1.85);
+      const fsTail = new THREE.Mesh(
+        new THREE.ConeGeometry(0.28, 0.52, 4),
+        new THREE.MeshBasicMaterial({ color: 0x041e3a, transparent: true, opacity: 0.68 })
+      );
+      fsTail.rotation.x = Math.PI / 2;
+      fsTail.position.z = -0.72;
+      fishShadowGrp.add(fsBody, fsTail);
+      fishShadowGrp.position.set(0, -0.32, -4.5);
+      fishShadowGrp.visible = false;
+      scene.add(fishShadowGrp);
+
+      // 3D Curved Fishing Line (QuadraticBezierCurve3 -> BufferGeometry)
+      const linePts = new Float32Array(22 * 3);
+      const lineGeo = new THREE.BufferGeometry();
+      lineGeo.setAttribute("position", new THREE.BufferAttribute(linePts, 3));
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.88 });
+      const fishingLine3d = new THREE.Line(lineGeo, lineMat);
+      fishingLine3d.frustumCulled = false;
+      fishingLine3d.visible = false;
+      scene.add(fishingLine3d);
+
+      // Pedagogy Floating Props on Ocean: 2 Concept Bottles + 1 Pirate Treasure Chest!
+      const floatingPedagogyProps = [];
+      const pedagogyHitMeshes = [];
+      [
+        { idx: 0, kind: "bottle", model: "bottle_concept", scale: 1.55, x: -2.65, z: -2.1, title: "🍾 漂流觀念瓶", border: "#38bdf8" },
+        { idx: 1, kind: "chest",  model: "chest_treasure", scale: 0.92, x:  2.75, z: -2.8, title: "📦 海盜觀念寶箱", border: "#fde047" },
+        { idx: 2, kind: "bottle", model: "bottle_concept", scale: 1.55, x: -1.85, z: -5.4, title: "🍾 遠洋觀念瓶", border: "#4ade80" }
+      ].forEach(sp => {
+        const grp = new THREE.Group();
+        grp.position.set(sp.x, 0.05, sp.z);
+        const glowRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.45, 0.64, 20),
+          new THREE.MeshBasicMaterial({ color: sp.kind === "chest" ? 0xfde047 : 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+        );
+        glowRing.rotation.x = -Math.PI / 2;
+        glowRing.position.y = 0.04;
+        grp.add(glowRing);
+
+        const hit = new THREE.Mesh(
+          new THREE.BoxGeometry(1.55, 1.65, 1.55),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hit.position.y = 0.5;
+        hit.userData.bottleIdx = sp.idx;
+        grp.add(hit);
+        pedagogyHitMeshes.push(hit);
+
+        if (typeof make3dBillboardTexture === "function") {
+          const spMat = new THREE.SpriteMaterial({
+            map: make3dBillboardTexture(sp.title, "點我答1題送釣餌!", sp.border),
+            transparent: true,
+            depthTest: false
+          });
+          const spr = new THREE.Sprite(spMat);
+          spr.scale.set(2.05, 0.70, 1);
+          spr.position.set(0, 1.45, 0);
+          spr.renderOrder = 12;
+          grp.add(spr);
+        }
+
+        scene.add(grp);
+        floatingPedagogyProps.push({ spec: sp, group: grp, phase: sp.idx * 1.7 });
+      });
+
+      const eng = {
+        scene, camera, renderer, hemi, sunLight,
+        waterMesh, waterGeo, waterBaseY, waterMat,
+        harborGroup, boatPivot, boatMeshes: {},
+        anglerPivot, rodPivot, rodShaftMat, rodTipMarker,
+        bobberPivot, fallbackBobber, splashRing, fishShadowGrp,
+        fishingLine3d, lineMat,
+        floatingPedagogyProps, pedagogyHitMeshes,
+        assetsLoaded: false,
+        loadedFischGlbCount: 0,
+        castAnimProgress: 1.0,
+        splashLife: 0,
+        mixer: null,
+        bottleSession: null
+      };
+
+      // Populate Genuine Kenney CC0 Pirate & Watercraft GLB Models!
+      loadAllGodotFischTemplatesOnce().then(tpls => {
+        const fischKeys = Object.keys(window.GODOT_FISCH_BUNDLE ? window.GODOT_FISCH_BUNDLE.models : {});
+        eng.loadedFischGlbCount = fischKeys.filter(k => !!tpls[k]).length;
+
+        // 1) Wooden Fishing Pier & Dock Planks in Foreground
+        const dockMain = instantiateFischGlb("dock_main", 1.15);
+        if (dockMain) { dockMain.position.set(0, -0.12, 3.55); harborGroup.add(dockMain); }
+        const dockSideL = instantiateFischGlb("dock_small", 1.05);
+        if (dockSideL) { dockSideL.position.set(-2.25, -0.12, 4.15); harborGroup.add(dockSideL); }
+        const barrel1 = instantiateFischGlb("barrel", 0.62);
+        if (barrel1) { barrel1.position.set(-1.05, 1.28, 3.65); harborGroup.add(barrel1); }
+
+        // 2) Tropical Lighthouse Cove, Bent Palm Trees, Sandy Rocks & Distant Shipwreck!
+        const sandLeft = instantiateFischGlb("rocks_sand_a", 1.35);
+        if (sandLeft) { sandLeft.position.set(-7.8, -0.25, -6.8); sandLeft.rotation.y = 0.6; harborGroup.add(sandLeft); }
+        const lighthouse = instantiateFischGlb("tower_lighthouse", 0.92);
+        if (lighthouse) { lighthouse.position.set(-7.6, 1.35, -7.2); lighthouse.rotation.y = 0.5; harborGroup.add(lighthouse); }
+        const palm1 = instantiateFischGlb("palm_bend", 0.95);
+        if (palm1) { palm1.position.set(-5.6, 0.65, -5.8); palm1.rotation.y = 0.8; harborGroup.add(palm1); }
+
+        const rocksRight = instantiateFischGlb("rocks_sand_a", 1.25);
+        if (rocksRight) { rocksRight.position.set(8.2, -0.25, -7.4); rocksRight.rotation.y = -0.9; harborGroup.add(rocksRight); }
+        const palm2 = instantiateFischGlb("palm_straight", 0.92);
+        if (palm2) { palm2.position.set(7.2, 0.75, -6.8); harborGroup.add(palm2); }
+        const seaRock = instantiateFischGlb("rocks_a", 0.85);
+        if (seaRock) { seaRock.position.set(5.6, -0.35, -3.5); harborGroup.add(seaRock); }
+
+        const wreck = instantiateFischGlb("ship_wreck", 0.52);
+        if (wreck) { wreck.position.set(6.8, -0.55, -13.5); wreck.rotation.set(0.08, -0.65, 0.14); harborGroup.add(wreck); }
+
+        // 3) Background Decorative Sailboat gently cruising horizon
+        const bgSail = instantiateFischGlb("boat_sail_a", 0.95);
+        if (bgSail) { bgSail.position.set(-3.5, 0.0, -12.5); bgSail.rotation.y = Math.PI * 0.45; eng.bgSail = bgSail; harborGroup.add(bgSail); }
+
+        // 4) Pre-instantiate Unlockable Player 3D Fleet Boats
+        FISCH_3D_FLEET_SPEC.forEach(b => {
+          if (!b.model) return;
+          const bm = instantiateFischGlb(b.model, b.scale);
+          if (bm) {
+            bm.visible = false;
+            boatPivot.add(bm);
+            eng.boatMeshes[b.id] = bm;
+          }
+        });
+
+        // 5) 3D Buoy-Flag Bobber
+        const buoy = instantiateFischGlb("buoy_flag", 0.42);
+        if (buoy) {
+          fallbackBobber.visible = false;
+          bobberPivot.add(buoy);
+        }
+
+        // 6) Floating 3D Concept Bottles & Pirate Chest
+        floatingPedagogyProps.forEach(fp => {
+          const pm = instantiateFischGlb(fp.spec.model, fp.spec.scale);
+          if (pm) fp.group.add(pm);
+        });
+
+        // 7) Rigged Godot Character Angler standing on Dock / Boat Deck!
+        const charClone = instantiateFischGlb("character", 1.05);
+        if (charClone && tpls["character"]) {
+          anglerPivot.add(charClone);
+          const mixer = new THREE.AnimationMixer(charClone);
+          const idleClip = tpls["character"].animations.find(a => a.name === "idle");
+          if (idleClip) mixer.clipAction(idleClip).play();
+          eng.mixer = mixer;
+        }
+
+        eng.assetsLoaded = true;
+        syncFisch3dActiveBoat();
+      });
+
+      // Raycast Click on Floating 3D Concept Bottles / Pirate Chests (or Stage Click for Bite/Cast!)
+      const raycaster = new THREE.Raycaster();
+      const ndc = new THREE.Vector2();
+      renderer.domElement.addEventListener("pointerdown", e => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        ndc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+        ndc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+
+        const hits = raycaster.intersectObjects(pedagogyHitMeshes, false);
+        if (hits.length > 0 && window.__fischStage !== "reeling") {
+          e.stopPropagation();
+          openFisch3dBottleQuiz(hits[0].object.userData.bottleIdx || 0);
+          return;
+        }
+        // Otherwise forward click to normal bite/cast handler if not in power_meter!
+        if (window.__fischStage === "biting" || window.__fischStage === "idle") {
+          onFischStageClick();
+        }
+      });
+
+      // 60fps Harbor Loop with Strict 0% GPU Hibernation!
+      let lastT = performance.now();
+      function animateFisch3d(now) {
+        requestAnimationFrame(animateFisch3d);
+        const modalEl = document.getElementById("fishingPierModal");
+        const pierPaneEl = document.getElementById("fischPane-pier");
+        const oceanBoxEl = document.getElementById("fischOceanBox");
+        const activeModal = !!(modalEl && modalEl.classList.contains("active"));
+        const activePier = !!(pierPaneEl && pierPaneEl.classList.contains("active"));
+        // ZERO LAG GUARANTEE: Pause 3D WebGL completely during 'reeling' or when modal/tab hidden!
+        const shouldPause = document.hidden || !activeModal || !activePier || window.__fischStage === "reeling" || !oceanBoxEl || oceanBoxEl.style.display === "none";
+        window.__fisch3dPaused = shouldPause;
+        if (shouldPause) {
+          lastT = now;
+          return;
+        }
+
+        const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
+        lastT = now;
+        stepFisch3dHarbor(eng, dt, now * 0.001);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animateFisch3d);
+
+      window.__fisch3dEngine = eng;
+      return eng;
+    }
+
+    function syncFisch3dActiveBoat() {
+      const eng = window.__fisch3dEngine;
+      if (!eng) return;
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      const totalAns = getFischTotalQuestionsAnswered(g);
+      let spec = FISCH_3D_FLEET_SPEC.find(b => b.id === fs.selectedBoat) || FISCH_3D_FLEET_SPEC[0];
+      if (totalAns < spec.reqCorrect) spec = FISCH_3D_FLEET_SPEC[0];
+
+      Object.entries(eng.boatMeshes).forEach(([id, mesh]) => {
+        mesh.visible = (id === spec.id);
+      });
+
+      if (spec.id === "dock") {
+        eng.anglerPivot.position.set(...spec.heroPos);
+      } else {
+        eng.boatPivot.position.set(...spec.boatPos);
+        eng.anglerPivot.position.set(
+          spec.boatPos[0] + spec.heroLocal[0],
+          spec.boatPos[1] + spec.heroLocal[1],
+          spec.boatPos[2] + spec.heroLocal[2]
+        );
+      }
+
+      // Sync 3D Rod Shaft Color with Equipped Rod!
+      const rodCfg = RODS_CONFIG[fs.equippedRod || "wood"] || RODS_CONFIG.wood;
+      try { eng.rodShaftMat.color.set(rodCfg.color || "#78350f"); } catch (e) {}
+    }
+
+    function mountOrSyncFisch3dHarbor() {
+      const mount = document.getElementById("fisch3dStageMount");
+      if (!mount || typeof THREE === "undefined") return;
+      const eng = initFisch3dHarborOnce();
+      if (!eng) return;
+
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 640;
+      const ph = mount.clientHeight || 280;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      renderFisch3dHudControls();
+      applyFisch3dSkyVisuals(fs.oceanSky || "day");
+      syncFisch3dActiveBoat();
+    }
+
+    function stepFisch3dHarbor(eng, dt, tSec) {
+      const mount = eng.renderer.domElement.parentElement;
+      if (mount) {
+        const pw = mount.clientWidth || 640;
+        const ph = mount.clientHeight || 280;
+        if (Math.abs(eng.renderer.domElement.width - Math.round(pw * eng.renderer.getPixelRatio())) > 4) {
+          eng.renderer.setSize(pw, ph, false);
+          eng.camera.aspect = pw / Math.max(1, ph);
+          eng.camera.updateProjectionMatrix();
+        }
+      }
+
+      // 1) Animate 3D Ocean Waves
+      const posAttr = eng.waterGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i);
+        const vz = posAttr.getZ(i);
+        const waveY = Math.sin(vx * 0.45 + tSec * 2.1) * 0.08 + Math.cos(vz * 0.52 + tSec * 1.7) * 0.07;
+        posAttr.setY(i, eng.waterBaseY[i] + waveY);
+      }
+      posAttr.needsUpdate = true;
+
+      // 2) Buoyancy Bobbing for Active Boat, Angler on Deck, Background Sailboat & Concept Bottles!
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      const spec = FISCH_3D_FLEET_SPEC.find(b => b.id === fs.selectedBoat) || FISCH_3D_FLEET_SPEC[0];
+      if (spec.id !== "dock" && getFischTotalQuestionsAnswered(g) >= spec.reqCorrect) {
+        const bobY = Math.sin(tSec * 2.3) * 0.06;
+        const rollZ = Math.sin(tSec * 1.8) * 0.035;
+        eng.boatPivot.position.y = spec.boatPos[1] + bobY;
+        eng.boatPivot.rotation.z = rollZ;
+        eng.anglerPivot.position.y = spec.boatPos[1] + spec.heroLocal[1] + bobY;
+      }
+      if (eng.bgSail) {
+        eng.bgSail.position.x = -3.5 + Math.sin(tSec * 0.18) * 3.8;
+        eng.bgSail.position.y = Math.sin(tSec * 2.0) * 0.06;
+      }
+
+      eng.floatingPedagogyProps.forEach(fp => {
+        fp.group.position.y = 0.03 + Math.sin(tSec * 2.4 + fp.phase) * 0.07;
+        fp.group.rotation.z = Math.sin(tSec * 1.9 + fp.phase) * 0.08;
+        fp.group.rotation.y = Math.sin(tSec * 0.7 + fp.phase) * 0.25;
+      });
+
+      if (eng.mixer) eng.mixer.update(dt);
+
+      // 3) 3D Rod Swing, Parabolic Cast Flight, 3D Buoy Bobber, Underwater Fish Shadow & Curved 3D Line!
+      const stg = window.__fischStage || "idle";
+      if (stg === "power_meter") {
+        const pullBack = (window.__fischPowerVal || 0) / 100;
+        eng.rodPivot.rotation.x = -0.55 * pullBack;
+        eng.bobberPivot.visible = false;
+        eng.fishingLine3d.visible = false;
+        eng.fishShadowGrp.visible = false;
+      } else if (stg === "waiting" || stg === "biting") {
+        eng.castAnimProgress = Math.min(1.0, (eng.castAnimProgress || 0) + dt * 3.2);
+        const cp = eng.castAnimProgress;
+        eng.rodPivot.rotation.x = (stg === "biting") ? (0.35 + Math.sin(tSec * 26) * 0.12) : 0.18;
+
+        const tipWorld = new THREE.Vector3();
+        eng.rodTipMarker.getWorldPosition(tipWorld);
+
+        const targetBobZ = window.__fischPerfectCast ? -4.8 : -3.4;
+        const curX = THREE.MathUtils.lerp(tipWorld.x, 0, cp);
+        const curZ = THREE.MathUtils.lerp(tipWorld.z, targetBobZ, cp);
+        const arcY = Math.sin(cp * Math.PI) * 1.9;
+        const biteDip = (stg === "biting") ? (-0.28 + Math.sin(tSec * 28) * 0.14) : (Math.sin(tSec * 3.4) * 0.06);
+        const curY = (cp < 1.0) ? (THREE.MathUtils.lerp(tipWorld.y, 0.06, cp) + arcY) : (0.04 + biteDip);
+
+        eng.bobberPivot.visible = true;
+        eng.bobberPivot.position.set(curX, curY, curZ);
+
+        // Splash ripple when bobber hits water or bites!
+        if ((cp >= 0.96 && cp - dt * 3.2 < 0.96) || stg === "biting") {
+          eng.splashLife = 1.0;
+          eng.splashRing.position.set(curX, 0.07, curZ);
+        }
+
+        // Underwater Fish Shadow circling closer -> darting onto bobber on bite!
+        eng.fishShadowGrp.visible = (cp >= 1.0);
+        if (stg === "biting") {
+          eng.fishShadowGrp.position.set(curX, -0.18, curZ + 0.15);
+          eng.fishShadowGrp.rotation.y = Math.sin(tSec * 20) * 0.35;
+        } else {
+          const fAng = tSec * 1.35;
+          const fRad = 1.15;
+          const fx = curX + Math.cos(fAng) * fRad;
+          const fz = curZ + Math.sin(fAng) * fRad;
+          eng.fishShadowGrp.position.set(fx, -0.26, fz);
+          eng.fishShadowGrp.rotation.y = -fAng;
+        }
+
+        // Update 3D Quadratic Bezier Fishing Line
+        eng.fishingLine3d.visible = true;
+        eng.lineMat.color.setHex(stg === "biting" ? 0xfde047 : 0xf8fafc);
+        const midPt = new THREE.Vector3(
+          (tipWorld.x + curX) * 0.5,
+          Math.min(tipWorld.y, curY) + (stg === "biting" ? 0.35 : -0.25),
+          (tipWorld.z + curZ) * 0.5
+        );
+        const curve = new THREE.QuadraticBezierCurve3(tipWorld, midPt, new THREE.Vector3(curX, curY + 0.18, curZ));
+        const pts = curve.getPoints(21);
+        const lAttr = eng.fishingLine3d.geometry.attributes.position;
+        for (let i = 0; i < pts.length; i++) {
+          lAttr.setXYZ(i, pts[i].x, pts[i].y, pts[i].z);
+        }
+        lAttr.needsUpdate = true;
+      } else {
+        eng.rodPivot.rotation.x = Math.sin(tSec * 1.8) * 0.04;
+        eng.bobberPivot.visible = false;
+        eng.fishingLine3d.visible = false;
+        eng.fishShadowGrp.visible = false;
+      }
+
+      if (eng.splashLife > 0) {
+        eng.splashLife = Math.max(0, eng.splashLife - dt * 2.2);
+        const sc = 1.0 + (1.0 - eng.splashLife) * 2.4;
+        eng.splashRing.scale.setScalar(sc);
+        eng.splashRing.material.opacity = eng.splashLife * 0.85;
+      } else {
+        eng.splashRing.material.opacity = 0;
+      }
+    }
+
+    // =========================================================================
+    // 🍾 FLOATING 3D CONCEPT BOTTLES & PIRATE CHESTS — ANSWER TO EARN BAITS & UNLOCK BOATS!
+    // =========================================================================
+    function pickQuestionForFischBottle() {
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+      let fresh = pool.filter(q => q && !window.__recentFischBottleQIds.has(q.id));
+      if (fresh.length === 0) {
+        window.__recentFischBottleQIds.clear();
+        fresh = pool;
+      }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return null;
+      window.__recentFischBottleQIds.add(chosen.id);
+      return buildShuffledQuestionCard(chosen);
+    }
+
+    function openFisch3dBottleQuiz(propIdx) {
+      const eng = initFisch3dHarborOnce();
+      if (!eng) return;
+      const fp = eng.floatingPedagogyProps[propIdx || 0] || eng.floatingPedagogyProps[0];
+      const card = (fp && fp.retryCard) ? fp.retryCard : pickQuestionForFischBottle();
+      if (!card) return;
+
+      // Pause active bite timer while student reads and solves the concept bottle!
+      if (window.__fischBiteTimer) {
+        clearTimeout(window.__fischBiteTimer);
+        window.__fischBiteTimer = null;
+      }
+      playFischSound("shake");
+      eng.bottleSession = {
+        propIdx: propIdx || 0,
+        title: fp ? fp.spec.title : "🍾 3D 觀念漂流瓶",
+        card,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        awardedGolden: false
+      };
+      renderFisch3dBottleOverlay();
+    }
+
+    function renderFisch3dBottleOverlay() {
+      const ov = document.getElementById("fischBottleQuizOverlay");
+      const eng = window.__fisch3dEngine;
+      if (!ov || !eng || !eng.bottleSession) return;
+      const sess = eng.bottleSession;
+      const c = sess.card;
+      ov.style.display = "flex";
+
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 41, 59, 0.95)";
+        let bd = "#475569";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.38)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.38)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" onclick="answerFisch3dBottle(${op.slotIdx})" ${sess.answered ? "disabled" : ""}
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:1.5px solid ${bd};border-radius:9px;padding:5px 9px;font-size:0.78rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:6px;align-items:center;">
+            <span style="background:#38bdf8;color:#0f172a;border-radius:5px;padding:0 5px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>
+        `;
+      }).join("");
+
+      let footerHtml = "";
+      if (sess.answered) {
+        if (sess.isCorrect) {
+          footerHtml = `
+            <div style="margin-top:8px;background:rgba(22,163,74,0.24);border:1.5px solid #4ade80;border-radius:10px;padding:8px 10px;">
+              <div style="font-size:0.84rem;font-weight:900;color:#86efac;">
+                🎉 觀念精通！獲得【🦐 夜蝦餌 ×1 ＋ 🪱 蚯蚓餌 ×2${sess.awardedGolden ? ' ＋ 🌟 連對3瓶大獎：狂暴黃金餌 ×1' : ''}】！
+              </div>
+              <div style="font-size:0.74rem;color:#e2e8f0;margin-top:3px;">💡 <strong>破題關鍵</strong>：${c.exp}</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" onclick="openFisch3dBottleQuiz((${sess.propIdx}+1)%3)" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:5px 11px;font-size:0.76rem;font-weight:900;cursor:pointer;">🍾 再撈下一瓶繼續賺餌</button>
+                <button type="button" onclick="closeFisch3dBottleOverlay()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:5px 12px;font-size:0.76rem;font-weight:900;cursor:pointer;">🎣 收下釣餌出海！</button>
+              </div>
+            </div>
+          `;
+        } else {
+          footerHtml = `
+            <div style="margin-top:8px;background:rgba(220,38,38,0.24);border:1.5px solid #f87171;border-radius:10px;padding:8px 10px;">
+              <div style="font-size:0.84rem;font-weight:900;color:#fca5a5;">💪 答錯不發餌，但看懂詳解立即重洗選項再答一次就能領獎！</div>
+              <div style="font-size:0.74rem;color:#fef08a;margin-top:3px;">📖 <strong>正確觀念詳解</strong>：${c.exp}</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" onclick="retryFisch3dBottleNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:8px;padding:5px 12px;font-size:0.76rem;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+                <button type="button" onclick="closeFisch3dBottleOverlay()" style="background:#475569;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:800;cursor:pointer;">返回海面</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="fisch-bottle-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+            <span style="background:#0284c7;color:#fff;border-radius:99px;padding:2px 9px;font-size:0.72rem;font-weight:900;">
+              ${sess.title} ｜ ${c.subj}（選項隨機洗牌・累積答題解鎖3D海盜船！）
+            </span>
+            <button type="button" onclick="closeFisch3dBottleOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.88rem;font-weight:900;color:#f8fafc;line-height:1.45;margin-bottom:8px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">${optsHtml}</div>
+          ${footerHtml}
+        </div>
+      `;
+    }
+
+    function answerFisch3dBottle(slotIdx) {
+      const eng = window.__fisch3dEngine;
+      if (!eng || !eng.bottleSession || eng.bottleSession.answered) return;
+      const sess = eng.bottleSession;
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const fs = ensureFisch3dState(getFishingState(g));
+      const fp = eng.floatingPedagogyProps[sess.propIdx];
+
+      if (sess.isCorrect) {
+        if (fp) fp.retryCard = null;
+        fs.bottleSolvedCount = (fs.bottleSolvedCount || 0) + 1;
+        fs.bottleStreak = (fs.bottleStreak || 0) + 1;
+        fs.baits.shrimp = (fs.baits.shrimp || 0) + 1;
+        fs.baits.worm = (fs.baits.worm || 0) + 2;
+        if (fs.bottleStreak % 3 === 0) {
+          fs.baits.golden = (fs.baits.golden || 0) + 1;
+          sess.awardedGolden = true;
+        }
+        g.xp = (g.xp || 0) + 12;
+        playFischSound("win");
+        saveProgressState();
+        updateTopBar();
+        renderFishingUI();
+        renderFisch3dHudControls();
+      } else {
+        fs.bottleStreak = 0;
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === sess.card.id);
+        if (fp) fp.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+        playFischSound("escape");
+        renderFisch3dHudControls();
+      }
+      renderFisch3dBottleOverlay();
+    }
+
+    function retryFisch3dBottleNow() {
+      const eng = window.__fisch3dEngine;
+      if (!eng || !eng.bottleSession) return;
+      const idx = eng.bottleSession.propIdx;
+      const fp = eng.floatingPedagogyProps[idx];
+      if (!fp || !fp.retryCard) return;
+      eng.bottleSession = {
+        propIdx: idx,
+        title: fp.spec.title,
+        card: fp.retryCard,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        awardedGolden: false
+      };
+      renderFisch3dBottleOverlay();
+    }
+
+    function closeFisch3dBottleOverlay() {
+      const ov = document.getElementById("fischBottleQuizOverlay");
+      if (ov) ov.style.display = "none";
+      const eng = window.__fisch3dEngine;
+      if (eng) eng.bottleSession = null;
+      // If we were waiting for a bite when student opened the bottle, resume bite timer cleanly
+      if (window.__fischStage === "waiting" && !window.__fischBiteTimer) {
+        window.__fischBiteTimer = setTimeout(() => fischTriggerBite(), 1200);
+      }
+    }
+  </script>
+
 
   <!-- ==================== 🌱 BLOOMGUARD_3D_ENGINE_V1 MODAL ==================== -->
   <div class="allstar-modal-backdrop" id="bloomguardModal" style="backdrop-filter:none;background:rgba(2,6,23,0.95);" onclick="if(event.target===this)closeBloomguardModal()">
