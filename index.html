@@ -9375,6 +9375,184 @@
 
 
 
+
+    /* === 🎯 SNIPE_FOR_ANIMALS_3D_V1 STYLES === */
+    .snipe-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .snipe-modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #0f172a 0%, #090d16 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 22px;
+      padding: 14px;
+      color: #f8fafc;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(245, 158, 11, 0.25);
+    }
+    .snipe-nav-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .snipe-tab-btn {
+      flex: 1 1 auto;
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .snipe-tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a;
+      border-color: #fef08a;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    }
+    .snipe-tab-pane { display: none; }
+    .snipe-tab-pane.active { display: block; }
+    .snipe-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #4ade80 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.72);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #snipe3dMount, #snipePen3dMount {
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .snipe-scope-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(circle at 50% 50%, transparent 33%, rgba(2, 6, 23, 0.90) 56%);
+    }
+    .snipe-scope-overlay.active { display: block; }
+    .snipe-crosshair-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .snipe-hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .snipe-hud-top > * { pointer-events: auto; }
+    .snipe-stat-pill {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .snipe-hud-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .snipe-hud-bottom > * { pointer-events: auto; }
+    .snipe-target-readout {
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #38bdf8;
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+    .snipe-quiz-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      background: rgba(2, 6, 23, 0.90);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .snipe-quiz-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 96%;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: #fff;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8);
+    }
+    @media (max-width: 640px) {
+      .snipe-stage-wrap { height: 310px; }
+    }
+
     /* === ⛵ GODOT_FISCH_3D_HARBOR_V2 STYLES === */
     .fisch-ocean-box {
       height: 318px !important;
@@ -20560,6 +20738,11 @@ function enterGameStage(stage) {
 
           <!-- ==================== CLEAN HORIZONTAL QUICK-ACTION DOCK ==================== -->
           <div class="gd-quick-icon-dock">
+            <button type="button" class="gd-dock-tile" id="simBtnSnipeAnimals" style="border-color:#f59e0b;background:linear-gradient(160deg,#78350f,#0f172a);" onclick="openSnipeAnimalsModal()">
+              <span class="gd-dock-badge" style="background:#ef4444;">NEW 3D</span>
+              <span style="font-size:1.45rem;">🎯</span>
+              <span>狙擊奇獸 3D</span>
+            </button>
             <button type="button" class="gd-dock-tile" id="simBtnBloomguard" style="border-color:#4ade80;background:linear-gradient(160deg,#064e3b,#0f172a);" onclick="openBloomguardModal()">
               <span class="gd-dock-badge" style="background:#16a34a;">3D連踩</span>
               <span style="font-size:1.45rem;">🌱</span>
@@ -34032,6 +34215,1170 @@ setPierBattleFocusLayout(false);
       if (window.__fischStage === "waiting" && !window.__fischBiteTimer) {
         window.__fischBiteTimer = setTimeout(() => fischTriggerBite(), 1200);
       }
+    }
+  </script>
+
+
+
+  <!-- ==================== 🎯 SNIPE_FOR_ANIMALS_3D_V1 MODAL ==================== -->
+  <div class="snipe-modal-backdrop" id="snipeAnimalsModal" onclick="if(event.target===this)closeSnipeAnimalsModal()">
+    <div class="snipe-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #334155;padding-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:1.55rem;">🎯</span>
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fde047;">3D 奇獸狙擊收服獵場 (Snipe for Animals 3D)</div>
+            <div style="font-size:0.72rem;color:#7dd3fc;">答對洗牌觀念題推進射程(160m➔1,000m)與彩虹幸運骰 🎲 開鏡鎖定遠方泰坦突變神獸！</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:rgba(234,179,8,0.2);border:1px solid #fde047;color:#fde047;border-radius:99px;padding:3px 10px;font-size:0.82rem;font-weight:900;">🪙 <span id="snipeCoinsLabel">0</span></span>
+          <button type="button" onclick="closeSnipeAnimalsModal()" style="background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+      </div>
+
+      <div class="snipe-nav-bar">
+        <button type="button" class="snipe-tab-btn active" id="snipeTabBtn-snipe" onclick="switchSnipeTab('snipe')">🔭 3D 狙擊獵場</button>
+        <button type="button" class="snipe-tab-btn" id="snipeTabBtn-range" onclick="switchSnipeTab('range')">⚡ 觀念靶場特訓</button>
+        <button type="button" class="snipe-tab-btn" id="snipeTabBtn-pen" onclick="switchSnipeTab('pen')">🏡 3D 奇獸牧場 (<span id="snipePenTabCount">0/8</span>)</button>
+        <button type="button" class="snipe-tab-btn" id="snipeTabBtn-bestiary" onclick="switchSnipeTab('bestiary')">📖 奇獸圖鑑</button>
+      </div>
+
+      <!-- TAB 1: 🔭 3D 狙擊獵場 -->
+      <div class="snipe-tab-pane active" id="snipePane-snipe">
+        <div class="snipe-stage-wrap" id="snipeStageWrap">
+          <div class="snipe-hud-top">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <div class="snipe-stat-pill" id="snipeRangePill">📏 最大射程: 160m</div>
+              <div class="snipe-stat-pill" id="snipeAmmoPill" style="border-color:#38bdf8;color:#7dd3fc;">⚡ 光束彈: 6</div>
+              <div class="snipe-stat-pill" id="snipeDicePill" style="border-color:#c084fc;color:#f5d0fe;">🎲 普通骰</div>
+            </div>
+            <button type="button" id="btnSnipeOpenCharge" onclick="openSnipeConceptQuiz('charge')" style="background:linear-gradient(135deg,#16a34a,#0284c7);color:#fff;border:1.5px solid #86efac;border-radius:99px;padding:4px 12px;font-size:0.75rem;font-weight:900;cursor:pointer;box-shadow:0 0 12px rgba(74,222,128,0.45);">
+              ⚡ 答題擴增射程(+60m) &amp; 領彩虹骰!
+            </button>
+          </div>
+
+          <div class="snipe-scope-overlay" id="snipeScopeOverlay"></div>
+          <div class="snipe-crosshair-center" id="snipeCrosshair">
+            <img id="snipeCrosshairImg" alt="Crosshair" style="width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 6px #fde047);" />
+          </div>
+          <div class="snipe-target-readout" id="snipeTargetReadout">🎯 拖曳瞄準草原與遠方山谷奇獸！</div>
+
+          <div class="snipe-hud-bottom">
+            <button type="button" id="snipeScopeBtn" onclick="toggleSnipeScope()" style="background:rgba(15,23,42,0.88);color:#7dd3fc;border:2px solid #38bdf8;border-radius:12px;padding:8px 14px;font-size:0.82rem;font-weight:900;cursor:pointer;">
+              🔭 開鏡瞄準 (Zoom)
+            </button>
+            <button type="button" id="snipeFireBtn" onclick="fireSnipeBeam()" style="background:linear-gradient(180deg,#f59e0b 0%,#dc2626 100%);color:#fff;border:2.5px solid #fde047;border-radius:14px;padding:9px 22px;font-size:0.95rem;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(239,68,68,0.55);">
+              🎯 發射收服光束 (空白鍵)
+            </button>
+          </div>
+
+          <div id="snipe3dMount"></div>
+
+          <!-- 原位免捲動：觀念充能題 / 神獸破盾題 / 收服結果開箱卡 -->
+          <div class="snipe-quiz-overlay" id="snipeQuizOverlay"></div>
+        </div>
+        <div id="snipeQuickMsgBar" style="margin-top:8px;background:rgba(15,23,42,0.86);border:1px solid #334155;border-radius:12px;padding:7px 12px;font-size:0.78rem;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span>💡 提示：滑鼠或手指拖曳轉動視角，對準遠處發光動物按下【開鏡】再【發射】！連續答對 3 題裝填 🌈 彩虹神話骰！</span>
+          <span id="snipeGunLabel" style="color:#fde047;font-weight:900;">🔫 裝備：新手光束槍</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: ⚡ 觀念靶場特訓 -->
+      <div class="snipe-tab-pane" id="snipePane-range">
+        <div id="snipeRangeLabBody"></div>
+      </div>
+
+      <!-- TAB 3: 🏡 3D 奇獸牧場 -->
+      <div class="snipe-tab-pane" id="snipePane-pen">
+        <div class="snipe-stage-wrap" style="height:260px;background:linear-gradient(180deg,#38bdf8 0%,#bae6fd 55%,#4ade80 100%);margin-bottom:10px;">
+          <div style="position:absolute;top:8px;left:10px;z-index:5;background:rgba(15,23,42,0.82);border:1px solid #4ade80;border-radius:99px;padding:3px 10px;font-size:0.74rem;font-weight:900;color:#86efac;">
+            🏡 我的 3D 奇獸生態牧場（受保護展示區，絕不會被一鍵放生誤賣！）
+          </div>
+          <div id="snipePen3dMount"></div>
+        </div>
+        <div id="snipePenManageBody"></div>
+      </div>
+
+      <!-- TAB 4: 📖 奇獸圖鑑 -->
+      <div class="snipe-tab-pane" id="snipePane-bestiary">
+        <div id="snipeBestiaryBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/godot_snipe_bundle.js"></script>
+  <script>
+    /* =========================================================================
+       🎯 SNIPE_FOR_ANIMALS_3D_V1 — Roblox Snipe for Animals 3D Mini-Game
+       ========================================================================= */
+    const SNIPE_SPECIES_CATALOG = [
+      // Zone 1: Meadow (50m ~ 220m)
+      { id: "SP_SHIBA",    name: "太陽柴犬",     icon: "🐕", model: "shiba_inu",   zone: 1, minDist: 75,  maxDist: 175, rarity: "Common",    baseCoins: 3,  speed: 2.2, animPref: ["Gallop", "Eating"],      flyY: 0,   baseH: 1.55 },
+      { id: "SP_ALPACA",   name: "蓬鬆羊駝",     icon: "🦙", model: "alpaca",      zone: 1, minDist: 110, maxDist: 215, rarity: "Rare",      baseCoins: 6,  speed: 2.4, animPref: ["Gallop", "Eating"],      flyY: 0,   baseH: 2.05 },
+      { id: "SP_PARROT",   name: "彩羽金剛鸚鵡", icon: "🦜", model: "parrot",      zone: 1, minDist: 130, maxDist: 220, rarity: "Rare",      baseCoins: 7,  speed: 3.1, animPref: ["parrot_A_"],             flyY: 2.9, baseH: 1.35 },
+      // Zone 2: Misty Forest (220m ~ 520m)
+      { id: "SP_FOX",      name: "疾風赤狐",     icon: "🦊", model: "fox",         zone: 2, minDist: 235, maxDist: 390, rarity: "Epic",      baseCoins: 12, speed: 3.5, animPref: ["Run", "Walk"],           flyY: 0,   baseH: 1.45 },
+      { id: "SP_WOLF",     name: "銀月蒼狼",     icon: "🐺", model: "wolf",        zone: 2, minDist: 310, maxDist: 470, rarity: "Epic",      baseCoins: 15, speed: 3.8, animPref: ["Gallop", "Gallop_Jump"], flyY: 0,   baseH: 1.95 },
+      { id: "SP_FLAMINGO", name: "烈焰紅鶴",     icon: "🦩", model: "flamingo",    zone: 2, minDist: 370, maxDist: 515, rarity: "Legendary", baseCoins: 24, speed: 4.0, animPref: ["flamingo_flyA_"],        flyY: 3.3, baseH: 1.95 },
+      // Zone 3: Mythic Wilds (520m ~ 1000m)
+      { id: "SP_HORSE",    name: "雷霆白馬",     icon: "🐎", model: "white_horse", zone: 3, minDist: 540, maxDist: 760, rarity: "Mythic",    baseCoins: 38, speed: 4.5, animPref: ["Gallop", "Gallop_Jump"], flyY: 0,   baseH: 2.45 },
+      { id: "SP_BULL",     name: "熔岩巨蠻牛",   icon: "🐂", model: "bull",        zone: 3, minDist: 650, maxDist: 890, rarity: "Divine",    baseCoins: 55, speed: 4.2, animPref: ["Gallop", "Attack_Headbutt"], flyY: 0, baseH: 2.65 },
+      { id: "SP_STAG",     name: "永恆星冕雄鹿", icon: "🦌", model: "stag",        zone: 3, minDist: 780, maxDist: 980, rarity: "Eternal",   baseCoins: 85, speed: 4.8, animPref: ["Gallop_Jump", "Gallop"], flyY: 0,   baseH: 2.75 }
+    ];
+
+    const SNIPE_SIZES = [
+      { id: "normal",  name: "標準",       scale: 1.00, mult: 1.0, badge: "#94a3b8" },
+      { id: "big",     name: "巨碩 Big",   scale: 1.32, mult: 1.35, badge: "#38bdf8" },
+      { id: "huge",    name: "超巨 Huge",  scale: 1.72, mult: 1.8, badge: "#a855f7" },
+      { id: "titanic", name: "泰坦 TITANIC", scale: 2.25, mult: 2.5, badge: "#f59e0b" }
+    ];
+
+    const SNIPE_MUTATIONS = [
+      { id: "none",    name: "原色",       icon: "",   mult: 1.0, colorHex: null,     pill: "#475569" },
+      { id: "silver",  name: "白銀 Silver", icon: "🥈", mult: 1.5, colorHex: 0xe2e8f0, pill: "#94a3b8" },
+      { id: "gold",    name: "黃金 Gold",   icon: "🥇", mult: 2.2, colorHex: 0xfacc15, pill: "#eab308" },
+      { id: "ruby",    name: "紅寶 Ruby",   icon: "♦️", mult: 3.0, colorHex: 0xf43f5e, pill: "#e11d48" },
+      { id: "rainbow", name: "極光七彩",    icon: "🌈", mult: 4.2, colorHex: 0x38bdf8, pill: "#ec4899" }
+    ];
+
+    const SNIPE_GUNS = [
+      { id: "G_BASIC",    name: "新手光束槍",     reqRange: 160, model: "blaster",          luckBonus: 0.00 },
+      { id: "G_PULSE",    name: "雙管脈衝狙擊",   reqRange: 340, model: "blaster_repeater", luckBonus: 0.12 },
+      { id: "G_GOLD_RAIL",name: "黃金電磁砲",     reqRange: 580, model: "blaster_repeater", luckBonus: 0.25 },
+      { id: "G_ETERNAL",  name: "永恆星辰狙擊砲", reqRange: 820, model: "blaster_repeater", luckBonus: 0.42 }
+    ];
+
+    window.__snipe3dEngine = null;
+    window.__snipePen3dEngine = null;
+    window.__snipe3dPaused = true;
+    window.__snipeTemplates = null;
+    window.__snipeLoadingPromise = null;
+    window.__snipeRecentQIds = new Set();
+
+    function getSnipeState(g) {
+      if (!g) g = (userState && userState.gamification) || getDefaultGamification();
+      if (!g.snipeGame) {
+        g.snipeGame = {
+          maxRangeM: 160,
+          ammo: 6,
+          quizStreak: 0,
+          diceTier: "normal",
+          totalSolved: 0,
+          bag: [],
+          pen: [],
+          bestiary: {}
+        };
+      }
+      const sg = g.snipeGame;
+      if (typeof sg.maxRangeM !== "number") sg.maxRangeM = 160;
+      if (typeof sg.ammo !== "number") sg.ammo = 6;
+      if (typeof sg.quizStreak !== "number") sg.quizStreak = 0;
+      if (!sg.diceTier) sg.diceTier = "normal";
+      if (!Array.isArray(sg.bag)) sg.bag = [];
+      if (!Array.isArray(sg.pen)) sg.pen = [];
+      if (!sg.bestiary) sg.bestiary = {};
+      return sg;
+    }
+
+    function getCurrentSnipeGun(sg) {
+      let chosen = SNIPE_GUNS[0];
+      for (const gn of SNIPE_GUNS) {
+        if ((sg.maxRangeM || 160) >= gn.reqRange) chosen = gn;
+      }
+      return chosen;
+    }
+
+    function loadAllSnipeTemplatesOnce() {
+      if (window.__snipeTemplates) return Promise.resolve(window.__snipeTemplates);
+      if (window.__snipeLoadingPromise) return window.__snipeLoadingPromise;
+      if (typeof THREE === "undefined" || !THREE.GLTFLoader || !window.GODOT_SNIPE_BUNDLE) {
+        return Promise.resolve({});
+      }
+      const loader = new THREE.GLTFLoader();
+      const keys = Object.keys(window.GODOT_SNIPE_BUNDLE.models || {});
+      window.__snipeLoadingPromise = Promise.all(keys.map(k => new Promise(resolve => {
+        const buf = window.decodeGodotSnipeGlbBuffer(k);
+        if (!buf) return resolve([k, null]);
+        loader.parse(buf, "", gltf => {
+          const box = new THREE.Box3().setFromObject(gltf.scene);
+          const sz = new THREE.Vector3();
+          box.getSize(sz);
+          const arm = gltf.scene.getObjectByName("AnimalArmature");
+          const isQuatArm = !!(arm && arm.scale && arm.scale.x > 10);
+          const effHeight = isQuatArm ? Math.max(0.5, sz.y / arm.scale.x) : Math.max(0.01, sz.y);
+          const effMinY = isQuatArm ? 0 : box.min.y;
+          resolve([k, { gltf, minY: effMinY, height: effHeight }]);
+        }, () => resolve([k, null]));
+      }))).then(entries => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        window.__snipeTemplates = map;
+        return map;
+      });
+      return window.__snipeLoadingPromise;
+    }
+
+    function instantiateNormalizedSnipeModel(key, targetHeight, mutHex) {
+      const tpls = window.__snipeTemplates;
+      if (!tpls || !tpls[key]) return null;
+      const entry = tpls[key];
+      const src = entry.gltf.scene;
+      const clone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+        ? THREE.SkeletonUtils.clone(src)
+        : src.clone(true);
+
+      const normScale = (targetHeight || 2.0) / entry.height;
+      const wrapper = new THREE.Group();
+      clone.scale.setScalar(normScale);
+      clone.position.y = -entry.minY * normScale;
+
+      clone.traverse(n => {
+        if (n.isMesh) {
+          n.frustumCulled = false;
+          if (mutHex && n.material) {
+            n.material = n.material.clone();
+            n.material.emissive = new THREE.Color(mutHex);
+            n.material.emissiveIntensity = 0.38;
+            if (n.material.color) n.material.color.lerp(new THREE.Color(mutHex), 0.35);
+          }
+        }
+      });
+      wrapper.add(clone);
+      return { wrapper, inner: clone, animations: entry.gltf.animations || [] };
+    }
+
+    function openSnipeAnimalsModal() {
+      window.__heavyModalActive = true;
+      const m = document.getElementById("snipeAnimalsModal");
+      if (!m) return;
+      m.style.display = "flex";
+      const xImg = document.getElementById("snipeCrosshairImg");
+      if (xImg && window.GODOT_SNIPE_BUNDLE?.sprites?.crosshair) {
+        xImg.src = window.GODOT_SNIPE_BUNDLE.sprites.crosshair;
+      }
+      switchSnipeTab("snipe");
+      renderSnipeHud();
+    }
+
+    function closeSnipeAnimalsModal() {
+      window.__heavyModalActive = false;
+      window.__snipe3dPaused = true;
+      const m = document.getElementById("snipeAnimalsModal");
+      if (m) m.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function switchSnipeTab(tabId) {
+      window.__snipeActiveTab = tabId;
+      ["snipe", "range", "pen", "bestiary"].forEach(t => {
+        const b = document.getElementById("snipeTabBtn-" + t);
+        const p = document.getElementById("snipePane-" + t);
+        if (b) b.classList.toggle("active", t === tabId);
+        if (p) p.classList.toggle("active", t === tabId);
+      });
+      if (tabId === "snipe") mountOrSyncSnipe3dRange();
+      else if (tabId === "range") renderSnipeRangeLab();
+      else if (tabId === "pen") { renderSnipePenList(); mountOrSyncSnipePen3d(); }
+      else if (tabId === "bestiary") renderSnipeBestiary();
+      renderSnipeHud();
+    }
+
+    function renderSnipeHud() {
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+      const gun = getCurrentSnipeGun(sg);
+
+      const cEl = document.getElementById("snipeCoinsLabel");
+      if (cEl) cEl.textContent = g.coins || 0;
+      const rEl = document.getElementById("snipeRangePill");
+      if (rEl) rEl.textContent = `📏 最大射程: ${sg.maxRangeM}m`;
+      const aEl = document.getElementById("snipeAmmoPill");
+      if (aEl) aEl.textContent = `⚡ 光束彈: ${sg.ammo}`;
+      const dEl = document.getElementById("snipeDicePill");
+      if (dEl) {
+        const dMeta = sg.diceTier === "rainbow"
+          ? { lbl: "🌈 彩虹神話骰 (連對3+)", bd: "#ec4899", fg: "#fbcfe8" }
+          : (sg.diceTier === "gold"
+              ? { lbl: "🥇 黃金幸運骰 (連對2)", bd: "#eab308", fg: "#fde047" }
+              : { lbl: "🎲 普通幸運骰", bd: "#94a3b8", fg: "#e2e8f0" });
+        dEl.textContent = dMeta.lbl;
+        dEl.style.borderColor = dMeta.bd;
+        dEl.style.color = dMeta.fg;
+      }
+      const pCnt = document.getElementById("snipePenTabCount");
+      if (pCnt) pCnt.textContent = `${sg.pen.length}/8`;
+      const gLbl = document.getElementById("snipeGunLabel");
+      if (gLbl) gLbl.textContent = `🔫 裝備：${gun.name} (幸運 +${Math.round(gun.luckBonus * 100)}%)`;
+    }
+
+    function initSnipe3dRangeOnce() {
+      if (window.__snipe3dEngine || typeof THREE === "undefined") return window.__snipe3dEngine;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0xbae6fd, 0.0085);
+
+      const camera = new THREE.PerspectiveCamera(48, 2.0, 0.1, 220);
+      camera.position.set(0, 3.2, 6);
+
+      let renderer = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+      } catch (e) {
+        return null;
+      }
+      renderer.domElement.id = "snipe3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x4ade80, 1.3);
+      scene.add(hemi);
+      const sun = new THREE.DirectionalLight(0xfffbeb, 1.45);
+      sun.position.set(14, 28, 18);
+      scene.add(sun);
+
+      // 3-Biome Valley Ground Corridor (mapped 1 unit = 10m -> 100 units = 1000m!)
+      const g1 = new THREE.Mesh(new THREE.PlaneGeometry(60, 28), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.85 }));
+      g1.rotation.x = -Math.PI / 2; g1.position.set(0, 0, -10);
+      const g2 = new THREE.Mesh(new THREE.PlaneGeometry(70, 32), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 }));
+      g2.rotation.x = -Math.PI / 2; g2.position.set(0, 0, -39);
+      const g3 = new THREE.Mesh(new THREE.PlaneGeometry(90, 52), new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.75 }));
+      g3.rotation.x = -Math.PI / 2; g3.position.set(0, 0, -81);
+      scene.add(g1, g2, g3);
+
+      // Visual Range Boundary Gate Rings at 220m, 520m, 800m
+      [
+        { z: -22, col: 0x38bdf8 },
+        { z: -52, col: 0xa855f7 },
+        { z: -80, col: 0xf59e0b }
+      ].forEach(mk => {
+        const lineBar = new THREE.Mesh(new THREE.BoxGeometry(58, 0.14, 0.28), new THREE.MeshBasicMaterial({ color: mk.col }));
+        lineBar.position.set(0, 0.08, mk.z);
+        scene.add(lineBar);
+      });
+
+      // Foreground First-Person Blaster Anchor attached to Camera!
+      const gunAnchor = new THREE.Group();
+      gunAnchor.position.set(0.62, -0.52, -1.18);
+      gunAnchor.rotation.set(0.05, Math.PI, 0);
+      camera.add(gunAnchor);
+      scene.add(camera);
+
+      // Laser Capture Beam FX
+      const beamMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0 });
+      const beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1, 8), beamMat);
+      scene.add(beamMesh);
+
+      const animalsGroup = new THREE.Group();
+      scene.add(animalsGroup);
+
+      const eng = {
+        scene, camera, renderer, gunAnchor, beamMesh, beamMat, animalsGroup,
+        assetsLoaded: false,
+        loadedGlbCount: 0,
+        animals: [],
+        gunMeshes: {},
+        aimYaw: 0,
+        aimPitch: -0.02,
+        scoped: false,
+        recoil: 0,
+        beamLife: 0,
+        lockedAnimal: null,
+        quizOpen: false,
+        activeQuizSess: null
+      };
+
+      loadAllSnipeTemplatesOnce().then(tpls => {
+        eng.loadedGlbCount = Object.keys(tpls).length;
+
+        // Mount Kenney Blasters onto Camera Hand
+        ["blaster", "blaster_repeater"].forEach(gk => {
+          const gm = instantiateNormalizedSnipeModel(gk, 0.48, null);
+          if (gm) {
+            gm.wrapper.visible = (gk === "blaster");
+            gunAnchor.add(gm.wrapper);
+            eng.gunMeshes[gk] = gm.wrapper;
+          }
+        });
+
+        // Spawn 11 Roaming 3D Animated Animals across the 3 Distance Biomes!
+        const spawnList = [
+          SNIPE_SPECIES_CATALOG[0], SNIPE_SPECIES_CATALOG[0],
+          SNIPE_SPECIES_CATALOG[1], SNIPE_SPECIES_CATALOG[2],
+          SNIPE_SPECIES_CATALOG[3], SNIPE_SPECIES_CATALOG[4], SNIPE_SPECIES_CATALOG[5],
+          SNIPE_SPECIES_CATALOG[6], SNIPE_SPECIES_CATALOG[7], SNIPE_SPECIES_CATALOG[8],
+          SNIPE_SPECIES_CATALOG[8]
+        ];
+        spawnList.forEach((sp, idx) => {
+          spawnAnimalInValley(eng, sp, idx);
+        });
+
+        eng.assetsLoaded = true;
+        syncSnipeEquippedGun(eng);
+      });
+
+      // Pointer drag aiming (works cleanly on mouse + touch!)
+      const dom = renderer.domElement;
+      let dragging = false, lastX = 0, lastY = 0;
+      dom.addEventListener("pointerdown", e => {
+        if (eng.quizOpen) return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        try { dom.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      dom.addEventListener("pointermove", e => {
+        if (!dragging || eng.quizOpen) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        const sens = eng.scoped ? 0.0024 : 0.0045;
+        eng.aimYaw = THREE.MathUtils.clamp(eng.aimYaw - dx * sens, -0.78, 0.78);
+        eng.aimPitch = THREE.MathUtils.clamp(eng.aimPitch - dy * sens, -0.22, 0.24);
+      });
+      dom.addEventListener("pointerup", () => { dragging = false; });
+      dom.addEventListener("pointercancel", () => { dragging = false; });
+
+      // Keyboard Spacebar Fire & Shift/Z Scope!
+      window.addEventListener("keydown", e => {
+        const modal = document.getElementById("snipeAnimalsModal");
+        if (!modal || modal.style.display !== "flex" || window.__snipeActiveTab !== "snipe" || eng.quizOpen) return;
+        if (e.code === "Space") { e.preventDefault(); fireSnipeBeam(); }
+        if (e.key === "z" || e.key === "Z") toggleSnipeScope();
+      });
+
+      let lastT = performance.now();
+      function animateSnipe(now) {
+        requestAnimationFrame(animateSnipe);
+        const modal = document.getElementById("snipeAnimalsModal");
+        const isOpen = !!(modal && modal.style.display === "flex");
+        const shouldPause = document.hidden || !isOpen || window.__snipeActiveTab !== "snipe";
+        window.__snipe3dPaused = shouldPause;
+        if (shouldPause) {
+          lastT = now;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
+        lastT = now;
+        stepSnipeValley(eng, dt);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animateSnipe);
+
+      window.__snipe3dEngine = eng;
+      return eng;
+    }
+
+    function spawnAnimalInValley(eng, spec, idx) {
+      const distM = Math.round(spec.minDist + Math.random() * (spec.maxDist - spec.minDist));
+      const worldZ = -(distM / 10); // 100m -> -10, 900m -> -90
+      const halfSpread = 12 + (distM / 100) * 1.8;
+      const startX = ((idx % 2 === 0 ? -1 : 1) * (3 + Math.random() * (halfSpread - 4)));
+      const dir = startX > 0 ? -1 : 1;
+
+      // Preview sparkle mutation visually in the valley!
+      const previewMut = Math.random() < 0.24 ? SNIPE_MUTATIONS[1 + Math.floor(Math.random() * 4)] : SNIPE_MUTATIONS[0];
+      const previewSize = Math.random() < 0.18 ? SNIPE_SIZES[2] : SNIPE_SIZES[0];
+
+      const inst = instantiateNormalizedSnipeModel(spec.model, spec.baseH * previewSize.scale, previewMut.colorHex);
+      if (!inst) return null;
+
+      const root = inst.wrapper;
+      root.position.set(startX, spec.flyY || 0, worldZ);
+      root.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+
+      let mixer = null;
+      if (inst.animations && inst.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(inst.inner);
+        let clip = null;
+        for (const pref of spec.animPref) {
+          clip = inst.animations.find(a => a.name === pref);
+          if (clip) break;
+        }
+        if (!clip) clip = inst.animations[0];
+        if (clip) mixer.clipAction(clip).play();
+      }
+
+      eng.animalsGroup.add(root);
+      const ent = {
+        spec,
+        distM,
+        worldZ,
+        halfSpread,
+        dir,
+        root,
+        mixer,
+        previewMut,
+        previewSize,
+        respawnAt: 0
+      };
+      eng.animals.push(ent);
+      return ent;
+    }
+
+    function syncSnipeEquippedGun(eng) {
+      if (!eng) return;
+      const sg = getSnipeState(userState?.gamification);
+      const gun = getCurrentSnipeGun(sg);
+      Object.entries(eng.gunMeshes).forEach(([k, mesh]) => {
+        mesh.visible = (k === gun.model);
+      });
+    }
+
+    function mountOrSyncSnipe3dRange() {
+      const mount = document.getElementById("snipe3dMount");
+      if (!mount || typeof THREE === "undefined") return;
+      const eng = initSnipe3dRangeOnce();
+      if (!eng) return;
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 720;
+      const ph = mount.clientHeight || 390;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+      syncSnipeEquippedGun(eng);
+    }
+
+    function toggleSnipeScope() {
+      const eng = window.__snipe3dEngine;
+      if (!eng) return;
+      eng.scoped = !eng.scoped;
+      const ov = document.getElementById("snipeScopeOverlay");
+      const btn = document.getElementById("snipeScopeBtn");
+      if (ov) ov.classList.toggle("active", eng.scoped);
+      if (btn) btn.textContent = eng.scoped ? "🔭 關閉狙擊鏡 (Unzoom)" : "🔭 開鏡瞄準 (Zoom)";
+      eng.gunAnchor.visible = !eng.scoped;
+    }
+
+    function stepSnipeValley(eng, dt) {
+      const mount = eng.renderer.domElement.parentElement;
+      if (mount) {
+        const pw = mount.clientWidth || 720;
+        const ph = mount.clientHeight || 390;
+        if (Math.abs(eng.renderer.domElement.width - Math.round(pw * eng.renderer.getPixelRatio())) > 4) {
+          eng.renderer.setSize(pw, ph, false);
+          eng.camera.aspect = pw / Math.max(1, ph);
+          eng.camera.updateProjectionMatrix();
+        }
+      }
+
+      // Smooth Scope FOV Transition
+      const targetFov = eng.scoped ? 18 : 48;
+      if (Math.abs(eng.camera.fov - targetFov) > 0.2) {
+        eng.camera.fov += (targetFov - eng.camera.fov) * Math.min(1, dt * 12);
+        eng.camera.updateProjectionMatrix();
+      }
+      eng.camera.rotation.order = "YXZ";
+      eng.camera.rotation.y = eng.aimYaw;
+      eng.camera.rotation.x = eng.aimPitch;
+
+      // Gun recoil recovery
+      eng.recoil = Math.max(0, eng.recoil - dt * 4.5);
+      eng.gunAnchor.position.z = -1.18 + eng.recoil * 0.18;
+
+      if (eng.beamLife > 0) {
+        eng.beamLife = Math.max(0, eng.beamLife - dt * 5.0);
+        eng.beamMat.opacity = eng.beamLife * 0.9;
+      } else {
+        eng.beamMat.opacity = 0;
+      }
+
+      const now = performance.now();
+      const sg = getSnipeState(userState?.gamification);
+      let bestTarget = null;
+      let bestAngle = eng.scoped ? 0.095 : 0.14;
+      const camDir = new THREE.Vector3();
+      eng.camera.getWorldDirection(camDir);
+
+      eng.animals.forEach(a => {
+        if (a.respawnAt && now < a.respawnAt) {
+          a.root.visible = false;
+          return;
+        }
+        a.root.visible = true;
+        a.root.position.x += a.dir * a.spec.speed * dt;
+        if (a.root.position.x > a.halfSpread) { a.dir = -1; a.root.rotation.y = -Math.PI / 2; }
+        if (a.root.position.x < -a.halfSpread) { a.dir = 1; a.root.rotation.y = Math.PI / 2; }
+        if (a.mixer) a.mixer.update(dt);
+
+        const toAnimal = new THREE.Vector3(a.root.position.x, a.root.position.y + 1.0, a.root.position.z).sub(eng.camera.position).normalize();
+        const ang = camDir.angleTo(toAnimal);
+        if (ang < bestAngle) {
+          bestAngle = ang;
+          bestTarget = a;
+        }
+      });
+
+      eng.lockedAnimal = bestTarget;
+      const readout = document.getElementById("snipeTargetReadout");
+      if (readout) {
+        if (bestTarget) {
+          const inRange = bestTarget.distM <= (sg.maxRangeM || 160);
+          readout.innerHTML = `${bestTarget.spec.icon} ${bestTarget.spec.name} (${bestTarget.distM}m) ｜ ${inRange ? '<span style="color:#4ade80;">✅ 射程內鎖定!</span>' : `<span style="color:#fca5a5;">🔒 需射程 ${bestTarget.distM}m (答題推進!)</span>`}`;
+        } else {
+          readout.textContent = `🎯 掃描山谷中...（目前最大射程 ${sg.maxRangeM}m）`;
+        }
+      }
+    }
+
+    function rollSnipeCaptureStats(targetEnt, sg, shieldUpgraded) {
+      const gun = getCurrentSnipeGun(sg);
+      const diceMult = sg.diceTier === "rainbow" ? 3.2 : (sg.diceTier === "gold" ? 2.0 : 1.0);
+      const luck = (1.0 + (gun.luckBonus || 0)) * diceMult;
+
+      // Roll Size
+      let sizeIdx = 0;
+      const rSize = Math.random();
+      if (rSize < 0.06 * luck) sizeIdx = 3; // TITANIC!
+      else if (rSize < 0.20 * luck) sizeIdx = 2; // Huge
+      else if (rSize < 0.45 * luck) sizeIdx = 1; // Big
+      if (shieldUpgraded && sizeIdx < 3) sizeIdx += 1;
+      const sizeObj = SNIPE_SIZES[sizeIdx];
+
+      // Roll Mutation
+      let mutObj = targetEnt.previewMut && targetEnt.previewMut.id !== "none" ? targetEnt.previewMut : SNIPE_MUTATIONS[0];
+      const rMut = Math.random();
+      if (sg.diceTier === "rainbow" && rMut < 0.55) mutObj = SNIPE_MUTATIONS[4];
+      else if (rMut < 0.05 * luck) mutObj = SNIPE_MUTATIONS[4];
+      else if (rMut < 0.14 * luck) mutObj = SNIPE_MUTATIONS[3];
+      else if (rMut < 0.30 * luck) mutObj = SNIPE_MUTATIONS[2];
+      else if (rMut < 0.50 * luck) mutObj = SNIPE_MUTATIONS[1];
+
+      const valueCoins = Math.max(2, Math.round(targetEnt.spec.baseCoins * sizeObj.mult * mutObj.mult));
+      return { sizeObj, mutObj, valueCoins };
+    }
+
+    function fireSnipeBeam() {
+      const eng = window.__snipe3dEngine;
+      if (!eng || eng.quizOpen) return;
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+
+      if ((sg.ammo || 0) <= 0) {
+        openSnipeConceptQuiz("charge");
+        if (typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("⚡", "光束彈用完了！", "答對 1 題觀念題立即補充 +2 發光束彈並擴增 +60m 射程！");
+        }
+        return;
+      }
+
+      const target = eng.lockedAnimal;
+      if (!target) {
+        if (typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("🔭", "準星尚未鎖定動物！", "請拖曳畫面把十字準星對準奔跑的 3D 動物再發射！");
+        }
+        return;
+      }
+
+      if (target.distM > (sg.maxRangeM || 160)) {
+        openSnipeConceptQuiz("charge");
+        if (typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("📏", `距離 ${target.distM}m 超出射程 (${sg.maxRangeM}m)！`, "快答對觀念題推進射程，就能捕獲這隻遠方神獸！");
+        }
+        return;
+      }
+
+      // Consume 1 ammo & fire 3D laser beam!
+      sg.ammo -= 1;
+      eng.recoil = 1.0;
+      eng.beamLife = 1.0;
+      const startPt = eng.camera.position.clone().add(new THREE.Vector3(0.25, -0.25, -0.5));
+      const endPt = target.root.position.clone().add(new THREE.Vector3(0, 1.0, 0));
+      const distLen = startPt.distanceTo(endPt);
+      eng.beamMesh.scale.set(1, distLen, 1);
+      eng.beamMesh.position.copy(startPt).lerp(endPt, 0.5);
+      eng.beamMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), endPt.clone().sub(startPt).normalize());
+      if (typeof playSlotTone === "function") playSlotTone(880, 0.14, "sawtooth", 0.08);
+
+      // If distant Mythic+ animal (520m+), trigger exciting Divine Shield Concept Question!
+      if (target.distM >= 520) {
+        openSnipeDivineShieldQuiz(target);
+      } else {
+        finalizeSnipeCapture(target, false);
+      }
+      renderSnipeHud();
+    }
+
+    function finalizeSnipeCapture(target, shieldUpgraded) {
+      const eng = window.__snipe3dEngine;
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+
+      const { sizeObj, mutObj, valueCoins } = rollSnipeCaptureStats(target, sg, shieldUpgraded);
+      const record = {
+        uid: "SN_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+        specId: target.spec.id,
+        name: target.spec.name,
+        icon: target.spec.icon,
+        model: target.spec.model,
+        rarity: target.spec.rarity,
+        sizeId: sizeObj.id,
+        sizeName: sizeObj.name,
+        sizeScale: sizeObj.scale,
+        mutId: mutObj.id,
+        mutName: mutObj.name,
+        mutIcon: mutObj.icon,
+        mutColorHex: mutObj.colorHex,
+        valueCoins,
+        distM: target.distM
+      };
+      sg.bag.push(record);
+      sg.bestiary[target.spec.id] = (sg.bestiary[target.spec.id] || 0) + 1;
+      // Consume high dice tier back to normal after roll
+      sg.diceTier = "normal";
+      sg.quizStreak = 0;
+
+      target.respawnAt = performance.now() + 4000;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof playVictoryFanfare === "function") playVictoryFanfare("milestone");
+      renderSnipeHud();
+      showSnipeCaptureResultOverlay(record, shieldUpgraded);
+    }
+
+    function showSnipeCaptureResultOverlay(rec, shieldUpgraded) {
+      const eng = window.__snipe3dEngine;
+      const ov = document.getElementById("snipeQuizOverlay");
+      if (!ov || !eng) return;
+      eng.quizOpen = true;
+      ov.style.display = "flex";
+      const sg = getSnipeState(userState?.gamification);
+      const canPutPen = sg.pen.length < 8;
+      ov.innerHTML = `
+        <div class="snipe-quiz-card" style="text-align:center;border-color:#4ade80;">
+          <div style="font-size:1.12rem;font-weight:900;color:#fde047;">🎲 幸運骰開獎・收服大成功！！</div>
+          <div style="font-size:3.2rem;margin:6px 0;">${rec.icon}</div>
+          <div style="font-size:1.25rem;font-weight:900;color:#fff;">
+            ${rec.mutIcon ? rec.mutIcon + ' [' + rec.mutName + '] ' : ''}${rec.name}
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0;">
+            <span style="background:#334155;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:900;">✨ ${rec.rarity}</span>
+            <span style="background:#0284c7;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:900;">📏 體型：${rec.sizeName}</span>
+            <span style="background:#ca8a04;color:#0f172a;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:900;">🪙 價值 ${rec.valueCoins}</span>
+          </div>
+          ${shieldUpgraded ? '<div style="font-size:0.8rem;color:#86efac;font-weight:900;margin-bottom:6px;">🛡️ 破盾成功！體型額外直升 1 階 ＋ 獎勵 +20🪙！</div>' : ''}
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            ${canPutPen ? `<button type="button" onclick="moveSnipeRecordToPen('${rec.uid}');closeSnipeOverlay();" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:900;cursor:pointer;">🏡 放入 3D 奇獸牧場展示</button>` : ''}
+            <button type="button" onclick="closeSnipeOverlay()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:8px 16px;font-weight:900;cursor:pointer;">🔭 收進背包繼續狙擊！</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickSnipeQuestionCard(subjFilter) {
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subjFilter || "all") : [];
+      let fresh = pool.filter(q => q && !window.__snipeRecentQIds.has(q.id));
+      if (fresh.length === 0) {
+        window.__snipeRecentQIds.clear();
+        fresh = pool;
+      }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return null;
+      window.__snipeRecentQIds.add(chosen.id);
+      return buildShuffledQuestionCard(chosen);
+    }
+
+    function openSnipeConceptQuiz(mode, subjOverride) {
+      const eng = window.__snipe3dEngine || initSnipe3dRangeOnce();
+      if (!eng) return;
+      const card = pickSnipeQuestionCard(subjOverride || window.__snipeSubjFilter || "all");
+      if (!card) return;
+      eng.quizOpen = true;
+      eng.activeQuizSess = {
+        mode: mode || "charge",
+        card,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        retryCard: null,
+        targetEnt: null
+      };
+      renderSnipeQuizOverlay();
+    }
+
+    function openSnipeDivineShieldQuiz(targetEnt) {
+      const eng = window.__snipe3dEngine;
+      if (!eng) return;
+      const card = pickSnipeQuestionCard(window.__snipeSubjFilter || "all");
+      if (!card) { finalizeSnipeCapture(targetEnt, false); return; }
+      eng.quizOpen = true;
+      eng.activeQuizSess = {
+        mode: "shield",
+        card,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        retryCard: null,
+        targetEnt
+      };
+      renderSnipeQuizOverlay();
+    }
+
+    function renderSnipeQuizOverlay() {
+      const ov = document.getElementById("snipeQuizOverlay");
+      const eng = window.__snipe3dEngine;
+      if (!ov || !eng || !eng.activeQuizSess) return;
+      const sess = eng.activeQuizSess;
+      const c = sess.card;
+      const sg = getSnipeState(userState?.gamification);
+      ov.style.display = "flex";
+
+      const headerTxt = sess.mode === "shield"
+        ? `🛡️ 神獸破盾決戰：${sess.targetEnt.spec.icon} ${sess.targetEnt.spec.name}（答對體型升階！）`
+        : `⚡ 觀念充能狙擊站 ｜ 連對 ${sg.quizStreak} 題（再對可升黃金/彩虹骰！）`;
+
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 41, 59, 0.95)";
+        let bd = "#475569";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.38)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.38)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" onclick="answerSnipeQuiz(${op.slotIdx})" ${sess.answered ? "disabled" : ""}
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:1.5px solid ${bd};border-radius:10px;padding:7px 10px;font-size:0.84rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:center;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>
+        `;
+      }).join("");
+
+      let foot = "";
+      if (sess.answered) {
+        if (sess.mode === "shield") {
+          foot = `
+            <div style="margin-top:8px;background:${sess.isCorrect ? 'rgba(22,163,74,0.25)' : 'rgba(234,179,8,0.22)'};border:1.5px solid ${sess.isCorrect ? '#4ade80' : '#fde047'};border-radius:10px;padding:8px 10px;">
+              <div style="font-weight:900;color:${sess.isCorrect ? '#86efac' : '#fde047'};font-size:0.86rem;">
+                ${sess.isCorrect ? '💥 破盾大成功！體型直接升 1 階 ＋ 獲得 +20🪙！' : '📖 護盾未破但仍成功收服基礎體型！先看懂這題觀念下次拿泰坦巨獸！'}
+              </div>
+              <div style="font-size:0.76rem;color:#e2e8f0;margin-top:4px;">💡 <strong>觀念解析</strong>：${c.exp}</div>
+              <div style="text-align:right;margin-top:6px;">
+                <button type="button" onclick="finalizeSnipeCapture(window.__snipe3dEngine.activeQuizSess.targetEnt, ${sess.isCorrect})" style="background:#22c55e;color:#052e16;border:none;border-radius:9px;padding:6px 14px;font-weight:900;cursor:pointer;">🎲 立即擲幸運骰開獎！</button>
+              </div>
+            </div>
+          `;
+        } else if (sess.isCorrect) {
+          const diceName = sg.diceTier === "rainbow" ? "🌈 彩虹神話骰" : (sg.diceTier === "gold" ? "🥇 黃金幸運骰" : "🎲 普通幸運骰");
+          foot = `
+            <div style="margin-top:8px;background:rgba(22,163,74,0.25);border:1.5px solid #4ade80;border-radius:10px;padding:8px 10px;">
+              <div style="font-weight:900;color:#86efac;font-size:0.86rem;">
+                🎉 充能成功！射程 +60m（目前 ${sg.maxRangeM}m）＋ ⚡光束彈 +2 ＋ 裝填【${diceName}】！
+              </div>
+              <div style="font-size:0.76rem;color:#e2e8f0;margin-top:4px;">💡 <strong>破題關鍵</strong>：${c.exp}</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" onclick="openSnipeConceptQuiz('charge')" style="background:#0284c7;color:#fff;border:none;border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;">⚡ 再答 1 題衝連勝骰!</button>
+                <button type="button" onclick="closeSnipeOverlay()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:6px 14px;font-weight:900;cursor:pointer;">🔭 回獵場開鏡狙擊!</button>
+              </div>
+            </div>
+          `;
+        } else {
+          foot = `
+            <div style="margin-top:8px;background:rgba(220,38,38,0.25);border:1.5px solid #f87171;border-radius:10px;padding:8px 10px;">
+              <div style="font-weight:900;color:#fca5a5;font-size:0.86rem;">💪 答錯連勝歸零，射程不增加！看懂詳解立即重練！</div>
+              <div style="font-size:0.76rem;color:#fef08a;margin-top:4px;">📖 <strong>正確觀念詳解</strong>：${c.exp}</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" onclick="retrySnipeQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+                <button type="button" onclick="closeSnipeOverlay()" style="background:#475569;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-weight:800;cursor:pointer;">返回</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="snipe-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span style="background:#f59e0b;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.74rem;font-weight:900;">${headerTxt}</span>
+            <button type="button" onclick="closeSnipeOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.92rem;font-weight:900;color:#f8fafc;line-height:1.45;margin-bottom:8px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">${optsHtml}</div>
+          ${foot}
+        </div>
+      `;
+    }
+
+    function answerSnipeQuiz(slotIdx) {
+      const eng = window.__snipe3dEngine;
+      if (!eng || !eng.activeQuizSess || eng.activeQuizSess.answered) return;
+      const sess = eng.activeQuizSess;
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+
+      if (sess.mode === "shield") {
+        if (sess.isCorrect) {
+          g.coins = (g.coins || 0) + 20;
+          sg.totalSolved = (sg.totalSolved || 0) + 1;
+        }
+      } else {
+        if (sess.isCorrect) {
+          sg.maxRangeM = Math.min(1200, (sg.maxRangeM || 160) + 60);
+          sg.ammo = (sg.ammo || 0) + 2;
+          sg.quizStreak = (sg.quizStreak || 0) + 1;
+          sg.totalSolved = (sg.totalSolved || 0) + 1;
+          sg.diceTier = sg.quizStreak >= 3 ? "rainbow" : (sg.quizStreak >= 2 ? "gold" : "normal");
+          if (typeof playSlotTone === "function") playSlotTone(784, 0.14, "triangle", 0.1);
+        } else {
+          sg.quizStreak = 0;
+          sg.diceTier = "normal";
+          const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+          const origQ = rawPool.find(q => q.id === sess.card.id);
+          sess.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+          if (typeof playSlotTone === "function") playSlotTone(220, 0.16, "sawtooth", 0.08);
+        }
+      }
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateTopBar === "function") updateTopBar();
+      syncSnipeEquippedGun(eng);
+      renderSnipeHud();
+      renderSnipeQuizOverlay();
+    }
+
+    function retrySnipeQuizNow() {
+      const eng = window.__snipe3dEngine;
+      if (!eng || !eng.activeQuizSess || !eng.activeQuizSess.retryCard) return;
+      eng.activeQuizSess = {
+        mode: "charge",
+        card: eng.activeQuizSess.retryCard,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        retryCard: null,
+        targetEnt: null
+      };
+      renderSnipeQuizOverlay();
+    }
+
+    function closeSnipeOverlay() {
+      const ov = document.getElementById("snipeQuizOverlay");
+      if (ov) ov.style.display = "none";
+      const eng = window.__snipe3dEngine;
+      if (eng) {
+        eng.quizOpen = false;
+        eng.activeQuizSess = null;
+      }
+    }
+
+    function renderSnipeRangeLab() {
+      const body = document.getElementById("snipeRangeLabBody");
+      if (!body) return;
+      const sg = getSnipeState(userState?.gamification);
+      const curSubj = window.__snipeSubjFilter || "all";
+      const subjs = [
+        { k: "all", lbl: "🌟 五科綜合" }, { k: "math", lbl: "📐 數學" },
+        { k: "chinese", lbl: "📘 國語" }, { k: "social", lbl: "🌍 社會" },
+        { k: "science", lbl: "🔬 自然" }, { k: "english", lbl: "🔤 英語" }
+      ];
+      const pct = Math.min(100, Math.round(((sg.maxRangeM - 160) / (1000 - 160)) * 100));
+      body.innerHTML = `
+        <div style="background:rgba(15,23,42,0.88);border:1.5px solid #38bdf8;border-radius:16px;padding:14px;margin-bottom:10px;">
+          <div style="font-size:1.02rem;font-weight:900;color:#fde047;">⚡ 射程與光束狙擊槍進化藍圖（目前射程：${sg.maxRangeM}m / 1,000m）</div>
+          <div style="height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:8px 0;">
+            <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#38bdf8,#f59e0b,#ec4899);"></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
+            ${subjs.map(s => `<button type="button" onclick="window.__snipeSubjFilter='${s.k}';renderSnipeRangeLab();" style="background:${curSubj===s.k?'#f59e0b':'#1e293b'};color:${curSubj===s.k?'#0f172a':'#fff'};border:1px solid #475569;border-radius:99px;padding:4px 12px;font-size:0.78rem;font-weight:900;cursor:pointer;">${s.lbl}</button>`).join("")}
+          </div>
+          <button type="button" onclick="switchSnipeTab('snipe');openSnipeConceptQuiz('charge');" style="background:linear-gradient(135deg,#16a34a,#0284c7);color:#fff;border:2px solid #86efac;border-radius:12px;padding:10px 18px;font-size:0.95rem;font-weight:900;cursor:pointer;">
+            ⚡ 立即挑戰【${subjs.find(s=>s.k===curSubj)?.lbl}】擴增射程 &amp; 領彩虹骰！
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
+          ${SNIPE_GUNS.map(gn => {
+            const unl = sg.maxRangeM >= gn.reqRange;
+            return `<div style="background:rgba(15,23,42,0.9);border:1.5px solid ${unl?'#4ade80':'#334155'};border-radius:12px;padding:10px;">
+              <div style="font-weight:900;color:${unl?'#fde047':'#94a3b8'};">${unl?'✅':'🔒'} ${gn.name}</div>
+              <div style="font-size:0.74rem;color:#cbd5e1;margin-top:3px;">解鎖射程：${gn.reqRange}m ｜ 幸運加成 +${Math.round(gn.luckBonus*100)}%</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // ---------------- 🏡 TAB 3: 3D SANCTUARY PEN (PROTECTED ISOLATION) ----------------
+    function moveSnipeRecordToPen(uid) {
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+      if (sg.pen.length >= 8) { alert("🏡 牧場展示欄位已滿 (8/8)！請先放回背包再放入！"); return; }
+      const idx = sg.bag.findIndex(x => x.uid === uid);
+      if (idx === -1) return;
+      const item = sg.bag.splice(idx, 1)[0];
+      sg.pen.push(item);
+      if (typeof saveProgressState === "function") saveProgressState();
+      renderSnipeHud();
+      if (window.__snipeActiveTab === "pen") { renderSnipePenList(); mountOrSyncSnipePen3d(); }
+    }
+
+    function returnSnipePenToBag(idx) {
+      const sg = getSnipeState(userState?.gamification);
+      if (!sg.pen[idx]) return;
+      sg.bag.push(sg.pen.splice(idx, 1)[0]);
+      if (typeof saveProgressState === "function") saveProgressState();
+      renderSnipeHud();
+      renderSnipePenList();
+      mountOrSyncSnipePen3d();
+    }
+
+    function sellAllSnipeBag() {
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const sg = getSnipeState(g);
+      if (sg.bag.length === 0) return;
+      const total = sg.bag.reduce((acc, x) => acc + (x.valueCoins || 2), 0);
+      sg.bag = [];
+      g.coins = (g.coins || 0) + total;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateTopBar === "function") updateTopBar();
+      renderSnipeHud();
+      renderSnipePenList();
+    }
+
+    function renderSnipePenList() {
+      const body = document.getElementById("snipePenManageBody");
+      if (!body) return;
+      const sg = getSnipeState(userState?.gamification);
+      const bagTotal = sg.bag.reduce((a, b) => a + (b.valueCoins || 2), 0);
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <span style="font-weight:900;color:#86efac;">🏡 牧場展示中 (${sg.pen.length}/8)</span>
+          <button type="button" onclick="sellAllSnipeBag()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:5px 12px;font-size:0.78rem;font-weight:900;cursor:pointer;">
+            💰 一鍵放生背包換金幣 (${sg.bag.length}隻 = +${bagTotal}🪙・不影響牧場)
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px;">
+          ${sg.pen.length === 0 ? '<div style="color:#64748b;font-size:0.8rem;">牧場目前空空的，從下方背包挑一隻珍藏放入吧！</div>' : sg.pen.map((a, i) => `
+            <div style="background:rgba(22,163,74,0.16);border:1.5px solid #4ade80;border-radius:12px;padding:8px;text-align:center;">
+              <div style="font-size:1.5rem;">${a.icon}</div>
+              <div style="font-size:0.78rem;font-weight:900;">${a.mutIcon || ''} ${a.name}</div>
+              <div style="font-size:0.68rem;color:#fde047;">${a.sizeName} · ${a.valueCoins}🪙</div>
+              <button type="button" onclick="returnSnipePenToBag(${i})" style="margin-top:4px;width:100%;background:#334155;color:#fff;border:none;border-radius:7px;padding:3px;font-size:0.68rem;font-weight:800;cursor:pointer;">移回背包</button>
+            </div>
+          `).join("")}
+        </div>
+        <div style="font-weight:900;color:#7dd3fc;margin-bottom:6px;">🎒 捕獲背包 (${sg.bag.length}隻)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;">
+          ${sg.bag.slice().reverse().map(a => `
+            <div style="background:rgba(15,23,42,0.9);border:1px solid #334155;border-radius:12px;padding:8px;text-align:center;">
+              <div style="font-size:1.4rem;">${a.icon}</div>
+              <div style="font-size:0.76rem;font-weight:900;">${a.mutIcon || ''} ${a.name}</div>
+              <div style="font-size:0.66rem;color:#cbd5e1;">${a.sizeName} · ${a.valueCoins}🪙</div>
+              <button type="button" onclick="moveSnipeRecordToPen('${a.uid}')" style="margin-top:4px;width:100%;background:#0284c7;color:#fff;border:none;border-radius:7px;padding:3px;font-size:0.68rem;font-weight:800;cursor:pointer;">🏡 放進牧場</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function mountOrSyncSnipePen3d() {
+      const mount = document.getElementById("snipePen3dMount");
+      if (!mount || typeof THREE === "undefined") return;
+      if (!window.__snipePen3dEngine) {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(44, 2.5, 0.1, 80);
+        camera.position.set(0, 4.2, 9.2);
+        camera.lookAt(0, 1.15, -0.4);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.domElement.style.width = "100%";
+        renderer.domElement.style.height = "100%";
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x4ade80, 1.35));
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.3); sun.position.set(6, 14, 8); scene.add(sun);
+        const lawn = new THREE.Mesh(new THREE.PlaneGeometry(24, 16), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.85 }));
+        lawn.rotation.x = -Math.PI / 2; scene.add(lawn);
+        const petsGrp = new THREE.Group(); scene.add(petsGrp);
+        const fenceGrp = new THREE.Group(); scene.add(fenceGrp);
+        const penEng = { scene, camera, renderer, petsGrp, fenceGrp, entities: [] };
+        loadAllSnipeTemplatesOnce().then(() => {
+          for (let fx = -6; fx <= 6; fx += 3) {
+            const f = instantiateNormalizedSnipeModel("fence_planks", 1.1, null);
+            if (f) { f.wrapper.position.set(fx, 0, -4.5); fenceGrp.add(f.wrapper); }
+          }
+          syncSnipePen3dAnimals(penEng);
+        });
+        let lastT = performance.now();
+        function animPen(now) {
+          requestAnimationFrame(animPen);
+          const modal = document.getElementById("snipeAnimalsModal");
+          if (document.hidden || !modal || modal.style.display !== "flex" || window.__snipeActiveTab !== "pen") { lastT = now; return; }
+          const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
+          lastT = now;
+          penEng.entities.forEach(pe => {
+            pe.ang += pe.spd * dt;
+            pe.root.position.set(Math.cos(pe.ang) * pe.rad, pe.flyY, Math.sin(pe.ang) * (pe.rad * 0.58));
+            pe.root.rotation.y = -pe.ang;
+            if (pe.mixer) pe.mixer.update(dt);
+          });
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animPen);
+        window.__snipePen3dEngine = penEng;
+      }
+      const eng = window.__snipePen3dEngine;
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 720, ph = mount.clientHeight || 260;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+      syncSnipePen3dAnimals(eng);
+      eng.renderer.render(eng.scene, eng.camera);
+    }
+
+    function syncSnipePen3dAnimals(penEng) {
+      if (!penEng || !window.__snipeTemplates) return;
+      while (penEng.petsGrp.children.length > 0) penEng.petsGrp.remove(penEng.petsGrp.children[0]);
+      penEng.entities = [];
+      const sg = getSnipeState(userState?.gamification);
+      sg.pen.forEach((rec, idx) => {
+        const sp = SNIPE_SPECIES_CATALOG.find(s => s.id === rec.specId) || SNIPE_SPECIES_CATALOG[0];
+        const inst = instantiateNormalizedSnipeModel(sp.model, sp.baseH * (rec.sizeScale || 1.0) * 0.85, rec.mutColorHex);
+        if (!inst) return;
+        let mixer = null;
+        if (inst.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(inst.inner);
+          const clip = inst.animations.find(a => sp.animPref.includes(a.name)) || inst.animations[0];
+          if (clip) mixer.clipAction(clip).play();
+        }
+        penEng.petsGrp.add(inst.wrapper);
+        penEng.entities.push({ root: inst.wrapper, mixer, ang: idx * 0.9, spd: 0.45 + (idx % 3) * 0.15, rad: 2.2 + (idx % 3) * 1.4, flyY: sp.flyY ? 1.8 : 0 });
+      });
+    }
+
+    function renderSnipeBestiary() {
+      const body = document.getElementById("snipeBestiaryBody");
+      if (!body) return;
+      const sg = getSnipeState(userState?.gamification);
+      body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;">
+        ${SNIPE_SPECIES_CATALOG.map(sp => {
+          const cnt = sg.bestiary[sp.id] || 0;
+          return `<div style="background:rgba(15,23,42,0.9);border:1.5px solid ${cnt>0?'#fde047':'#334155'};border-radius:14px;padding:12px;text-align:center;opacity:${cnt>0?1:0.65};">
+            <div style="font-size:2.2rem;">${sp.icon}</div>
+            <div style="font-weight:900;color:#fff;margin-top:4px;">${sp.name}</div>
+            <div style="font-size:0.72rem;color:#7dd3fc;">${sp.rarity} · 距離 ${sp.minDist}~${sp.maxDist}m</div>
+            <div style="font-size:0.74rem;color:${cnt>0?'#4ade80':'#64748b'};font-weight:900;margin-top:4px;">${cnt>0?`✅ 已捕獲 ${cnt} 隻`:'🔒 尚未捕獲'}</div>
+          </div>`;
+        }).join("")}
+      </div>`;
     }
   </script>
 
