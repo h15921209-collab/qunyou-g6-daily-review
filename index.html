@@ -10101,24 +10101,24 @@
       }
     }
 
-    /* === 🏝️ GODOT_OVERWORLD_HUB_V2 (Godot 4 晴空浮空群島全景大廳 & 懸浮戰術 HUD) === */
+    /* === 🏰 GODOT_MMO_TOWN_HUB_V3 (熱門網遊級全螢幕 3D 奇幻主城大廳) === */
     .godot-overworld-wrapper {
-      max-width: 1240px;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 6px 10px 18px;
+      padding: 2px 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
     }
     .lobby-3d-stage-shell {
       position: relative;
       width: 100%;
-      height: 468px;
-      border-radius: 22px;
+      height: clamp(640px, calc(100vh - 118px), 780px);
+      border-radius: 20px;
       overflow: hidden;
-      background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 58%, #e0f2fe 100%);
-      border: 3px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.35);
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #fef3c7 100%);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 18px 48px rgba(2, 6, 23, 0.65), inset 0 0 28px rgba(255, 255, 255, 0.28);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -10128,15 +10128,14 @@
       height: 100%;
       cursor: grab;
     }
-    #lobby3dMount:active {
-      cursor: grabbing;
-    }
-    /* Floating Diegetic Glass HUD Corners inside 3D Overworld */
+    #lobby3dMount:active { cursor: grabbing; }
+
+    /* Top-Left RPG Hero Crest & Avatar Switcher */
     .gd-hud-top-left {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 6;
+      top: 12px;
+      left: 12px;
+      z-index: 8;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -10144,179 +10143,354 @@
       pointer-events: none;
     }
     .gd-hud-top-left > * { pointer-events: auto; }
-    .gd-hero-card-pill {
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(125, 211, 252, 0.75);
-      border-radius: 14px;
-      padding: 6px 11px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-    }
-    .gd-equip-mini-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .gd-equip-chip {
-      background: rgba(15, 23, 42, 0.80);
-      backdrop-filter: blur(6px);
-      border: 1.5px solid rgba(250, 204, 21, 0.65);
-      border-radius: 11px;
-      padding: 4px 8px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
-    }
-    .gd-hud-top-right {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      max-width: 295px;
-      pointer-events: none;
-    }
-    .gd-hud-top-right > * { pointer-events: auto; }
-    .gd-quest-tracker-hud {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid #fde047;
-      border-radius: 14px;
-      padding: 7px 11px;
-      color: #fff;
-      width: 100%;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.38);
-    }
-    .gd-sky-bar {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .gd-sky-btn {
-      background: rgba(15, 23, 42, 0.82);
-      color: #fef08a;
-      border: 1.5px solid rgba(255,255,255,0.45);
+    .mmo-hero-crest {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.84), rgba(30, 41, 59, 0.72));
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(125, 211, 252, 0.72);
       border-radius: 99px;
-      padding: 3px 9px;
-      font-size: 0.7rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .gd-sky-btn.active {
-      background: #eab308;
-      color: #0f172a;
-      border-color: #fff;
-    }
-    .gd-hud-bottom-left {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      pointer-events: none;
-    }
-    .gd-hud-bottom-left > * { pointer-events: auto; }
-    .gd-emote-strip {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .gd-emote-mini-btn {
-      background: rgba(15, 23, 42, 0.82);
-      color: #e0f2fe;
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      border-radius: 99px;
-      padding: 4px 9px;
-      font-size: 0.7rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .gd-emote-mini-btn:hover {
-      background: #0284c7;
+      padding: 5px 14px 5px 6px;
       color: #fff;
-    }
-    .gd-hud-bottom-right {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      z-index: 6;
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      pointer-events: none;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.42);
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .gd-hud-bottom-right > * { pointer-events: auto; }
-    .gd-jump-action-btn {
-      width: 74px;
-      height: 74px;
+    .mmo-hero-crest:hover { transform: translateY(-1px); border-color: #fde047; }
+    .mmo-lv-ring {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
-      border: 3.5px solid #ffffff;
+      background: linear-gradient(135deg, #f59e0b, #fde047);
       color: #0f172a;
-      font-weight: 900;
-      font-size: 0.76rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+    }
+    .mmo-sub-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .gd-equip-chip {
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 99px;
+      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #f8fafc;
+      font-size: 0.68rem;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      transition: transform 0.08s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
-    .gd-jump-action-btn:active {
-      transform: scale(0.92);
+    .gd-equip-chip.active-skin {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: #fef08a;
+      color: #fff;
     }
-    /* Virtual Joystick inside Lobby 3D Hub */
-    .gd-joy-ring {
-      display: none;
+
+    /* Top-Right Live Circular Mini-Map Radar + Compact Sky & Quest Pill */
+    .gd-hud-top-right {
       position: absolute;
-      width: 88px;
-      height: 88px;
-      margin-left: -44px;
-      margin-top: -44px;
-      border-radius: 50%;
-      border: 2.5px solid rgba(255, 255, 255, 0.75);
-      background: rgba(15, 23, 42, 0.35);
-      z-index: 5;
+      top: 12px;
+      right: 12px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
       pointer-events: none;
+    }
+    .gd-hud-top-right > * { pointer-events: auto; }
+    .mmo-minimap-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .gd-sky-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+    .gd-sky-btn {
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(8px);
+      color: #fef08a;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gd-sky-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border-color: #fff;
+    }
+    .mmo-minimap-frame {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.86) 62%, rgba(30, 58, 138, 0.92) 100%);
+      border: 2.5px solid rgba(253, 224, 71, 0.82);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.55), inset 0 0 18px rgba(56, 189, 248, 0.25);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    #lobbyMiniMapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .mmo-minimap-n {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 1px 3px #000;
+      pointer-events: none;
+    }
+    .gd-quest-tracker-hud {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      border-radius: 14px;
+      padding: 6px 10px;
+      color: #fff;
+      width: 224px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+    }
+
+    /* Right-Edge Sleek Vertical MMO Quick-Warp Dock */
+    .mmo-right-dock {
+      position: absolute;
+      right: 12px;
+      top: 56%;
+      transform: translateY(-50%);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .mmo-right-btn {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      border-radius: 14px;
+      padding: 6px 10px;
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.42);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .mmo-right-btn:hover {
+      transform: translateX(-4px) scale(1.03);
+      border-color: #fde047;
+      background: rgba(30, 41, 59, 0.94);
+    }
+    .mmo-right-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.56rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 99px;
+      border: 1px solid #fff;
+      line-height: 1.1;
+    }
+
+    /* Dynamic Diegetic Proximity Prompt (Cleanly above Bottom Hotbar & Global Nav) */
+    .mmo-proximity-prompt {
+      position: absolute;
+      left: 50%;
+      bottom: 138px;
+      transform: translateX(-50%);
+      z-index: 9;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.9));
+      backdrop-filter: blur(10px);
+      border: 2px solid #fde047;
+      border-radius: 99px;
+      padding: 7px 18px;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.55);
+      animation: mmoPromptPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes mmoPromptPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.04); }
+    }
+
+    /* Bottom-Left Emotes + Bottom-Center Main Quest Hotbar + Bottom-Right Jump */
+    .gd-hud-bottom-left {
+      position: absolute;
+      bottom: 62px;
+      left: 12px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .gd-hud-bottom-left > * { pointer-events: auto; }
+    .gd-emote-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+    .gd-emote-mini-btn {
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(8px);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      border-radius: 99px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .gd-emote-mini-btn:hover { background: #0284c7; color: #fff; }
+
+    .mmo-bottom-cta-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 6px 8px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.55);
+    }
+    .mmo-cta-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 15px;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+    .mmo-cta-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .mmo-cta-sub { font-size: 0.63rem; opacity: 0.9; font-weight: 700; margin-top: 2px; }
+
+    .gd-hud-bottom-right {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gd-jump-action-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef08a 0%, #f59e0b 58%, #b45309 100%);
+      border: 3px solid #fff;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.55);
+      user-select: none;
+    }
+    .gd-jump-action-btn:active { transform: scale(0.92); }
+
+    .gd-joy-ring {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.72);
+      background: rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+      display: none;
+      z-index: 7;
+      transform: translate(-50%, -50%);
     }
     .gd-joy-knob {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 36px;
-      height: 36px;
-      margin-left: -18px;
-      margin-top: -18px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: rgba(250, 204, 21, 0.92);
+      background: rgba(253, 224, 71, 0.92);
       border: 2px solid #fff;
+      transform: translate(-50%, -50%);
     }
-    /* In-Stage Zero-Scroll 3D Concept Question Block Card Overlay */
+
+    /* Compact Bottom Utility Strip (Below 3D Stage — Zero Bloat!) */
+    .mmo-footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    /* Zero-Scroll In-Place 3D Question Block Concept Quiz Overlay */
     .gd-qblock-overlay {
-      display: none;
       position: absolute;
       inset: 0;
-      z-index: 14;
-      background: rgba(9, 13, 24, 0.84);
-      backdrop-filter: blur(6px);
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 12px;
@@ -10326,88 +10500,26 @@
       max-width: 560px;
       max-height: 94%;
       overflow-y: auto;
-      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
-      border: 3px solid #fde047;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 2.5px solid #fde047;
       border-radius: 20px;
-      padding: 14px 16px;
+      padding: 15px 17px;
       color: #fff;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
-    /* Clean Quick-Action Horizontal Icon Dock below Stage */
-    .gd-quick-icon-dock {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1.5px solid rgba(56, 189, 248, 0.4);
-      border-radius: 18px;
-      padding: 10px;
-    }
-    .gd-dock-tile {
-      position: relative;
-      background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1.5px solid rgba(148, 163, 184, 0.38);
-      border-radius: 13px;
-      padding: 8px 6px;
-      color: #f8fafc;
-      font-size: 0.75rem;
-      font-weight: 900;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      transition: transform 0.14s, border-color 0.14s;
-    }
-    .gd-dock-tile:hover {
-      transform: translateY(-2px);
-      border-color: #fde047;
-    }
-    .gd-dock-badge {
-      position: absolute;
-      top: -6px;
-      right: -4px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.62rem;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 99px;
-      border: 1.5px solid #fff;
-      white-space: nowrap;
-    }
-    /* 7-Day Horizontal Adventure Strip */
-    .gd-week-strip-card {
-      background: rgba(15, 23, 42, 0.86);
-      border: 1.5px solid rgba(56, 189, 248, 0.5);
-      border-radius: 18px;
-      padding: 10px 12px;
-      color: #fff;
-    }
-    .gd-week-nodes-row {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 8px;
-    }
-    @media (max-width: 820px) {
-      .lobby-3d-stage-shell { height: 410px; }
-      .gd-week-nodes-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .gd-hud-top-right { max-width: 175px; }
-      .gd-hud-top-left { max-width: 175px; }
-    }
-    @media (max-width: 520px) {
-      .lobby-3d-stage-shell { height: 375px; }
-      .gd-quest-tracker-hud { display: none; }
-      .gd-equip-mini-row { display: none; }
-      .gd-hud-top-left { max-width: 172px; top: 8px; left: 8px; }
-      .gd-hero-card-pill { padding: 4px 8px; border-radius: 11px; }
-      .gd-hud-top-right { max-width: 162px; top: 8px; right: 8px; }
-      .gd-sky-btn { padding: 2px 6px; font-size: 0.62rem; }
-      .gd-emote-strip { display: none; }
-      .gd-jump-action-btn { width: 64px; height: 64px; font-size: 0.68rem; }
-      .gd-week-nodes-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    @media (max-width: 720px) {
+      .lobby-3d-stage-shell { height: 68vh; min-height: 500px; border-radius: 16px; }
+      .mmo-minimap-frame { width: 84px; height: 84px; }
+      .gd-quest-tracker-hud { width: 175px; padding: 5px 8px; }
+      .mmo-right-dock { top: 54%; gap: 4px; }
+      .mmo-right-btn { padding: 5px 7px; font-size: 0.64rem; }
+      .mmo-right-btn .mmo-r-lbl { display: none; }
+      .mmo-bottom-cta-bar { padding: 4px 6px; gap: 5px; max-width: calc(100% - 148px); left: 44%; }
+      .mmo-cta-btn { padding: 6px 9px; font-size: 0.72rem; }
+      .mmo-cta-sub { display: none; }
+      .gd-hud-bottom-left { bottom: 68px; }
+      .gd-jump-action-btn { width: 58px; height: 58px; font-size: 0.64rem; }
     }
 
     /* === 🌱 BLOOMGUARD_3D_ENGINE_V1 (花園守護者 1.0 完美復刻 HUD & STYLES) === */
@@ -20894,165 +21006,113 @@ function enterGameStage(stage) {
     }
 
     function toggleLobbyQuestDetail() {
-      window.__lobbyQuestExpanded = !window.__lobbyQuestExpanded;
+      window.__lobbyQuestStepsExpanded = !window.__lobbyQuestStepsExpanded;
       renderGameLobby();
     }
 
     function renderGameLobby() {
-      const lobby = document.getElementById("gameLobbyScreen");
-      if (!lobby) return;
-      Promise.resolve().then(() => { if (typeof mountOrSyncLobby3dHub === "function") mountOrSyncLobby3dHub(); });
-      const wk = userState.activeWeek || getAutoWeekByDate();
-      const ak = (userState.activeKey === "mistake" || userState.activeKey === "plan") ? getAutoTodayKey() : (userState.activeKey || "mon");
+      const box = document.getElementById("gameLobbyScreen");
+      if (!box) return;
+      const wk = (userState && userState.activeWeek) || getAutoWeekByDate();
+      const ak = (userState && (userState.activeKey === "mistake" || userState.activeKey === "plan")) ? getAutoTodayKey() : ((userState && userState.activeKey) || "mon");
       const wObj = WEEK_CONFIG[wk] || WEEK_CONFIG.W11;
-      const g = userState.gamification || getDefaultGamification();
-      const boss = getWeekBossInfo(wk, g);
-      const hStats = computeHeroTotalStats(g);
-      const goal = g.parentBigGoal || { title: "週末大獎／買喜歡的小禮物", targetCoins: 600 };
-      const gPct = Math.min(100, Math.round(((g.coins || 0) / Math.max(50, goal.targetCoins || 600)) * 100));
-      const wkStamps = getWeekStamps(wk);
-      const doneCount = wkStamps.filter(Boolean).length;
+      const g = (userState && userState.gamification) ? userState.gamification : getDefaultGamification();
+      if (typeof ensureAllStarState === "function") ensureAllStarState(g);
       const sched = getWeekDaySchedule(wk, ak);
+      const boss = getWeekBossInfo(wk, g);
       const qSt = getDailyQuestStatus();
-      const mCount = Object.keys(userState.mistakes || {}).length;
+      const hStats = computeHeroTotalStats(g);
+      const isVip = (userState && userState.isVip);
+      const mCount = Object.keys((userState && userState.mistakes) || {}).length;
       const tkCount = (g.gachaTickets || 0) + (g.srGoldTickets || 0);
-      const selTimeRel = getDayTimeRelation(wk, ak);
-      const isFutureSel = isCurrentSheetFutureLocked(wk, ak);
-      const isPastSel = !isFutureSel && selTimeRel.rel === "past";
+      const curLvInfo = getHeroLevelInfo(g.xp || 0);
+      const curHeroLv = curLvInfo.cur.lv;
+      const heroLvTitle = curLvInfo.cur.title || "見習小書生";
+      const heroDisplayName = (userState && userState.displayName) || "勇者";
 
-      const dayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-      const dayTitleMap = { mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六除錯", sun: "週日模考" };
-      const daySubjMap = { mon: "數/社/國", tue: "數/國/社/英", wed: "數/國深化", thu: "數/國/自/英", fri: "英/數/國/自", sat: "錯題弱點", sun: "跨科模考" };
-      const nodesHtml = dayKeys.map((dk, idx) => {
-        const dtStr = formatWeekDayDate(wObj.startStr, idx);
-        const isDone = !!wkStamps[idx];
-        const isSel = dk === ak;
-        const tRel = getDayTimeRelation(wk, dk);
-        const isFut = tRel.locked;
-        const isPst = tRel.rel === "past";
-        const tagTxt = isFut ? "🔒未開放" : (isDone ? "🚩已插旗" : (tRel.rel === "today" ? "🔥今日100%" : (isPst ? "⏳補寫50%" : daySubjMap[dk])));
-        const nodeIcon = isFut ? "🔒" : (isDone ? "🚩" : (tRel.rel === "today" ? "⚔️" : (idx >= 5 ? "👹" : "🏝️")));
-        return `
-          <button class="map-node-btn ${isDone ? 'done' : ''} ${isSel ? 'active' : ''} ${isFut ? 'future-locked' : ''}" onclick="selectLobbyDay('${dk}')" style="padding:7px 4px;">
-            ${isSel ? `<span class="duo-hero-pin">${isFut ? '🔒 鎖定' : '🏃 當前島'}</span>` : ''}
-            <span style="font-size:1.22rem;line-height:1;">${nodeIcon}</span>
-            <span style="font-weight:900;font-size:0.78rem;">${dayTitleMap[dk]}</span>
-            <span style="font-size:0.66rem;color:#475569;font-weight:700;">${dtStr}</span>
-            <span style="font-size:0.64rem;color:${isFut ? '#64748b' : (isDone ? '#b45309' : (isPst ? '#c2410c' : '#2563eb'))};font-weight:800;">${tagTxt}</span>
-          </button>
-        `;
-      }).join("");
-
-      const notesSub = isFutureSel
-        ? `🔒 ${selTimeRel.mmdd} 才開放挑戰`
-        : (qSt.clozeReady
-            ? `✅ 筆記遮擋 ${qSt.clozesDone}/${qSt.clozesTotal} 格已全部解鎖！`
-            : `待點開 ${qSt.clozesTotal - qSt.clozesDone} / ${qSt.clozesTotal} 格黃金遮擋`);
-      const quizSub = isFutureSel
-        ? `🔒 未來關卡尚未開放，不可提前作答`
-        : (qSt.graded
-            ? `✅ 本關已交卷對答案（點此核對詳解）`
-            : `已作答 ${qSt.answeredQs}/${qSt.totalQs} 題 ｜ ${isPastSel ? '⏳ 補寫獎勵 50% (不累連勝)' : (qSt.timerStarted ? '⏱️ 計時已啟動' : '記得按下開始計時領＋70🪙')}`);
-      const statusBadgeHtml = isFutureSel
-        ? `<span style="background:#e2e8f0;color:#475569;border:1.5px solid #94a3b8;padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">🔒 ${selTimeRel.mmdd} 尚未開放</span>`
-        : (isPastSel
-            ? `<span style="background:#ffedd5;color:#9a3412;border:1.5px solid #fb923c;padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">⏳ 補寫關卡：獎勵 50%</span>`
-            : `<span style="background:${qSt.stampLit ? '#dcfce7' : '#fef3c7'};color:${qSt.stampLit ? '#166534' : '#92400e'};border:1.5px solid ${qSt.stampLit ? '#22c55e' : '#f59e0b'};padding:3px 10px;border-radius:99px;font-weight:900;font-size:0.78rem;">${qSt.stampLit ? '🏅 今日金章已點亮！' : '🔥 今日主線滿額 100% 獎勵＋連勝'}</span>`);
-
-      const heroLevelInfo = getHeroLevelInfo(g.xp || 0);
-      const curHeroLv = heroLevelInfo.cur.lv;
-      const heroLvTitle = heroLevelInfo.cur.title || "見習小書生";
-      const luckPctL = Math.min(100, g.slotLuckPct || 0);
-      const totalSparesL = typeof getTotalFuseSparesCount === "function" ? getTotalFuseSparesCount(g) : 0;
-
-      const qStateG6 = getTodayQuestsState();
-      const qStateG6Done = (qStateG6.chore.completed ? 1 : 0) + (qStateG6.sports.completed ? 1 : 0) + (qStateG6.quiz.completed ? 1 : 0);
-      const isChestClaimable = qStateG6Done === 3 && !qStateG6.chestClaimed;
-
-      const readyAchL = (typeof HERO_ACHIEVEMENTS !== "undefined" && typeof getHeroAchievementsEval === "function") ? getHeroAchievementsEval(g).filter(a => a.done && !a.claimed).length : 0;
-      const userMeta = (typeof getCurrentUserMeta === "function") ? getCurrentUserMeta() : { displayName: "勇者", role: "student" };
-      const heroDisplayName = userMeta.displayName || "勇者";
-      const isVip = userMeta.role === "vip";
+      const isSun = (ak === "sun");
+      const quizSub = isSun
+        ? `已作答 ${qSt.answeredQs}/${qSt.totalQs} 題｜跨科總複習`
+        : (qSt.quizReady ? `已寫完 ${qSt.answeredQs}/${qSt.totalQs} 題！快交卷` : `已作答 ${qSt.answeredQs}/${qSt.totalQs} 題`);
+      const notesSub = isSun
+        ? "先看跨科整理再開戰"
+        : (qSt.clozeReady ? "講義已讀滿 ✅ 可進考場" : `待點開 ${qSt.clozesTotal - qSt.clozesDone}/${qSt.clozesTotal} 格`);
 
       const curSky = (userState && userState.godotSkyPreset) || "day";
-      const skyBtnsHtml = [
-        { k: "day", lbl: "☀️ 晴空島" },
-        { k: "sunset", lbl: "🌅 夕陽島" },
-        { k: "night", lbl: "🌌 星夜島" }
-      ].map(s => `<button type="button" class="gd-sky-btn ${curSky === s.k ? 'active' : ''}" onclick="setGodotLobbySky('${s.k}')">${s.lbl}</button>`).join("");
+      const curAvatar = (userState && userState.mmoAvatarSkin) || "hero";
+      const showQuestSteps = !!window.__lobbyQuestStepsExpanded;
+      const questProgNum = (qSt.clozeReady ? 1 : 0) + (qSt.timerStarted ? 1 : 0) + (qSt.quizReady ? 1 : 0) + (qSt.stampLit ? 1 : 0);
+      const todayKey = getTodayDateStr();
+      const solvedQBlocks = (g.lobbyQBlocksToday && g.lobbyQBlocksToday[todayKey]) || 0;
 
-      const questProgNum = (qSt.clozeReady ? 1 : 0) + (qSt.timerStarted ? 1 : 0) + (qSt.quizReady ? 1 : 0) + (qSt.graded ? 1 : 0);
-      const showQuestSteps = !!window.__lobbyQuestExpanded;
-      const qBlocksSolvedToday = (g.lobbyQBlocksToday && g.lobbyQBlocksToday[getTodayDateStr()]) || 0;
+      const dQ6 = (typeof ensureDailyQuestsState === 'function') ? ensureDailyQuestsState(g) : null;
+      const qStateG6Done = dQ6 ? dQ6.tasks.filter(t => t.done >= t.target).length : 0;
+      const isChestClaimable = dQ6 && qStateG6Done >= 3 && !dQ6.chestClaimed;
+      const readyAchL = (typeof ACHIEVEMENTS_CATALOG !== 'undefined') ? ACHIEVEMENTS_CATALOG.filter(a => a.check(g) && !(g.claimedAchievements || []).includes(a.id)).length : 0;
 
-      lobby.innerHTML = `
+      box.innerHTML = `
         <div class="godot-overworld-wrapper">
-          <!-- Top Compact Classmates & Live Event Bar -->
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.84);border:1px solid rgba(56,189,248,0.45);border-radius:14px;padding:6px 12px;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" id="lobbyClassmatesStrip">
-              <span style="font-size:0.74rem;font-weight:900;color:#4ade80;">🟢 島嶼連線勇者：</span>
-              ${getAllKnownClassmates().map(cm => {
-                const curU = (typeof getCurrentUsername === "function" && getCurrentUsername()) ? getCurrentUsername().toLowerCase() : "";
-                const isMeCm = cm.username.toLowerCase() === curU;
-                return `
-                  <span class="rbx-classmate-pill ${isMeCm ? 'is-me' : ''}" onclick="${isMeCm ? "triggerCustomAvatarUpload()" : `openSocialHubModal('friends')`}" title="${isMeCm ? '點我更換個人照片小頭像！' : `點擊與 ${escapeSocialHtml(cm.displayName)} 互動`}">
-                    ${renderUserSmallAvatarHtml(cm, 22, isMeCm ? "#22c55e" : "#38bdf8")}
-                    <span>${escapeSocialHtml(cm.displayName)}</span>
-                    <span style="color:#67e8f9;font-size:0.66rem;">Lv.${cm.lv}</span>
-                  </span>
-                `;
-              }).join("")}
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:0.74rem;font-weight:900;color:#fde047;background:rgba(234,179,8,0.18);border:1px solid #fde047;border-radius:99px;padding:2px 10px;">
-                🧱 今日已頂破觀念問號磚：${qBlocksSolvedToday} 顆
-              </span>
-              <button type="button" onclick="respawnLobbyQuestionBlocks(true)" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;border-radius:99px;padding:3px 10px;font-size:0.72rem;font-weight:900;cursor:pointer;" title="在 3D 跳台上重新召喚 3 顆全新洗牌觀念問號磚！">🔄 召喚新觀念磚</button>
-            </div>
-          </div>
-
-          <!-- ==================== FULL-STAGE GODOT 4 3D OVERWORLD ISLAND HUB ==================== -->
+          <!-- ==================== FULL-VIEWPORT 3D MMO FANTASY SKY-TOWN STAGE ==================== -->
           <div class="lobby-3d-stage-shell" id="lobbyHeroStageActor">
-            <!-- Top-Left Diegetic Hero & Equipped Gear HUD -->
+
+            <!-- Top-Left: Sleek RPG Hero Crest + 3D Avatar Skin Switcher -->
             <div class="gd-hud-top-left">
-              <div class="gd-hero-card-pill" onclick="openHeroProfileModal()" title="點擊查看勇者 1~99 級進化展示櫃">
-                <span style="font-size:1.35rem;">${isVip ? '👑' : '🛡️'}</span>
+              <div class="mmo-hero-crest" onclick="openHeroProfileModal('overview')" title="點擊開啟勇者主頁、成就與稱號">
+                <div class="mmo-lv-ring">
+                  <span style="font-size:0.52rem;opacity:0.85;">LV</span>
+                  <span style="font-size:0.95rem;">${curHeroLv}</span>
+                </div>
                 <div style="min-width:0;">
-                  <div style="font-size:0.8rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                    ${heroDisplayName} <span style="color:#fde047;">Lv.${curHeroLv} ${g.equippedTitle || heroLvTitle}</span>
+                  <div style="font-size:0.82rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    ${isVip ? '👑 ' : ''}${heroDisplayName} <span style="color:#fde047;font-size:0.72rem;">${g.equippedTitle || heroLvTitle}</span>
                   </div>
-                  <div style="font-size:0.68rem;color:#bae6fd;font-weight:800;">
-                    ⚔️ 戰力 ${hStats.atk} ｜ 💥 爆擊 ${hStats.critPct}% ｜ 🪙 +${hStats.coinPct}%
+                  <div style="font-size:0.67rem;color:#bae6fd;font-weight:800;">
+                    ⚔️ ${hStats.atk} ｜ 💥 ${hStats.critPct}% ｜ 🧱 頂磚 ${solvedQBlocks} 顆
                   </div>
                 </div>
               </div>
-              <div class="gd-equip-mini-row">
-                <div class="gd-equip-chip" onclick="stageHeroClickBurst(event, 'weapon')" title="點擊試射主武器">
-                  ${hStats.weapon ? renderAssetVisual(hStats.weapon, 22, '🔫', 'static') : '<span>🔫</span>'}
-                  <span>${hStats.weapon ? hStats.weapon.name.split(' ')[0] : '裝武器'}</span>
-                </div>
-                <div class="gd-equip-chip" style="border-color:#c084fc;" onclick="${hStats.pet ? "stageHeroClickBurst(event, 'pet')" : "openRewardModal('armory')"}" title="點擊互動出戰神寵">
-                  ${hStats.pet ? renderAssetVisual(hStats.pet, 22, '🦈', 'static') : '<span>🦈</span>'}
-                  <span style="color:#fde047;">${hStats.pet ? hStats.pet.name.split(' ')[0] : '帶神寵'}</span>
+              <div class="mmo-sub-pills">
+                <button type="button" class="gd-equip-chip ${curAvatar === 'hero' ? 'active-skin' : ''}" onclick="setMmoLobbyAvatarSkin('hero')">🤖 勇者</button>
+                <button type="button" class="gd-equip-chip ${curAvatar === 'sophia' ? 'active-skin' : ''}" onclick="setMmoLobbyAvatarSkin('sophia')">🎀 蘇菲亞</button>
+                <button type="button" class="gd-equip-chip ${curAvatar === 'gobot' ? 'active-skin' : ''}" onclick="setMmoLobbyAvatarSkin('gobot')">⚡ 小哥布</button>
+                <div class="gd-equip-chip" onclick="stageHeroClickBurst(event, 'weapon')" title="試射主武器">
+                  ${hStats.weapon ? renderAssetVisual(hStats.weapon, 16, '🔫', 'static') : '🔫'}
                 </div>
               </div>
             </div>
 
-            <!-- Top-Right Sky Switcher + Collapsible 4-Step Stamp Tracker & Weekly Boss -->
+            <!-- Top-Right: Live 2D MMO Circular Mini-Map Radar + Sky Bar + Collapsible Quest -->
             <div class="gd-hud-top-right">
-              <div class="gd-sky-bar">
-                ${skyBtnsHtml}
-                <button type="button" class="gd-sky-btn" onclick="resetLobby3dCamera()" title="回到主島中央出生點">🎥 復位</button>
+              <div class="mmo-minimap-row">
+                <div class="gd-sky-bar">
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="gd-sky-btn ${curSky === 'day' ? 'active' : ''}" onclick="setGodotLobbySky('day')" title="晴空主城">☀️</button>
+                    <button type="button" class="gd-sky-btn ${curSky === 'sunset' ? 'active' : ''}" onclick="setGodotLobbySky('sunset')" title="夕陽主城">🌇</button>
+                    <button type="button" class="gd-sky-btn ${curSky === 'night' ? 'active' : ''}" onclick="setGodotLobbySky('night')" title="星夜主城">🌌</button>
+                  </div>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="gd-sky-btn" onclick="resetLobby3dCamera()" title="回到噴泉廣場中央">🎥 復位</button>
+                    <button type="button" class="gd-sky-btn" onclick="respawnLobbyQuestionBlocks(true)" title="召喚 3 顆全新觀念磚">🔄 新磚</button>
+                  </div>
+                </div>
+                <div class="mmo-minimap-frame" title="即時奇幻主城雷達（綠點=傳送門｜金星=觀念磚｜紅箭=自己）">
+                  <canvas id="lobbyMiniMapCanvas" width="112" height="112"></canvas>
+                  <span class="mmo-minimap-n">N</span>
+                </div>
               </div>
+
               <div class="gd-quest-tracker-hud">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;" onclick="toggleLobbyQuestDetail()">
-                  <span style="font-size:0.76rem;font-weight:900;color:#fde047;">🎯 今日金章 (${questProgNum}/4)</span>
-                  <span style="font-size:0.68rem;background:${qSt.stampLit ? '#16a34a' : '#0284c7'};padding:1px 7px;border-radius:99px;font-weight:900;">
-                    ${qSt.stampLit ? '🏅已獲章' : (showQuestSteps ? '收合 ▴' : '展開步驟 ▾')}
+                  <span style="display:inline-flex;align-items:center;gap:5px;font-size:0.73rem;font-weight:900;color:#fde047;">
+                    ${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" style="width:20px;height:20px;object-fit:contain;border-radius:4px;">` : '🎯'}
+                    <span>今日金章 (${questProgNum}/4)</span>
+                  </span>
+                  <span style="font-size:0.64rem;background:${qSt.stampLit ? '#16a34a' : '#0284c7'};padding:1px 7px;border-radius:99px;font-weight:900;">
+                    ${qSt.stampLit ? '🏅已獲章' : (showQuestSteps ? '收合 ▴' : '步驟 ▾')}
                   </span>
                 </div>
                 ${showQuestSteps ? `
-                  <div class="gd-quest-steps-detail" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
+                  <div class="gd-quest-steps-detail" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:0.69rem;">
                     <div onclick="warpToGameStage('notes')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.clozeReady ? '#86efac' : '#fff'};">
                       <span>${qSt.clozeReady ? '✅' : '①'} 正面講義遮擋</span><span>${qSt.clozesDone}/${qSt.clozesTotal}</span>
                     </div>
@@ -21065,21 +21125,52 @@ function enterGameStage(stage) {
                     <div onclick="warpToGameStage('quiz')" style="cursor:pointer;display:flex;justify-content:space-between;color:${qSt.stampLit ? '#fde047' : '#fff'};">
                       <span>${qSt.stampLit ? '🏅' : '④'} 交卷點亮金章</span><span>${qSt.stampLit ? '完成!' : '+70~300🪙'}</span>
                     </div>
-                  </div>
-                ` : ''}
-                <div onclick="openRewardModal('boss')" style="margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.16);display:flex;align-items:center;gap:6px;cursor:pointer;" title="點擊查看本週守關大魔王">
-                  ${boss.meta.img ? `<img src="${boss.meta.img}" alt="${boss.meta.name}" style="width:26px;height:26px;object-fit:contain;">` : `<span>${boss.meta.icon}</span>`}
-                  <div style="flex:1;min-width:0;">
-                    <div style="font-size:0.68rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">👹 ${boss.meta.name}</div>
-                    <div style="height:6px;background:#090d16;border-radius:99px;overflow:hidden;margin-top:2px;">
-                      <div style="height:100%;width:${boss.defeated ? 100 : boss.hpPct}%;background:${boss.defeated ? '#22c55e' : 'linear-gradient(90deg,#ef4444,#f59e0b)'};"></div>
+                    <div onclick="openRewardModal('boss')" style="margin-top:3px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.16);display:flex;align-items:center;gap:5px;cursor:pointer;">
+                      <span style="font-size:0.68rem;">👹 ${boss.meta.name}</span>
+                      <span style="margin-left:auto;color:#fca5a5;">${boss.defeated ? '已討伐' : boss.hpPct + '%'}</span>
                     </div>
                   </div>
-                </div>
+                ` : ''}
               </div>
             </div>
 
-            <!-- Bottom-Left Controls Hint & Emote Strip -->
+            <!-- Right-Edge Sleek Vertical MMO Quick-Warp Dock -->
+            <div class="mmo-right-dock">
+              <button type="button" class="mmo-right-btn" id="simBtnAnimeMerge" style="border-color:#f472b6;" onclick="openAnimeMergeModal()">
+                <span class="mmo-right-badge" style="background:#db2777;">NEW</span>
+                <span>🌸</span><span class="mmo-r-lbl">星願合成屋</span>
+              </button>
+              <button type="button" class="mmo-right-btn" id="simBtnSnipe" style="border-color:#38bdf8;" onclick="openSnipeAnimalsModal()">
+                <span class="mmo-right-badge" style="background:#0284c7;">3D</span>
+                <span>🎯</span><span class="mmo-r-lbl">奇獸狙擊</span>
+              </button>
+              <button type="button" class="mmo-right-btn" style="border-color:#22d3ee;" onclick="openFishingPierModal()">
+                <span>🎣</span><span class="mmo-r-lbl">3D 漁港</span>
+              </button>
+              <button type="button" class="mmo-right-btn" id="simBtnBloomguard" style="border-color:#4ade80;" onclick="openBloomguardModal()">
+                <span>🌱</span><span class="mmo-r-lbl">花園 3D</span>
+              </button>
+              <button type="button" class="mmo-right-btn" id="simBtnDungeon" style="border-color:#c084fc;" onclick="openDungeonCampaignModal()">
+                <span>🏰</span><span class="mmo-r-lbl">地下城</span>
+              </button>
+              <button type="button" class="mmo-right-btn" style="border-color:#facc15;" onclick="${isChestClaimable ? 'claimDailyQuestsChest()' : 'openDailyQuestsModal()'}">
+                <span class="mmo-right-badge" style="background:${isChestClaimable ? '#eab308;color:#0f172a' : '#f59e0b;color:#0f172a'};">${isChestClaimable ? '領!' : `${qStateG6Done}/3`}</span>
+                <span>📋</span><span class="mmo-r-lbl">每日任務</span>
+              </button>
+              <button type="button" class="mmo-right-btn" onclick="openRewardModal('gacha')">
+                ${tkCount > 0 ? `<span class="mmo-right-badge">${tkCount}</span>` : ''}
+                <span>🎁</span><span class="mmo-r-lbl">盲盒軍火</span>
+              </button>
+              <button type="button" class="mmo-right-btn" onclick="enterGameStage('mistake')">
+                ${mCount > 0 ? `<span class="mmo-right-badge">${mCount}</span>` : ''}
+                <span>📕</span><span class="mmo-r-lbl">錯題宿敵</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Proximity Interaction Prompt -->
+            <button type="button" class="mmo-proximity-prompt" id="lobbyProximityPrompt" onclick="triggerNearestLobbyPortal()"></button>
+
+            <!-- Bottom-Left Emotes -->
             <div class="gd-hud-bottom-left">
               <div class="gd-emote-strip" id="heroEmoteActionBar">
                 <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('dance', event)">💃 街舞</button>
@@ -21087,9 +21178,21 @@ function enterGameStage(stage) {
                 <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('cheer', event)">🎉 歡呼</button>
                 <button type="button" class="gd-emote-mini-btn" onclick="triggerHeroStageEmote('aura', event)">🔥 爆氣</button>
               </div>
-              <div style="background:rgba(15,23,42,0.78);color:#fef08a;border:1px solid rgba(250,204,21,0.55);border-radius:99px;padding:3px 10px;font-size:0.68rem;font-weight:900;">
-                🕹️ WASD/左半螢幕搖桿跑酷 ｜ 空白鍵/右鈕【二段跳頂開 🧱 觀念問號磚】賺金幣！
+              <div style="background:rgba(15,23,42,0.72);color:#e2e8f0;border:1px solid rgba(255,255,255,0.22);border-radius:99px;padding:2px 9px;font-size:0.64rem;font-weight:800;">
+                🕹️ WASD 跑城 ｜ 拖曳 360° 視角 ｜ 空白鍵二段跳頂觀念磚
               </div>
+            </div>
+
+            <!-- Bottom-Center Sleek MMO Main-Quest Hotbar -->
+            <div class="mmo-bottom-cta-bar">
+              <button type="button" class="mmo-cta-btn" id="lobbyBtnNotes" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 14px rgba(16,185,129,0.45);" onclick="warpToGameStage('notes')">
+                <span>📖 第一關：秘密講義學院</span>
+                <span class="mmo-cta-sub">${notesSub}</span>
+              </button>
+              <button type="button" class="mmo-cta-btn" id="lobbyBtnQuiz" style="background:linear-gradient(135deg,#f97316,#dc2626);box-shadow:0 4px 14px rgba(220,38,38,0.45);" onclick="warpToGameStage('quiz')">
+                <span>⚔️ 第二關：魔王試煉開戰</span>
+                <span class="mmo-cta-sub">${quizSub}</span>
+              </button>
             </div>
 
             <!-- Bottom-Right Tactile Double-Jump Button -->
@@ -21103,124 +21206,56 @@ function enterGameStage(stage) {
             <!-- Virtual Touch Joystick Visual -->
             <div class="gd-joy-ring" id="lobby3dJoyRing"><div class="gd-joy-knob" id="lobby3dJoyKnob"></div></div>
 
-            <!-- Real-Time Godot 4 Asset Overworld WebGL Canvas Mount -->
+            <!-- Real-Time 3D MMO Fantasy Sky-Town WebGL Mount -->
             <div id="lobby3dMount"></div>
 
             <!-- Zero-Scroll In-Place 3D Question Block Concept Quiz Overlay -->
             <div class="gd-qblock-overlay" id="lobbyQBlockOverlay"></div>
           </div>
 
-          <!-- ==================== PRIMARY STUDY LAUNCHERS (1-CLICK ZERO-SCROLL) ==================== -->
-          <div style="background:rgba(15,23,42,0.88);border:2px solid rgba(56,189,248,0.55);border-radius:20px;padding:12px 14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span style="font-size:0.92rem;font-weight:900;color:#fde047;">⚡ 當前挑戰島嶼：${sched.dateBadge || ''} ${sched.title || '今日複習挑戰'}</span>
-                ${statusBadgeHtml}
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${typeof renderLobbyAllStarLoadoutPills === 'function' ? renderLobbyAllStarLoadoutPills(g) : ''}
-              </div>
+          <!-- Compact Bottom Utility Strip (Schedule + Store/Rank Quick Links) -->
+          <div class="mmo-footer-strip">
+            <span style="font-weight:900;color:#fde047;">⚡ ${sched.dateBadge || ''} ${sched.title || '今日複習挑戰'}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="gd-sky-btn" onclick="openRewardModal('armory')">🎰 幸運拉霸</button>
+              <button type="button" class="gd-sky-btn" onclick="openRewardModal('clothes')">👔 時裝商城</button>
+              <button type="button" class="gd-sky-btn" onclick="openHeroProfileModal('achievements')">🏆 成就${readyAchL > 0 ? ` (+${readyAchL})` : ''}</button>
+              <button type="button" class="gd-sky-btn" onclick="openLeaderboardModal('level')">🏅 榮譽榜</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;">
-              <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnNotes" style="margin-top:0;padding:12px 18px;font-size:1.05rem;" onclick="warpToGameStage('notes')">
-                <span>📖 第一關：進入秘密講義學院 (PLAY)</span>
-                <span class="roblox-play-subtext">${notesSub}</span>
-              </button>
-              <button class="roblox-play-big-btn ps99-bevel-btn tilt3d-card" id="lobbyBtnQuiz" style="margin-top:0;padding:12px 18px;font-size:1.05rem;background:linear-gradient(180deg,#f97316 0%,#dc2626 55%,#991b1b 100%);border-bottom-color:#7f1d1d;box-shadow:0 8px 24px rgba(220,38,38,0.45);" onclick="warpToGameStage('quiz')">
-                <span>⚔️ 第二關：魔王試煉競技場開戰</span>
-                <span class="roblox-play-subtext">${quizSub}</span>
-              </button>
-            </div>
-            ${typeof renderLobbyLiveEventStrip === 'function' ? renderLobbyLiveEventStrip(g) : ''}
           </div>
 
-          <!-- ==================== CLEAN HORIZONTAL QUICK-ACTION DOCK ==================== -->
-          <div class="gd-quick-icon-dock">
-            <button type="button" class="gd-dock-tile" id="simBtnAnimeMerge" style="border-color:#f472b6;background:linear-gradient(160deg,#831843,#3b0764);box-shadow:0 0 16px rgba(244,114,182,0.45);" onclick="openAnimeMergeModal()">
-              <span class="gd-dock-badge" style="background:#ec4899;">可愛動漫</span>
-              <span style="font-size:1.45rem;">🌸</span>
-              <span>星願合成屋</span>
-            </button>
-            <button type="button" class="gd-dock-tile" id="simBtnSnipeAnimals" style="border-color:#f59e0b;background:linear-gradient(160deg,#78350f,#0f172a);" onclick="openSnipeAnimalsModal()">
-              <span class="gd-dock-badge" style="background:#ef4444;">3D狙擊</span>
-              <span style="font-size:1.45rem;">🎯</span>
-              <span>狙擊奇獸 3D</span>
-            </button>
-            <button type="button" class="gd-dock-tile" id="simBtnBloomguard" style="border-color:#4ade80;background:linear-gradient(160deg,#064e3b,#0f172a);" onclick="openBloomguardModal()">
-              <span class="gd-dock-badge" style="background:#16a34a;">3D連踩</span>
-              <span style="font-size:1.45rem;">🌱</span>
-              <span>螢光島 3D</span>
-            </button>
-            <button type="button" class="gd-dock-tile" id="simBtnDungeon" style="border-color:#c084fc;background:linear-gradient(160deg,#3b0764,#0f172a);" onclick="openDungeonCampaignModal()">
-              <span class="gd-dock-badge" style="background:#7c3aed;">1-1~10</span>
-              <span style="font-size:1.45rem;">🏰</span>
-              <span>破關地下城</span>
-            </button>
-            <button type="button" class="gd-dock-tile" style="border-color:#38bdf8;" onclick="openFishingPierModal()">
-              <span class="gd-dock-badge" style="background:#0284c7;">Fisch</span>
-              <span style="font-size:1.45rem;">🎣</span>
-              <span>釣魚碼頭</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="${isChestClaimable ? 'claimDailyQuestsChest()' : 'openDailyQuestsModal()'}" style="${isChestClaimable ? 'border-color:#fde047;box-shadow:0 0 14px rgba(250,204,21,0.45);' : ''}">
-              <span class="gd-dock-badge" style="background:${isChestClaimable ? '#eab308;color:#0f172a' : '#f59e0b;color:#0f172a'};">${isChestClaimable ? '🎁可領!' : `${qStateG6Done}/3`}</span>
-              <span style="font-size:1.45rem;">📋</span>
-              <span>每日任務</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('slotCabinetBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-              ${luckPctL >= 100 ? '<span class="gd-dock-badge">🔥FEVER</span>' : ((g.coins || 0) >= 60 ? '<span class="gd-dock-badge" style="background:#f59e0b;color:#0f172a;">60🪙</span>' : '')}
-              <span style="font-size:1.45rem;">🎰</span>
-              <span>幸運拉霸</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openRewardModal('armory');setTimeout(()=>document.getElementById('fuseMachineBox')?.scrollIntoView({behavior:'smooth',block:'center'}),60);">
-              ${totalSparesL >= 4 ? `<span class="gd-dock-badge" style="background:#10b981;">${totalSparesL}可融</span>` : ''}
-              <span style="font-size:1.45rem;">⚗️</span>
-              <span>FUSE融合</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openRewardModal('gacha')">
-              ${tkCount > 0 ? `<span class="gd-dock-badge">🎟️${tkCount}</span>` : ''}
-              <span style="font-size:1.45rem;">🎁</span>
-              <span>百大盲盒</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openRewardModal('clothes')">
-              <span style="font-size:1.45rem;">👔</span>
-              <span>時裝商城</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="enterGameStage('mistake')">
-              ${mCount > 0 ? `<span class="gd-dock-badge">${mCount}題</span>` : ''}
-              <span style="font-size:1.45rem;">📕</span>
-              <span>錯題宿敵</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openHeroProfileModal('achievements')">
-              ${readyAchL > 0 ? `<span class="gd-dock-badge">+${readyAchL}獎</span>` : ''}
-              <span style="font-size:1.45rem;">🏆</span>
-              <span>成就賞金</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openLeaderboardModal('level')">
-              <span style="font-size:1.45rem;">🏅</span>
-              <span>班級榮譽榜</span>
-            </button>
-            <button type="button" class="gd-dock-tile" onclick="openAccountModal()">
-              <span style="font-size:1.45rem;">👤</span>
-              <span>切換玩家</span>
-            </button>
+          <!-- Below-the-Fold All-Star Pedagogy Portals (Zero interference with Full-Viewport 3D Town!) -->
+          <div style="margin-top:6px;">
+            ${typeof renderLobbyAllStarPortalsGrid === 'function' ? renderLobbyAllStarPortalsGrid(g, mCount) : ''}
           </div>
-
-          <!-- ==================== 7-DAY ADVENTURE STEPPING ISLANDS STRIP ==================== -->
-          <div class="gd-week-strip-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span style="font-weight:900;color:#fde047;font-size:0.88rem;">🗺️ ${wObj.label}・7 日冒險島嶼進度（已插旗 ${doneCount}/7 座島 ｜ 週末大獎目標 ${gPct}%）</span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" onclick="enterGameStage('a4')" style="background:rgba(148,163,184,0.2);color:#e2e8f0;border:1px solid #94a3b8;border-radius:8px;padding:3px 9px;font-size:0.72rem;font-weight:900;cursor:pointer;">📄 A4雙面列印</button>
-                <button type="button" onclick="toggleGameMenu()" style="background:rgba(56,189,248,0.22);color:#7dd3fc;border:1px solid #38bdf8;border-radius:8px;padding:3px 9px;font-size:0.72rem;font-weight:900;cursor:pointer;">切換週次 ▾</button>
-              </div>
-            </div>
-            <div class="gd-week-nodes-row">${nodesHtml}</div>
-          </div>
-
-          <!-- ==================== 4 ALL-STAR PEDAGOGY PORTAL CARDS ==================== -->
-          ${typeof renderLobbyAllStarPortalsGrid === 'function' ? renderLobbyAllStarPortalsGrid(g, mCount) : ''}
         </div>
       `;
+
+      if (typeof mountOrSyncLobby3dHub === "function") {
+        setTimeout(() => mountOrSyncLobby3dHub(), 20);
+      }
+    }
+
+    function setMmoLobbyAvatarSkin(skinId) {
+      if (userState) {
+        userState.mmoAvatarSkin = skinId || "hero";
+        if (typeof saveProgressState === "function") saveProgressState();
+      }
+      const eng = window.__lobby3dEngine;
+      if (eng && typeof applyMmoAvatarSkinOnRig === "function") {
+        applyMmoAvatarSkinOnRig(eng, skinId || "hero");
+      }
+      renderGameLobby();
+    }
+
+    function triggerNearestLobbyPortal() {
+      const eng = window.__lobby3dEngine;
+      if (!eng || !eng.nearestPortalSpec) return;
+      const spec = eng.nearestPortalSpec;
+      if (spec.id === "fishing" && typeof openFishingPierModal === "function") openFishingPierModal();
+      else if (spec.id === "dungeon" && typeof openDungeonCampaignModal === "function") openDungeonCampaignModal();
+      else if (spec.id === "arena" && typeof openBossArenaModal === "function") openBossArenaModal();
+      else if (typeof warpToGameStage === "function") warpToGameStage(spec.id);
     }
 
     function renderTimeLockBanners() {
@@ -32410,215 +32445,361 @@ setPierBattleFocusLayout(false);
   <script src="assets/vendor/three.min.js"></script>
   <script src="assets/vendor/gltf_loader_r160.js"></script>
   <script src="assets/vendor/godot_kit_bundle.js"></script>
+  <script src="assets/vendor/godot_mmo_town_bundle.js"></script>
   <script>
     /* =========================================================================
-       🏝️ GODOT_OVERWORLD_HUB_V2
-       - Ready-Made Official Godot 4 Starter Kit CC0 .glb Models & Skeletal Animations
-       - Godot main-environment.tres ACESFilmicToneMapping + Procedural Sky Presets
-       - Godot player.gd Double-Jump, Lerp Acceleration, Squash-and-Stretch & Blob Shadow
-       - Pedagogy Core: 3D Concept Question Blocks (block_coin.glb) -> Jump & Bump from
-         below (or click) to answer 1 shuffled curriculum concept question for 3D Coin Rain!
+       🏰 GODOT_MMO_TOWN_HUB_V3 — Full-Viewport 38x38 MMO Fantasy Sky-Town Plaza
+       Uses 18 Kenney Starter Kit GLBs + 23 Kenney Fantasy Town Kit CC0 GLBs +
+       3 GDQuest Anime 3D Characters (Sophia, Gobot, Round Bat) + Live Mini-Map!
        ========================================================================= */
-
-    const LOBBY_3D_SPEC = {
-      skyPresets: {
-        day:    { bgTop: "#38bdf8", bgBot: "#e0f2fe", fog: 0xbAe6fd, hemiSky: 0xffffff, hemiGnd: 0x86efac, sun: 0xfffbeb, sunInt: 1.55, exposure: 1.02 },
-        sunset: { bgTop: "#7c2d12", bgBot: "#fdba74", fog: 0xfdba74, hemiSky: 0xfef08a, hemiGnd: 0x7c2d12, sun: 0xfb923c, sunInt: 1.65, exposure: 0.98 },
-        night:  { bgTop: "#0f172a", bgBot: "#312e81", fog: 0x1e1b4b, hemiSky: 0x93c5fd, hemiGnd: 0x1e1b4b, sun: 0xc4b5fd, sunInt: 1.15, exposure: 0.95 }
-      },
-      // Multi-elevation Floating Archipelago Platforms (x, surfaceY, z, radiusX, radiusZ, modelKey, scale)
-      islands: [
-        { id: "hub_center", x:  0.0, y: 0.00, z:  0.0, rx: 4.5, rz: 4.5, model: "platform_grass_large_round", scale: 1.80 },
-        // Stepping platforms leading to Satellite Landmark Islands
-        { id: "step_nw",    x: -4.6, y: 0.35, z: -2.8, rx: 1.3, rz: 1.3, model: "platform_small",  scale: 1.15 },
-        { id: "isl_notes",  x: -7.4, y: 0.70, z: -4.6, rx: 2.5, rz: 2.5, model: "platform_medium", scale: 1.65, landmark: "building_academy", lmScale: 2.35 },
-        { id: "step_n",     x:  0.0, y: 0.45, z: -5.2, rx: 1.4, rz: 1.4, model: "platform_small",  scale: 1.20 },
-        { id: "isl_quiz",   x:  0.0, y: 0.95, z: -8.2, rx: 2.7, rz: 2.7, model: "platform_large",  scale: 1.08, landmark: "building_arena",   lmScale: 2.25 },
-        { id: "step_ne",    x:  4.6, y: 0.35, z: -2.8, rx: 1.3, rz: 1.3, model: "platform_small",  scale: 1.15 },
-        { id: "isl_drill",  x:  7.4, y: 0.70, z: -4.6, rx: 2.5, rz: 2.5, model: "platform_medium", scale: 1.65, landmark: "building_tower",   lmScale: 2.35 },
-        { id: "isl_dng",    x: -6.4, y: 0.30, z:  3.2, rx: 2.3, rz: 2.3, model: "platform_medium", scale: 1.50, landmark: "grass_trees_tall", lmScale: 2.20 },
-        { id: "isl_fish",   x:  6.4, y: 0.20, z:  3.2, rx: 2.3, rz: 2.3, model: "platform_falling", scale: 2.00, landmark: "grass_trees_tall", lmScale: 1.95 }
-      ],
-      // 5 Interactive Landmark Portals (Backward-compatible IDs: notes, quiz, drill, dungeon, fishing)
-      portals: [
-        { id: "notes",   label: "📖 秘密講義學院", sub: "第一關・解遮擋", x: -5.8, y: 0.70, z: -3.6, color: 0x22c55e, hex: "#4ade80", action: () => warpToGameStage("notes") },
-        { id: "quiz",    label: "⚔️ 魔王試煉競技場", sub: "第二關・打BOSS", x:  0.0, y: 0.95, z: -6.8, color: 0xef4444, hex: "#f87171", action: () => warpToGameStage("quiz") },
-        { id: "drill",   label: "⭐ 無限刷題特訓塔", sub: "5題掉星妙驚喜", x:  5.8, y: 0.70, z: -3.6, color: 0xf59e0b, hex: "#fde047", action: () => openDrillTowerModal() },
-        { id: "dungeon", label: "🏰 破關地下城島",   sub: "1-1~1-10闖關",  x: -4.9, y: 0.30, z:  2.2, color: 0xa855f7, hex: "#e879f9", action: () => openDungeonCampaignModal() },
-        { id: "fishing", label: "🎣 蔚藍釣魚碼頭",   sub: "深海巨獸狩獵",  x:  4.9, y: 0.20, z:  2.2, color: 0x06b6d4, hex: "#67e8f9", action: () => openFishingPierModal() }
-      ],
-      // 3 Overhead 3D Concept Question Blocks (block_coin.glb) — Jump underneath or click to answer!
-      questionBlocks: [
-        { idx: 0, x: -2.4, baseY: 2.35, z: -1.5, subj: "math",    badge: "📐 數學觀念磚" },
-        { idx: 1, x:  0.0, baseY: 2.55, z: -2.8, subj: "all",     badge: "🌟 綜合觀念磚" },
-        { idx: 2, x:  2.4, baseY: 2.35, z: -1.5, subj: "science", badge: "🔬 自然/語文磚" }
-      ],
-      // Collectible 3D Spinning Coins guiding players across the stepping stones!
-      coinSpots: [
-        [-3.5, 0.85, -2.1], [-5.6, 1.15, -3.5],
-        [ 0.0, 0.95, -4.2], [ 0.0, 1.35, -6.1],
-        [ 3.5, 0.85, -2.1], [ 5.6, 1.15, -3.5],
-        [-4.2, 0.70,  2.1], [ 4.2, 0.65,  2.1]
-      ]
-    };
-
     window.__lobby3dEngine = null;
-    window.__lobby3dPaused = false;
-    window.__godotGlbTemplates = null;
-    window.__godotGlbLoadingPromise = null;
+    window.__lobby3dPaused = true;
+    window.__godotKitTemplates = null;
+    window.__godotKitLoadingPromise = null;
+    window.__mmoTownTemplates = null;
+    window.__mmoTownLoadingPromise = null;
 
-    function loadAllGodotKitTemplatesOnce() {
-      if (window.__godotGlbTemplates) return Promise.resolve(window.__godotGlbTemplates);
-      if (window.__godotGlbLoadingPromise) return window.__godotGlbLoadingPromise;
-      if (typeof THREE === "undefined" || !THREE.GLTFLoader || !window.GODOT_KIT_BUNDLE) {
-        return Promise.resolve({});
-      }
+    function decodeBase64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function loadAllGodotKitTemplates() {
+      if (window.__godotKitTemplates) return Promise.resolve(window.__godotKitTemplates);
+      if (window.__godotKitLoadingPromise) return window.__godotKitLoadingPromise;
+      const bundle = (window.GODOT_KIT_BUNDLE && window.GODOT_KIT_BUNDLE.models) || {};
+      const keys = Object.keys(bundle);
+      if (!keys.length || typeof THREE === "undefined" || !THREE.GLTFLoader) return Promise.resolve({});
+
       const loader = new THREE.GLTFLoader();
-      const keys = Object.keys(window.GODOT_KIT_BUNDLE.models || {});
-      window.__godotGlbLoadingPromise = Promise.all(keys.map(k => {
-        return new Promise(resolve => {
-          const buf = window.decodeGodotGlbBuffer(k);
-          if (!buf) return resolve([k, null]);
+      window.__godotKitLoadingPromise = Promise.all(keys.map(k => new Promise(resolve => {
+        try {
+          const buf = decodeBase64ToArrayBuffer(bundle[k]);
           loader.parse(buf, "", gltf => {
             gltf.scene.traverse(n => {
-              if (n.isMesh && n.material) {
-                n.castShadow = false;
-                n.receiveShadow = false;
-                if (n.material.map) {
-                  n.material.map.colorSpace = THREE.SRGBColorSpace;
-                  n.material.roughness = 0.72;
-                  n.material.metalness = 0.04;
-                  n.material.needsUpdate = true;
-                }
+              if (n.isMesh) {
+                n.frustumCulled = false;
+                if (n.material && n.material.map) { n.material.map.colorSpace = THREE.SRGBColorSpace; n.material.needsUpdate = true; }
               }
             });
             resolve([k, gltf]);
           }, () => resolve([k, null]));
-        });
-      })).then(entries => {
+        } catch (e) { resolve([k, null]); }
+      }))).then(entries => {
         const map = {};
         entries.forEach(([k, v]) => { if (v) map[k] = v; });
-        window.__godotGlbTemplates = map;
+        window.__godotKitTemplates = map;
         return map;
       });
-      return window.__godotGlbLoadingPromise;
+      return window.__godotKitLoadingPromise;
+    }
+
+    function loadAllMmoTownTemplates() {
+      if (window.__mmoTownTemplates) return Promise.resolve(window.__mmoTownTemplates);
+      if (window.__mmoTownLoadingPromise) return window.__mmoTownLoadingPromise;
+      const bundle = window.GODOT_MMO_TOWN_BUNDLE || {};
+      const keys = Object.keys(bundle);
+      if (!keys.length || typeof THREE === "undefined" || !THREE.GLTFLoader) return Promise.resolve({});
+
+      const loader = new THREE.GLTFLoader();
+      window.__mmoTownLoadingPromise = Promise.all(keys.map(k => new Promise(resolve => {
+        try {
+          const buf = decodeBase64ToArrayBuffer(bundle[k]);
+          loader.parse(buf, "", gltf => {
+            gltf.scene.traverse(n => {
+              if (n.isMesh) {
+                n.frustumCulled = false;
+                if (n.material && n.material.map) { n.material.map.colorSpace = THREE.SRGBColorSpace; n.material.needsUpdate = true; }
+              }
+            });
+            resolve([k, gltf]);
+          }, () => resolve([k, null]));
+        } catch (e) { resolve([k, null]); }
+      }))).then(entries => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        window.__mmoTownTemplates = map;
+        return map;
+      });
+      return window.__mmoTownLoadingPromise;
     }
 
     function instantiateGodotModel(key, scaleVal) {
-      const tpls = window.__godotGlbTemplates;
-      if (!tpls || !tpls[key]) return null;
-      const srcScene = tpls[key].scene;
-      const clone = (key === "character" && THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
-        ? THREE.SkeletonUtils.clone(srcScene)
-        : srcScene.clone(true);
-      if (scaleVal && scaleVal !== 1) clone.scale.setScalar(scaleVal);
+      const tpl = window.__godotKitTemplates && window.__godotKitTemplates[key];
+      if (!tpl) return null;
+      const clone = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(tpl.scene) : tpl.scene.clone(true);
+      const s = scaleVal || 1.0;
+      clone.scale.set(s, s, s);
       return clone;
     }
 
-    function make3dBillboardTexture(titleText, subText, borderHex) {
-      const c = document.createElement("canvas");
-      c.width = 320;
-      c.height = 108;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-      ctx.strokeStyle = borderHex || "#fde047";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(6, 6, 308, 96, 22);
-      else ctx.rect(6, 6, 308, 96);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = "900 28px 'Microsoft JhengHei', sans-serif";
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.fillText(titleText, 160, 48);
-
-      ctx.font = "800 21px 'Microsoft JhengHei', sans-serif";
-      ctx.fillStyle = borderHex || "#fde047";
-      ctx.fillText(subText, 160, 82);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
-      return tex;
+    function instantiateMmoTownModel(key, scaleVal) {
+      const tpl = window.__mmoTownTemplates && window.__mmoTownTemplates[key];
+      if (!tpl) return null;
+      const clone = tpl.scene.clone(true);
+      const s = scaleVal || 1.0;
+      clone.scale.set(s, s, s);
+      return clone;
     }
 
     function playGodotHubTone(freq, dur, type, vol) {
       try {
-        if (userState && userState.bgmEnabled === false) return;
-        const ctx = (typeof getGlobalAudioContext === "function") ? getGlobalAudioContext() : null;
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        if (window.__lastGodotToneAt && (now - window.__lastGodotToneAt) < 0.045) return;
-        window.__lastGodotToneAt = now;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type || "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(vol || 0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.12));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + (dur || 0.12));
+        if (typeof userState !== "undefined" && userState && userState.muted) return;
+        if (typeof playSlotTone === "function") {
+          playSlotTone(freq, dur || 0.1, type || "sine", vol || 0.08);
+        }
       } catch (e) {}
     }
 
-    function setGodotLobbySky(presetKey) {
-      if (typeof userState !== "undefined" && userState) {
-        userState.godotSkyPreset = presetKey;
+    // Sleek Compact Floating Pin Sprite (Zero Giant Clutter Boxes!)
+    function make3dBillboardTexture(title, subtitle, accentHex) {
+      const c = document.createElement("canvas");
+      c.width = 420; c.height = 104;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
+      ctx.strokeStyle = accentHex || "#38bdf8";
+      ctx.lineWidth = 5;
+      const r = 24;
+      ctx.beginPath();
+      ctx.moveTo(r, 8); ctx.lineTo(420 - r, 8); ctx.quadraticCurveTo(412, 8, 412, 8 + r);
+      ctx.lineTo(412, 96 - r); ctx.quadraticCurveTo(412, 96, 420 - r, 96);
+      ctx.lineTo(r, 96); ctx.quadraticCurveTo(8, 96, 8, 96 - r);
+      ctx.lineTo(8, 8 + r); ctx.quadraticCurveTo(8, 8, r, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 30px 'Microsoft JhengHei', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, 210, 48);
+      ctx.fillStyle = accentHex || "#fde047";
+      ctx.font = "800 21px 'Microsoft JhengHei', sans-serif";
+      ctx.fillText(subtitle || "", 210, 80);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function applyGodotSkyEnvironment(presetName) {
+      const eng = window.__lobby3dEngine;
+      if (!eng) return;
+      const presets = {
+        day:    { bg: "#7dd3fc", fog: 0xbae6fd, hemiTop: 0xffffff, hemiBot: 0x86efac, sunCol: 0xfffbeb, sunInt: 1.55, css: "linear-gradient(180deg,#0ea5e9 0%,#7dd3fc 52%,#fef3c7 100%)" },
+        sunset: { bg: "#fb923c", fog: 0xfdba74, hemiTop: 0xfef08a, hemiBot: 0x9a3412, sunCol: 0xffedd5, sunInt: 1.65, css: "linear-gradient(180deg,#4c1d95 0%,#db2777 45%,#fb923c 82%,#fde047 100%)" },
+        night:  { bg: "#0f172a", fog: 0x1e1b4b, hemiTop: 0x93c5fd, hemiBot: 0x1e293b, sunCol: 0xbae6fd, sunInt: 1.05, css: "linear-gradient(180deg,#020617 0%,#1e1b4b 52%,#312e81 100%)" }
+      };
+      const p = presets[presetName] || presets.day;
+      eng.scene.fog = new THREE.FogExp2(p.fog, 0.0115);
+      eng.hemiLight.color.setHex(p.hemiTop);
+      eng.hemiLight.groundColor.setHex(p.hemiBot);
+      eng.sunLight.color.setHex(p.sunCol);
+      eng.sunLight.intensity = p.sunInt;
+      if (eng.lanternLights) {
+        eng.lanternLights.forEach(lt => { lt.intensity = (presetName === "night" ? 2.4 : (presetName === "sunset" ? 1.4 : 0.45)); });
+      }
+      const shell = document.getElementById("lobbyHeroStageActor");
+      if (shell) shell.style.background = p.css;
+    }
+
+    function setGodotLobbySky(presetName) {
+      if (userState) {
+        userState.godotSkyPreset = presetName;
         if (typeof saveProgressState === "function") saveProgressState();
       }
-      applyGodotSkyEnvironment(presetKey);
-      if (typeof renderGameLobby === "function") renderGameLobby();
+      applyGodotSkyEnvironment(presetName);
+      renderGameLobby();
     }
 
-    function applyGodotSkyEnvironment(presetKey) {
-      const eng = window.__lobby3dEngine;
-      const p = LOBBY_3D_SPEC.skyPresets[presetKey] || LOBBY_3D_SPEC.skyPresets.day;
-      const shell = document.getElementById("lobbyHeroStageActor");
-      if (shell) {
-        shell.style.background = `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBot} 100%)`;
+    function spawnGodotDustPuff(state, x, y, z, count) {
+      const geo = new THREE.SphereGeometry(0.14, 7, 6);
+      const mat = new THREE.MeshBasicMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.85 });
+      for (let i = 0; i < (count || 5); i++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x + (Math.random() - 0.5) * 0.4, y + 0.1, z + (Math.random() - 0.5) * 0.4);
+        state.fxGroup.add(m);
+        state.dustParticles.push({
+          mesh: m,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.0 + Math.random() * 1.4,
+          vz: (Math.random() - 0.5) * 2.4,
+          life: 0.42 + Math.random() * 0.25
+        });
       }
-      if (!eng) return;
-      eng.scene.fog.color.setHex(p.fog);
-      eng.hemi.color.setHex(p.hemiSky);
-      eng.hemi.groundColor.setHex(p.hemiGnd);
-      eng.dirLight.color.setHex(p.sun);
-      eng.dirLight.intensity = p.sunInt;
-      eng.renderer.toneMappingExposure = p.exposure;
     }
 
-    // Compute exact ground height at (x, z) across multi-elevation islands
-    function sampleArchipelagoGroundY(x, z, curY) {
-      let bestY = -999;
-      for (const isl of LOBBY_3D_SPEC.islands) {
-        const nx = (x - isl.x) / isl.rx;
-        const nz = (z - isl.z) / isl.rz;
-        if ((nx * nx + nz * nz) <= 1.06) {
-          if (curY === undefined || curY >= isl.y - 0.65) {
-            if (isl.y > bestY) bestY = isl.y;
-          }
-        }
+    function spawnGodotCoinFountain(state, x, y, z, count) {
+      const geo = new THREE.CylinderGeometry(0.22, 0.22, 0.08, 12);
+      geo.rotateX(Math.PI / 2);
+      const mat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.7, roughness: 0.25, emissive: 0xca8a04, emissiveIntensity: 0.35 });
+      for (let i = 0; i < (count || 8); i++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z);
+        state.fxGroup.add(m);
+        state.coinBursts.push({
+          mesh: m,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 5.5 + Math.random() * 3.5,
+          vz: (Math.random() - 0.5) * 4.5,
+          life: 1.05
+        });
       }
-      return bestY;
+    }
+
+    function applyMmoAvatarSkinOnRig(eng, skinId) {
+      if (!eng || !eng.rig) return;
+      eng.activeSkinId = skinId || "hero";
+      if (eng.rig.godotHeroModel) eng.rig.godotHeroModel.visible = (eng.activeSkinId === "hero");
+      if (eng.rig.sophiaAvatarModel) eng.rig.sophiaAvatarModel.visible = (eng.activeSkinId === "sophia");
+      if (eng.rig.gobotAvatarModel) eng.rig.gobotAvatarModel.visible = (eng.activeSkinId === "gobot");
+      const hasAnyGlb = (eng.activeSkinId === "hero" && !!eng.rig.godotHeroModel) ||
+                        (eng.activeSkinId === "sophia" && !!eng.rig.sophiaAvatarModel) ||
+                        (eng.activeSkinId === "gobot" && !!eng.rig.gobotAvatarModel);
+      if (eng.rig.fallbackBodyGroup) eng.rig.fallbackBodyGroup.visible = !hasAnyGlb;
+    }
+
+    function createGodotHeroRig() {
+      const heroRoot = new THREE.Group();
+      const visualBody = new THREE.Group();
+      heroRoot.add(visualBody);
+
+      // 6-Axis Fallback Rig (Preserves Invariant 14 rigComplete contract!)
+      const fallbackBodyGroup = new THREE.Group();
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.85, 0.45), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+      torso.position.y = 1.05;
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+      head.position.y = 1.82;
+      const leftArmPivot = new THREE.Group(); leftArmPivot.position.set(-0.55, 1.38, 0);
+      const rightArmPivot = new THREE.Group(); rightArmPivot.position.set(0.55, 1.38, 0);
+      const leftLegPivot = new THREE.Group(); leftLegPivot.position.set(-0.22, 0.62, 0);
+      const rightLegPivot = new THREE.Group(); rightLegPivot.position.set(0.22, 0.62, 0);
+      fallbackBodyGroup.add(torso, head, leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot);
+      visualBody.add(fallbackBodyGroup);
+
+      // Level Aura Rings
+      const auraOuter = new THREE.Mesh(
+        new THREE.RingGeometry(0.85, 1.02, 28),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
+      );
+      auraOuter.rotation.x = -Math.PI / 2;
+      auraOuter.position.y = 0.04;
+      const auraInner = new THREE.Mesh(
+        new THREE.RingGeometry(0.52, 0.64, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      auraInner.rotation.x = -Math.PI / 2;
+      auraInner.position.y = 0.05;
+      heroRoot.add(auraOuter, auraInner);
+
+      // Equipment Hooks
+      const crown = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.35, 6), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.65, roughness: 0.25 }));
+      crown.position.y = 2.35;
+      crown.visible = false;
+      visualBody.add(crown);
+
+      const wingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+      const wings = new THREE.Group();
+      [-1, 1].forEach(s => {
+        const w = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.55), wingMat);
+        w.position.set(s * 0.65, 1.25, -0.35);
+        w.rotation.y = s * 0.35;
+        wings.add(w);
+      });
+      wings.visible = false;
+      visualBody.add(wings);
+
+      const shieldMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x1d4ed8, emissiveIntensity: 0.4 }));
+      shieldMesh.position.set(-0.75, 1.05, 0.25);
+      shieldMesh.visible = false;
+      visualBody.add(shieldMesh);
+
+      const petCompanion = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0x9d174d, emissiveIntensity: 0.35 }));
+      petCompanion.visible = false;
+      heroRoot.add(petCompanion);
+
+      return {
+        heroRoot, visualBody, fallbackBodyGroup,
+        head, torso, leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot,
+        auraOuter, auraInner, crown, wings, wingMat, shieldMesh, petCompanion,
+        godotHeroModel: null, sophiaAvatarModel: null, gobotAvatarModel: null
+      };
+    }
+
+    function drawMmoMiniMap(state) {
+      const cvs = document.getElementById("lobbyMiniMapCanvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      const W = cvs.width, H = cvs.height, cx = W / 2, cy = H / 2;
+      const scale = (W * 0.44) / 18.0; // maps world [-18..18] into circle
+
+      ctx.clearRect(0, 0, W, H);
+      // Plaza ring + avenues
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.32)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 9.2 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 15.5 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, H - 12); ctx.moveTo(12, cy); ctx.lineTo(W - 12, cy); ctx.stroke();
+
+      // Central fountain dot
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.arc(cx, cy - 0.4 * scale, 3.5, 0, Math.PI * 2); ctx.fill();
+
+      // 5 District Portal Dots
+      state.portalObjs.forEach(p => {
+        const px = cx + p.spec.x * scale;
+        const py = cy + p.spec.z * scale;
+        ctx.fillStyle = p.spec.hex || "#4ade80";
+        ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // 3 Golden Concept Question Blocks
+      state.qBlockObjs.forEach(qb => {
+        const qx = cx + qb.spec.x * scale;
+        const qy = cy + qb.spec.z * scale;
+        ctx.fillStyle = qb.solved ? "#4ade80" : "#fde047";
+        ctx.fillRect(qx - 2.5, qy - 2.5, 5, 5);
+      });
+
+      // Hero Directional Arrow
+      const hp = state.rig.heroRoot.position;
+      const hx = cx + Math.max(-17, Math.min(17, hp.x)) * scale;
+      const hy = cy + Math.max(-17, Math.min(17, hp.z)) * scale;
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(-state.rig.heroRoot.rotation.y + Math.PI);
+      ctx.fillStyle = "#ef4444";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -6.5);
+      ctx.lineTo(4.8, 5);
+      ctx.lineTo(0, 2.2);
+      ctx.lineTo(-4.8, 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
     }
 
     function initLobby3dEngineOnce() {
       if (window.__lobby3dEngine || typeof THREE === "undefined") return window.__lobby3dEngine;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0xbae6fd, 0.018);
+      const camera = new THREE.PerspectiveCamera(46, 1.75, 0.1, 180);
+      camera.position.set(0, 8.2, 16.5);
 
-      const camera = new THREE.PerspectiveCamera(44, 2.0, 0.1, 140);
       let renderer = null;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.02;
+        renderer.toneMappingExposure = 1.12;
       } catch (e) {
         return null;
       }
@@ -32627,573 +32808,538 @@ setPierBattleFocusLayout(false);
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";
 
-      // Godot 4 main-environment.tres Lighting Setup (Sky Hemisphere + Warm Sun + Soft Rim)
-      const hemi = new THREE.HemisphereLight(0xffffff, 0x86efac, 1.25);
-      scene.add(hemi);
-      const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
-      dirLight.position.set(9, 16, 11);
-      scene.add(dirLight);
+      // Sunlit MMO Fantasy Lighting
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x86efac, 1.25);
+      scene.add(hemiLight);
+      const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
+      sunLight.position.set(16, 26, 18);
+      scene.add(sunLight);
       const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
-      rimLight.position.set(-8, 6, -7);
+      rimLight.position.set(-14, 10, -12);
       scene.add(rimLight);
 
+      // ==================== 38x38 MMO FANTASY SKY-TOWN GROUND ====================
       const worldGroup = new THREE.Group();
       scene.add(worldGroup);
 
-      // Invisible wide raycast plane + island clickable floors
-      const floorHitMeshes = [];
-      LOBBY_3D_SPEC.islands.forEach(isl => {
-        const hitCyl = new THREE.Mesh(
-          new THREE.CylinderGeometry(isl.rx, isl.rx, 0.4, 20),
-          new THREE.MeshBasicMaterial({ visible: false })
-        );
-        hitCyl.position.set(isl.x, isl.y - 0.2, isl.z);
-        hitCyl.userData.islandId = isl.id;
-        hitCyl.userData.surfaceY = isl.y;
-        worldGroup.add(hitCyl);
-        floorHitMeshes.push(hitCyl);
+      // Surrounding Shimmering Sky-Ocean
+      const seaMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(78, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.88 })
+      );
+      seaMesh.rotation.x = -Math.PI / 2;
+      seaMesh.position.y = -1.65;
+      worldGroup.add(seaMesh);
+
+      // Main Vast Emerald Meadow Island (38x38 radius = 19.5!)
+      const islandBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(19.6, 16.5, 2.2, 48),
+        new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.82 })
+      );
+      islandBase.position.y = -1.1;
+      worldGroup.add(islandBase);
+
+      // Stone Cliff Rim
+      const cliffRim = new THREE.Mesh(
+        new THREE.TorusGeometry(19.5, 0.55, 10, 48),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 })
+      );
+      cliffRim.rotation.x = Math.PI / 2;
+      cliffRim.position.y = -0.15;
+      worldGroup.add(cliffRim);
+
+      // Central Starlight Cobblestone Plaza
+      const plazaDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.8, 9.1, 0.14, 40),
+        new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.72 })
+      );
+      plazaDisc.position.y = -0.02;
+      worldGroup.add(plazaDisc);
+
+      const plazaInnerRing = new THREE.Mesh(
+        new THREE.RingGeometry(4.2, 4.65, 36),
+        new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+      );
+      plazaInnerRing.rotation.x = -Math.PI / 2;
+      plazaInnerRing.position.y = 0.06;
+      worldGroup.add(plazaInnerRing);
+
+      // 4 Radiating Cobblestone Avenues to All 5 Districts
+      const aveMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.78 });
+      [
+        [0, -6.5, 2.6, 14, 0],
+        [0, 1.8, 25.5, 2.5, 0],
+        [-5.2, -4.8, 2.4, 11.5, 0.76],
+        [5.2, -4.8, 2.4, 11.5, -0.76]
+      ].forEach(([ax, az, aw, al, rot]) => {
+        const ave = new THREE.Mesh(new THREE.BoxGeometry(aw, 0.1, al), aveMat);
+        ave.position.set(ax, 0.01, az);
+        ave.rotation.y = rot;
+        worldGroup.add(ave);
       });
 
-      // Portal Landmark Groups & Click Hitboxes
+      // Fluffy Drifting 3D Sky Clouds
+      const clouds = [];
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 });
+      for (let i = 0; i < 12; i++) {
+        const cg = new THREE.Group();
+        const r = 24 + (i % 3) * 8;
+        const ang = (i / 12) * Math.PI * 2;
+        [[-0.9, 0, 0, 1.3], [0, 0.35, 0, 1.75], [1.0, 0.05, 0.2, 1.25]].forEach(([ox, oy, oz, sc]) => {
+          const p = new THREE.Mesh(new THREE.SphereGeometry(sc, 10, 8), cloudMat);
+          p.scale.set(1.3, 0.65, 0.95);
+          p.position.set(ox, oy, oz);
+          cg.add(p);
+        });
+        cg.position.set(Math.cos(ang) * r, 8.5 + (i % 4) * 2.2, Math.sin(ang) * r);
+        worldGroup.add(cg);
+        clouds.push({ group: cg, ang, r, speed: 0.018 + (i % 3) * 0.008 });
+      }
+
+      // Fountain Water Droplets Group
+      const fountainDrops = [];
+      const dropGeo = new THREE.SphereGeometry(0.11, 8, 6);
+      const dropMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.85 });
+      for (let i = 0; i < 20; i++) {
+        const dm = new THREE.Mesh(dropGeo, dropMat);
+        worldGroup.add(dm);
+        fountainDrops.push({ mesh: dm, phase: (i / 20) * Math.PI * 2, ang: (i / 20) * Math.PI * 2 });
+      }
+
+      // ==================== 5 MMO DISTRICT PORTALS (Open & Spacious!) ====================
+      const PORTAL_SPECS = [
+        { id: "notes",   title: "🏛️ 秘密講義學院", sub: "第一關・解遮擋", x: -8.8,  y: 0, z: -7.8, hex: "#34d399" },
+        { id: "quiz",    title: "⚔️ 魔王競技場",   sub: "第二關・打魔王", x: 8.8,   y: 0, z: -7.8, hex: "#f87171" },
+        { id: "dungeon", title: "🏰 破關地下城",   sub: "1-1~1-10 關",    x: -12.2, y: 0, z: 1.8,  hex: "#c084fc" },
+        { id: "fishing", title: "⚓ 蔚藍釣魚碼頭", sub: "3D 深海巨獸",    x: 12.2,  y: 0, z: 1.8,  hex: "#38bdf8" },
+        { id: "arena",   title: "👑 無限刷題王座", sub: "連勝掉寶",       x: 0.0,   y: 0, z: -12.6,hex: "#facc15" }
+      ];
       const portalObjs = [];
-      const portalHitMeshes = [];
-      LOBBY_3D_SPEC.portals.forEach(pSpec => {
-        const pGrp = new THREE.Group();
-        pGrp.position.set(pSpec.x, pSpec.y, pSpec.z);
-        pGrp.lookAt(0, pSpec.y, 0);
-
-        const glowMat = new THREE.MeshBasicMaterial({ color: pSpec.color });
-        const pad = new THREE.Mesh(
-          new THREE.RingGeometry(0.75, 1.05, 28),
-          new THREE.MeshBasicMaterial({ color: pSpec.color, side: THREE.DoubleSide })
+      PORTAL_SPECS.forEach(spec => {
+        const g = new THREE.Group();
+        g.position.set(spec.x, spec.y, spec.z);
+        const col = new THREE.Color(spec.hex);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.35, 0.11, 12, 32),
+          new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.65 })
         );
-        pad.rotation.x = -Math.PI / 2;
-        pad.position.y = 0.03;
-
-        const vortex = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.075, 10, 28), glowMat);
-        vortex.position.set(0, 1.05, 0);
-
-        const hitBox = new THREE.Mesh(
-          new THREE.BoxGeometry(2.3, 2.8, 1.8),
-          new THREE.MeshBasicMaterial({ visible: false })
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.08;
+        const beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.15, 1.35, 2.8, 20, 1, true),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
         );
-        hitBox.position.set(0, 1.35, 0);
-        hitBox.userData.portalId = pSpec.id;
-        portalHitMeshes.push(hitBox);
-
-        const spriteMat = new THREE.SpriteMaterial({
-          map: make3dBillboardTexture(pSpec.label, pSpec.sub, pSpec.hex),
-          transparent: true,
-          depthTest: false
-        });
-        const sprite = new THREE.Sprite(spriteMat);
-        sprite.scale.set(2.25, 0.78, 1);
-        sprite.position.set(0, 2.55, 0);
-        sprite.renderOrder = 10;
-
-        pGrp.add(pad, vortex, hitBox, sprite);
-        worldGroup.add(pGrp);
-        portalObjs.push({ spec: pSpec, group: pGrp, vortex });
+        beam.position.y = 1.45;
+        // Sleek small floating district pin (high above portal so it NEVER clutters center view!)
+        const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: make3dBillboardTexture(spec.title, spec.sub, spec.hex), transparent: true }));
+        spr.scale.set(3.2, 0.8, 1);
+        spr.position.set(0, 3.65, 0);
+        g.add(ring, beam, spr);
+        scene.add(g);
+        portalObjs.push({ spec, group: g, ring, beam, spr });
       });
 
-      // 3D Concept Question Blocks Group (block_coin.glb + Floating Badge)
+      // ==================== 3 FLOATING 3D CONCEPT QUESTION BLOCKS ====================
+      const QBLOCK_SPECS = [
+        { idx: 0, subj: "數學", badge: "數學觀念磚", x: -4.8, baseY: 2.65, z: -3.2 },
+        { idx: 1, subj: "all",  badge: "綜合觀念磚", x: 0.0,  baseY: 2.65, z: -5.2 },
+        { idx: 2, subj: "自然", badge: "自然/語文磚",x: 4.8,  baseY: 2.65, z: -3.2 }
+      ];
       const qBlockObjs = [];
-      const qBlockHitMeshes = [];
-      LOBBY_3D_SPEC.questionBlocks.forEach(qb => {
-        const grp = new THREE.Group();
-        grp.position.set(qb.x, qb.baseY, qb.z);
-
-        // Fallback golden cube until GLB attaches in 1 tick
-        const fallbackBox = new THREE.Mesh(
-          new THREE.BoxGeometry(0.95, 0.95, 0.95),
-          new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.25 })
+      QBLOCK_SPECS.forEach(spec => {
+        const holder = new THREE.Group();
+        holder.position.set(spec.x, spec.baseY, spec.z);
+        const fallbackCube = new THREE.Mesh(
+          new THREE.BoxGeometry(1.05, 1.05, 1.05),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.35 })
         );
-        fallbackBox.position.y = 0.48;
-        grp.add(fallbackBox);
-
-        const hitMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(1.45, 1.45, 1.45),
-          new THREE.MeshBasicMaterial({ visible: false })
-        );
-        hitMesh.position.y = 0.5;
-        hitMesh.userData.qBlockIdx = qb.idx;
-        grp.add(hitMesh);
-        qBlockHitMeshes.push(hitMesh);
-
-        const lblSprite = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: make3dBillboardTexture("❓ " + qb.badge, "跳起頂磚塊答題 +15🪙!", "#fde047"),
-          transparent: true,
-          depthTest: false
-        }));
-        lblSprite.scale.set(2.35, 0.80, 1);
-        lblSprite.position.set(0, 1.68, 0);
-        lblSprite.renderOrder = 11;
-        grp.add(lblSprite);
-
-        worldGroup.add(grp);
-        qBlockObjs.push({
-          spec: qb,
-          group: grp,
-          fallbackBox,
-          glbMesh: null,
-          lblSprite,
-          solved: false,
-          needsRetry: false,
-          bumpOffset: 0,
-          bumpVel: 0
-        });
+        holder.add(fallbackCube);
+        const lblSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: make3dBillboardTexture("❓ " + spec.badge, "跳起頂磚 +15🪙", "#fde047"), transparent: true }));
+        lblSprite.scale.set(2.55, 0.64, 1);
+        lblSprite.position.set(0, 1.18, 0);
+        holder.add(lblSprite);
+        scene.add(holder);
+        qBlockObjs.push({ spec, holder, fallbackCube, lblSprite, bumpY: 0, bumpVel: 0, solved: false, needsRetry: false, retryCard: null });
       });
 
-      // Collectible 3D Coins & Burst Particles Group
-      const coinsGroup = new THREE.Group();
-      const cloudsGroup = new THREE.Group();
+      // ==================== 8 SPINNING 3D COLLECTIBLE COINS ====================
+      const coinEntities = [];
+      const coinGroup = new THREE.Group();
+      scene.add(coinGroup);
+      const coinFallbackGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.1, 14);
+      coinFallbackGeo.rotateX(Math.PI / 2);
+      const coinFallbackMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75, roughness: 0.2 });
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const cx = Math.cos(ang) * 6.5;
+        const cz = Math.sin(ang) * 6.5;
+        const holder = new THREE.Group();
+        holder.position.set(cx, 0.95, cz);
+        const fb = new THREE.Mesh(coinFallbackGeo, coinFallbackMat);
+        holder.add(fb);
+        coinGroup.add(holder);
+        coinEntities.push({ holder, fallback: fb, x: cx, z: cz, respawnAt: 0 });
+      }
+
+      // Dynamic Groups
+      const townBuildingsGroup = new THREE.Group();
       const flagsGroup = new THREE.Group();
       const fxGroup = new THREE.Group();
-      worldGroup.add(coinsGroup, cloudsGroup, flagsGroup, fxGroup);
+      const npcGroup = new THREE.Group();
+      scene.add(townBuildingsGroup, flagsGroup, fxGroup, npcGroup);
 
-      // Hero Root + Squash/Stretch Pivot + Blob Shadow + Backward-compatible rig keys
-      const heroRoot = new THREE.Group();
-      heroRoot.position.set(0, 0, 1.1);
-      const modelPivot = new THREE.Group();
-      heroRoot.add(modelPivot);
-
-      // Contact Blob Shadow right on ground surface beneath Hero (Godot Starter Kitblob_shadow.png!)
-      const shadowTex = new THREE.TextureLoader().load(
-        (window.GODOT_KIT_BUNDLE && window.GODOT_KIT_BUNDLE.sprites && window.GODOT_KIT_BUNDLE.sprites.blob_shadow) || ""
-      );
-      const blobShadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.35, 1.35),
-        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.55, depthWrite: false })
-      );
-      blobShadow.rotation.x = -Math.PI / 2;
-      blobShadow.position.set(0, 0.03, 1.1);
-      scene.add(blobShadow);
-
-      // Accessories mounted onto Godot Character (Crown, Mythic Wings, Companion Pet, Aura Rings)
-      const headSocket = new THREE.Group();
-      headSocket.position.set(0, 1.48, 0);
-      modelPivot.add(headSocket);
-
-      const crown = new THREE.Group();
-      const crownBase = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.26, 0.22, 0.16, 8),
-        new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.7, roughness: 0.25 })
-      );
-      crown.add(crownBase);
-      headSocket.add(crown);
-
-      const torsoSocket = new THREE.Group();
-      torsoSocket.position.set(0, 0.78, 0);
-      modelPivot.add(torsoSocket);
-
-      const wings = new THREE.Group();
-      const wingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-      const lw = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.72, 0.05), wingMat);
-      lw.position.set(-0.42, 0.1, -0.26); lw.rotation.set(0, -0.3, 0.28);
-      const rw = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.72, 0.05), wingMat);
-      rw.position.set(0.42, 0.1, -0.26); rw.rotation.set(0, 0.3, -0.28);
-      wings.add(lw, rw);
-      torsoSocket.add(wings);
-
-      // Keep articulated sub-pivots exposed on eng.rig for Invariant 14 compatibility!
-      const leftArmPivot = new THREE.Group();
-      const rightArmPivot = new THREE.Group();
-      const leftLegPivot = new THREE.Group();
-      const rightLegPivot = new THREE.Group();
-      const shieldMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.52, 0.42), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
-      shieldMesh.position.set(-0.48, 0.72, 0.12);
-      leftArmPivot.add(shieldMesh);
-      modelPivot.add(leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot);
-
-      const auraOuter = new THREE.Mesh(new THREE.RingGeometry(0.82, 0.98, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
-      auraOuter.rotation.x = -Math.PI / 2; auraOuter.position.y = 0.03;
-      const auraInner = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.62, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
-      auraInner.rotation.x = -Math.PI / 2; auraInner.position.y = 0.04;
-      heroRoot.add(auraOuter, auraInner);
-
-      const petCompanion = new THREE.Group();
-      const petCube = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.3 }));
-      petCompanion.add(petCube);
-      petCompanion.position.set(1.15, 1.35, 0.2);
-      heroRoot.add(petCompanion);
-
-      const auraBeam = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.85, 0.85, 4.8, 18, 1, true),
-        new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
-      );
-      auraBeam.position.y = 2.4;
-      heroRoot.add(auraBeam);
-
-      scene.add(heroRoot);
-
-      // Click-to-Walk Target Ring
+      // Walk Target Indicator Ring
       const walkRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.26, 0.40, 22),
-        new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide })
+        new THREE.RingGeometry(0.45, 0.65, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
       );
       walkRing.rotation.x = -Math.PI / 2;
+      walkRing.position.y = 0.08;
       walkRing.visible = false;
       scene.add(walkRing);
 
+      // Hero Rig
+      const rig = createGodotHeroRig();
+      rig.heroRoot.position.set(0, 0, 4.4);
+      rig.heroRoot.rotation.y = Math.PI;
+      scene.add(rig.heroRoot);
+
       const state = {
-        scene, camera, renderer, hemi, dirLight, rimLight,
-        worldGroup, floorHitMeshes, portalObjs, portalHitMeshes,
-        qBlockObjs, qBlockHitMeshes, coinsGroup, cloudsGroup, flagsGroup, fxGroup,
-        coinEntities: [],
-        cloudEntities: [],
-        dustParticles: [],
-        coinBursts: [],
-        walkRing, blobShadow,
+        scene, camera, renderer, hemiLight, sunLight,
+        rig, portalObjs, qBlockObjs, coinEntities,
+        worldGroup, townBuildingsGroup, flagsGroup, fxGroup, npcGroup,
+        clouds, fountainDrops, walkRing,
+        lanternLights: [],
+        spinningBlades: [],
+        spinningWheels: [],
+        npcMixers: [],
+        batNpcRoot: null,
         godotAssetsLoaded: false,
         loadedGlbKeys: [],
-        mixer: null,
+        mmoTownLoaded: false,
+        mmoTownGlbs: [],
+        animMixer: null,
         animActions: {},
-        activeAnimName: "",
-        // Godot player.gd physics state
-        velX: 0,
-        velY: 0,
-        velZ: 0,
+        activeAnimName: "idle",
+        activeSkinId: (userState && userState.mmoAvatarSkin) || "hero",
+        velX: 0, velY: 0, velZ: 0,
         onFloor: true,
-        groundY: 0,
         jumpsLeft: 2,
-        squashScale: new THREE.Vector3(1, 1, 1),
-        rig: {
-          heroRoot,
-          modelPivot,
-          hips: modelPivot,
-          head: headSocket,
-          torso: torsoSocket,
-          crown, wings, wingMat,
-          leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot,
-          shieldMesh, auraOuter, auraInner, petCompanion, auraBeam
-        },
-        camYaw: 0,
-        camDist: 8.6,
         walkTarget: null,
+        keys: { w: false, a: false, s: false, d: false, shift: false },
+        joyVec: { x: 0, y: 0 },
+        camYaw: 0,
+        camPitch: 0.26,
+        camDist: 12.6,
         portalCooldownUntil: 0,
+        nearestPortalSpec: null,
         qBlockQuizOpen: false,
-        activeQBlockCard: null,
-        emote: { type: null, until: 0, startAt: 0 },
-        keys: { w: false, a: false, s: false, d: false },
-        joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0 }
+        activeQBlockSession: null,
+        emote: null,
+        dustParticles: [],
+        coinBursts: [],
+        lastMiniMapAt: 0
       };
 
-      // Populate Genuine Godot 4 Starter Kit GLB Models into the Overworld!
-      loadAllGodotKitTemplatesOnce().then(tpls => {
+      // 1) Load 18 Official Godot Starter Kit GLBs (Hero + Question Blocks + Coins + Flags)
+      loadAllGodotKitTemplates().then(tpls => {
         state.loadedGlbKeys = Object.keys(tpls);
-        if (state.loadedGlbKeys.length === 0) return;
+        state.godotAssetsLoaded = state.loadedGlbKeys.length > 0;
 
-        // 1) Populate Floating Archipelago Islands & Landmarks
-        LOBBY_3D_SPEC.islands.forEach(isl => {
-          const mesh = instantiateGodotModel(isl.model, isl.scale);
-          if (mesh) {
-            const topOffset = (isl.model === "platform_grass_large_round" || isl.model === "platform_falling") ? 0.50 : 0.55;
-            mesh.position.set(isl.x, isl.y - topOffset * isl.scale, isl.z);
-            worldGroup.add(mesh);
-          }
-          if (isl.landmark) {
-            const lm = instantiateGodotModel(isl.landmark, isl.lmScale || 2.0);
-            if (lm) {
-              lm.position.set(isl.x * 1.08, isl.y, isl.z * 1.08);
-              lm.lookAt(0, isl.y, 0);
-              worldGroup.add(lm);
-            }
-          }
-        });
-
-        // Central Hub Fountain + Decorative Grass Tufts
-        const fountain = instantiateGodotModel("pavement_fountain", 1.75);
-        if (fountain) {
-          fountain.position.set(0, 0.0, -2.15);
-          worldGroup.add(fountain);
-        }
-        [[-2.6, 1.8], [2.7, 1.7], [-3.1, -0.5], [3.2, -0.4], [-1.5, 2.9], [1.6, 2.8]].forEach(([gx, gz], idx) => {
-          const gr = instantiateGodotModel("grass", 1.55);
-          if (gr) {
-            gr.position.set(gx, 0.0, gz);
-            gr.rotation.y = idx * 1.1;
-            worldGroup.add(gr);
-          }
-        });
-
-        // 2) Populate Overhead 3D Concept Question Blocks (block_coin.glb)
-        qBlockObjs.forEach(qbObj => {
-          const bm = instantiateGodotModel("block_coin", 1.05);
-          if (bm) {
-            qbObj.fallbackBox.visible = false;
-            qbObj.glbMesh = bm;
-            qbObj.group.add(bm);
-          }
-        });
-
-        // 3) Populate Collectible Spinning 3D Coins (coin.glb)
-        LOBBY_3D_SPEC.coinSpots.forEach(([cx, cy, cz], idx) => {
-          const cm = instantiateGodotModel("coin", 1.55);
-          if (cm) {
-            cm.position.set(cx, cy, cz);
-            coinsGroup.add(cm);
-            state.coinEntities.push({ mesh: cm, baseY: cy, collectedUntil: 0, phase: idx * 0.7 });
-          }
-        });
-
-        // 4) Populate Drifting Stylized 3D Sky Clouds (cloud.glb)
-        [
-          [-11, 4.8, -9, 2.1], [11, 5.2, -8, 2.3], [0, 6.2, -14, 2.6],
-          [-12, 4.2, 4, 1.8],  [12, 4.5, 5, 1.9]
-        ].forEach(([cx, cy, cz, sc], idx) => {
-          const cl = instantiateGodotModel("cloud", sc);
-          if (cl) {
-            cl.position.set(cx, cy, cz);
-            cloudsGroup.add(cl);
-            state.cloudEntities.push({ mesh: cl, baseX: cx, baseY: cy, phase: idx * 1.3 });
-          }
-        });
-
-        // 5) Attach Rigged & Animated Godot Character (character.glb with idle, walk, jump!)
-        const charGltf = tpls["character"];
-        const charClone = instantiateGodotModel("character", 1.32);
-        if (charGltf && charClone) {
-          modelPivot.add(charClone);
+        if (tpls.character) {
+          const charClone = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(tpls.character.scene) : tpls.character.scene.clone(true);
+          charClone.scale.set(1.45, 1.45, 1.45);
+          state.rig.godotHeroModel = charClone;
+          state.rig.visualBody.add(charClone);
           const mixer = new THREE.AnimationMixer(charClone);
-          charGltf.animations.forEach(clip => {
-            state.animActions[clip.name] = mixer.clipAction(clip);
+          state.animMixer = mixer;
+          (tpls.character.animations || []).forEach(clip => {
+            const k = (clip.name || "").toLowerCase();
+            state.animActions[k] = mixer.clipAction(clip);
           });
-          state.mixer = mixer;
-          playCharacterGlbAnim(state, "idle");
+          if (state.animActions.idle) state.animActions.idle.play();
+          applyMmoAvatarSkinOnRig(state, state.activeSkinId);
         }
 
-        state.godotAssetsLoaded = true;
+        // Upgrade 3 Question Blocks to real block_coin.glb
+        state.qBlockObjs.forEach(qb => {
+          const bm = instantiateGodotModel("block_coin", 1.15);
+          if (bm) {
+            qb.fallbackCube.visible = false;
+            qb.holder.add(bm);
+          }
+        });
+
+        // Upgrade 8 Collectible Coins to real coin_gold.glb
+        state.coinEntities.forEach(ce => {
+          const cm = instantiateGodotModel("coin_gold", 1.25);
+          if (cm) {
+            ce.fallback.visible = false;
+            ce.holder.add(cm);
+          }
+        });
+
         syncWeekFlagsOnHub(state);
       });
 
-      // ---------------- POINTER: LEFT-SIDE JOYSTICK / RIGHT-SIDE ORBIT / TAP-TO-WALK & TAP-QBLOCK ----------------
-      const raycaster = new THREE.Raycaster();
-      const ndc = new THREE.Vector2();
-      let orbitActive = false, pointerMoved = false, downX = 0, downY = 0, startYaw = 0;
+      // 2) Load 23 Kenney Fantasy Town Kit CC0 GLBs -> Build the Breathtaking MMO Town!
+      loadAllMmoTownTemplates().then(town => {
+        state.mmoTownGlbs = Object.keys(town);
+        state.mmoTownLoaded = state.mmoTownGlbs.length > 0;
+        if (!state.mmoTownLoaded) return;
 
-      const dom = renderer.domElement;
-      dom.addEventListener("pointerdown", e => {
-        if (state.qBlockQuizOpen) return;
-        const rect = dom.getBoundingClientRect();
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-        downX = e.clientX;
-        downY = e.clientY;
-        pointerMoved = false;
+        const addTown = (key, x, y, z, s, ry) => {
+          const m = instantiateMmoTownModel(key, s || 1.8);
+          if (!m) return null;
+          m.position.set(x, y, z);
+          if (ry) m.rotation.y = ry;
+          state.townBuildingsGroup.add(m);
+          return m;
+        };
 
-        // Left 38% of bottom-half acts as smooth Virtual Joystick when dragged!
-        if (relX < rect.width * 0.38 && relY > rect.height * 0.35) {
-          state.joy.active = true;
-          state.joy.id = e.pointerId;
-          state.joy.sx = relX;
-          state.joy.sy = relY;
-          state.joy.dx = 0;
-          state.joy.dy = 0;
-        } else {
-          orbitActive = true;
-          startYaw = state.camYaw;
-        }
-        try { dom.setPointerCapture(e.pointerId); } catch (err) {}
+        // Central Ornate Fountain
+        addTown("fountain_round_detail", 0, 0.04, -0.4, 2.35, 0);
+        addTown("fountain_center", 0, 0.08, -0.4, 2.35, 0);
+
+        // District 1 (NW): 🏛️ 秘密講義學院 (2-Story Timbered Guild Hall)
+        addTown("wall_door", -9.2, 0, -10.2, 2.3, 0.45);
+        addTown("wall_wood_window", -11.2, 0, -9.2, 2.3, 0.45);
+        addTown("wall_wood_window", -9.2, 2.25, -10.2, 2.3, 0.45);
+        addTown("roof_high_gable", -9.2, 4.4, -10.2, 2.45, 0.45);
+        addTown("roof_high_point", -11.2, 2.25, -9.2, 2.45, 0.45);
+        addTown("banner_green", -7.4, 0.6, -9.4, 2.2, 0.45);
+
+        // District 2 (NE): ⚔️ 魔王競技場 (Stone Fortress Gate + Red Banners)
+        addTown("wall_arch_top_detail", 9.2, 0, -10.2, 2.5, -0.45);
+        addTown("pillar_stone", 7.1, 0, -9.2, 2.4, -0.45);
+        addTown("pillar_stone", 11.3, 0, -11.1, 2.4, -0.45);
+        addTown("roof_high_point", 9.2, 2.5, -10.2, 2.6, -0.45);
+        addTown("banner_red", 7.3, 0.6, -9.1, 2.2, -0.45);
+        addTown("banner_red", 11.1, 0.6, -10.9, 2.2, -0.45);
+
+        // District 3 (W): 🏰 破關地下城 (Spinning Fantasy Windmill Keep!)
+        addTown("windmill", -14.6, 0, 1.8, 2.6, Math.PI / 2);
+        const blade = addTown("blade", -13.1, 4.65, 1.8, 2.6, Math.PI / 2);
+        if (blade) state.spinningBlades.push(blade);
+        addTown("wall_stone", -14.2, 0, 4.5, 2.2, Math.PI / 2);
+
+        // District 4 (E): ⚓ 蔚藍釣魚碼頭 (Spinning Lakeside Watermill!)
+        addTown("watermill", 14.6, 0, 1.8, 2.5, -Math.PI / 2);
+        const wheel = addTown("wheel", 13.4, 1.45, 1.8, 2.5, -Math.PI / 2);
+        if (wheel) state.spinningWheels.push(wheel);
+
+        // District 5 (N): 👑 無限刷題王座 (Royal Stone Stairs + Twin Banners)
+        addTown("stairs_stone", 0, 0, -14.8, 2.4, 0);
+        addTown("wall_arch_top_detail", 0, 1.2, -16.2, 2.4, 0);
+        addTown("banner_red", -2.5, 0.5, -14.6, 2.2, 0);
+        addTown("banner_green", 2.5, 0.5, -14.6, 2.2, 0);
+
+        // Lively Market Stalls flanking South Plaza (Near Hero Spawn!)
+        addTown("stall_red", -5.8, 0, 5.2, 2.1, 0.65);
+        addTown("cart", -7.8, 0, 6.2, 2.0, 0.4);
+        addTown("stall_green", 5.8, 0, 5.2, 2.1, -0.65);
+
+        // Lush Fantasy Trees, Hedges & Glowing Street Lanterns framing the 38x38 Sky-Town!
+        [
+          [-15.5, -6.5, 2.8], [-14.2, -11.2, 2.6], [-4.5, -15.2, 2.7], [4.5, -15.2, 2.7],
+          [14.2, -11.2, 2.6], [15.5, -6.5, 2.8], [-14.5, 9.2, 2.7], [14.5, 9.2, 2.7],
+          [-9.5, 12.2, 2.5],  [9.5, 12.2, 2.5],  [-16.2, -1.8, 2.4], [16.2, -1.8, 2.4]
+        ].forEach(([tx, tz, ts], i) => {
+          addTown(i % 2 === 0 ? "tree_high_round" : "tree_high", tx, 0, tz, ts, i * 0.9);
+        });
+
+        [[-6.8, -1.8, 0.2], [6.8, -1.8, -0.2], [-6.8, 2.2, 2.9], [6.8, 2.2, -2.9]].forEach(([hx, hz, hr]) => {
+          addTown("hedge_curved", hx, 0, hz, 2.1, hr);
+        });
+
+        [[-4.2, 4.2], [4.2, 4.2], [-4.2, -4.2], [4.2, -4.2], [-9.2, 0.2], [9.2, 0.2]].forEach(([lx, lz]) => {
+          addTown("lantern", lx, 0, lz, 2.1, 0);
+          const pl = new THREE.PointLight(0xfef08a, 0.45, 7.5);
+          pl.position.set(lx, 2.4, lz);
+          state.townBuildingsGroup.add(pl);
+          state.lanternLights.push(pl);
+        });
       });
 
-      dom.addEventListener("pointermove", e => {
-        const dx = e.clientX - downX;
-        const dy = e.clientY - downY;
-        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) pointerMoved = true;
+      // 3) Load Live Animated GDQuest Anime Characters (Sophia, Gobot, Bat) as Town NPCs & Playable Skins!
+      if (typeof loadAllAnimeCharsOnce === "function") {
+        loadAllAnimeCharsOnce().then(atpls => {
+          if (atpls.sophia) {
+            // NPC Sophia at West Market Stall
+            const sNpc = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.sophia.scene) : atpls.sophia.scene.clone(true);
+            sNpc.scale.set(1.25, 1.25, 1.25);
+            sNpc.position.set(-4.3, 0.04, 4.6);
+            sNpc.rotation.y = 0.65;
+            state.npcGroup.add(sNpc);
+            const sm = new THREE.AnimationMixer(sNpc);
+            const idleClip = (atpls.sophia.animations || []).find(a => /idle/i.test(a.name)) || atpls.sophia.animations[0];
+            if (idleClip) sm.clipAction(idleClip).play();
+            state.npcMixers.push(sm);
 
-        if (state.joy.active && e.pointerId === state.joy.id) {
-          if (pointerMoved) {
-            const maxR = 36;
-            const dist = Math.hypot(dx, dy) || 1;
-            const clamped = Math.min(maxR, dist);
-            state.joy.dx = (dx / dist) * (clamped / maxR);
-            state.joy.dy = (dy / dist) * (clamped / maxR);
-            const ring = document.getElementById("lobby3dJoyRing");
-            const knob = document.getElementById("lobby3dJoyKnob");
-            if (ring && knob) {
-              ring.style.display = "block";
-              ring.style.left = state.joy.sx + "px";
-              ring.style.top = state.joy.sy + "px";
-              knob.style.transform = `translate3d(${(dx / dist) * clamped}px, ${(dy / dist) * clamped}px, 0)`;
-            }
+            // Playable Sophia Skin on Hero Rig
+            const sPlay = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.sophia.scene) : atpls.sophia.scene.clone(true);
+            sPlay.scale.set(1.25, 1.25, 1.25);
+            sPlay.visible = (state.activeSkinId === "sophia");
+            state.rig.sophiaAvatarModel = sPlay;
+            state.rig.visualBody.add(sPlay);
+            const spm = new THREE.AnimationMixer(sPlay);
+            if (idleClip) spm.clipAction(idleClip).play();
+            state.npcMixers.push(spm);
           }
-          return;
-        }
-        if (orbitActive && pointerMoved) {
-          state.camYaw = startYaw - dx * 0.0082;
-        }
-      });
+          if (atpls.gobot) {
+            // NPC Gobot at East Market Stall
+            const gNpc = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.gobot.scene) : atpls.gobot.scene.clone(true);
+            gNpc.scale.set(1.15, 1.15, 1.15);
+            gNpc.position.set(4.3, 0.04, 4.6);
+            gNpc.rotation.y = -0.65;
+            state.npcGroup.add(gNpc);
+            const gm = new THREE.AnimationMixer(gNpc);
+            const gIdle = (atpls.gobot.animations || []).find(a => /idle/i.test(a.name)) || atpls.gobot.animations[0];
+            if (gIdle) gm.clipAction(gIdle).play();
+            state.npcMixers.push(gm);
 
-      const endPointer = e => {
-        const wasJoy = state.joy.active && e.pointerId === state.joy.id;
-        if (wasJoy) {
-          state.joy.active = false;
-          state.joy.dx = 0;
-          state.joy.dy = 0;
-          const ring = document.getElementById("lobby3dJoyRing");
-          if (ring) ring.style.display = "none";
-        }
-        const wasOrbit = orbitActive;
-        orbitActive = false;
-
-        if ((wasJoy || wasOrbit) && !pointerMoved && !state.qBlockQuizOpen) {
-          const rect = dom.getBoundingClientRect();
-          ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(ndc, camera);
-
-          // 1) Clicked directly on a 3D Concept Question Block? Walk underneath & auto-jump bump it!
-          const qbHits = raycaster.intersectObjects(qBlockHitMeshes, false);
-          if (qbHits.length > 0) {
-            const qIdx = qbHits[0].object.userData.qBlockIdx;
-            const qbObj = qBlockObjs[qIdx];
-            if (qbObj) {
-              state.walkTarget = { x: qbObj.spec.x, z: qbObj.spec.z, forcePortal: null, autoBumpIdx: qIdx };
-              state.walkRing.position.set(qbObj.spec.x, 0.05, qbObj.spec.z);
-              state.walkRing.visible = true;
-              return;
-            }
+            // Playable Gobot Skin on Hero Rig
+            const gPlay = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.gobot.scene) : atpls.gobot.scene.clone(true);
+            gPlay.scale.set(1.15, 1.15, 1.15);
+            gPlay.visible = (state.activeSkinId === "gobot");
+            state.rig.gobotAvatarModel = gPlay;
+            state.rig.visualBody.add(gPlay);
+            const gpm = new THREE.AnimationMixer(gPlay);
+            if (gIdle) gpm.clipAction(gIdle).play();
+            state.npcMixers.push(gpm);
           }
-
-          // 2) Clicked on one of the 5 Landmark Portals?
-          const pHits = raycaster.intersectObjects(portalHitMeshes, false);
-          if (pHits.length > 0) {
-            const pid = pHits[0].object.userData.portalId;
-            const pObj = portalObjs.find(p => p.spec.id === pid);
-            if (pObj) {
-              state.walkTarget = { x: pObj.spec.x, z: pObj.spec.z, forcePortal: pObj.spec, autoBumpIdx: null };
-              state.walkRing.position.set(pObj.spec.x, pObj.spec.y + 0.05, pObj.spec.z);
-              state.walkRing.visible = true;
-              return;
-            }
+          if (atpls.bat) {
+            const bNpc = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.bat.scene) : atpls.bat.scene.clone(true);
+            bNpc.scale.set(1.3, 1.3, 1.3);
+            state.npcGroup.add(bNpc);
+            state.batNpcRoot = bNpc;
+            const bm = new THREE.AnimationMixer(bNpc);
+            if (atpls.bat.animations && atpls.bat.animations[0]) bm.clipAction(atpls.bat.animations[0]).play();
+            state.npcMixers.push(bm);
           }
+          applyMmoAvatarSkinOnRig(state, state.activeSkinId);
+        });
+      }
 
-          // 3) Clicked on any Island Floor?
-          const fHits = raycaster.intersectObjects(floorHitMeshes, false);
-          if (fHits.length > 0) {
-            const pt = fHits[0].point;
-            const surfY = fHits[0].object.userData.surfaceY || 0;
-            state.walkTarget = { x: pt.x, z: pt.z, forcePortal: null, autoBumpIdx: null };
-            state.walkRing.position.set(pt.x, surfY + 0.04, pt.z);
-            state.walkRing.visible = true;
-          }
-        }
-      };
-      dom.addEventListener("pointerup", endPointer);
-      dom.addEventListener("pointercancel", endPointer);
-
-      // Keyboard WASD + Spacebar Double-Jump!
+      // ==================== CONTROLS: WASD + SHIFT SPRINT + SPACE + E + MOUSE ORBIT + WHEEL ZOOM + TOUCH JOYSTICK ====================
       window.addEventListener("keydown", e => {
-        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
-        const curStage = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
-        if (curStage !== "lobby" || window.__heavyModalActive || state.qBlockQuizOpen) return;
+        if (window.__lobby3dPaused || state.qBlockQuizOpen) return;
         const k = e.key.toLowerCase();
-        if (k === "w" || e.key === "ArrowUp") state.keys.w = true;
-        if (k === "s" || e.key === "ArrowDown") state.keys.s = true;
-        if (k === "a" || e.key === "ArrowLeft") state.keys.a = true;
-        if (k === "d" || e.key === "ArrowRight") state.keys.d = true;
-        if (e.code === "Space") {
-          e.preventDefault();
-          triggerLobby3dJump();
-        }
+        if (k === "w" || k === "arrowup") state.keys.w = true;
+        if (k === "s" || k === "arrowdown") state.keys.s = true;
+        if (k === "a" || k === "arrowleft") state.keys.a = true;
+        if (k === "d" || k === "arrowright") state.keys.d = true;
+        if (k === "shift") state.keys.shift = true;
+        if (e.code === "Space") { e.preventDefault(); triggerLobby3dJump(); }
+        if (k === "e" && state.nearestPortalSpec) { e.preventDefault(); triggerNearestLobbyPortal(); }
       });
       window.addEventListener("keyup", e => {
         const k = e.key.toLowerCase();
-        if (k === "w" || e.key === "ArrowUp") state.keys.w = false;
-        if (k === "s" || e.key === "ArrowDown") state.keys.s = false;
-        if (k === "a" || e.key === "ArrowLeft") state.keys.a = false;
-        if (k === "d" || e.key === "ArrowRight") state.keys.d = false;
+        if (k === "w" || k === "arrowup") state.keys.w = false;
+        if (k === "s" || k === "arrowdown") state.keys.s = false;
+        if (k === "a" || k === "arrowleft") state.keys.a = false;
+        if (k === "d" || k === "arrowright") state.keys.d = false;
+        if (k === "shift") state.keys.shift = false;
       });
 
-      // Main 60fps Godot Overworld Simulation Loop (0% GPU Hibernation when away from Lobby!)
-      let lastT = performance.now();
-      function animateGodotHub(now) {
-        requestAnimationFrame(animateGodotHub);
-        const curStage = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
-        const shouldHibernate = document.hidden || window.__heavyModalActive || curStage !== "lobby" || !renderer.domElement.isConnected;
-        window.__lobby3dPaused = shouldHibernate;
-        if (shouldHibernate) {
-          lastT = now;
-          return;
+      let dragMode = null, dragStartX = 0, dragStartY = 0, movedDist = 0, joyOriginX = 0, joyOriginY = 0;
+      renderer.domElement.addEventListener("pointerdown", e => {
+        if (state.qBlockQuizOpen) return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        dragStartX = e.clientX; dragStartY = e.clientY; movedDist = 0;
+        if (e.pointerType === "touch" && (e.clientX - rect.left) < rect.width * 0.45) {
+          dragMode = "joy";
+          joyOriginX = e.clientX - rect.left;
+          joyOriginY = e.clientY - rect.top;
+          const jr = document.getElementById("lobby3dJoyRing");
+          if (jr) { jr.style.left = joyOriginX + "px"; jr.style.top = joyOriginY + "px"; jr.style.display = "block"; }
+        } else {
+          dragMode = "orbit";
         }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragMode) return;
+        const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+        movedDist += Math.hypot(dx, dy);
+        if (dragMode === "orbit") {
+          state.camYaw -= dx * 0.0075;
+          state.camPitch = Math.max(0.22, Math.min(0.85, state.camPitch + dy * 0.0045));
+          dragStartX = e.clientX; dragStartY = e.clientY;
+        } else if (dragMode === "joy") {
+          const rect = renderer.domElement.getBoundingClientRect();
+          const vx = (e.clientX - rect.left) - joyOriginX;
+          const vy = (e.clientY - rect.top) - joyOriginY;
+          const len = Math.min(42, Math.hypot(vx, vy));
+          const ang = Math.atan2(vy, vx);
+          state.joyVec.x = (Math.cos(ang) * len) / 42;
+          state.joyVec.y = (Math.sin(ang) * len) / 42;
+          const jk = document.getElementById("lobby3dJoyKnob");
+          if (jk) jk.style.transform = `translate(calc(-50% + ${Math.cos(ang) * len}px), calc(-50% + ${Math.sin(ang) * len}px))`;
+        }
+      });
+      window.addEventListener("pointerup", e => {
+        if (dragMode === "orbit" && movedDist < 8 && !state.qBlockQuizOpen) {
+          // Click-to-Walk Raycast on Ground Plane
+          const rect = renderer.domElement.getBoundingClientRect();
+          const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+          const ray = new THREE.Raycaster();
+          ray.setFromCamera(ndc, camera);
+          const hit = new THREE.Vector3();
+          if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit)) {
+            const dist = Math.hypot(hit.x, hit.z);
+            if (dist < 18.2) {
+              state.walkTarget = { x: hit.x, z: hit.z, forcePortal: null };
+              state.walkRing.position.set(hit.x, 0.08, hit.z);
+              state.walkRing.visible = true;
+            }
+          }
+        }
+        if (dragMode === "joy") {
+          state.joyVec.x = 0; state.joyVec.y = 0;
+          const jr = document.getElementById("lobby3dJoyRing");
+          if (jr) jr.style.display = "none";
+        }
+        dragMode = null;
+      });
+      renderer.domElement.addEventListener("wheel", e => {
+        e.preventDefault();
+        state.camDist = Math.max(7.8, Math.min(18.5, state.camDist + e.deltaY * 0.008));
+      }, { passive: false });
 
-        const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
-        lastT = now;
+      window.__lobby3dEngine = state;
+
+      // Main Render Loop (0% GPU Hibernation when away from Lobby or Heavy Modal Open!)
+      let lastTs = performance.now();
+      function tick(now) {
+        requestAnimationFrame(tick);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+
+        const inLobby = (typeof userState !== "undefined" && userState && (userState.gameStage || "lobby") === "lobby");
+        const modalBusy = !!window.__heavyModalActive || !!window.__fischHeavyPaused;
+        const mountEl = document.getElementById("lobby3dMount");
+        const visible = inLobby && !modalBusy && !!mountEl && mountEl.offsetParent !== null;
+        window.__lobby3dPaused = !visible;
+        if (!visible) return;
+
         stepGodotHubPhysics(state, dt, now);
         renderer.render(scene, camera);
       }
-      requestAnimationFrame(animateGodotHub);
-
-      window.__lobby3dEngine = state;
-      const initSky = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
-      applyGodotSkyEnvironment(initSky);
+      requestAnimationFrame(tick);
       return state;
-    }
-
-    function playCharacterGlbAnim(state, animName) {
-      if (!state.mixer || !state.animActions[animName] || state.activeAnimName === animName) return;
-      const nextAct = state.animActions[animName];
-      const prevAct = state.animActions[state.activeAnimName];
-      nextAct.reset().play();
-      if (prevAct && prevAct !== nextAct) {
-        prevAct.crossFadeTo(nextAct, 0.14, false);
-      }
-      state.activeAnimName = animName;
-    }
-
-    function spawnGodotDustPuff(state, x, y, z, count) {
-      for (let i = 0; i < (count || 5); i++) {
-        const mesh = instantiateGodotModel("dust", 0.65) || new THREE.Mesh(
-          new THREE.SphereGeometry(0.12, 6, 6),
-          new THREE.MeshBasicMaterial({ color: 0xffffff })
-        );
-        const ang = (i / (count || 5)) * Math.PI * 2 + Math.random() * 0.5;
-        mesh.position.set(x + Math.cos(ang) * 0.25, y + 0.12, z + Math.sin(ang) * 0.25);
-        state.fxGroup.add(mesh);
-        state.dustParticles.push({
-          mesh,
-          vx: Math.cos(ang) * 1.6,
-          vy: 0.9 + Math.random() * 0.8,
-          vz: Math.sin(ang) * 1.6,
-          life: 0.42
-        });
-      }
-    }
-
-    function spawnGodotCoinFountain(state, x, y, z, count) {
-      for (let i = 0; i < (count || 8); i++) {
-        const cm = instantiateGodotModel("coin", 1.45) || new THREE.Mesh(
-          new THREE.CylinderGeometry(0.22, 0.22, 0.08, 12),
-          new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-        );
-        const ang = (i / (count || 8)) * Math.PI * 2;
-        cm.position.set(x, y + 0.4, z);
-        state.fxGroup.add(cm);
-        state.coinBursts.push({
-          mesh: cm,
-          vx: Math.cos(ang) * (2.1 + Math.random() * 1.2),
-          vy: 5.8 + Math.random() * 2.5,
-          vz: Math.sin(ang) * (2.1 + Math.random() * 1.2),
-          life: 0.95
-        });
-      }
     }
 
     function triggerLobby3dJump() {
       const state = window.__lobby3dEngine;
       if (!state || state.qBlockQuizOpen) return;
-      if (state.jumpsLeft <= 0) return;
-
-      const isDoubleJump = !state.onFloor && state.jumpsLeft === 1;
-      state.velY = isDoubleJump ? 9.6 : 10.4;
-      state.onFloor = false;
-      state.jumpsLeft -= 1;
-
-      // Godot Starter Kit Squash & Stretch on Jump!
-      state.squashScale.set(0.82, 1.26, 0.82);
-      playCharacterGlbAnim(state, "jump");
-      spawnGodotDustPuff(state, state.rig.heroRoot.position.x, state.rig.heroRoot.position.y, state.rig.heroRoot.position.z, isDoubleJump ? 6 : 4);
-      playGodotHubTone(isDoubleJump ? 680 : 520, 0.11, "triangle", 0.09);
+      if (state.jumpsLeft > 0) {
+        state.velY = state.jumpsLeft === 2 ? 9.8 : 8.6;
+        state.onFloor = false;
+        state.jumpsLeft -= 1;
+        state.rig.visualBody.scale.set(0.84, 1.24, 0.84);
+        spawnGodotDustPuff(state, state.rig.heroRoot.position.x, state.rig.heroRoot.position.y, state.rig.heroRoot.position.z, 6);
+        playGodotHubTone(state.jumpsLeft === 1 ? 520 : 720, 0.09, "triangle", 0.08);
+      }
     }
 
     function stepGodotHubPhysics(state, dt, now) {
@@ -33201,287 +33347,196 @@ setPierBattleFocusLayout(false);
       const rig = state.rig;
       const pos = rig.heroRoot.position;
 
-      // Keep canvas responsive to container resize
-      const parent = state.renderer.domElement.parentElement;
-      if (parent) {
-        const pw = parent.clientWidth || 720;
-        const ph = parent.clientHeight || 460;
-        if (Math.abs(state.renderer.domElement.width - Math.round(pw * state.renderer.getPixelRatio())) > 4) {
-          state.renderer.setSize(pw, ph, false);
-          state.camera.aspect = pw / Math.max(1, ph);
-          state.camera.updateProjectionMatrix();
-        }
-      }
-
-      // Pause character motion cleanly while answering a Question Block card
+      // Movement Input (Camera-Relative WASD + Touch Joystick + Click-to-Walk)
+      let ix = 0, iz = 0;
       if (!state.qBlockQuizOpen) {
-        let inX = (state.keys.d ? 1 : 0) - (state.keys.a ? 1 : 0);
-        let inZ = (state.keys.s ? 1 : 0) - (state.keys.w ? 1 : 0);
-        if (state.joy.active && (Math.abs(state.joy.dx) > 0.08 || Math.abs(state.joy.dy) > 0.08)) {
-          inX = state.joy.dx;
-          inZ = state.joy.dy;
-        }
-
-        let targetVx = 0, targetVz = 0;
-        const maxSpeed = 5.6;
-
-        if (Math.hypot(inX, inZ) > 0.05) {
-          state.walkTarget = null;
-          state.walkRing.visible = false;
-          const len = Math.min(1, Math.hypot(inX, inZ));
-          const nx = inX / Math.hypot(inX, inZ);
-          const nz = inZ / Math.hypot(inX, inZ);
-          const cosY = Math.cos(state.camYaw), sinY = Math.sin(state.camYaw);
-          const wx = nx * cosY + nz * sinY;
-          const wz = -nx * sinY + nz * cosY;
-          targetVx = wx * maxSpeed * len;
-          targetVz = wz * maxSpeed * len;
-        } else if (state.walkTarget) {
-          const dx = state.walkTarget.x - pos.x;
-          const dz = state.walkTarget.z - pos.z;
-          const dist = Math.hypot(dx, dz);
-          if (dist > 0.18) {
-            targetVx = (dx / dist) * maxSpeed;
-            targetVz = (dz / dist) * maxSpeed;
-            // Auto-hop onto elevated stepping islands when walking via click!
-            const aheadGround = sampleArchipelagoGroundY(pos.x + (dx / dist) * 0.9, pos.z + (dz / dist) * 0.9, pos.y + 1.2);
-            if (state.onFloor && aheadGround > pos.y + 0.15) {
-              triggerLobby3dJump();
-            }
-          } else {
-            const fp = state.walkTarget.forcePortal;
-            const bumpIdx = state.walkTarget.autoBumpIdx;
-            state.walkTarget = null;
-            state.walkRing.visible = false;
-            if (bumpIdx !== null && bumpIdx !== undefined) {
-              if (state.onFloor) triggerLobby3dJump();
-            } else if (fp && now > state.portalCooldownUntil) {
-              state.portalCooldownUntil = now + 1200;
-              pos.set(0, 0, 1.1);
-              state.velX = 0; state.velY = 0; state.velZ = 0;
-              fp.action();
-              return;
-            }
-          }
-        }
-
-        // Godot player.gd velocity lerp (snappy 10x acceleration)
-        const lerpAmt = Math.min(1, dt * 11);
-        state.velX += (targetVx - state.velX) * lerpAmt;
-        state.velZ += (targetVz - state.velZ) * lerpAmt;
-
-        pos.x += state.velX * dt;
-        pos.z += state.velZ * dt;
-
-        // Smooth facing angle lerp
-        const horizSpeed = Math.hypot(state.velX, state.velZ);
-        if (horizSpeed > 0.25) {
-          const targetAngle = Math.atan2(state.velX, state.velZ);
-          let diff = targetAngle - rig.heroRoot.rotation.y;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          rig.heroRoot.rotation.y += diff * Math.min(1, dt * 12);
-        }
-
-        // Vertical Gravity & Multi-Island Floor Landing
-        const prevY = pos.y;
-        const wasOnFloor = state.onFloor;
-        state.velY -= 25.0 * dt;
-        pos.y += state.velY * dt;
-
-        const supportY = sampleArchipelagoGroundY(pos.x, pos.z, prevY);
-        if (supportY > -100 && pos.y <= supportY && state.velY <= 0) {
-          pos.y = supportY;
-          if (!wasOnFloor && state.velY < -3.5) {
-            // Godot player.gd landing Squash-and-Stretch!
-            state.squashScale.set(1.25, 0.75, 1.25);
-            spawnGodotDustPuff(state, pos.x, pos.y, pos.z, 5);
-            playGodotHubTone(280, 0.07, "sine", 0.06);
-          }
-          state.velY = 0;
-          state.onFloor = true;
-          state.jumpsLeft = 2;
-          state.groundY = supportY;
-        } else {
-          state.onFloor = false;
-          if (supportY > -100) state.groundY = supportY;
-        }
-
-        // Fell into the sky sea? Friendly instant cloud-rescue back to center island!
-        if (pos.y < -4.5) {
-          pos.set(0, 1.8, 1.1);
-          state.velX = 0; state.velY = 0; state.velZ = 0;
-          state.walkTarget = null;
-          state.walkRing.visible = false;
-          spawnGodotDustPuff(state, 0, 0.2, 1.1, 7);
-        }
-
-        // Check Head-Bump Collision with Overhead 3D Concept Question Blocks (block_coin.glb)!
-        const heroHeadY = pos.y + 1.48;
-        if (state.velY > 0) {
-          for (const qbObj of state.qBlockObjs) {
-            const dxz = Math.hypot(pos.x - qbObj.spec.x, pos.z - qbObj.spec.z);
-            if (dxz < 1.08 && heroHeadY >= qbObj.spec.baseY - 0.15 && pos.y < qbObj.spec.baseY + 0.65) {
-              state.velY = -2.2; // Classic Mario/Godot head-bonk bounce down!
-              bumpLobbyQuestionBlock(state, qbObj.spec.idx);
-              break;
-            }
-          }
-        }
-
-        // Check Collectible 3D Coins along the bridges!
-        for (const cEnt of state.coinEntities) {
-          if (now < cEnt.collectedUntil) continue;
-          const dc = Math.hypot(pos.x - cEnt.mesh.position.x, pos.z - cEnt.mesh.position.z);
-          const dy = Math.abs((pos.y + 0.7) - cEnt.mesh.position.y);
-          if (dc < 0.92 && dy < 1.05) {
-            cEnt.collectedUntil = now + 15000;
-            cEnt.mesh.visible = false;
-            playGodotHubTone(880, 0.12, "sine", 0.09);
-            if (userState && userState.gamification) {
-              userState.gamification.coins = (userState.gamification.coins || 0) + 2;
-              if (typeof updateGameHudValues === "function") updateGameHudValues();
-            }
-            spawnGodotDustPuff(state, cEnt.mesh.position.x, cEnt.mesh.position.y, cEnt.mesh.position.z, 4);
-          }
-        }
-
-        // Check Landmark Portal Proximity Warp
-        if (now > state.portalCooldownUntil && (horizSpeed > 0.2 || !state.onFloor)) {
-          for (const pObj of state.portalObjs) {
-            const pd = Math.hypot(pos.x - pObj.spec.x, pos.z - pObj.spec.z);
-            const pdy = Math.abs(pos.y - pObj.spec.y);
-            if (pd < 1.18 && pdy < 1.2) {
-              state.portalCooldownUntil = now + 1400;
-              state.walkTarget = null;
-              state.walkRing.visible = false;
-              pos.set(0, 0, 1.1);
-              state.velX = 0; state.velY = 0; state.velZ = 0;
-              pObj.spec.action();
-              return;
-            }
-          }
-        }
-
-        // Select Godot Skeletal Animation (jump / walk / idle)
-        if (!state.onFloor) {
-          playCharacterGlbAnim(state, "jump");
-        } else if (horizSpeed > 0.35) {
-          playCharacterGlbAnim(state, "walk");
-        } else {
-          playCharacterGlbAnim(state, "idle");
+        if (state.keys.w) iz -= 1;
+        if (state.keys.s) iz += 1;
+        if (state.keys.a) ix -= 1;
+        if (state.keys.d) ix += 1;
+        if (Math.hypot(state.joyVec.x, state.joyVec.y) > 0.1) {
+          ix = state.joyVec.x; iz = state.joyVec.y;
         }
       }
+      const speed = state.keys.shift ? 11.2 : 7.6;
+      let moving = false;
 
-      if (state.mixer) state.mixer.update(dt);
-
-      // Recover Squash & Stretch back to (1, 1, 1) + Emote Overrides
-      state.squashScale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 10));
-      rig.auraBeam.material.opacity = 0;
-      rig.modelPivot.rotation.set(0, 0, 0);
-      rig.modelPivot.position.y = 0;
-
-      if (state.emote.type && now < state.emote.until) {
-        const ep = (now - state.emote.startAt) * 0.001;
-        if (state.emote.type === "dance") {
-          rig.modelPivot.rotation.y = ep * 9.5;
-          rig.modelPivot.position.y = Math.abs(Math.sin(ep * 10)) * 0.32;
-        } else if (state.emote.type === "slash") {
-          rig.modelPivot.rotation.y = Math.sin(ep * 12) * 0.65;
-          rig.modelPivot.position.y = Math.sin(Math.min(Math.PI, ep * 5)) * 0.38;
-        } else if (state.emote.type === "cheer") {
-          rig.modelPivot.position.y = Math.abs(Math.sin(ep * 11)) * 0.42;
-        } else if (state.emote.type === "aura") {
-          rig.modelPivot.position.y = 0.26 + Math.sin(ep * 16) * 0.08;
-          rig.auraBeam.material.opacity = 0.38 + 0.18 * Math.sin(ep * 20);
+      if (Math.hypot(ix, iz) > 0.05) {
+        state.walkTarget = null;
+        state.walkRing.visible = false;
+        const nLen = Math.hypot(ix, iz);
+        const lx = ix / nLen, lz = iz / nLen;
+        const sinY = Math.sin(state.camYaw), cosY = Math.cos(state.camYaw);
+        const wx = lx * cosY + lz * sinY;
+        const wz = -lx * sinY + lz * cosY;
+        state.velX = wx * speed;
+        state.velZ = wz * speed;
+        rig.heroRoot.rotation.y = Math.atan2(wx, wz);
+        moving = true;
+      } else if (state.walkTarget && !state.qBlockQuizOpen) {
+        const dx = state.walkTarget.x - pos.x;
+        const dz = state.walkTarget.z - pos.z;
+        const d = Math.hypot(dx, dz);
+        if (d < 0.35) {
+          state.walkTarget = null;
+          state.walkRing.visible = false;
+          state.velX *= 0.6; state.velZ *= 0.6;
+        } else {
+          state.velX = (dx / d) * 7.8;
+          state.velZ = (dz / d) * 7.8;
+          rig.heroRoot.rotation.y = Math.atan2(dx, dz);
+          moving = true;
         }
+      } else {
+        state.velX *= Math.pow(0.01, dt);
+        state.velZ *= Math.pow(0.01, dt);
       }
-      rig.modelPivot.scale.copy(state.squashScale);
 
-      // Contact Blob Shadow tracks ground below hero & shrinks smoothly with jump height!
-      const heightAboveGnd = Math.max(0, pos.y - state.groundY);
-      const shScale = Math.max(0.38, 1.0 - heightAboveGnd * 0.16);
-      state.blobShadow.position.set(pos.x, state.groundY + 0.03, pos.z);
-      state.blobShadow.scale.setScalar(shScale);
-      state.blobShadow.material.opacity = Math.max(0.18, 0.55 - heightAboveGnd * 0.08);
+      // Gravity & Island Perimeter Clamp (38x38 Open Plaza, radius = 18.2!)
+      state.velY -= 25.5 * dt;
+      pos.x += state.velX * dt;
+      pos.z += state.velZ * dt;
+      pos.y += state.velY * dt;
 
-      // Animate Question Blocks (bobbing + bump spring), Spinning Coins, Clouds & Portals
+      if (pos.y <= 0) {
+        if (!state.onFloor && state.velY < -4) rig.visualBody.scale.set(1.22, 0.78, 1.22);
+        pos.y = 0;
+        state.velY = 0;
+        state.onFloor = true;
+        state.jumpsLeft = 2;
+      }
+
+      const rDist = Math.hypot(pos.x, pos.z);
+      if (rDist > 18.2) {
+        pos.x = (pos.x / rDist) * 18.2;
+        pos.z = (pos.z / rDist) * 18.2;
+      }
+
+      // Recover Squash & Stretch
+      rig.visualBody.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 11));
+
+      // Animation State Machine (Preserves exact 'idle'/'walk'/'jump' contract for Invariant 16!)
+      const desiredAnim = !state.onFloor ? "jump" : (moving ? "walk" : "idle");
+      if (desiredAnim !== state.activeAnimName) {
+        const prev = state.animActions[state.activeAnimName];
+        const next = state.animActions[desiredAnim];
+        if (prev && next) { next.reset().fadeIn(0.12).play(); prev.fadeOut(0.12); }
+        state.activeAnimName = desiredAnim;
+      }
+      if (state.animMixer) state.animMixer.update(dt);
+      state.npcMixers.forEach(m => m.update(dt));
+
+      // Animate Town Windmill Blades, Watermill Wheel, Clouds, Fountain Drops & Bat NPC
+      state.spinningBlades.forEach(b => { b.rotation.x += dt * 1.15; });
+      state.spinningWheels.forEach(w => { w.rotation.z -= dt * 1.35; });
+      state.clouds.forEach(c => {
+        c.ang += c.speed * dt;
+        c.group.position.x = Math.cos(c.ang) * c.r;
+        c.group.position.z = Math.sin(c.ang) * c.r;
+      });
+      state.fountainDrops.forEach(d => {
+        const p = ((tSec * 1.65 + d.phase) % 1.0);
+        const rad = 0.25 + p * 1.35;
+        d.mesh.position.set(Math.cos(d.ang) * rad, 1.65 + Math.sin(p * Math.PI) * 1.25 - p * 0.85, -0.4 + Math.sin(d.ang) * rad);
+      });
+      if (state.batNpcRoot) {
+        state.batNpcRoot.position.set(Math.cos(tSec * 0.7) * 5.4, 5.2 + Math.sin(tSec * 2.8) * 0.4, -0.4 + Math.sin(tSec * 0.7) * 5.4);
+        state.batNpcRoot.rotation.y = -tSec * 0.7;
+      }
+
+      // Question Blocks Head-Bonk Detection + Bobbing
       state.qBlockObjs.forEach((qb, idx) => {
-        if (qb.bumpOffset > 0 || qb.bumpVel !== 0) {
-          qb.bumpOffset += qb.bumpVel * dt;
-          qb.bumpVel -= 18.0 * dt;
-          if (qb.bumpOffset <= 0) { qb.bumpOffset = 0; qb.bumpVel = 0; }
-        }
-        const idleBob = qb.solved ? 0 : Math.sin(tSec * 3.0 + idx) * 0.08;
-        qb.group.position.y = qb.spec.baseY + idleBob + qb.bumpOffset;
-        if (qb.glbMesh) qb.glbMesh.rotation.y = qb.solved ? 0 : Math.sin(tSec * 1.6 + idx) * 0.28;
-      });
-
-      state.coinEntities.forEach(cEnt => {
-        if (cEnt.collectedUntil && now >= cEnt.collectedUntil) {
-          cEnt.collectedUntil = 0;
-          cEnt.mesh.visible = true;
-        }
-        if (cEnt.mesh.visible) {
-          cEnt.mesh.rotation.y = tSec * 3.2 + cEnt.phase;
-          cEnt.mesh.position.y = cEnt.baseY + Math.sin(tSec * 3.5 + cEnt.phase) * 0.09;
+        qb.bumpVel -= 26 * dt;
+        qb.bumpY = Math.max(0, qb.bumpY + qb.bumpVel * dt);
+        if (qb.bumpY === 0) qb.bumpVel = 0;
+        qb.holder.position.y = qb.spec.baseY + qb.bumpY + Math.sin(tSec * 2.6 + idx) * 0.08;
+        if (!state.qBlockQuizOpen && state.velY > 0.5) {
+          const hd = Math.hypot(pos.x - qb.spec.x, pos.z - qb.spec.z);
+          if (hd < 1.25 && pos.y + 1.55 >= qb.spec.baseY - 0.55 && pos.y < qb.spec.baseY) {
+            state.velY = -2.2;
+            bumpLobbyQuestionBlock(state, idx);
+          }
         }
       });
 
-      state.cloudEntities.forEach(cl => {
-        cl.mesh.position.x = cl.baseX + Math.sin(tSec * 0.25 + cl.phase) * 1.4;
+      // Collectible Coins Rotation & Pickup
+      state.coinEntities.forEach(ce => {
+        if (now < ce.respawnAt) { ce.holder.visible = false; return; }
+        ce.holder.visible = true;
+        ce.holder.rotation.y += dt * 2.8;
+        ce.holder.position.y = 0.92 + Math.sin(tSec * 3.5 + ce.x) * 0.14;
+        if (Math.hypot(pos.x - ce.x, pos.z - ce.z) < 1.05 && pos.y < 1.8) {
+          ce.respawnAt = now + 18000;
+          spawnGodotDustPuff(state, ce.x, 0.9, ce.z, 5);
+          playGodotHubTone(880, 0.08, "sine", 0.07);
+        }
       });
 
-      state.portalObjs.forEach((po, idx) => {
-        po.vortex.rotation.z = tSec * 2.2 + idx;
+      // Portal Proximity Prompt + Direct Walk-In Warp
+      let nearest = null, nearestDist = 999;
+      state.portalObjs.forEach(p => {
+        p.ring.rotation.z = tSec * 1.4;
+        const d = Math.hypot(pos.x - p.spec.x, pos.z - p.spec.z);
+        if (d < nearestDist) { nearestDist = d; nearest = p.spec; }
+        if (d < 1.55 && now > state.portalCooldownUntil && !state.qBlockQuizOpen) {
+          state.portalCooldownUntil = now + 2200;
+          state.walkTarget = null;
+          state.walkRing.visible = false;
+          if (p.spec.id === "fishing" && typeof openFishingPierModal === "function") openFishingPierModal();
+          else if (p.spec.id === "dungeon" && typeof openDungeonCampaignModal === "function") openDungeonCampaignModal();
+          else if (p.spec.id === "arena" && typeof openBossArenaModal === "function") openBossArenaModal();
+          else if (typeof warpToGameStage === "function") warpToGameStage(p.spec.id);
+        }
       });
 
-      // Step Dust & 3D Coin Fountain Particles
+      const prEl = document.getElementById("lobbyProximityPrompt");
+      if (nearest && nearestDist < 4.8 && nearestDist >= 1.55 && !state.qBlockQuizOpen) {
+        state.nearestPortalSpec = nearest;
+        if (prEl) {
+          prEl.style.display = "flex";
+          prEl.innerHTML = `<span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;">E</span> 進入 ${nearest.title}`;
+        }
+      } else {
+        state.nearestPortalSpec = null;
+        if (prEl) prEl.style.display = "none";
+      }
+
+      // Dust & Coin Burst Particles
       for (let i = state.dustParticles.length - 1; i >= 0; i--) {
         const p = state.dustParticles[i];
         p.life -= dt;
-        if (p.life <= 0) {
-          state.fxGroup.remove(p.mesh);
-          state.dustParticles.splice(i, 1);
-        } else {
-          p.mesh.position.x += p.vx * dt;
-          p.mesh.position.y += p.vy * dt;
-          p.mesh.position.z += p.vz * dt;
-          p.mesh.scale.setScalar(Math.max(0.05, p.life * 1.6));
-        }
+        if (p.life <= 0) { state.fxGroup.remove(p.mesh); state.dustParticles.splice(i, 1); }
+        else { p.mesh.position.x += p.vx * dt; p.mesh.position.y += p.vy * dt; p.mesh.position.z += p.vz * dt; p.mesh.scale.setScalar(Math.max(0.05, p.life * 1.6)); }
       }
       for (let i = state.coinBursts.length - 1; i >= 0; i--) {
         const c = state.coinBursts[i];
         c.life -= dt;
-        if (c.life <= 0) {
-          state.fxGroup.remove(c.mesh);
-          state.coinBursts.splice(i, 1);
-        } else {
-          c.vy -= 16.0 * dt;
-          c.mesh.position.x += c.vx * dt;
-          c.mesh.position.y += c.vy * dt;
-          c.mesh.position.z += c.vz * dt;
-          c.mesh.rotation.y += 10 * dt;
-        }
+        if (c.life <= 0) { state.fxGroup.remove(c.mesh); state.coinBursts.splice(i, 1); }
+        else { c.vy -= 16 * dt; c.mesh.position.x += c.vx * dt; c.mesh.position.y += c.vy * dt; c.mesh.position.z += c.vz * dt; c.mesh.rotation.y += 10 * dt; }
       }
 
-      // Aura Rings & Companion Pet Orbit
+      // Aura Rings & Companion Pet
       rig.auraOuter.rotation.z = tSec * 0.85;
       rig.auraInner.rotation.z = -tSec * 1.45;
       rig.petCompanion.position.set(Math.cos(tSec * 1.9) * 1.15, 1.15 + Math.sin(tSec * 3.8) * 0.14, Math.sin(tSec * 1.9) * 1.15);
       rig.petCompanion.rotation.y = tSec * 2.4;
 
-      // Godot View.gd Smooth Third-Person SpringArm Camera Tracking Hero (auto-widens on portrait mobile!)
-      const aspect = state.camera.aspect || 1.6;
-      const effDist = aspect < 0.85 ? state.camDist * 1.34 : state.camDist;
-      const targetLookX = pos.x * 0.65;
-      const targetLookY = pos.y * 0.55 + 1.25;
-      const targetLookZ = pos.z * 0.65 - 0.8;
-      const camX = targetLookX + Math.sin(state.camYaw) * effDist;
-      const camZ = targetLookZ + Math.cos(state.camYaw) * effDist;
-      const camY = targetLookY + (aspect < 0.85 ? 4.35 : 3.65);
-      state.camera.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 8));
-      state.camera.lookAt(targetLookX, targetLookY, targetLookZ);
+      // Smooth MMO Third-Person Follow + 360° Orbit Camera (Wide Scenic Sky-Town Horizon!)
+      const targetLook = new THREE.Vector3(pos.x, pos.y + 2.35, pos.z - 1.2);
+      const horiz = Math.cos(state.camPitch) * state.camDist;
+      const desiredCam = new THREE.Vector3(
+        targetLook.x + Math.sin(state.camYaw) * horiz,
+        targetLook.y + Math.sin(state.camPitch) * state.camDist + 0.9,
+        targetLook.z + Math.cos(state.camYaw) * horiz
+      );
+      state.camera.position.lerp(desiredCam, Math.min(1, dt * 7.5));
+      state.camera.lookAt(targetLook);
+
+      // Update Live 2D Circular Mini-Map at ~20Hz
+      if (now - state.lastMiniMapAt > 48) {
+        state.lastMiniMapAt = now;
+        drawMmoMiniMap(state);
+      }
     }
 
     // =========================================================================
@@ -33492,15 +33547,10 @@ setPierBattleFocusLayout(false);
     function pickQuestionForBlock(subjPref) {
       const todayQs = [...(window.currentRenderedQuiz || []), ...(window.currentRenderedWorkouts || [])];
       let pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subjPref || "all") : [];
-      if (!pool || pool.length === 0) {
-        pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
-      }
+      if (!pool || pool.length === 0) pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
       const combined = (subjPref === "all" && todayQs.length > 0) ? [...todayQs, ...pool] : [...pool, ...todayQs];
       let fresh = combined.filter(q => q && !window.__recentLobbyQBlockIds.has(q.id));
-      if (fresh.length === 0) {
-        window.__recentLobbyQBlockIds.clear();
-        fresh = combined;
-      }
+      if (fresh.length === 0) { window.__recentLobbyQBlockIds.clear(); fresh = combined; }
       const chosen = fresh[Math.floor(Math.random() * fresh.length)];
       if (!chosen) return null;
       window.__recentLobbyQBlockIds.add(chosen.id);
@@ -33510,24 +33560,14 @@ setPierBattleFocusLayout(false);
     function bumpLobbyQuestionBlock(state, blockIdx) {
       const qbObj = state && state.qBlockObjs && state.qBlockObjs[blockIdx];
       if (!qbObj || state.qBlockQuizOpen) return;
-
       qbObj.bumpVel = 4.8;
       playGodotHubTone(740, 0.13, "square", 0.08);
       spawnGodotDustPuff(state, qbObj.spec.x, qbObj.spec.baseY, qbObj.spec.z, 6);
-
-      // Keep retry card if student missed this block earlier so they genuinely master it!
       const card = (qbObj.needsRetry && qbObj.retryCard) ? qbObj.retryCard : pickQuestionForBlock(qbObj.spec.subj);
       if (!card) return;
-
       state.qBlockQuizOpen = true;
-      state.keys = { w: false, a: false, s: false, d: false };
-      state.activeQBlockSession = {
-        blockIdx,
-        card,
-        answered: false,
-        isCorrect: false,
-        pickedSlot: null
-      };
+      state.keys = { w: false, a: false, s: false, d: false, shift: false };
+      state.activeQBlockSession = { blockIdx, card, answered: false, isCorrect: false, pickedSlot: null };
       renderLobbyQBlockOverlay();
     }
 
@@ -33535,28 +33575,23 @@ setPierBattleFocusLayout(false);
       const ov = document.getElementById("lobbyQBlockOverlay");
       const state = window.__lobby3dEngine;
       if (!ov || !state || !state.activeQBlockSession) return;
-
       const sess = state.activeQBlockSession;
       const qbObj = state.qBlockObjs[sess.blockIdx];
       const c = sess.card;
       ov.style.display = "flex";
 
       const optsHtml = c.shuffledOpts.map(op => {
-        let bg = "rgba(30, 41, 59, 0.95)";
-        let bd = "#475569";
+        let bg = "rgba(30, 41, 59, 0.95)", bd = "#475569";
         if (sess.answered) {
           if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.38)"; bd = "#4ade80"; }
           else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.38)"; bd = "#f87171"; }
         }
         return `
-          <button type="button" class="qblock-opt-btn" data-slot="${op.slotIdx}"
-                  ${sess.answered ? "disabled" : ""}
-                  onclick="answerLobbyQBlock(${op.slotIdx})"
+          <button type="button" class="qblock-opt-btn" data-slot="${op.slotIdx}" ${sess.answered ? "disabled" : ""} onclick="answerLobbyQBlock(${op.slotIdx})"
                   style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:12px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
             <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
             <span>${op.txt}</span>
-          </button>
-        `;
+          </button>`;
       }).join("");
 
       let feedbackHtml = "";
@@ -33564,40 +33599,35 @@ setPierBattleFocusLayout(false);
         if (sess.isCorrect) {
           feedbackHtml = `
             <div style="margin-top:10px;background:rgba(22,163,74,0.22);border:1.5px solid #4ade80;border-radius:12px;padding:9px 12px;">
-              <div style="font-weight:900;color:#86efac;font-size:0.9rem;">🎉 頂磚大成功！觀念完全正確！獲得【+15 🪙 金幣 ＋ 🪱 蚯蚓釣餌 ×1 ＋ ☀️ 陽光種子 ×1】！</div>
+              <div style="font-weight:900;color:#86efac;font-size:0.9rem;">🎉 頂磚大成功！獲得【+15 🪙 金幣 ＋ 🪱 蚯蚓 ×1 ＋ ☀️ 陽光種子 ×1】！</div>
               <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;line-height:1.45;">💡 <strong>觀念解析</strong>：${c.exp}</div>
-              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
-                <button type="button" id="btnCloseQBlock" onclick="closeLobbyQBlockOverlay()" style="background:#22c55e;color:#052e16;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">🪙 收下金幣繼續冒險！</button>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button type="button" id="btnCloseQBlock" onclick="closeLobbyQBlockOverlay()" style="background:#22c55e;color:#052e16;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">🪙 收下金幣繼續逛主城！</button>
               </div>
-            </div>
-          `;
+            </div>`;
         } else {
           feedbackHtml = `
             <div style="margin-top:10px;background:rgba(220,38,38,0.22);border:1.5px solid #f87171;border-radius:12px;padding:9px 12px;">
-              <div style="font-weight:900;color:#fca5a5;font-size:0.9rem;">💪 差一點點！別灰心，看懂詳解再頂一次這顆磚就能拿滿獎勵！</div>
+              <div style="font-weight:900;color:#fca5a5;font-size:0.9rem;">💪 差一點點！看懂詳解再答一次就能拿滿獎勵！</div>
               <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;line-height:1.45;">📖 <strong>正確觀念詳解</strong>：${c.exp}</div>
               <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
-                <button type="button" id="btnRetryQBlockNow" onclick="retrySameLobbyQBlockNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！立即重洗選項再答一次</button>
+                <button type="button" id="btnRetryQBlockNow" onclick="retrySameLobbyQBlockNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 立即重洗選項再答一次</button>
                 <button type="button" onclick="closeLobbyQBlockOverlay()" style="background:#475569;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;">稍後再頂</button>
               </div>
-            </div>
-          `;
+            </div>`;
         }
       }
 
       ov.innerHTML = `
         <div class="gd-qblock-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.76rem;font-weight:900;">
-              🧱 ${qbObj.spec.badge} ｜ ${c.subj}（選項隨機洗牌）
-            </span>
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.76rem;font-weight:900;">🧱 ${qbObj.spec.badge} ｜ ${c.subj}</span>
             <button type="button" onclick="closeLobbyQBlockOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
           </div>
           <div style="font-size:0.95rem;font-weight:900;color:#f8fafc;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
           <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
           ${feedbackHtml}
-        </div>
-      `;
+        </div>`;
     }
 
     function answerLobbyQBlock(slotIdx) {
@@ -33607,48 +33637,37 @@ setPierBattleFocusLayout(false);
       const qbObj = state.qBlockObjs[sess.blockIdx];
       const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
       if (!chosen) return;
-
       sess.answered = true;
       sess.pickedSlot = slotIdx;
       sess.isCorrect = !!chosen.isCorrect;
 
       if (sess.isCorrect) {
-        qbObj.solved = true;
-        qbObj.needsRetry = false;
-        qbObj.retryCard = null;
-        qbObj.lblSprite.material.map = make3dBillboardTexture("✅ 已精通！", "點上方🔄可召喚新題", "#4ade80");
+        qbObj.solved = true; qbObj.needsRetry = false; qbObj.retryCard = null;
+        qbObj.lblSprite.material.map = make3dBillboardTexture("✅ 已精通！", "點右上🔄召喚新題", "#4ade80");
         qbObj.lblSprite.material.needsUpdate = true;
-
-        // Honest reward payout + 3D Coin Fountain!
         const g = (userState && userState.gamification) || getDefaultGamification();
-        ensureAllStarState(g);
+        if (typeof ensureAllStarState === "function") ensureAllStarState(g);
         g.coins = (g.coins || 0) + 15;
         g.xp = (g.xp || 0) + 15;
         g.brawlPassXp = (g.brawlPassXp || 0) + 12;
         g.sunlightSeeds = (g.sunlightSeeds || 0) + 1;
-        if (typeof getFishingState === "function") {
-          const fs = getFishingState(g);
-          fs.baits.worm = (fs.baits.worm || 0) + 1;
-        }
+        if (typeof getFishingState === "function") { const fs = getFishingState(g); fs.baits.worm = (fs.baits.worm || 0) + 1; }
         if (!g.lobbyQBlocksToday) g.lobbyQBlocksToday = {};
         const dKey = getTodayDateStr();
         g.lobbyQBlocksToday[dKey] = (g.lobbyQBlocksToday[dKey] || 0) + 1;
-
         spawnGodotCoinFountain(state, qbObj.spec.x, qbObj.spec.baseY + 0.5, qbObj.spec.z, 10);
         playGodotHubTone(988, 0.18, "triangle", 0.11);
         if (typeof saveProgressState === "function") saveProgressState();
         if (typeof updateGameHudValues === "function") updateGameHudValues();
       } else {
-        // Honest feedback: NO reward on wrong answer; re-shuffle options for retry mastery!
         qbObj.needsRetry = true;
         const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
         const origQ = rawPool.find(q => q.id === sess.card.id);
         qbObj.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
-        qbObj.lblSprite.material.map = make3dBillboardTexture("🔄 觀念重練磚", "再頂一次把它學會!", "#fb923c");
+        qbObj.lblSprite.material.map = make3dBillboardTexture("🔄 觀念重練磚", "再頂一次學會它!", "#fb923c");
         qbObj.lblSprite.material.needsUpdate = true;
         playGodotHubTone(220, 0.18, "sawtooth", 0.08);
       }
-
       renderLobbyQBlockOverlay();
     }
 
@@ -33658,13 +33677,7 @@ setPierBattleFocusLayout(false);
       const idx = state.activeQBlockSession.blockIdx;
       const qbObj = state.qBlockObjs[idx];
       if (!qbObj || !qbObj.retryCard) return;
-      state.activeQBlockSession = {
-        blockIdx: idx,
-        card: qbObj.retryCard,
-        answered: false,
-        isCorrect: false,
-        pickedSlot: null
-      };
+      state.activeQBlockSession = { blockIdx: idx, card: qbObj.retryCard, answered: false, isCorrect: false, pickedSlot: null };
       renderLobbyQBlockOverlay();
     }
 
@@ -33672,46 +33685,35 @@ setPierBattleFocusLayout(false);
       const ov = document.getElementById("lobbyQBlockOverlay");
       if (ov) ov.style.display = "none";
       const state = window.__lobby3dEngine;
-      if (state) {
-        state.qBlockQuizOpen = false;
-        state.activeQBlockSession = null;
-      }
-      // Refresh top counter badge if all 3 blocks solved -> auto-respawn fresh set!
-      if (state && state.qBlockObjs.every(q => q.solved)) {
-        respawnLobbyQuestionBlocks(false);
-      }
+      if (state) { state.qBlockQuizOpen = false; state.activeQBlockSession = null; }
+      if (state && state.qBlockObjs.every(q => q.solved)) respawnLobbyQuestionBlocks(false);
     }
 
     function respawnLobbyQuestionBlocks(showToast) {
       const state = window.__lobby3dEngine;
       if (!state) return;
       state.qBlockObjs.forEach(qb => {
-        qb.solved = false;
-        qb.needsRetry = false;
-        qb.retryCard = null;
-        qb.bumpVel = 3.5;
-        qb.lblSprite.material.map = make3dBillboardTexture("❓ " + qb.spec.badge, "跳起頂磚塊答題 +15🪙!", "#fde047");
+        qb.solved = false; qb.needsRetry = false; qb.retryCard = null; qb.bumpVel = 3.5;
+        qb.lblSprite.material.map = make3dBillboardTexture("❓ " + qb.spec.badge, "跳起頂磚 +15🪙", "#fde047");
         qb.lblSprite.material.needsUpdate = true;
       });
       playGodotHubTone(660, 0.12, "triangle", 0.09);
       if (showToast && typeof spawnFloatingDamageNumber === "function") {
-        spawnFloatingDamageNumber(window.innerWidth / 2, 160, "🧱 已在 3D 島嶼召喚 3 顆全新觀念問號磚！", true);
+        spawnFloatingDamageNumber(window.innerWidth / 2, 140, "🧱 已在奇幻主城召喚 3 顆全新觀念問號磚！", true);
       }
     }
 
     function syncWeekFlagsOnHub(state) {
       if (!state || !state.godotAssetsLoaded || typeof getWeekStamps !== "function") return;
-      while (state.flagsGroup.children.length > 0) {
-        state.flagsGroup.remove(state.flagsGroup.children[0]);
-      }
+      while (state.flagsGroup.children.length > 0) state.flagsGroup.remove(state.flagsGroup.children[0]);
       const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) ? userState.activeWeek : getAutoWeekByDate();
       const stamps = getWeekStamps(wk) || [];
       stamps.forEach((done, idx) => {
         if (!done) return;
-        const fl = instantiateGodotModel("flag", 1.35);
+        const fl = instantiateGodotModel("flag", 1.45);
         if (fl) {
-          const ang = -Math.PI * 0.75 + (idx / 6) * Math.PI * 1.5;
-          fl.position.set(Math.cos(ang) * 3.55, 0.0, Math.sin(ang) * 3.55);
+          const ang = -Math.PI * 0.72 + (idx / 6) * Math.PI * 1.44;
+          fl.position.set(Math.cos(ang) * 4.4, 0.0, Math.sin(ang) * 4.4);
           fl.rotation.y = -ang;
           state.flagsGroup.add(fl);
         }
@@ -33728,8 +33730,8 @@ setPierBattleFocusLayout(false);
         mount.innerHTML = "";
         mount.appendChild(eng.renderer.domElement);
       }
-      const pw = mount.clientWidth || 720;
-      const ph = mount.clientHeight || 460;
+      const pw = mount.clientWidth || 1000;
+      const ph = mount.clientHeight || 680;
       eng.renderer.setSize(pw, ph, false);
       eng.camera.aspect = pw / Math.max(1, ph);
       eng.camera.updateProjectionMatrix();
@@ -33753,7 +33755,9 @@ setPierBattleFocusLayout(false);
         eng.rig.wingMat.color.set(lvSpec.accentColor);
       } catch (e) {}
 
+      applyMmoAvatarSkinOnRig(eng, (userState && userState.mmoAvatarSkin) || "hero");
       syncWeekFlagsOnHub(eng);
+      drawMmoMiniMap(eng);
     }
 
     function triggerLobby3dHeroEmote(emoteType) {
@@ -33761,19 +33765,20 @@ setPierBattleFocusLayout(false);
       if (!eng) return;
       const now = performance.now();
       eng.emote = { type: emoteType || "cheer", startAt: now, until: now + 1150 };
+      spawnGodotDustPuff(eng, eng.rig.heroRoot.position.x, eng.rig.heroRoot.position.y + 0.5, eng.rig.heroRoot.position.z, 10);
     }
 
     function resetLobby3dCamera() {
       const eng = window.__lobby3dEngine;
       if (!eng) return;
       eng.camYaw = 0;
-      eng.rig.heroRoot.position.set(0, 0, 1.1);
-      eng.rig.heroRoot.rotation.y = 0;
+      eng.camPitch = 0.26;
+      eng.camDist = 12.6;
+      eng.rig.heroRoot.position.set(0, 0, 4.4);
+      eng.rig.heroRoot.rotation.y = Math.PI;
       eng.velX = 0; eng.velY = 0; eng.velZ = 0;
-      eng.onFloor = true;
-      eng.jumpsLeft = 2;
-      eng.walkTarget = null;
-      eng.walkRing.visible = false;
+      eng.onFloor = true; eng.jumpsLeft = 2;
+      eng.walkTarget = null; eng.walkRing.visible = false;
     }
 
     if (document.readyState === "loading") {
@@ -33798,16 +33803,16 @@ setPierBattleFocusLayout(false);
        ========================================================================= */
 
     const FISCH_3D_FLEET_SPEC = [
-      { id: "dock",    icon: "🪵", name: "木碼頭", reqCorrect: 0,  luckBonus: 0,    barBonus: 0, model: null,                 heroPos: [0, 1.28, 3.15], rodTipBase: [0.55, 2.55, 2.25] },
-      { id: "rowboat", icon: "🚣", name: "木划艇", reqCorrect: 3,  luckBonus: 0.05, barBonus: 1, model: "boat_row_small",     scale: 1.35, boatPos: [0, 0.02, 1.45], heroLocal: [0, 0.32, 0.15] },
-      { id: "proboat", icon: "🚤", name: "海釣船", reqCorrect: 8,  luckBonus: 0.10, barBonus: 3, model: "boat_fishing_small", scale: 1.28, boatPos: [0, 0.02, 1.35], heroLocal: [0, 0.52, 0.35] },
-      { id: "pirate",  icon: "🏴‍☠️", name: "海盜船", reqCorrect: 15, luckBonus: 0.18, barBonus: 5, model: "ship_pirate_small",  scale: 0.56, boatPos: [0, -0.06, 1.10], heroLocal: [0, 1.32, 0.55] }
+      { id: "dock",    icon: "🪵", name: "陽光木碼頭", reqCorrect: 0,  luckBonus: 0,    barBonus: 0, model: null,                 heroPos: [0, 1.28, 3.15], rodTipBase: [0.55, 2.55, 2.25] },
+      { id: "rowboat", icon: "🚣", name: "輕巧木划艇", reqCorrect: 3,  luckBonus: 0.05, barBonus: 1, model: "boat_row_small",     scale: 1.35, boatPos: [0, 0.02, 1.45], heroLocal: [0, 0.32, 0.15] },
+      { id: "proboat", icon: "🚤", name: "專業海釣船", reqCorrect: 8,  luckBonus: 0.10, barBonus: 3, model: "boat_fishing_small", scale: 1.28, boatPos: [0, 0.02, 1.35], heroLocal: [0, 0.52, 0.35] },
+      { id: "pirate",  icon: "🏴‍☠️", name: "傳奇海盜船", reqCorrect: 15, luckBonus: 0.18, barBonus: 5, model: "ship_pirate_small",  scale: 0.56, boatPos: [0, -0.06, 1.10], heroLocal: [0, 1.32, 0.55] }
     ];
 
     const FISCH_3D_SKY_PRESETS = {
-      day:    { lbl: "☀️晴空", bgTop: "#0284c7", bgBot: "#bae6fd", fog: 0x7dd3fc, water: 0x0284c7, deep: 0x0369a1, hemiSky: 0xffffff, hemiGnd: 0x38bdf8, sun: 0xfffbeb, sunInt: 1.55 },
-      sunset: { lbl: "🌅晚霞", bgTop: "#7c2d12", bgBot: "#fdba74", fog: 0xfb923c, water: 0x0369a1, deep: 0x1e1b4b, hemiSky: 0xfef08a, hemiGnd: 0x9a3412, sun: 0xf97316, sunInt: 1.65 },
-      aurora: { lbl: "🌌極光", bgTop: "#090d16", bgBot: "#312e81", fog: 0x1e1b4b, water: 0x0f172a, deep: 0x020617, hemiSky: 0x67e8f9, hemiGnd: 0x3b0764, sun: 0xc084fc, sunInt: 1.25 }
+      day:    { lbl: "☀️ 晴空海灣", bgTop: "#0284c7", bgBot: "#bae6fd", fog: 0x7dd3fc, water: 0x0284c7, deep: 0x0369a1, hemiSky: 0xffffff, hemiGnd: 0x38bdf8, sun: 0xfffbeb, sunInt: 1.55 },
+      sunset: { lbl: "🌅 黃金晚霞", bgTop: "#7c2d12", bgBot: "#fdba74", fog: 0xfb923c, water: 0x0369a1, deep: 0x1e1b4b, hemiSky: 0xfef08a, hemiGnd: 0x9a3412, sun: 0xf97316, sunInt: 1.65 },
+      aurora: { lbl: "🌌 極光夜釣", bgTop: "#090d16", bgBot: "#312e81", fog: 0x1e1b4b, water: 0x0f172a, deep: 0x020617, hemiSky: 0x67e8f9, hemiGnd: 0x3b0764, sun: 0xc084fc, sunInt: 1.25 }
     };
 
     window.__fisch3dEngine = null;
@@ -34498,8 +34503,8 @@ setPierBattleFocusLayout(false);
         }
         return `
           <button type="button" onclick="answerFisch3dBottle(${op.slotIdx})" ${sess.answered ? "disabled" : ""}
-                  style="width:100%;text-align:left;background:${bg};color:#fff;border:1.5px solid ${bd};border-radius:9px;padding:5px 9px;font-size:0.78rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:6px;align-items:center;">
-            <span style="background:#38bdf8;color:#0f172a;border-radius:5px;padding:0 5px;font-weight:900;flex-shrink:0;">${op.label}</span>
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:1.5px solid ${bd};border-radius:10px;padding:7px 10px;font-size:0.82rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:7px;align-items:flex-start;">
+            <span style="background:#38bdf8;color:#0f172a;border-radius:5px;padding:0 6px;font-weight:900;flex-shrink:0;">${op.label}</span>
             <span>${op.txt}</span>
           </button>
         `;
@@ -34620,8 +34625,6 @@ setPierBattleFocusLayout(false);
       }
     }
   </script>
-
-
 
 
 
@@ -35948,6 +35951,7 @@ setPierBattleFocusLayout(false);
   </script>
 
 
+
   <!-- ==================== 🎯 SNIPE_FOR_ANIMALS_3D_V1 MODAL ==================== -->
   <div class="snipe-modal-backdrop" id="snipeAnimalsModal" onclick="if(event.target===this)closeSnipeAnimalsModal()">
     <div class="snipe-modal-card">
@@ -36132,11 +36136,7 @@ setPierBattleFocusLayout(false);
           const box = new THREE.Box3().setFromObject(gltf.scene);
           const sz = new THREE.Vector3();
           box.getSize(sz);
-          const arm = gltf.scene.getObjectByName("AnimalArmature");
-          const isQuatArm = !!(arm && arm.scale && arm.scale.x > 10);
-          const effHeight = isQuatArm ? Math.max(0.5, sz.y / arm.scale.x) : Math.max(0.01, sz.y);
-          const effMinY = isQuatArm ? 0 : box.min.y;
-          resolve([k, { gltf, minY: effMinY, height: effHeight }]);
+          resolve([k, { gltf, minY: box.min.y, height: Math.max(0.01, sz.y) }]);
         }, () => resolve([k, null]));
       }))).then(entries => {
         const map = {};
@@ -36161,17 +36161,16 @@ setPierBattleFocusLayout(false);
       clone.scale.setScalar(normScale);
       clone.position.y = -entry.minY * normScale;
 
-      clone.traverse(n => {
-        if (n.isMesh) {
-          n.frustumCulled = false;
-          if (mutHex && n.material) {
+      if (mutHex) {
+        clone.traverse(n => {
+          if (n.isMesh && n.material) {
             n.material = n.material.clone();
             n.material.emissive = new THREE.Color(mutHex);
             n.material.emissiveIntensity = 0.38;
             if (n.material.color) n.material.color.lerp(new THREE.Color(mutHex), 0.35);
           }
-        }
-      });
+        });
+      }
       wrapper.add(clone);
       return { wrapper, inner: clone, animations: entry.gltf.animations || [] };
     }
@@ -37018,9 +37017,9 @@ setPierBattleFocusLayout(false);
       if (!mount || typeof THREE === "undefined") return;
       if (!window.__snipePen3dEngine) {
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(44, 2.5, 0.1, 80);
-        camera.position.set(0, 4.2, 9.2);
-        camera.lookAt(0, 1.15, -0.4);
+        const camera = new THREE.PerspectiveCamera(42, 2.5, 0.1, 80);
+        camera.position.set(0, 6.5, 11.5);
+        camera.lookAt(0, 0.8, 0);
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -37069,7 +37068,6 @@ setPierBattleFocusLayout(false);
       eng.camera.aspect = pw / Math.max(1, ph);
       eng.camera.updateProjectionMatrix();
       syncSnipePen3dAnimals(eng);
-      eng.renderer.render(eng.scene, eng.camera);
     }
 
     function syncSnipePen3dAnimals(penEng) {
