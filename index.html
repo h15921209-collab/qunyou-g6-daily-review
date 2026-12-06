@@ -9376,6 +9376,404 @@
 
 
 
+
+    /* === 🌸 GODOT_ANIME_MERGE_3D_V1 (蘇菲亞的動漫星願合成屋 3D) STYLES === */
+    .anime-merge-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1260;
+      background: rgba(15, 7, 32, 0.90);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .anime-merge-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 95vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%);
+      border: 2.5px solid #f9a8d4;
+      border-radius: 24px;
+      padding: 14px;
+      color: #fdf2f8;
+      box-shadow: 0 22px 64px rgba(236, 72, 153, 0.35), 0 0 36px rgba(192, 132, 252, 0.28);
+    }
+    .anime-stage-shell {
+      position: relative;
+      width: 100%;
+      height: 455px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f472b6 0%, #fbcfe8 36%, #e9d5ff 68%, #bae6fd 100%);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.35), inset 0 0 30px rgba(255, 255, 255, 0.45);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.6s ease;
+    }
+    .anime-stage-shell.fever-active {
+      background: linear-gradient(180deg, #9333ea 0%, #ec4899 42%, #f59e0b 82%, #fef08a 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.72), inset 0 0 36px rgba(254, 240, 138, 0.5);
+    }
+    #animeMerge3dMount {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .anime-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .anime-hud-top > * { pointer-events: auto; }
+    .anime-score-pill {
+      background: rgba(46, 16, 101, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid #f9a8d4;
+      border-radius: 16px;
+      padding: 6px 12px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.45);
+    }
+    .anime-next-pill {
+      background: rgba(46, 16, 101, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 5px 12px;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.45);
+    }
+    .anime-fever-banner {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      pointer-events: none;
+      background: linear-gradient(90deg, #ec4899, #f59e0b, #eab308);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 99px;
+      padding: 3px 16px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.85);
+    }
+    .anime-combo-float {
+      position: absolute;
+      z-index: 9;
+      pointer-events: none;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: -2px -2px 0 #701a75, 2px -2px 0 #701a75, -2px 2px 0 #701a75, 2px 2px 0 #701a75, 0 0 16px #f472b6;
+      animation: animeFloatUp 0.95s ease-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes animeFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.65); }
+      22% { opacity: 1; transform: translate(-50%, -12px) scale(1.18); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+    .anime-evo-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      background: rgba(30, 27, 75, 0.85);
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      border-radius: 14px;
+      padding: 5px 8px;
+    }
+    .anime-evo-chip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #94a3b8;
+    }
+    .anime-evo-chip.unlocked {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.32), rgba(168, 85, 247, 0.35));
+      border-color: #f9a8d4;
+      color: #fdf2f8;
+    }
+    .anime-spells-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .anime-spell-btn {
+      border-radius: 14px;
+      padding: 8px 10px;
+      border: 2px solid #f9a8d4;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.14s, box-shadow 0.14s;
+      text-align: center;
+    }
+    .anime-spell-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 114, 182, 0.55);
+    }
+    .anime-quiz-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      background: rgba(24, 9, 54, 0.90);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .anime-quiz-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 96%;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #3b0764 0%, #1e1b4b 100%);
+      border: 2.5px solid #f9a8d4;
+      border-radius: 20px;
+      padding: 12px 14px;
+      color: #fff;
+      box-shadow: 0 18px 50px rgba(236, 72, 153, 0.45);
+    }
+    @media (max-width: 640px) {
+      .anime-stage-shell { height: 360px; }
+      .anime-spells-bar { grid-template-columns: 1fr; }
+    }
+
+
+    /* === 🌸 GODOT_ANIME_MERGE_3D_V1 (蘇菲亞的動漫星願合成屋 3D) STYLES === */
+    .anime-merge-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1260;
+      background: rgba(15, 7, 32, 0.90);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .anime-merge-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 95vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%);
+      border: 2.5px solid #f9a8d4;
+      border-radius: 24px;
+      padding: 14px;
+      color: #fdf2f8;
+      box-shadow: 0 22px 64px rgba(236, 72, 153, 0.35), 0 0 36px rgba(192, 132, 252, 0.28);
+    }
+    .anime-stage-shell {
+      position: relative;
+      width: 100%;
+      height: 455px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f472b6 0%, #fbcfe8 36%, #e9d5ff 68%, #bae6fd 100%);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.35), inset 0 0 30px rgba(255, 255, 255, 0.45);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.6s ease;
+    }
+    .anime-stage-shell.fever-active {
+      background: linear-gradient(180deg, #9333ea 0%, #ec4899 42%, #f59e0b 82%, #fef08a 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.72), inset 0 0 36px rgba(254, 240, 138, 0.5);
+    }
+    #animeMerge3dMount {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .anime-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .anime-hud-top > * { pointer-events: auto; }
+    .anime-score-pill {
+      background: rgba(46, 16, 101, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid #f9a8d4;
+      border-radius: 16px;
+      padding: 6px 12px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.45);
+    }
+    .anime-next-pill {
+      background: rgba(46, 16, 101, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 5px 12px;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.45);
+    }
+    .anime-fever-banner {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      pointer-events: none;
+      background: linear-gradient(90deg, #ec4899, #f59e0b, #eab308);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 99px;
+      padding: 3px 16px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.85);
+    }
+    .anime-combo-float {
+      position: absolute;
+      z-index: 9;
+      pointer-events: none;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: -2px -2px 0 #701a75, 2px -2px 0 #701a75, -2px 2px 0 #701a75, 2px 2px 0 #701a75, 0 0 16px #f472b6;
+      animation: animeFloatUp 0.95s ease-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes animeFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.65); }
+      22% { opacity: 1; transform: translate(-50%, -12px) scale(1.18); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+    .anime-evo-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      background: rgba(30, 27, 75, 0.85);
+      border: 1.5px solid rgba(244, 114, 182, 0.45);
+      border-radius: 14px;
+      padding: 5px 8px;
+    }
+    .anime-evo-chip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #94a3b8;
+    }
+    .anime-evo-chip.unlocked {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.32), rgba(168, 85, 247, 0.35));
+      border-color: #f9a8d4;
+      color: #fdf2f8;
+    }
+    .anime-spells-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .anime-spell-btn {
+      border-radius: 14px;
+      padding: 8px 10px;
+      border: 2px solid #f9a8d4;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.14s, box-shadow 0.14s;
+      text-align: center;
+    }
+    .anime-spell-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 114, 182, 0.55);
+    }
+    .anime-quiz-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      background: rgba(24, 9, 54, 0.90);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .anime-quiz-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 96%;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #3b0764 0%, #1e1b4b 100%);
+      border: 2.5px solid #f9a8d4;
+      border-radius: 20px;
+      padding: 12px 14px;
+      color: #fff;
+      box-shadow: 0 18px 50px rgba(236, 72, 153, 0.45);
+    }
+    @media (max-width: 640px) {
+      .anime-stage-shell { height: 360px; }
+      .anime-spells-bar { grid-template-columns: 1fr; }
+    }
+
     /* === 🎯 SNIPE_FOR_ANIMALS_3D_V1 STYLES === */
     .snipe-modal-backdrop {
       display: none;
@@ -20738,8 +21136,13 @@ function enterGameStage(stage) {
 
           <!-- ==================== CLEAN HORIZONTAL QUICK-ACTION DOCK ==================== -->
           <div class="gd-quick-icon-dock">
+            <button type="button" class="gd-dock-tile" id="simBtnAnimeMerge" style="border-color:#f472b6;background:linear-gradient(160deg,#831843,#3b0764);box-shadow:0 0 16px rgba(244,114,182,0.45);" onclick="openAnimeMergeModal()">
+              <span class="gd-dock-badge" style="background:#ec4899;">可愛動漫</span>
+              <span style="font-size:1.45rem;">🌸</span>
+              <span>星願合成屋</span>
+            </button>
             <button type="button" class="gd-dock-tile" id="simBtnSnipeAnimals" style="border-color:#f59e0b;background:linear-gradient(160deg,#78350f,#0f172a);" onclick="openSnipeAnimalsModal()">
-              <span class="gd-dock-badge" style="background:#ef4444;">NEW 3D</span>
+              <span class="gd-dock-badge" style="background:#ef4444;">3D狙擊</span>
               <span style="font-size:1.45rem;">🎯</span>
               <span>狙擊奇獸 3D</span>
             </button>
@@ -34218,6 +34621,1331 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+
+
+  <!-- ==================== 🌸 GODOT_ANIME_MERGE_3D_V1 MODAL ==================== -->
+  <div class="anime-merge-backdrop" id="animeMergeModal" onclick="if(event.target===this)closeAnimeMergeModal()">
+    <div class="anime-merge-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid rgba(249,168,212,0.35);padding-bottom:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:1.6rem;">🌸</span>
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fbcfe8;">蘇菲亞的動漫星願合成屋 3D (Godot Anime Suika)</div>
+            <div style="font-size:0.72rem;color:#e9d5ff;">滑動瞄準投下 10 階超萌動漫麻糬精靈！同級碰撞爆出星光連鎖進化 ➔ 答題施放蘇菲亞救場魔法！</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="animeMergeSubjSelect" style="background:#3b0764;color:#fef08a;border:1.5px solid #f472b6;border-radius:99px;padding:3px 10px;font-size:0.74rem;font-weight:900;cursor:pointer;">
+            <option value="all">🌟 魔法題庫：五科綜合</option>
+            <option value="math">📐 專攻數學</option>
+            <option value="chinese">📘 專攻國語</option>
+            <option value="social">🌍 專攻社會</option>
+            <option value="science">🔬 專攻自然</option>
+            <option value="english">🔤 專攻英語</option>
+          </select>
+          <button type="button" onclick="resetAnimeMergeRun()" style="background:rgba(244,114,182,0.25);color:#fbcfe8;border:1px solid #f472b6;border-radius:99px;padding:4px 10px;font-size:0.74rem;font-weight:900;cursor:pointer;">🔄 重新開局</button>
+          <button type="button" onclick="closeAnimeMergeModal()" style="background:#ec4899;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+      </div>
+
+      <!-- 3D Anime Sakura Stage -->
+      <div class="anime-stage-shell" id="animeStageShell" style="margin-top:10px;">
+        <div class="anime-hud-top">
+          <div class="anime-score-pill">
+            <div style="font-size:0.68rem;color:#fbcfe8;font-weight:900;">✨ 星願分數 ｜ 最高紀錄 <span id="animeBestScoreTxt">0</span></div>
+            <div style="font-size:1.28rem;font-weight:900;color:#fde047;line-height:1.15;" id="animeScoreTxt">0</div>
+          </div>
+          <div class="anime-next-pill">
+            <span>🔮 下一顆：</span>
+            <span id="animeNextEmoji" style="font-size:1.25rem;">🍒</span>
+            <span id="animeNextName">櫻桃麻糬</span>
+          </div>
+        </div>
+
+        <div class="anime-fever-banner" id="animeFeverBanner">🌟 STARRY FEVER ×2 狂熱得分中!! ✨</div>
+
+        <!-- Bottom Stage Hint -->
+        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;background:rgba(46,16,101,0.78);border:1px solid rgba(249,168,212,0.7);border-radius:99px;padding:3px 12px;font-size:0.7rem;font-weight:900;color:#fdf2f8;white-space:nowrap;">
+          🎀 左右滑動瞄準星願瓶，點擊畫面或按【空白鍵】投下萌萌麻糬精靈！
+        </div>
+
+        <div id="animeMerge3dMount"></div>
+
+        <!-- In-Place Zero-Scroll Answer-to-Cast Spell Quiz Overlay -->
+        <div class="anime-quiz-overlay" id="animeQuizOverlay"></div>
+      </div>
+
+      <!-- 10-Tier Evolution Ribbon -->
+      <div class="anime-evo-strip" id="animeEvoStrip"></div>
+
+      <!-- 3 Free Answer-to-Cast Sophia Starry Spells -->
+      <div class="anime-spells-bar">
+        <button type="button" class="anime-spell-btn" id="btnAnimeSpellPurify" onclick="openAnimeSpellQuiz('purify')" style="background:linear-gradient(135deg,#ec4899,#9333ea);">
+          <span style="font-size:0.86rem;">🪄 星杖淨化 (答1題免費放!)</span>
+          <span style="font-size:0.68rem;color:#fbcfe8;">瞬間消除瓶內所有 Lv.1~2 卡位小麻糬!</span>
+        </button>
+        <button type="button" class="anime-spell-btn" id="btnAnimeSpellEvolve" onclick="openAnimeSpellQuiz('evolve')" style="background:linear-gradient(135deg,#f59e0b,#db2777);border-color:#fde047;">
+          <span style="font-size:0.86rem;">🌈 奇蹟升階 (答1題免費放!)</span>
+          <span style="font-size:0.68rem;color:#fef08a;">讓瓶內高階精靈直接閃耀進化 +1 階!</span>
+        </button>
+        <button type="button" class="anime-spell-btn" id="btnAnimeSpellFever" onclick="openAnimeSpellQuiz('fever')" style="background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:#7dd3fc;">
+          <span style="font-size:0.86rem;">💫 櫻花微震＋2x Fever</span>
+          <span style="font-size:0.68rem;color:#e0f2fe;">搖晃促成連鎖融合＋15秒雙倍得分!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/godot_anime_bundle.js"></script>
+  <script>
+    /* =========================================================================
+       🌸 GODOT_ANIME_MERGE_3D_V1 — Sophia's Anime Starry Merge 3D (Godot VFX)
+       ========================================================================= */
+    const ANIME_MOCHI_TIERS = [
+      { lv: 1,  name: "櫻桃麻糬",   icon: "🍒", r: 0.34, color: "#fb7185", grad: "#ffe4e6", pts: 10,   acc: "cherry" },
+      { lv: 2,  name: "草莓貓耳",   icon: "🍓", r: 0.43, color: "#f472b6", grad: "#fce7f3", pts: 25,   acc: "cat" },
+      { lv: 3,  name: "檸檬小雞",   icon: "🍋", r: 0.52, color: "#fde047", grad: "#fef9c3", pts: 45,   acc: "chick" },
+      { lv: 4,  name: "哈密瓜史萊姆",icon: "🍈", r: 0.62, color: "#4ade80", grad: "#dcfce7", pts: 80,   acc: "leaf" },
+      { lv: 5,  name: "水蜜桃兔兔", icon: "🍑", r: 0.72, color: "#fdba74", grad: "#ffedd5", pts: 130,  acc: "bunny" },
+      { lv: 6,  name: "藍莓小蝠",   icon: "🫐", r: 0.83, color: "#818cf8", grad: "#e0e7ff", pts: 210,  acc: "bat" },
+      { lv: 7,  name: "布丁星光熊", icon: "🍮", r: 0.94, color: "#f59e0b", grad: "#fef3c7", pts: 340,  acc: "bear" },
+      { lv: 8,  name: "櫻花獨角獸", icon: "🦄", r: 1.06, color: "#e879f9", grad: "#fae8ff", pts: 520,  acc: "unicorn" },
+      { lv: 9,  name: "星願小哥布", icon: "🤖", r: 1.18, color: "#38bdf8", grad: "#e0f2fe", pts: 800,  acc: "gobot" },
+      { lv: 10, name: "動漫星願女王",icon: "👑", r: 1.32, color: "#facc15", grad: "#fef9c3", pts: 1500, acc: "queen" }
+    ];
+
+    window.__animeMergeEng = null;
+    window.__animeMergePaused = true;
+    window.__animeTemplates = null;
+    window.__animeLoadingPromise = null;
+    window.__animeFaceTexCache = {};
+    window.__animeToonGradTex = null;
+    window.__animeRecentQIds = new Set();
+
+    function getAnimeMergeState(g) {
+      if (!g) g = (userState && userState.gamification) || getDefaultGamification();
+      if (!g.animeMerge) {
+        g.animeMerge = { bestScore: 0, maxTierUnlocked: 1, spellsCast: 0 };
+      }
+      return g.animeMerge;
+    }
+
+    function getAnimeToonGradientMap() {
+      if (window.__animeToonGradTex) return window.__animeToonGradTex;
+      const c = document.createElement("canvas");
+      c.width = 4; c.height = 1;
+      const ctx = c.getContext("2d");
+      ["#b8a9c9", "#dcd0ff", "#f3e8ff", "#ffffff"].forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(i, 0, 1, 1);
+      });
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      window.__animeToonGradTex = tex;
+      return tex;
+    }
+
+    // Hand-drawn 512x512 Kawaii Anime Face Texture (Sparkling Starry Eyes + Blush + Cat Mouth!)
+    function getKawaiiAnimeFaceTexture(tierIdx) {
+      if (window.__animeFaceTexCache[tierIdx]) return window.__animeFaceTexCache[tierIdx];
+      const spec = ANIME_MOCHI_TIERS[tierIdx] || ANIME_MOCHI_TIERS[0];
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext("2d");
+
+      // Soft pastel candy body gradient
+      const gr = ctx.createLinearGradient(0, 0, 0, 256);
+      gr.addColorStop(0, spec.grad);
+      gr.addColorStop(0.52, spec.color);
+      gr.addColorStop(1, spec.color);
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, 512, 256);
+
+      // Glossy anime halo highlight near crown
+      ctx.fillStyle = "rgba(255,255,255,0.34)";
+      ctx.beginPath();
+      ctx.ellipse(256, 46, 125, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Face centered at u=0.5 (x=256, y=134) facing +Z camera!
+      const cx = 256, cy = 132;
+
+      // Soft rosy anime blush ovals
+      ctx.fillStyle = "rgba(244, 63, 94, 0.36)";
+      ctx.beginPath(); ctx.ellipse(cx - 56, cy + 18, 20, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 56, cy + 18, 20, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Big Sparkling Anime Eyes (Left & Right)
+      [-36, 36].forEach(ox => {
+        const ex = cx + ox, ey = cy - 4;
+        // Upper eyelash arc
+        ctx.fillStyle = "#2e1065";
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, 16, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Colorful lower iris glow
+        ctx.fillStyle = tierIdx >= 7 ? "#f472b6" : "#60a5fa";
+        ctx.beginPath();
+        ctx.ellipse(ex, ey + 7, 11, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dual Sparkling Anime Catchlights (Top-left large + bottom-right star dot!)
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(ex - 5, ey - 7, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex + 5, ey + 6, 2.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Cute Anime Cat Mouth (ω) or Happy Open Smile for high tiers!
+      ctx.strokeStyle = "#3b0764";
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(cx - 7, cy + 17, 7, 0.1 * Math.PI, 0.92 * Math.PI);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 7, cy + 17, 7, 0.08 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      window.__animeFaceTexCache[tierIdx] = tex;
+      return tex;
+    }
+
+    // High-Res 512x512 Glowing Anime Starry Magic Circle Pedestal Texture!
+    function makeAnimeMagicCircleTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const cx = 256, cy = 256;
+
+      // Soft radial pink-gold aura
+      const rg = ctx.createRadialGradient(cx, cy, 20, cx, cy, 245);
+      rg.addColorStop(0, "rgba(254, 240, 138, 0.45)");
+      rg.addColorStop(0.55, "rgba(244, 114, 182, 0.25)");
+      rg.addColorStop(1, "rgba(244, 114, 182, 0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Concentric glowing runes rings
+      ctx.strokeStyle = "#fde047";
+      ctx.shadowColor = "#f472b6";
+      ctx.shadowBlur = 12;
+      [230, 212, 150].forEach((rad, i) => {
+        ctx.lineWidth = i === 0 ? 5 : 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Hexagram Star (Dual Triangles)
+      ctx.strokeStyle = "#fbcfe8";
+      ctx.lineWidth = 4;
+      for (let t = 0; t < 2; t++) {
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const ang = (k * 2 * Math.PI / 3) + (t * Math.PI / 3) - Math.PI / 2;
+          const px = cx + Math.cos(ang) * 208;
+          const py = cy + Math.sin(ang) * 208;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // 12 Glowing Star Orbs along outer ring
+      ctx.fillStyle = "#ffffff";
+      for (let s = 0; s < 12; s++) {
+        const ang = (s / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * 221, cy + Math.sin(ang) * 221, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    // Build a 3D Cel-Shaded Kawaii Mochi Spirit Mesh with Unique 3D Accessories!
+    function createAnimeMochiMesh(tierIdx) {
+      const spec = ANIME_MOCHI_TIERS[tierIdx] || ANIME_MOCHI_TIERS[0];
+      const r = spec.r;
+      const grp = new THREE.Group();
+
+      const bodyGeo = new THREE.SphereGeometry(r, 24, 18);
+      const bodyMat = new THREE.MeshToonMaterial({
+        map: getKawaiiAnimeFaceTexture(tierIdx),
+        gradientMap: getAnimeToonGradientMap()
+      });
+      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      bodyMesh.rotation.y = -Math.PI / 2; // Orient u=0.5 face directly toward +Z camera!
+      grp.add(bodyMesh);
+
+      // Soft Deep-Violet Anime Inverted-Hull Outline
+      const outMat = new THREE.MeshBasicMaterial({ color: 0x3b0764, side: THREE.BackSide });
+      const outMesh = new THREE.Mesh(bodyGeo, outMat);
+      outMesh.scale.setScalar(1.07);
+      grp.add(outMesh);
+
+      // Unique 3D Headgear / Ears / Wings / Crown per Tier!
+      const accCol = new THREE.Color(spec.color);
+      const accMat = new THREE.MeshToonMaterial({ color: accCol, gradientMap: getAnimeToonGradientMap() });
+      const goldMat = new THREE.MeshToonMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.25, gradientMap: getAnimeToonGradientMap() });
+
+      if (spec.acc === "cherry" || spec.acc === "leaf") {
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.06, r * 0.08, r * 0.55, 6), new THREE.MeshToonMaterial({ color: 0x16a34a }));
+        stem.position.set(0, r * 1.1, 0);
+        stem.rotation.z = 0.22;
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * 0.24, 8, 6), new THREE.MeshToonMaterial({ color: 0x4ade80 }));
+        leaf.scale.set(1.5, 0.35, 0.7);
+        leaf.position.set(r * 0.22, r * 1.25, 0);
+        grp.add(stem, leaf);
+      } else if (spec.acc === "cat" || spec.acc === "bear") {
+        [-1, 1].forEach(side => {
+          const earGeo = spec.acc === "cat" ? new THREE.ConeGeometry(r * 0.28, r * 0.52, 6) : new THREE.SphereGeometry(r * 0.28, 10, 8);
+          const ear = new THREE.Mesh(earGeo, accMat);
+          ear.position.set(side * r * 0.58, r * 0.88, 0);
+          ear.rotation.z = -side * 0.38;
+          grp.add(ear);
+        });
+      } else if (spec.acc === "chick") {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(r * 0.22, r * 0.45, 6), goldMat);
+        tuft.position.set(0, r * 1.12, 0);
+        grp.add(tuft);
+      } else if (spec.acc === "bunny") {
+        [-1, 1].forEach(side => {
+          const bEar = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(r * 0.14, r * 0.55, 4, 8) : new THREE.CylinderGeometry(r * 0.14, r * 0.14, r * 0.72, 8), accMat);
+          bEar.position.set(side * r * 0.42, r * 1.18, 0);
+          bEar.rotation.z = -side * 0.28;
+          grp.add(bEar);
+        });
+      } else if (spec.acc === "bat" || spec.acc === "unicorn") {
+        [-1, 1].forEach(side => {
+          const wing = new THREE.Mesh(new THREE.BoxGeometry(r * 0.55, r * 0.32, r * 0.08), new THREE.MeshToonMaterial({ color: spec.acc === "bat" ? 0x6d28d9 : 0xf9a8d4 }));
+          wing.position.set(side * r * 1.08, r * 0.18, -r * 0.12);
+          wing.rotation.z = side * 0.32;
+          grp.add(wing);
+        });
+        if (spec.acc === "unicorn") {
+          const horn = new THREE.Mesh(new THREE.ConeGeometry(r * 0.16, r * 0.68, 8), goldMat);
+          horn.position.set(0, r * 1.25, r * 0.12);
+          horn.rotation.x = 0.18;
+          grp.add(horn);
+        }
+      } else if (spec.acc === "gobot") {
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, r * 0.07, 8, 24), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        halo.rotation.x = Math.PI / 2;
+        halo.position.y = r * 1.22;
+        grp.add(halo);
+      } else if (spec.acc === "queen") {
+        const crown = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.42, r * 0.32, r * 0.36, 8), goldMat);
+        crown.position.set(0, r * 1.12, 0);
+        const orbit1 = new THREE.Mesh(new THREE.TorusGeometry(r * 1.24, r * 0.055, 8, 32), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        orbit1.rotation.set(1.2, 0.4, 0);
+        const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(r * 1.28, r * 0.05, 8, 32), new THREE.MeshBasicMaterial({ color: 0xf472b6 }));
+        orbit2.rotation.set(-1.1, -0.4, 0);
+        grp.add(crown, orbit1, orbit2);
+      }
+
+      return grp;
+    }
+
+    function loadAllAnimeCharsOnce() {
+      if (window.__animeTemplates) return Promise.resolve(window.__animeTemplates);
+      if (window.__animeLoadingPromise) return window.__animeLoadingPromise;
+      if (typeof THREE === "undefined" || !THREE.GLTFLoader || !window.GODOT_ANIME_BUNDLE) {
+        return Promise.resolve({});
+      }
+      const loader = new THREE.GLTFLoader();
+      const keys = Object.keys(window.GODOT_ANIME_BUNDLE.models || {});
+      window.__animeLoadingPromise = Promise.all(keys.map(k => new Promise(resolve => {
+        const buf = window.decodeGodotAnimeGlbBuffer(k);
+        if (!buf) return resolve([k, null]);
+        loader.parse(buf, "", gltf => {
+          gltf.scene.traverse(n => {
+            if (n.isMesh) {
+              n.frustumCulled = false;
+              if (n.material && n.material.map) {
+                n.material.map.colorSpace = THREE.SRGBColorSpace;
+                n.material.needsUpdate = true;
+              }
+            }
+          });
+          resolve([k, gltf]);
+        }, () => resolve([k, null]));
+      }))).then(entries => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        window.__animeTemplates = map;
+        return map;
+      });
+      return window.__animeLoadingPromise;
+    }
+
+    function openAnimeMergeModal() {
+      window.__heavyModalActive = true;
+      const m = document.getElementById("animeMergeModal");
+      if (!m) return;
+      m.style.display = "flex";
+      mountOrSyncAnimeMerge3d();
+      renderAnimeMergeHud();
+    }
+
+    function closeAnimeMergeModal() {
+      window.__heavyModalActive = false;
+      window.__animeMergePaused = true;
+      const m = document.getElementById("animeMergeModal");
+      if (m) m.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function renderAnimeMergeHud() {
+      const eng = window.__animeMergeEng;
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      const am = getAnimeMergeState(g);
+
+      const sEl = document.getElementById("animeScoreTxt");
+      if (sEl) sEl.textContent = eng ? eng.score : 0;
+      const bEl = document.getElementById("animeBestScoreTxt");
+      if (bEl) bEl.textContent = am.bestScore || 0;
+
+      const nextSpec = ANIME_MOCHI_TIERS[eng ? eng.nextTierIdx : 0] || ANIME_MOCHI_TIERS[0];
+      const ne = document.getElementById("animeNextEmoji");
+      const nn = document.getElementById("animeNextName");
+      if (ne) ne.textContent = nextSpec.icon;
+      if (nn) nn.textContent = `Lv.${nextSpec.lv} ${nextSpec.name}`;
+
+      const evoStrip = document.getElementById("animeEvoStrip");
+      if (evoStrip) {
+        const maxLv = Math.max(am.maxTierUnlocked || 1, eng ? eng.sessionMaxLv : 1);
+        evoStrip.innerHTML = ANIME_MOCHI_TIERS.map(t => `
+          <span class="anime-evo-chip ${t.lv <= maxLv ? 'unlocked' : ''}">
+            <span>${t.icon}</span><span>Lv.${t.lv}</span>
+          </span>
+        `).join("");
+      }
+    }
+
+    function spawnAnimeFloatingText(txt, colorHex) {
+      const shell = document.getElementById("animeStageShell");
+      if (!shell) return;
+      const slot = (window.__animeFloatSlot || 0) % 3;
+      window.__animeFloatSlot = slot + 1;
+      const div = document.createElement("div");
+      div.className = "anime-combo-float";
+      div.style.left = (44 + (slot - 1) * 6 + Math.random() * 6) + "%";
+      div.style.top = (22 + slot * 13) + "%";
+      div.style.fontSize = txt.includes("COMBO") || txt.includes("FEVER") ? "1.28rem" : "1.04rem";
+      if (colorHex) div.style.color = colorHex;
+      div.textContent = txt;
+      shell.appendChild(div);
+      setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, 960);
+    }
+
+    function makeSakuraPetalTexture(isStar) {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext("2d");
+      if (isStar) {
+        const rg = ctx.createRadialGradient(64, 64, 2, 64, 64, 58);
+        rg.addColorStop(0, "rgba(255,255,255,1)");
+        rg.addColorStop(0.28, "rgba(254,240,138,0.85)");
+        rg.addColorStop(0.65, "rgba(244,114,182,0.28)");
+        rg.addColorStop(1, "rgba(244,114,182,0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(64, 8); ctx.quadraticCurveTo(68, 60, 120, 64);
+        ctx.quadraticCurveTo(68, 68, 64, 120);
+        ctx.quadraticCurveTo(60, 68, 8, 64);
+        ctx.quadraticCurveTo(60, 60, 64, 8);
+        ctx.fill();
+      } else {
+        const gr = ctx.createRadialGradient(64, 84, 8, 64, 58, 56);
+        gr.addColorStop(0, "#fdf2f8");
+        gr.addColorStop(0.55, "#f9a8d4");
+        gr.addColorStop(1, "#f472b6");
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.moveTo(64, 114);
+        ctx.bezierCurveTo(22, 92, 18, 34, 48, 18);
+        ctx.lineTo(64, 34);
+        ctx.lineTo(80, 18);
+        ctx.bezierCurveTo(110, 34, 106, 92, 64, 114);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.65)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function initAnimeMerge3dOnce() {
+      if (window.__animeMergeEng || typeof THREE === "undefined") return window.__animeMergeEng;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1.9, 0.1, 100);
+      camera.position.set(0, 3.85, 11.2);
+      camera.lookAt(0, 3.05, 0);
+
+      let renderer = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+      } catch (e) {
+        return null;
+      }
+      renderer.domElement.id = "animeMerge3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      // Dreamy Anime Lighting (Warm Sakura Key + Pastel Sky Fill + Pink Rim)
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xfbcfe8, 1.45));
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
+      keyLight.position.set(6, 12, 10);
+      scene.add(keyLight);
+      const pinkRim = new THREE.DirectionalLight(0xf472b6, 0.85);
+      pinkRim.position.set(-7, 5, -4);
+      scene.add(pinkRim);
+
+      // 1) Rotating Glowing 512x512 Anime Magic Circle Pedestal + Dreamy Cloud Sanctuary Stage!
+      const magicCircle = new THREE.Mesh(
+        new THREE.PlaneGeometry(8.8, 8.8),
+        new THREE.MeshBasicMaterial({ map: makeAnimeMagicCircleTexture(), transparent: true, opacity: 0.94, depthWrite: false })
+      );
+      magicCircle.rotation.x = -Math.PI / 2;
+      magicCircle.position.set(0, 0.02, 0);
+      scene.add(magicCircle);
+
+      // Pastel Marshmallow Cloud Sanctuary Floor & Character Pedestal Glow Rings
+      const sanctuaryGroup = new THREE.Group();
+      const cloudMat = new THREE.MeshToonMaterial({ color: 0xfff1f2, gradientMap: getAnimeToonGradientMap() });
+      const cloudMat2 = new THREE.MeshToonMaterial({ color: 0xfce7f3, gradientMap: getAnimeToonGradientMap() });
+      [
+        [-5.8, -0.35, -1.6, 1.55], [-4.4, -0.45, -1.2, 1.75], [-3.2, -0.55, -2.0, 1.4],
+        [3.3, -0.55, -2.0, 1.4],   [4.6, -0.45, -1.2, 1.75],  [5.9, -0.35, -1.6, 1.55],
+        [-2.0, -0.65, -2.6, 1.8],  [0.0, -0.7, -2.9, 2.1],    [2.0, -0.65, -2.6, 1.8]
+      ].forEach(([cx, cy, cz, cr], idx) => {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 18, 14), idx % 2 === 0 ? cloudMat : cloudMat2);
+        puff.scale.set(1.25, 0.52, 0.85);
+        puff.position.set(cx, cy, cz);
+        sanctuaryGroup.add(puff);
+      });
+      // Character Foot Starlight Platforms (Under Sophia at x=-4.65 & Gobot at x=+4.65)
+      [-4.65, 4.65].forEach((px, idx) => {
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.18, 1.32, 0.24, 24),
+          new THREE.MeshToonMaterial({ color: idx === 0 ? 0xf9a8d4 : 0x93c5fd, gradientMap: getAnimeToonGradientMap() })
+        );
+        pad.position.set(px, -0.05, 0.25);
+        const rim = new THREE.Mesh(
+          new THREE.TorusGeometry(1.22, 0.055, 10, 32),
+          new THREE.MeshBasicMaterial({ color: 0xfde047 })
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.position.set(px, 0.08, 0.25);
+        sanctuaryGroup.add(pad, rim);
+      });
+      // Twin Floating Anime Crystal Lanterns Framing Upper Left & Right
+      const lanterns = [];
+      [-5.3, 5.3].forEach((lx, idx) => {
+        const lg = new THREE.Group();
+        const gem = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.42, 0),
+          new THREE.MeshToonMaterial({ color: idx === 0 ? 0xf472b6 : 0x38bdf8, emissive: idx === 0 ? 0x9d174d : 0x0369a1, emissiveIntensity: 0.45, gradientMap: getAnimeToonGradientMap() })
+        );
+        const halo = new THREE.Mesh(
+          new THREE.TorusGeometry(0.58, 0.035, 8, 24),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.88 })
+        );
+        halo.rotation.x = 1.1;
+        lg.add(gem, halo);
+        lg.position.set(lx, 5.15, -1.2);
+        sanctuaryGroup.add(lg);
+        lanterns.push({ group: lg, baseY: 5.15, phase: idx * 3.14 });
+      });
+      scene.add(sanctuaryGroup);
+
+      // 2) Crystal Anime Star Jar (Jar Inner Bounds: x in [-2.65, 2.65], y in [0.15, 5.75])
+      const JAR_HALF_W = 2.65;
+      const JAR_FLOOR_Y = 0.18;
+      const JAR_TOP_Y = 5.75;
+
+      const jarGroup = new THREE.Group();
+      // Glossy pastel pink crystal base + golden trim
+      const baseMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(JAR_HALF_W * 2 + 0.48, 0.30, 2.2),
+        new THREE.MeshToonMaterial({ color: 0xf472b6, gradientMap: getAnimeToonGradientMap() })
+      );
+      baseMesh.position.set(0, 0.04, 0);
+      const baseGoldTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(JAR_HALF_W * 2 + 0.54, 0.08, 2.28),
+        new THREE.MeshBasicMaterial({ color: 0xfde047 })
+      );
+      baseGoldTrim.position.set(0, 0.19, 0);
+      jarGroup.add(baseMesh, baseGoldTrim);
+
+      // Left & Right translucent crystal glass walls + glowing golden pillars + star finials
+      const wallMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.24 });
+      const trimMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+      [-1, 1].forEach(side => {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.14, JAR_TOP_Y, 1.8), wallMat);
+        w.position.set(side * (JAR_HALF_W + 0.08), JAR_TOP_Y / 2, 0);
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, JAR_TOP_Y + 0.1, 10), trimMat);
+        pillar.position.set(side * (JAR_HALF_W + 0.1), JAR_TOP_Y / 2, 0.85);
+        const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), trimMat);
+        finial.position.set(side * (JAR_HALF_W + 0.1), JAR_TOP_Y + 0.14, 0.85);
+        jarGroup.add(w, pillar, finial);
+      });
+      // Soft back crystal panel
+      const backPane = new THREE.Mesh(
+        new THREE.PlaneGeometry(JAR_HALF_W * 2 + 0.2, JAR_TOP_Y),
+        new THREE.MeshBasicMaterial({ color: 0xfdf2f8, transparent: true, opacity: 0.26 })
+      );
+      backPane.position.set(0, JAR_TOP_Y / 2, -0.92);
+      jarGroup.add(backPane);
+
+      // Glowing danger/drop threshold line at top of jar
+      const topLine = new THREE.Mesh(
+        new THREE.BoxGeometry(JAR_HALF_W * 2 + 0.1, 0.06, 0.06),
+        new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.88 })
+      );
+      topLine.position.set(0, JAR_TOP_Y - 0.15, 0.92);
+      jarGroup.add(topLine);
+      scene.add(jarGroup);
+
+      // 3) Drop Aim Guide Laser & Preview Mochi Spirit!
+      const aimLaser = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.055, JAR_TOP_Y),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+      );
+      aimLaser.position.set(0, JAR_TOP_Y / 2, 0.2);
+      scene.add(aimLaser);
+
+      const previewHolder = new THREE.Group();
+      previewHolder.position.set(0, JAR_TOP_Y + 0.45, 0);
+      scene.add(previewHolder);
+
+      // 4) 65 Drifting Hand-Drawn Anime Sakura Petals & Glowing 4-Point Starlight Sparkles!
+      const petalsGroup = new THREE.Group();
+      const petalTex = makeSakuraPetalTexture(false);
+      const starTex = makeSakuraPetalTexture(true);
+      const petalGeo = new THREE.PlaneGeometry(0.32, 0.32);
+      const starGeo = new THREE.PlaneGeometry(0.38, 0.38);
+      const petalMat = new THREE.MeshBasicMaterial({ map: petalTex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+      const starMat = new THREE.MeshBasicMaterial({ map: starTex, transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+      const sakuraPetals = [];
+      for (let i = 0; i < 65; i++) {
+        const isStar = (i % 4 === 0);
+        const pm = new THREE.Mesh(isStar ? starGeo : petalGeo, isStar ? starMat : petalMat);
+        const px = (Math.random() - 0.5) * 15;
+        const py = Math.random() * 8.5;
+        const pz = -4.5 + Math.random() * 7.5;
+        pm.position.set(px, py, pz);
+        const sc = 0.75 + Math.random() * 0.65;
+        pm.scale.set(sc, sc, sc);
+        petalsGroup.add(pm);
+        sakuraPetals.push({
+          mesh: pm,
+          isStar,
+          vy: isStar ? (0.18 + Math.random() * 0.25) : (0.45 + Math.random() * 0.62),
+          vx: isStar ? (Math.random() - 0.5) * 0.16 : (-0.35 - Math.random() * 0.35),
+          phase: Math.random() * 6.28
+        });
+      }
+      scene.add(petalsGroup);
+
+      // 5) Magic Spell Light Pillar VFX + Dynamic Groups
+      const magicPillarMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+      const magicPillar = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.8, 9.0, 24, 1, true), magicPillarMat);
+      magicPillar.position.set(0, 4.2, 0);
+      scene.add(magicPillar);
+
+      const ballsGroup = new THREE.Group();
+      const vfxGroup = new THREE.Group();
+      const mascotsGroup = new THREE.Group();
+      scene.add(ballsGroup, vfxGroup, mascotsGroup);
+
+      const eng = {
+        scene, camera, renderer,
+        JAR_HALF_W, JAR_FLOOR_Y, JAR_TOP_Y,
+        magicCircle, aimLaser, previewHolder, sakuraPetals, lanterns,
+        magicPillar, magicPillarMat, magicPillarLife: 0,
+        ballsGroup, vfxGroup, mascotsGroup,
+        assetsLoaded: false,
+        loadedAnimeGlbs: [],
+        sophiaMixer: null, sophiaActions: {}, sophiaRoot: null,
+        gobotMixer: null,  gobotActions: {},  gobotRoot: null,
+        batMixer: null,    batRoot: null,
+        balls: [],
+        vfxRings: [],
+        vfxParticles: [],
+        aimX: 0,
+        curTierIdx: 0,
+        nextTierIdx: 1,
+        score: 0,
+        sessionMaxLv: 1,
+        comboCount: 0,
+        lastMergeAt: 0,
+        dropCooldownUntil: 0,
+        feverUntil: 0,
+        camShake: 0,
+        quizOpen: false,
+        activeSpellSess: null,
+        baseCamPos: new THREE.Vector3(0, 3.85, 11.2)
+      };
+
+      // Load Official GDQuest Anime 3D Mascots (Sophia, Gobot, Round Bat)!
+      loadAllAnimeCharsOnce().then(tpls => {
+        eng.loadedAnimeGlbs = Object.keys(tpls);
+
+        // Left Stage Mascot: Sophia (sophia.glb)
+        if (tpls["sophia"]) {
+          const sClone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+            ? THREE.SkeletonUtils.clone(tpls["sophia"].scene) : tpls["sophia"].scene.clone(true);
+          sClone.scale.setScalar(2.45);
+          sClone.position.set(-4.35, 0.25, 0.5);
+          sClone.rotation.y = 0.42;
+          mascotsGroup.add(sClone);
+          eng.sophiaRoot = sClone;
+          const sm = new THREE.AnimationMixer(sClone);
+          tpls["sophia"].animations.forEach(a => { eng.sophiaActions[a.name] = sm.clipAction(a); });
+          if (eng.sophiaActions["Idle"]) eng.sophiaActions["Idle"].play();
+          eng.sophiaMixer = sm;
+        }
+
+        // Right Stage Mascot: Gobot (gobot.glb)
+        if (tpls["gobot"]) {
+          const gClone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+            ? THREE.SkeletonUtils.clone(tpls["gobot"].scene) : tpls["gobot"].scene.clone(true);
+          gClone.scale.setScalar(1.75);
+          gClone.position.set(4.35, 0.05, 0.5);
+          gClone.rotation.y = -0.45;
+          mascotsGroup.add(gClone);
+          eng.gobotRoot = gClone;
+          const gm = new THREE.AnimationMixer(gClone);
+          tpls["gobot"].animations.forEach(a => { eng.gobotActions[a.name] = gm.clipAction(a); });
+          if (eng.gobotActions["Idle"]) eng.gobotActions["Idle"].play();
+          eng.gobotMixer = gm;
+        }
+
+        // Hovering Cute Mascot: Round Bat (bat.glb)
+        if (tpls["bat"]) {
+          const bClone = (THREE.SkeletonUtils && THREE.SkeletonUtils.clone)
+            ? THREE.SkeletonUtils.clone(tpls["bat"].scene) : tpls["bat"].scene.clone(true);
+          bClone.scale.setScalar(1.45);
+          bClone.position.set(3.2, 5.4, -0.5);
+          mascotsGroup.add(bClone);
+          eng.batRoot = bClone;
+          const bm = new THREE.AnimationMixer(bClone);
+          if (tpls["bat"].animations[0]) bm.clipAction(tpls["bat"].animations[0]).play();
+          eng.batMixer = bm;
+        }
+
+        eng.assetsLoaded = true;
+      });
+
+      refreshAnimePreviewBall(eng);
+
+      // Pointer Move Aim + Click Drop!
+      const dom = renderer.domElement;
+      const updateAimFromClientX = clientX => {
+        const rect = dom.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+        const spec = ANIME_MOCHI_TIERS[eng.curTierIdx] || ANIME_MOCHI_TIERS[0];
+        const maxA = eng.JAR_HALF_W - spec.r - 0.06;
+        eng.aimX = THREE.MathUtils.clamp(nx * 4.2, -maxA, maxA);
+      };
+      dom.addEventListener("pointermove", e => {
+        if (!eng.quizOpen) updateAimFromClientX(e.clientX);
+      });
+      dom.addEventListener("pointerdown", e => {
+        if (eng.quizOpen) return;
+        updateAimFromClientX(e.clientX);
+        dropAnimeMochiAt(eng.aimX);
+      });
+
+      window.addEventListener("keydown", e => {
+        const modal = document.getElementById("animeMergeModal");
+        if (!modal || modal.style.display !== "flex" || eng.quizOpen) return;
+        if (e.code === "ArrowLeft" || e.key === "a") eng.aimX = Math.max(-2.1, eng.aimX - 0.35);
+        if (e.code === "ArrowRight" || e.key === "d") eng.aimX = Math.min(2.1, eng.aimX + 0.35);
+        if (e.code === "Space") { e.preventDefault(); dropAnimeMochiAt(eng.aimX); }
+      });
+
+      let lastT = performance.now();
+      function animateAnimeMerge(now) {
+        requestAnimationFrame(animateAnimeMerge);
+        const modal = document.getElementById("animeMergeModal");
+        const isOpen = !!(modal && modal.style.display === "flex");
+        const shouldPause = document.hidden || !isOpen;
+        window.__animeMergePaused = shouldPause;
+        if (shouldPause) { lastT = now; return; }
+
+        const dt = Math.min(0.04, Math.max(0.005, (now - lastT) / 1000));
+        lastT = now;
+        stepAnimeMergeWorld(eng, dt, now);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animateAnimeMerge);
+
+      window.__animeMergeEng = eng;
+      return eng;
+    }
+
+    function playMascotCheer(eng, bigEvent) {
+      if (!eng) return;
+      if (eng.sophiaActions["Jump"] && eng.sophiaActions["Idle"]) {
+        eng.sophiaActions["Jump"].reset().setLoop(THREE.LoopOnce, 1).play();
+        setTimeout(() => {
+          if (eng.sophiaActions["Idle"]) eng.sophiaActions["Idle"].reset().fadeIn(0.2).play();
+        }, 720);
+      }
+      const gAnim = bigEvent ? "VictorySign" : "Flip";
+      if (eng.gobotActions[gAnim] && eng.gobotActions["Idle"]) {
+        eng.gobotActions[gAnim].reset().setLoop(THREE.LoopOnce, 1).play();
+        setTimeout(() => {
+          if (eng.gobotActions["Idle"]) eng.gobotActions["Idle"].reset().fadeIn(0.25).play();
+        }, 950);
+      }
+    }
+
+    function refreshAnimePreviewBall(eng) {
+      while (eng.previewHolder.children.length > 0) {
+        eng.previewHolder.remove(eng.previewHolder.children[0]);
+      }
+      const mesh = createAnimeMochiMesh(eng.curTierIdx);
+      eng.previewHolder.add(mesh);
+      renderAnimeMergeHud();
+    }
+
+    function spawnAnimeMergeVfx(eng, x, y, colorHex, tierIdx) {
+      const col = new THREE.Color(colorHex || "#f472b6");
+      // Dual Expanding Starlight Shockwave Rings!
+      for (let k = 0; k < 2; k++) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.25, 0.42, 24),
+          new THREE.MeshBasicMaterial({ color: k === 0 ? 0xfde047 : col, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+        );
+        ring.position.set(x, y, 0.65 + k * 0.05);
+        eng.vfxGroup.add(ring);
+        eng.vfxRings.push({ mesh: ring, life: 0.48 + k * 0.14, speed: 3.8 + tierIdx * 0.45 });
+      }
+      // 18 Sparkling 3D Star / Gem Particles!
+      const pCount = 14 + Math.min(14, tierIdx * 2);
+      const starGeo = new THREE.OctahedronGeometry(0.11, 0);
+      for (let i = 0; i < pCount; i++) {
+        const ang = (i / pCount) * Math.PI * 2 + Math.random() * 0.3;
+        const spd = 2.4 + Math.random() * 3.8;
+        const pMat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xfde047 : col });
+        const pm = new THREE.Mesh(starGeo, pMat);
+        pm.position.set(x, y, 0.45);
+        eng.vfxGroup.add(pm);
+        eng.vfxParticles.push({
+          mesh: pm,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd + 1.8,
+          vz: (Math.random() - 0.5) * 2.2,
+          life: 0.65 + Math.random() * 0.25
+        });
+      }
+      eng.camShake = Math.min(0.24, 0.08 + tierIdx * 0.02);
+    }
+
+    function dropAnimeMochiAt(xPos, forceTierIdx) {
+      const eng = window.__animeMergeEng;
+      if (!eng || eng.quizOpen) return null;
+      const now = performance.now();
+      if (forceTierIdx === undefined && now < eng.dropCooldownUntil) return null;
+      eng.dropCooldownUntil = now + 260;
+
+      const tIdx = (forceTierIdx !== undefined) ? forceTierIdx : eng.curTierIdx;
+      const spec = ANIME_MOCHI_TIERS[tIdx] || ANIME_MOCHI_TIERS[0];
+      const clampedX = THREE.MathUtils.clamp(xPos, -(eng.JAR_HALF_W - spec.r), eng.JAR_HALF_W - spec.r);
+
+      const mesh = createAnimeMochiMesh(tIdx);
+      mesh.position.set(clampedX, eng.JAR_TOP_Y + 0.32, 0);
+      eng.ballsGroup.add(mesh);
+
+      const ball = {
+        id: "MB_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+        tierIdx: tIdx,
+        r: spec.r,
+        x: clampedX,
+        y: eng.JAR_TOP_Y + 0.32,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: -0.4,
+        squash: new THREE.Vector3(0.86, 1.18, 0.86),
+        mesh,
+        merged: false
+      };
+      eng.balls.push(ball);
+
+      if (forceTierIdx === undefined) {
+        eng.curTierIdx = eng.nextTierIdx;
+        eng.nextTierIdx = Math.floor(Math.random() * 4); // Drop Lv.1 ~ Lv.4
+        refreshAnimePreviewBall(eng);
+      }
+      if (typeof playSlotTone === "function") playSlotTone(520 + tIdx * 55, 0.08, "sine", 0.07);
+      return ball;
+    }
+
+    function stepAnimeMergeWorld(eng, dt, now) {
+      const mount = eng.renderer.domElement.parentElement;
+      if (mount) {
+        const pw = mount.clientWidth || 720;
+        const ph = mount.clientHeight || 455;
+        if (Math.abs(eng.renderer.domElement.width - Math.round(pw * eng.renderer.getPixelRatio())) > 4) {
+          eng.renderer.setSize(pw, ph, false);
+          eng.camera.aspect = pw / Math.max(1, ph);
+          eng.camera.updateProjectionMatrix();
+        }
+      }
+
+      const tSec = now * 0.001;
+      const isFever = now < eng.feverUntil;
+      const shell = document.getElementById("animeStageShell");
+      const fb = document.getElementById("animeFeverBanner");
+      if (shell) shell.classList.toggle("fever-active", isFever);
+      if (fb) fb.style.display = isFever ? "block" : "none";
+
+      // Animate Rotating Magic Circle, Sakura Petals, Crystal Lanterns, Mascots & Magic Pillar
+      eng.magicCircle.rotation.z += dt * (isFever ? 1.85 : 0.45);
+      if (eng.lanterns) {
+        eng.lanterns.forEach(lt => {
+          lt.group.position.y = lt.baseY + Math.sin(tSec * 2.0 + lt.phase) * 0.22;
+          lt.group.rotation.y += dt * (isFever ? 2.4 : 0.9);
+        });
+      }
+      eng.sakuraPetals.forEach(p => {
+        p.mesh.position.y -= p.vy * (isFever ? 2.1 : 1.0) * dt;
+        p.mesh.position.x += (p.vx + Math.sin(tSec * 2 + p.phase) * 0.32) * dt;
+        if (p.isStar) {
+          const tw = 0.72 + Math.sin(tSec * 5.2 + p.phase) * 0.35;
+          p.mesh.scale.set(tw, tw, tw);
+          p.mesh.rotation.z += dt * 0.8;
+        } else {
+          p.mesh.rotation.x += dt * 1.6;
+          p.mesh.rotation.z += dt * 1.3;
+        }
+        if (p.mesh.position.y < -0.5) {
+          p.mesh.position.y = 8.4;
+          p.mesh.position.x = (Math.random() - 0.5) * 15;
+        }
+      });
+      if (eng.sophiaMixer) eng.sophiaMixer.update(dt);
+      if (eng.gobotMixer) eng.gobotMixer.update(dt);
+      if (eng.batMixer) eng.batMixer.update(dt);
+      if (eng.batRoot) {
+        eng.batRoot.position.set(Math.sin(tSec * 1.1) * 3.6, 5.45 + Math.sin(tSec * 3.2) * 0.25, -0.5 + Math.cos(tSec * 1.1) * 0.8);
+        eng.batRoot.rotation.y = Math.cos(tSec * 1.1) * 0.6;
+      }
+
+      if (eng.magicPillarLife > 0) {
+        eng.magicPillarLife = Math.max(0, eng.magicPillarLife - dt * 1.4);
+        eng.magicPillarMat.opacity = eng.magicPillarLife * 0.58;
+        eng.magicPillar.rotation.y += dt * 4.5;
+      } else {
+        eng.magicPillarMat.opacity = 0;
+      }
+
+      // Aim Laser & Preview Ball Tracking
+      eng.aimLaser.position.x = eng.aimX;
+      eng.previewHolder.position.set(eng.aimX, eng.JAR_TOP_Y + 0.45 + Math.sin(tSec * 4) * 0.05, 0);
+
+      // Sub-stepped 2.5D Circle Physics + Same-Tier Merge Detection!
+      const subSteps = 3;
+      const subDt = dt / subSteps;
+      const pendingMerges = [];
+
+      for (let st = 0; st < subSteps; st++) {
+        for (const b of eng.balls) {
+          if (b.merged) continue;
+          b.vy -= 14.5 * subDt;
+          b.x += b.vx * subDt;
+          b.y += b.vy * subDt;
+
+          // Floor & Walls Bounce + Squash
+          const minY = eng.JAR_FLOOR_Y + b.r;
+          if (b.y < minY) {
+            if (b.vy < -2.2) b.squash.set(1.22, 0.78, 1.22);
+            b.y = minY;
+            b.vy = -b.vy * 0.22;
+            b.vx *= 0.88;
+          }
+          const maxX = eng.JAR_HALF_W - b.r;
+          if (b.x < -maxX) { b.x = -maxX; b.vx = Math.abs(b.vx) * 0.35; }
+          if (b.x > maxX)  { b.x = maxX;  b.vx = -Math.abs(b.vx) * 0.35; }
+        }
+
+        // Pairwise Circle Collision & Merge!
+        for (let i = 0; i < eng.balls.length; i++) {
+          const a = eng.balls[i];
+          if (a.merged) continue;
+          for (let j = i + 1; j < eng.balls.length; j++) {
+            const b = eng.balls[j];
+            if (b.merged) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy) || 0.0001;
+            const minD = a.r + b.r;
+            if (dist < minD) {
+              // SAME TIER -> MERGE & EVOLVE!!
+              if (a.tierIdx === b.tierIdx && a.tierIdx < ANIME_MOCHI_TIERS.length - 1) {
+                a.merged = true;
+                b.merged = true;
+                pendingMerges.push({ x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5, nextTier: a.tierIdx + 1 });
+                break;
+              }
+              // Elastic separation
+              const overlap = (minD - dist) * 0.52;
+              const nx = dx / dist, ny = dy / dist;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+              const vn = rvx * nx + rvy * ny;
+              if (vn < 0) {
+                const imp = -vn * 0.58;
+                a.vx -= nx * imp; a.vy -= ny * imp;
+                b.vx += nx * imp; b.vy += ny * imp;
+              }
+            }
+          }
+        }
+      }
+
+      // Process Merges -> Spawn Evolved Mochi + VFX + Score + Mascot Cheer!
+      if (pendingMerges.length > 0) {
+        eng.balls = eng.balls.filter(b => {
+          if (b.merged) { eng.ballsGroup.remove(b.mesh); return false; }
+          return true;
+        });
+        pendingMerges.forEach(m => {
+          const sp = ANIME_MOCHI_TIERS[m.nextTier];
+          const nm = createAnimeMochiMesh(m.nextTier);
+          nm.position.set(m.x, m.y, 0);
+          eng.ballsGroup.add(nm);
+          eng.balls.push({
+            id: "MB_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+            tierIdx: m.nextTier,
+            r: sp.r,
+            x: m.x,
+            y: m.y,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: 2.2,
+            squash: new THREE.Vector3(1.38, 0.68, 1.38),
+            mesh: nm,
+            merged: false
+          });
+
+          if (now - eng.lastMergeAt < 2600) eng.comboCount += 1;
+          else eng.comboCount = 1;
+          eng.lastMergeAt = now;
+
+          const feverMult = isFever ? 2 : 1;
+          const gainPts = sp.pts * feverMult * Math.min(4, eng.comboCount);
+          eng.score += gainPts;
+          if (sp.lv > eng.sessionMaxLv) eng.sessionMaxLv = sp.lv;
+
+          const g = (userState && userState.gamification) || getDefaultGamification();
+          const am = getAnimeMergeState(g);
+          if (eng.score > (am.bestScore || 0)) am.bestScore = eng.score;
+          if (sp.lv > (am.maxTierUnlocked || 1)) am.maxTierUnlocked = sp.lv;
+          if (sp.lv >= 6) g.coins = (g.coins || 0) + Math.min(25, sp.lv * 2);
+          if (typeof saveProgressState === "function") saveProgressState();
+
+          spawnAnimeMergeVfx(eng, m.x, m.y, sp.color, m.nextTier);
+          spawnAnimeFloatingText(
+            eng.comboCount >= 2 ? `💖 COMBO x${eng.comboCount}! ${sp.icon}+${gainPts}` : `✨ ${sp.icon} ${sp.name} +${gainPts}`,
+            isFever ? "#fde047" : "#fbcfe8"
+          );
+          playMascotCheer(eng, sp.lv >= 5 || eng.comboCount >= 2);
+          if (typeof playSlotTone === "function") playSlotTone(587 + m.nextTier * 75, 0.14, "triangle", 0.1);
+        });
+        renderAnimeMergeHud();
+      }
+
+      // Sync Mochi 3D Positions & Recover Squash/Stretch!
+      for (const b of eng.balls) {
+        b.squash.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 10));
+        b.mesh.position.set(b.x, b.y, 0);
+        b.mesh.scale.copy(b.squash);
+      }
+
+      // Step VFX Rings & Star Particles
+      for (let i = eng.vfxRings.length - 1; i >= 0; i--) {
+        const vr = eng.vfxRings[i];
+        vr.life -= dt;
+        if (vr.life <= 0) { eng.vfxGroup.remove(vr.mesh); eng.vfxRings.splice(i, 1); }
+        else {
+          vr.mesh.scale.addScalar(vr.speed * dt);
+          vr.mesh.material.opacity = Math.max(0, vr.life * 1.8);
+        }
+      }
+      for (let i = eng.vfxParticles.length - 1; i >= 0; i--) {
+        const vp = eng.vfxParticles[i];
+        vp.life -= dt;
+        if (vp.life <= 0) { eng.vfxGroup.remove(vp.mesh); eng.vfxParticles.splice(i, 1); }
+        else {
+          vp.vy -= 11.5 * dt;
+          vp.mesh.position.x += vp.vx * dt;
+          vp.mesh.position.y += vp.vy * dt;
+          vp.mesh.position.z += vp.vz * dt;
+          vp.mesh.rotation.x += dt * 7;
+          vp.mesh.rotation.y += dt * 6;
+          vp.mesh.scale.setScalar(Math.max(0.05, vp.life * 1.3));
+        }
+      }
+
+      // Smooth Camera Juice Shake
+      if (eng.camShake > 0.005) {
+        eng.camShake *= Math.pow(0.06, dt);
+        eng.camera.position.set(
+          eng.baseCamPos.x + (Math.random() - 0.5) * eng.camShake,
+          eng.baseCamPos.y + (Math.random() - 0.5) * eng.camShake,
+          eng.baseCamPos.z
+        );
+      } else {
+        eng.camera.position.copy(eng.baseCamPos);
+      }
+    }
+
+    function mountOrSyncAnimeMerge3d() {
+      const mount = document.getElementById("animeMerge3dMount");
+      if (!mount || typeof THREE === "undefined") return;
+      const eng = initAnimeMerge3dOnce();
+      if (!eng) return;
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 720;
+      const ph = mount.clientHeight || 455;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+    }
+
+    function resetAnimeMergeRun() {
+      const eng = window.__animeMergeEng;
+      if (!eng) return;
+      eng.balls.forEach(b => eng.ballsGroup.remove(b.mesh));
+      eng.balls = [];
+      eng.score = 0;
+      eng.sessionMaxLv = 1;
+      eng.comboCount = 0;
+      eng.feverUntil = 0;
+      eng.curTierIdx = 0;
+      eng.nextTierIdx = 1;
+      refreshAnimePreviewBall(eng);
+      renderAnimeMergeHud();
+    }
+
+    // =========================================================================
+    // 🪄 ANSWER-TO-CAST SOPHIA STARRY SPELLS (HONEST PEDAGOGY LOOP!)
+    // =========================================================================
+    function openAnimeSpellQuiz(spellType) {
+      const eng = window.__animeMergeEng || initAnimeMerge3dOnce();
+      if (!eng) return;
+      const subj = document.getElementById("animeMergeSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__animeRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__animeRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__animeRecentQIds.add(chosen.id);
+
+      eng.quizOpen = true;
+      eng.activeSpellSess = {
+        spellType,
+        card: buildShuffledQuestionCard(chosen),
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        retryCard: null
+      };
+      renderAnimeSpellOverlay();
+    }
+
+    function renderAnimeSpellOverlay() {
+      const ov = document.getElementById("animeQuizOverlay");
+      const eng = window.__animeMergeEng;
+      if (!ov || !eng || !eng.activeSpellSess) return;
+      const sess = eng.activeSpellSess;
+      const c = sess.card;
+      const spellTitles = {
+        purify: "🪄 詠唱【✨ 星杖淨化】— 答對瞬間消除 Lv.1~2 卡位小麻糬！",
+        evolve: "🌈 詠唱【🌈 奇蹟升階】— 答對讓高階精靈直接進化 +1 階！",
+        fever:  "💫 詠唱【💫 櫻花微震＋2x Fever】— 答對搖晃促成融合＋雙倍得分！"
+      };
+      ov.style.display = "flex";
+
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 27, 75, 0.92)", bd = "#6d28d9";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.42)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.42)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" onclick="answerAnimeSpellQuiz(${op.slotIdx})" ${sess.answered ? "disabled" : ""}
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:1.5px solid ${bd};border-radius:11px;padding:7px 10px;font-size:0.84rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:center;">
+            <span style="background:#f9a8d4;color:#3b0764;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>
+        `;
+      }).join("");
+
+      let foot = "";
+      if (sess.answered) {
+        if (sess.isCorrect) {
+          foot = `
+            <div style="margin-top:8px;background:rgba(22,163,74,0.28);border:1.5px solid #4ade80;border-radius:11px;padding:8px 10px;">
+              <div style="font-weight:900;color:#86efac;font-size:0.88rem;">🎉 詠唱成功！蘇菲亞與哥布正在為你施放星願魔法！</div>
+              <div style="font-size:0.76rem;color:#fdf2f8;margin-top:3px;">💡 <strong>觀念解析</strong>：${c.exp}</div>
+              <div style="text-align:right;margin-top:6px;">
+                <button type="button" onclick="closeAnimeSpellOverlay()" style="background:#ec4899;color:#fff;border:none;border-radius:9px;padding:6px 16px;font-weight:900;cursor:pointer;">✨ 欣賞魔法特效！</button>
+              </div>
+            </div>
+          `;
+        } else {
+          foot = `
+            <div style="margin-top:8px;background:rgba(220,38,38,0.28);border:1.5px solid #f87171;border-radius:11px;padding:8px 10px;">
+              <div style="font-weight:900;color:#fca5a5;font-size:0.86rem;">💪 答錯魔法尚未發動！看懂詳解立即重洗選項再答一次！</div>
+              <div style="font-size:0.76rem;color:#fef08a;margin-top:3px;">📖 <strong>正確觀念詳解</strong>：${c.exp}</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" onclick="retryAnimeSpellNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+                <button type="button" onclick="closeAnimeSpellOverlay()" style="background:#475569;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-weight:800;cursor:pointer;">返回</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="anime-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span style="background:#ec4899;color:#fff;border-radius:99px;padding:2px 10px;font-size:0.74rem;font-weight:900;">${spellTitles[sess.spellType] || "🪄 星願魔法"}</span>
+            <button type="button" onclick="closeAnimeSpellOverlay()" style="background:#4c1d95;color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.92rem;font-weight:900;color:#fff;line-height:1.45;margin-bottom:8px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">${optsHtml}</div>
+          ${foot}
+        </div>
+      `;
+    }
+
+    function answerAnimeSpellQuiz(slotIdx) {
+      const eng = window.__animeMergeEng;
+      if (!eng || !eng.activeSpellSess || eng.activeSpellSess.answered) return;
+      const sess = eng.activeSpellSess;
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      if (sess.isCorrect) {
+        executeAnimeSpellEffect(eng, sess.spellType);
+        const am = getAnimeMergeState(userState?.gamification);
+        am.spellsCast = (am.spellsCast || 0) + 1;
+        if (typeof saveProgressState === "function") saveProgressState();
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === sess.card.id);
+        sess.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+        if (typeof playSlotTone === "function") playSlotTone(220, 0.16, "sawtooth", 0.08);
+      }
+      renderAnimeSpellOverlay();
+    }
+
+    function executeAnimeSpellEffect(eng, spellType) {
+      eng.magicPillarLife = 1.0;
+      playMascotCheer(eng, true);
+      if (typeof playVictoryFanfare === "function") playVictoryFanfare("milestone");
+
+      if (spellType === "purify") {
+        eng.magicPillarMat.color.setHex(0xf472b6);
+        let removed = 0;
+        eng.balls = eng.balls.filter(b => {
+          if (b.tierIdx <= 1) {
+            spawnAnimeMergeVfx(eng, b.x, b.y, "#f472b6", 2);
+            eng.ballsGroup.remove(b.mesh);
+            removed++;
+            return false;
+          }
+          return true;
+        });
+        spawnAnimeFloatingText(`🪄 星杖淨化！消除 ${removed} 顆卡位小麻糬!!`, "#fde047");
+      } else if (spellType === "evolve") {
+        eng.magicPillarMat.color.setHex(0xfde047);
+        const candidates = eng.balls.filter(b => b.tierIdx < ANIME_MOCHI_TIERS.length - 1).sort((a, b) => b.tierIdx - a.tierIdx);
+        if (candidates.length > 0) {
+          const target = candidates[0];
+          const nextIdx = target.tierIdx + 1;
+          const sp = ANIME_MOCHI_TIERS[nextIdx];
+          eng.ballsGroup.remove(target.mesh);
+          target.tierIdx = nextIdx;
+          target.r = sp.r;
+          target.mesh = createAnimeMochiMesh(nextIdx);
+          target.mesh.position.set(target.x, target.y, 0);
+          target.squash.set(1.42, 0.68, 1.42);
+          eng.ballsGroup.add(target.mesh);
+          eng.score += sp.pts;
+          if (sp.lv > eng.sessionMaxLv) eng.sessionMaxLv = sp.lv;
+          spawnAnimeMergeVfx(eng, target.x, target.y, sp.color, nextIdx);
+          spawnAnimeFloatingText(`🌈 奇蹟升階！進化成 ${sp.icon}${sp.name}!!`, "#fde047");
+        }
+      } else if (spellType === "fever") {
+        eng.magicPillarMat.color.setHex(0x38bdf8);
+        eng.feverUntil = performance.now() + 15000;
+        eng.balls.forEach(b => {
+          b.vx += (Math.random() - 0.5) * 4.2;
+          b.vy += 3.2 + Math.random() * 1.5;
+        });
+        spawnAnimeFloatingText("🌟 櫻花微震＋15秒 FEVER ×2 狂熱!!", "#fde047");
+      }
+      renderAnimeMergeHud();
+    }
+
+    function retryAnimeSpellNow() {
+      const eng = window.__animeMergeEng;
+      if (!eng || !eng.activeSpellSess || !eng.activeSpellSess.retryCard) return;
+      eng.activeSpellSess = {
+        spellType: eng.activeSpellSess.spellType,
+        card: eng.activeSpellSess.retryCard,
+        answered: false,
+        isCorrect: false,
+        pickedSlot: null,
+        retryCard: null
+      };
+      renderAnimeSpellOverlay();
+    }
+
+    function closeAnimeSpellOverlay() {
+      const ov = document.getElementById("animeQuizOverlay");
+      if (ov) ov.style.display = "none";
+      const eng = window.__animeMergeEng;
+      if (eng) { eng.quizOpen = false; eng.activeSpellSess = null; }
+    }
+  </script>
 
 
   <!-- ==================== 🎯 SNIPE_FOR_ANIMALS_3D_V1 MODAL ==================== -->
