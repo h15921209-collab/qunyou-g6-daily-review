@@ -9774,6 +9774,244 @@
       .anime-spells-bar { grid-template-columns: 1fr; }
     }
 
+    /* === ⚔️ DQ_RPG_3D_V1 STYLES === */
+    #dqRpg3dModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      background: #02040a;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      font-family: 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+    }
+    .dq-shell {
+      width: 100%;
+      max-width: 1080px;
+      height: min(94vh, 790px);
+      background: #050814;
+      border: 3px solid #f8fafc;
+      border-radius: 14px;
+      box-shadow: 0 0 0 3px #000, 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 36px rgba(56, 189, 248, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+    .dq-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, #0a1026 0%, #172554 50%, #0a1026 100%);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+      flex-wrap: wrap;
+    }
+    .dq-stage-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .dq-stage-pill {
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .dq-stage-pill.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fde047;
+      border-color: #fde047;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+    }
+
+    /* Main 3D Stage Viewport */
+    .dq-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 360px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #4ade80 100%);
+    }
+    #dq3dMount { width: 100%; height: 100%; }
+
+    /* Classic DQ White-Bordered Black Window */
+    .dq-win {
+      background: rgba(5, 9, 22, 0.93);
+      border: 2.5px solid #ffffff;
+      border-radius: 9px;
+      box-shadow: inset 0 0 0 2px #020617, 0 8px 22px rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+    }
+
+    /* Top 4-Hero Party Status Strip (Classic DQ Green/White/Orange/Red!) */
+    .dq-party-strip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 7;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      pointer-events: none;
+    }
+    .dq-hero-box {
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .dq-hero-box.active-turn {
+      border-color: #fde047;
+      box-shadow: inset 0 0 0 2px #020617, 0 0 18px rgba(250, 204, 21, 0.75);
+      transform: translateY(-2px);
+    }
+    .dq-hero-box.hp-warn { color: #fb923c; border-color: #fb923c; }
+    .dq-hero-box.hp-crit { color: #f87171; border-color: #ef4444; }
+    .dq-stat-line { display: flex; justify-content: space-between; margin-top: 2px; font-family: 'Consolas', 'Microsoft JhengHei', monospace; }
+
+    /* Target Enemy Name & HP Strip */
+    .dq-enemy-bar {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dq-enemy-chip {
+      background: rgba(5, 9, 22, 0.88);
+      border: 2px solid rgba(248, 113, 113, 0.8);
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dq-enemy-chip.targeted {
+      border-color: #fde047;
+      background: rgba(127, 29, 29, 0.92);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
+    }
+    .dq-enemy-chip.dead { opacity: 0.35; text-decoration: line-through; pointer-events: none; }
+
+    /* Screen Hit Flash & Critical Overlay */
+    #dqScreenFlash {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease-out;
+    }
+    .dq-dmg-float {
+      position: absolute;
+      z-index: 10;
+      font-weight: 900;
+      text-shadow: 0 3px 0 #000, 0 0 14px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      animation: dqDmgBounce 0.95s ease-out forwards;
+    }
+    @keyframes dqDmgBounce {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+      18% { opacity: 1; transform: translate(-50%, -22px) scale(1.28); }
+      40% { opacity: 1; transform: translate(-50%, -12px) scale(1.0); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+
+    /* Bottom Classic DQ Dual Windows (Command Window Left + Typewriter Log Right) */
+    .dq-bottom-deck {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 8px;
+      padding: 8px 10px 10px;
+      background: #040712;
+      border-top: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .dq-cmd-win {
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .dq-cmd-btn {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 8px 9px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .dq-cmd-btn:hover:not(:disabled), .dq-cmd-btn.selected {
+      background: rgba(37, 99, 235, 0.55);
+      border-color: #fde047;
+      color: #fde047;
+    }
+    .dq-cmd-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .dq-cursor-tri {
+      display: inline-block;
+      color: #fde047;
+      font-size: 0.72rem;
+      animation: dqBlink 0.7s steps(2, start) infinite;
+    }
+    @keyframes dqBlink { 50% { opacity: 0; } }
+
+    .dq-log-win {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.55;
+      letter-spacing: 0.03em;
+    }
+
+    /* Spell Sub-Menu & Honest Quiz Overlay */
+    #dqQuizOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .dq-quiz-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92%;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+    @media (max-width: 760px) {
+      .dq-party-strip { grid-template-columns: repeat(2, 1fr); }
+      .dq-bottom-deck { grid-template-columns: 1fr; }
+    }
+
     /* === 🎮 GODOT4_NATIVE_WORLD_BRIDGE_V1 STYLES === */
     #godotNativeWorldModal {
       position: fixed;
@@ -21444,6 +21682,10 @@ function enterGameStage(stage) {
 
             <!-- Right-Edge Sleek Vertical MMO Quick-Warp Dock -->
             <div class="mmo-right-dock">
+              <button type="button" class="mmo-right-btn" id="simBtnDqRpg" style="border-color:#fde047;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,64,175,0.92));" onclick="openDqRpg3dModal()">
+                <span class="mmo-right-badge" style="background:#eab308;color:#0f172a;">DQ</span>
+                <span>⚔️</span><span class="mmo-r-lbl">勇者傳說</span>
+              </button>
               <button type="button" class="mmo-right-btn" id="simBtnGodotNative" style="border-color:#fde047;background:linear-gradient(135deg,rgba(37,99,235,0.92),rgba(124,58,237,0.92));" onclick="openGodotNativeWorld()">
                 <span class="mmo-right-badge" style="background:#eab308;color:#0f172a;">4.3</span>
                 <span>🎮</span><span class="mmo-r-lbl">Godot 樂園</span>
@@ -34942,6 +35184,1100 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+  <!-- ==================== ⚔️ DQ_RPG_3D_V1 MODAL ==================== -->
+  <div id="dqRpg3dModal">
+    <div class="dq-shell">
+      <div class="dq-header-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:1.02rem;font-weight:900;color:#fde047;">⚔️ 勇者星願傳說 3D（類勇者鬥惡龍・回合制 RPG）</span>
+          <div class="dq-stage-pills" id="dqStagePills">
+            <button type="button" class="dq-stage-pill active" data-st="0" onclick="selectDqRpgStage(0)">🌿 碧綠草原</button>
+            <button type="button" class="dq-stage-pill" data-st="1" onclick="selectDqRpgStage(1)">👑 黃金遺跡</button>
+            <button type="button" class="dq-stage-pill" data-st="2" onclick="selectDqRpgStage(2)">🌋 煉獄火山</button>
+            <button type="button" class="dq-stage-pill" data-st="3" onclick="selectDqRpgStage(3)">🏰 魔王城王座</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="dq-stage-pill" id="dqSynthModeBtn" onclick="toggleDqSynthMode()">🎻 交響樂團版</button>
+          <button type="button" class="dq-stage-pill" id="dqBgmToggleBtn" onclick="toggleDqBgmMute()">🔊 音樂開</button>
+          <select id="dqSubjSelect" style="background:#0f172a;color:#fde047;border:1.5px solid #fde047;border-radius:8px;padding:3px 8px;font-size:0.72rem;font-weight:900;">
+            <option value="all">🌟 五科綜合</option>
+            <option value="數學">📐 數學</option>
+            <option value="國語">📖 國語</option>
+            <option value="自然">🔬 自然</option>
+            <option value="社會">🗺️ 社會</option>
+            <option value="英語">🔤 英語</option>
+          </select>
+          <button type="button" onclick="closeDqRpg3dModal()" style="background:#dc2626;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:3px 11px;font-weight:900;cursor:pointer;">✕ 離開</button>
+        </div>
+      </div>
+
+      <div class="dq-viewport" id="dqViewport">
+        <!-- Top 4-Hero Classic DQ Status Windows -->
+        <div class="dq-party-strip" id="dqPartyStrip"></div>
+        <!-- Targetable Enemy Bar -->
+        <div class="dq-enemy-bar" id="dqEnemyBar"></div>
+        <!-- Screen Hit Flash -->
+        <div id="dqScreenFlash"></div>
+        <!-- 3D Three.js Battle Stage -->
+        <div id="dq3dMount"></div>
+        <!-- Honest Answer-to-Supercharge Spell Quiz / Victory Overlay -->
+        <div id="dqQuizOverlay"></div>
+      </div>
+
+      <!-- Bottom Classic DQ Dual Black-and-White Windows -->
+      <div class="dq-bottom-deck">
+        <div class="dq-win dq-cmd-win" id="dqCmdWin">
+          <button type="button" class="dq-cmd-btn selected" id="dqBtnAttack" onclick="dqChooseCommand('attack')">
+            <span class="dq-cursor-tri">▶</span><span>⚔️ 攻擊</span>
+          </button>
+          <button type="button" class="dq-cmd-btn" id="dqBtnSpell" style="color:#fde047;" onclick="dqChooseCommand('spell')">
+            <span class="dq-cursor-tri">▶</span><span>✨ 咒文(答題會心)</span>
+          </button>
+          <button type="button" class="dq-cmd-btn" id="dqBtnDefend" onclick="dqChooseCommand('defend')">
+            <span class="dq-cursor-tri">▶</span><span>🛡️ 防禦</span>
+          </button>
+          <button type="button" class="dq-cmd-btn" id="dqBtnHeal" style="color:#86efac;" onclick="dqChooseCommand('heal')">
+            <span class="dq-cursor-tri">▶</span><span>💚 藥草回復</span>
+          </button>
+        </div>
+        <div class="dq-win dq-log-win">
+          <div id="dqLogText">▶ 魔物群出現了！請選擇勇者的行動指令！</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:#94a3b8;">
+            <span id="dqTurnHint">💡 施放【✨ 咒文】答對 1 題即觸發 0 MP ＋【會心一擊 ×2.8 倍暴擊】！</span>
+            <span class="dq-cursor-tri">▼</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       🎵 DQ_SYMPHONIC_AUDIO — Original Multi-Channel Symphonic + 8-Bit Audio Engine
+       Zero copyright risk, 100% authentic Dragon Quest brass/strings/8-bit vibe!
+       ========================================================================= */
+    const DQ_SYMPHONIC_AUDIO = {
+      ctx: null,
+      mode: "symphonic", // "symphonic" | "8bit"
+      muted: false,
+      timer: null,
+      trackName: null,
+      stepIdx: 0,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          try { this.ctx.resume(); } catch (e) {}
+        }
+        return this.ctx;
+      },
+
+      isSilent() {
+        return this.muted || (typeof userState !== "undefined" && userState && userState.muted) || document.hidden;
+      },
+
+      playTone(freq, dur, vol, wave, delaySec, detuneCents) {
+        if (this.isSilent() || !freq) return;
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + (delaySec || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave || (this.mode === "8bit" ? "square" : "sawtooth");
+        osc.frequency.setValueAtTime(freq, t0);
+        if (detuneCents) osc.detune.setValueAtTime(detuneCents, t0);
+
+        // Warm low-pass filter for Symphonic brass/strings warmth!
+        let dest = gain;
+        if (this.mode === "symphonic" && (osc.type === "sawtooth" || osc.type === "triangle")) {
+          const flt = ctx.createBiquadFilter();
+          flt.type = "lowpass";
+          flt.frequency.setValueAtTime(1650, t0);
+          osc.connect(flt);
+          flt.connect(gain);
+        } else {
+          osc.connect(gain);
+        }
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(0.04, dur));
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.03);
+      },
+
+      // 12 Iconic Dragon Quest-Style Sound Effects!
+      playSfx(name) {
+        if (this.isSilent()) return;
+        if (name === "cursor") {
+          this.playTone(987.77, 0.045, 0.06, "square", 0);
+        } else if (name === "confirm") {
+          this.playTone(1046.5, 0.06, 0.07, "square", 0);
+          this.playTone(1318.5, 0.09, 0.07, "square", 0.05);
+        } else if (name === "typewriter") {
+          this.playTone(540 + Math.random() * 80, 0.025, 0.035, "square", 0);
+        } else if (name === "encounter") {
+          [220, 277, 330, 440, 554, 659, 880, 1108].forEach((f, i) => this.playTone(f, 0.08, 0.08, "sawtooth", i * 0.04));
+        } else if (name === "slash") {
+          this.playTone(720, 0.05, 0.09, "sawtooth", 0);
+          this.playTone(320, 0.11, 0.10, "triangle", 0.04);
+        } else if (name === "critical") {
+          // Iconic Critical Hit (會心一擊!) brass impact + high shimmer!
+          [196, 392, 587.3, 784, 1174.6, 1568].forEach((f, i) => this.playTone(f, 0.18, 0.11, "sawtooth", i * 0.025));
+        } else if (name === "spell_cast") {
+          // Iconic shimmering upward DQ spell chime (シュワワワーン!)
+          [523, 659, 784, 1046, 880, 1174, 1318, 1568, 2093].forEach((f, i) => this.playTone(f, 0.085, 0.075, "triangle", i * 0.038));
+        } else if (name === "fire") {
+          [180, 140, 110, 85, 220, 95].forEach((f, i) => this.playTone(f, 0.14, 0.11, "sawtooth", i * 0.04));
+        } else if (name === "thunder") {
+          [1320, 980, 620, 220, 1480, 165].forEach((f, i) => this.playTone(f, 0.16, 0.11, "square", i * 0.035));
+        } else if (name === "ice") {
+          [1760, 2093, 1568, 2349, 2637].forEach((f, i) => this.playTone(f, 0.13, 0.07, "sine", i * 0.045));
+        } else if (name === "heal") {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => this.playTone(f, 0.18, 0.08, "triangle", i * 0.065));
+        } else if (name === "level_up") {
+          // Iconic 8-note triumphant ascending RPG Level-Up Fanfare!
+          const notes = [[523.25,0.11],[523.25,0.11],[523.25,0.11],[659.25,0.22],[587.33,0.12],[659.25,0.12],[783.99,0.18],[1046.5,0.48]];
+          let t = 0;
+          notes.forEach(([f, d]) => {
+            this.playTone(f, d + 0.06, 0.10, "sawtooth", t);
+            this.playTone(f * 0.5, d + 0.06, 0.06, "triangle", t);
+            t += d * 0.95;
+          });
+        } else if (name === "chest") {
+          [523, 659, 784, 1046.5].forEach((f, i) => this.playTone(f, 0.25, 0.09, "triangle", i * 0.09));
+        }
+      },
+
+      // Original Homage Multi-Channel BGM Sequences (Note Hz + Bass Hz)
+      TRACKS: {
+        battle: {
+          tempoMs: 175,
+          melody: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0, 659.25, 783.99, 880.0, 987.77, 880.0, 783.99, 659.25, 0,
+                   698.46, 783.99, 880.0, 1046.5, 880.0, 783.99, 698.46, 659.25, 587.33, 659.25, 783.99, 587.33, 523.25, 0, 523.25, 0],
+          bass:   [130.81, 196.0, 130.81, 196.0, 146.83, 220.0, 146.83, 196.0, 164.81, 246.94, 164.81, 246.94, 174.61, 261.63, 196.0, 196.0,
+                   174.61, 261.63, 174.61, 261.63, 164.81, 246.94, 146.83, 220.0, 196.0, 146.83, 196.0, 146.83, 130.81, 196.0, 130.81, 196.0]
+        },
+        boss: {
+          tempoMs: 155,
+          melody: [440.0, 466.16, 440.0, 392.0, 440.0, 523.25, 587.33, 0, 587.33, 659.25, 587.33, 523.25, 493.88, 440.0, 392.0, 0,
+                   659.25, 698.46, 659.25, 587.33, 659.25, 783.99, 880.0, 0, 783.99, 659.25, 587.33, 523.25, 440.0, 0, 440.0, 0],
+          bass:   [110.0, 110.0, 164.81, 110.0, 116.54, 116.54, 174.61, 116.54, 146.83, 146.83, 220.0, 146.83, 123.47, 123.47, 164.81, 164.81,
+                   110.0, 164.81, 110.0, 164.81, 130.81, 196.0, 146.83, 220.0, 164.81, 146.83, 130.81, 123.47, 110.0, 110.0, 110.0, 164.81]
+        }
+      },
+
+      startTrack(name) {
+        this.stop();
+        const tr = this.TRACKS[name] || this.TRACKS.battle;
+        this.trackName = name;
+        this.stepIdx = 0;
+        const tick = () => {
+          if (!window.__dqRpgOpen) { this.stop(); return; }
+          if (!this.isSilent()) {
+            const i = this.stepIdx % tr.melody.length;
+            const mf = tr.melody[i];
+            const bf = tr.bass[i];
+            if (mf) {
+              this.playTone(mf, tr.tempoMs * 0.0011, 0.055, this.mode === "8bit" ? "square" : "sawtooth", 0);
+              if (this.mode === "symphonic") this.playTone(mf * 0.5, tr.tempoMs * 0.0014, 0.025, "triangle", 0, 6);
+            }
+            if (bf) {
+              this.playTone(bf, tr.tempoMs * 0.0012, 0.05, "triangle", 0);
+            }
+          }
+          this.stepIdx++;
+        };
+        this.timer = setInterval(tick, tr.tempoMs);
+      },
+
+      stop() {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        this.trackName = null;
+      }
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) DQ_SYMPHONIC_AUDIO.stop();
+    });
+
+    /* =========================================================================
+       ⚔️ DQ_RPG_3D_V1 — 3D Turn-Based Dragon Quest Tribute Engine
+       ========================================================================= */
+    const DQ_STAGES = [
+      {
+        idx: 0, name: "碧綠草原", bgCss: "linear-gradient(180deg,#0284c7 0%,#7dd3fc 52%,#4ade80 100%)",
+        floorCol: 0x22c55e, bgm: "battle", expReward: 65, coinReward: 55,
+        enemies: [
+          { name: "藍水滴史萊姆 A", kind: "slime_blue", maxHp: 140, atk: 16, x: -2.4, z: -2.8 },
+          { name: "暗夜小蝙蝠",     kind: "bat",        maxHp: 160, atk: 20, x:  0.0, z: -3.4 },
+          { name: "藍水滴史萊姆 B", kind: "slime_blue", maxHp: 140, atk: 16, x:  2.4, z: -2.8 }
+        ]
+      },
+      {
+        idx: 1, name: "黃金古代遺跡", bgCss: "linear-gradient(180deg,#b45309 0%,#fbbf24 52%,#fde68a 100%)",
+        floorCol: 0xd97706, bgm: "battle", expReward: 110, coinReward: 85,
+        enemies: [
+          { name: "黃金史萊姆王", kind: "slime_king", maxHp: 340, atk: 28, x: -1.6, z: -3.2 },
+          { name: "聖銀裝甲騎士", kind: "beetle",     maxHp: 280, atk: 25, x:  2.1, z: -3.0 }
+        ]
+      },
+      {
+        idx: 2, name: "煉獄火山口", bgCss: "linear-gradient(180deg,#450a0a 0%,#dc2626 55%,#f97316 100%)",
+        floorCol: 0x3f1d1d, bgm: "boss", expReward: 160, coinReward: 115,
+        enemies: [
+          { name: "烈焰機甲蜂王", kind: "bee", maxHp: 460, atk: 34, x: 0.0, z: -3.2 },
+          { name: "暗影飛蝠",     kind: "bat", maxHp: 210, atk: 24, x: -2.8, z: -2.6 }
+        ]
+      },
+      {
+        idx: 3, name: "魔王城深淵王座", bgCss: "linear-gradient(180deg,#09051a 0%,#3b0764 55%,#7e22ce 100%)",
+        floorCol: 0x1e1b4b, bgm: "boss", expReward: 260, coinReward: 180,
+        enemies: [
+          { name: "混沌魔神龍王・Overlord", kind: "overlord", maxHp: 720, atk: 42, x: 0.0, z: -3.4 }
+        ]
+      }
+    ];
+
+    window.__dqRpgOpen = false;
+    window.__dqRpgPaused = true;
+    window.__dqRpgEng = null;
+    window.__dqRecentQIds = new Set();
+
+    function makeDqSlimeFaceTexture(isKing) {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext("2d");
+      const gr = ctx.createLinearGradient(0, 0, 0, 256);
+      if (isKing) {
+        gr.addColorStop(0, "#fef08a"); gr.addColorStop(0.55, "#f59e0b"); gr.addColorStop(1, "#b45309");
+      } else {
+        gr.addColorStop(0, "#7dd3fc"); gr.addColorStop(0.52, "#0284c7"); gr.addColorStop(1, "#1d4ed8");
+      }
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, 512, 256);
+
+      // Glossy slime highlight
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.beginPath(); ctx.ellipse(215, 74, 34, 16, -0.35, 0, Math.PI * 2); ctx.fill();
+
+      // Classic Iconic Joyful DQ Slime Wide Eyes (white sclera + dark pupils!)
+      const cx = 256, cy = 148;
+      [-34, 34].forEach(ox => {
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(cx + ox, cy, 20, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(cx + ox, cy + 2, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(cx + ox - 4, cy - 4, 4, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Classic Big Cheerful Red Smile!
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(cx, cy + 18, 36, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Authentic 3D Cel-Shaded Teardrop DQ Slime (Blue Slime & Crowned Golden King Slime!)
+    function createDqSlime3d(isKing) {
+      const g = new THREE.Group();
+      // Iconic Teardrop Lathe Profile!
+      const pts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.68, 0.05),
+        new THREE.Vector2(0.92, 0.32),
+        new THREE.Vector2(0.86, 0.72),
+        new THREE.Vector2(0.52, 1.10),
+        new THREE.Vector2(0.18, 1.38),
+        new THREE.Vector2(0.0, 1.62)
+      ];
+      const geo = new THREE.LatheGeometry(pts, 28);
+      const tex = makeDqSlimeFaceTexture(isKing);
+      const body = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.2, metalness: isKing ? 0.45 : 0.1 }));
+      body.rotation.y = Math.PI;
+      // Cel-Shaded Black Outline
+      const outline = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.BackSide }));
+      outline.scale.set(1.06, 1.05, 1.06);
+      outline.rotation.y = Math.PI;
+      g.add(body, outline);
+
+      if (isKing) {
+        // Golden Jeweled King Crown!
+        const crown = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.55, 0.38, 0.45, 8),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75, roughness: 0.2, emissive: 0xca8a04, emissiveIntensity: 0.35 })
+        );
+        crown.position.y = 1.68;
+        const ruby = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+        ruby.position.set(0, 1.72, 0.48);
+        g.add(crown, ruby);
+        g.scale.set(1.48, 1.48, 1.48);
+      } else {
+        g.scale.set(1.05, 1.05, 1.05);
+      }
+      return g;
+    }
+
+    function openDqRpg3dModal(stageIdx) {
+      window.__heavyModalActive = true;
+      window.__dqRpgOpen = true;
+      const m = document.getElementById("dqRpg3dModal");
+      if (!m) return;
+      m.style.display = "flex";
+      const eng = initDqRpg3dOnce();
+      mountOrSyncDqRpg3d();
+      DQ_SYMPHONIC_AUDIO.playSfx("encounter");
+      if (eng) startDqStage(eng, typeof stageIdx === "number" ? stageIdx : eng.stageIdx);
+    }
+
+    function closeDqRpg3dModal() {
+      window.__heavyModalActive = false;
+      window.__dqRpgOpen = false;
+      window.__dqRpgPaused = true;
+      DQ_SYMPHONIC_AUDIO.stop();
+      const m = document.getElementById("dqRpg3dModal");
+      if (m) m.style.display = "none";
+      const ov = document.getElementById("dqQuizOverlay");
+      if (ov) ov.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function toggleDqSynthMode() {
+      DQ_SYMPHONIC_AUDIO.mode = (DQ_SYMPHONIC_AUDIO.mode === "symphonic") ? "8bit" : "symphonic";
+      const btn = document.getElementById("dqSynthModeBtn");
+      if (btn) btn.textContent = DQ_SYMPHONIC_AUDIO.mode === "symphonic" ? "🎻 交響樂團版" : "👾 8-bit 紅白機版";
+      DQ_SYMPHONIC_AUDIO.playSfx("confirm");
+    }
+
+    function toggleDqBgmMute() {
+      DQ_SYMPHONIC_AUDIO.muted = !DQ_SYMPHONIC_AUDIO.muted;
+      const btn = document.getElementById("dqBgmToggleBtn");
+      if (btn) btn.textContent = DQ_SYMPHONIC_AUDIO.muted ? "🔇 靜音中" : "🔊 音樂開";
+      if (DQ_SYMPHONIC_AUDIO.muted) DQ_SYMPHONIC_AUDIO.stop();
+      else if (window.__dqRpgEng) DQ_SYMPHONIC_AUDIO.startTrack(DQ_STAGES[window.__dqRpgEng.stageIdx].bgm);
+    }
+
+    function selectDqRpgStage(idx) {
+      DQ_SYMPHONIC_AUDIO.playSfx("confirm");
+      const eng = window.__dqRpgEng || initDqRpg3dOnce();
+      if (eng) startDqStage(eng, idx);
+    }
+
+    function dqTypeLog(txt) {
+      const el = document.getElementById("dqLogText");
+      if (!el) return;
+      if (window.__dqTypeTimer) clearInterval(window.__dqTypeTimer);
+      el.textContent = "";
+      let i = 0;
+      window.__dqTypeTimer = setInterval(() => {
+        if (i >= txt.length) { clearInterval(window.__dqTypeTimer); window.__dqTypeTimer = null; return; }
+        el.textContent += txt[i];
+        if (i % 2 === 0) DQ_SYMPHONIC_AUDIO.playSfx("typewriter");
+        i++;
+      }, 20);
+    }
+
+    function dqFlashScreen(colHex) {
+      const fl = document.getElementById("dqScreenFlash");
+      if (!fl) return;
+      fl.style.background = colHex || "#ffffff";
+      fl.style.opacity = "0.78";
+      setTimeout(() => { fl.style.opacity = "0"; }, 130);
+    }
+
+    function dqSpawnFloatDmg(txt, colorHex, xPct, yPct) {
+      const vp = document.getElementById("dqViewport");
+      if (!vp) return;
+      const d = document.createElement("div");
+      d.className = "dq-dmg-float";
+      d.style.left = (xPct || 50) + "%";
+      d.style.top = (yPct || 38) + "%";
+      d.style.fontSize = txt.includes("會心") ? "1.65rem" : "1.25rem";
+      d.style.color = colorHex || "#fde047";
+      d.textContent = txt;
+      vp.appendChild(d);
+      setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 960);
+    }
+
+    function initDqRpg3dOnce() {
+      if (window.__dqRpgEng || typeof THREE === "undefined") return window.__dqRpgEng;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1.9, 0.1, 140);
+      camera.position.set(0, 4.4, 9.8);
+      camera.lookAt(0, 1.4, -2.5);
+
+      let renderer = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.1;
+      } catch (e) { return null; }
+      renderer.domElement.id = "dq3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+      const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.5);
+      keyLight.position.set(8, 16, 12);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.75);
+      rimLight.position.set(-10, 6, -8);
+      scene.add(rimLight);
+
+      // Battle Floor + Scenic Backdrop Group
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.8 });
+      const floorMesh = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 1.0, 40), floorMat);
+      floorMesh.position.y = -0.5;
+      scene.add(floorMesh);
+
+      const envGroup = new THREE.Group();
+      const partyGroup = new THREE.Group();
+      const enemyGroup = new THREE.Group();
+      const vfxGroup = new THREE.Group();
+      scene.add(envGroup, partyGroup, enemyGroup, vfxGroup);
+
+      // 4-Hero Classic RPG Party (Brave Hero, Mage Sophia, Warrior Gobot, Priest Bat)
+      const party = [
+        { id: "hero",   name: "勇者",     lv: 1, hp: 120, maxHp: 120, mp: 40, maxMp: 40, atk: 44, spell: "⚡ 雷霆聖劍", spellType: "thunder", x: -2.4, z: 3.1, defending: false, mesh: null },
+        { id: "sophia", name: "蘇菲亞",   lv: 1, hp: 96,  maxHp: 96,  mp: 65, maxMp: 65, atk: 34, spell: "🔥 爆炎火球", spellType: "fire",    x: -0.8, z: 3.5, defending: false, mesh: null },
+        { id: "gobot",  name: "小哥布",   lv: 1, hp: 145, maxHp: 145, mp: 24, maxMp: 24, atk: 48, spell: "❄️ 冰霜風暴", spellType: "ice",     x:  0.8, z: 3.5, defending: false, mesh: null },
+        { id: "priest", name: "星光牧師", lv: 1, hp: 90,  maxHp: 90,  mp: 60, maxMp: 60, atk: 28, spell: "💚 聖光治癒", spellType: "heal",    x:  2.4, z: 3.1, defending: false, mesh: null }
+      ];
+
+      // Build immediate visible Party placeholders (upgraded to real Godot 4 GLBs right after!)
+      party.forEach((h, i) => {
+        const g = new THREE.Group();
+        g.position.set(h.x, 0, h.z);
+        g.rotation.y = Math.PI; // face enemies at -Z
+        const fb = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.32, 0.72, 6, 10),
+          new THREE.MeshStandardMaterial({ color: [0x3b82f6, 0xec4899, 0x0ea5e9, 0xfacc15][i] })
+        );
+        fb.position.y = 0.72;
+        g.add(fb);
+        h.fallback = fb;
+        h.mesh = g;
+        partyGroup.add(g);
+      });
+
+      const eng = {
+        scene, camera, renderer, floorMat,
+        envGroup, partyGroup, enemyGroup, vfxGroup,
+        party, enemies: [],
+        stageIdx: 0,
+        activeHeroIdx: 0,
+        targetEnemyIdx: 0,
+        busy: false,
+        victory: false,
+        rpgExp: 0,
+        camTargetPos: new THREE.Vector3(0, 4.4, 9.8),
+        camTargetLook: new THREE.Vector3(0, 1.4, -2.5),
+        camShake: 0,
+        vfxItems: [],
+        mixers: [],
+        quizSess: null
+      };
+
+      // Hydrate 4 Heroes with Real Godot 4 GLBs (Sophia, Gobot, Bat, Starter Hero + Sword!)
+      if (typeof loadAllAnimeCharsOnce === "function") {
+        loadAllAnimeCharsOnce().then(atpls => {
+          if (atpls.sophia) {
+            const m = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.sophia.scene) : atpls.sophia.scene.clone(true);
+            m.scale.set(1.18, 1.18, 1.18);
+            party[1].fallback.visible = false; party[1].mesh.add(m);
+            const mx = new THREE.AnimationMixer(m);
+            const cl = (atpls.sophia.animations || []).find(a => /idle/i.test(a.name)) || atpls.sophia.animations[0];
+            if (cl) mx.clipAction(cl).play();
+            eng.mixers.push(mx);
+          }
+          if (atpls.gobot) {
+            const m = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.gobot.scene) : atpls.gobot.scene.clone(true);
+            m.scale.set(1.08, 1.08, 1.08);
+            party[2].fallback.visible = false; party[2].mesh.add(m);
+            const mx = new THREE.AnimationMixer(m);
+            const cl = (atpls.gobot.animations || []).find(a => /idle/i.test(a.name)) || atpls.gobot.animations[0];
+            if (cl) mx.clipAction(cl).play();
+            eng.mixers.push(mx);
+          }
+          if (atpls.bat) {
+            const m = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.bat.scene) : atpls.bat.scene.clone(true);
+            m.scale.set(1.15, 1.15, 1.15); m.position.y = 0.85;
+            party[3].fallback.visible = false; party[3].mesh.add(m);
+            const mx = new THREE.AnimationMixer(m);
+            if (atpls.bat.animations && atpls.bat.animations[0]) mx.clipAction(atpls.bat.animations[0]).play();
+            eng.mixers.push(mx);
+          }
+        });
+      }
+      if (typeof loadAllGodotKitTemplates === "function") {
+        loadAllGodotKitTemplates().then(kt => {
+          if (kt && kt.character) {
+            const m = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(kt.character.scene) : kt.character.scene.clone(true);
+            m.scale.set(1.32, 1.32, 1.32);
+            party[0].fallback.visible = false; party[0].mesh.add(m);
+            const mx = new THREE.AnimationMixer(m);
+            const cl = (kt.character.animations || []).find(a => /idle/i.test(a.name)) || kt.character.animations[0];
+            if (cl) mx.clipAction(cl).play();
+            eng.mixers.push(mx);
+          }
+        });
+      }
+      if (typeof loadAllBossRaidTemplates === "function") {
+        loadAllBossRaidTemplates().then(bt => {
+          if (bt && bt.weapon_sword) {
+            const sw = bt.weapon_sword.scene.clone(true);
+            sw.scale.set(2.2, 2.2, 2.2);
+            sw.position.set(0.55, 0.95, 0.35);
+            sw.rotation.x = 0.7;
+            party[0].mesh.add(sw);
+          }
+        });
+      }
+
+      window.__dqRpgEng = eng;
+
+      let lastTs = performance.now();
+      function tick(now) {
+        requestAnimationFrame(tick);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        const modal = document.getElementById("dqRpg3dModal");
+        const visible = !!modal && modal.style.display === "flex";
+        window.__dqRpgPaused = !visible;
+        if (!visible) return;
+        stepDqRpg3d(eng, dt, now);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(tick);
+      return eng;
+    }
+
+    function startDqStage(eng, stageIdx) {
+      const spec = DQ_STAGES[stageIdx] || DQ_STAGES[0];
+      eng.stageIdx = spec.idx;
+      eng.activeHeroIdx = 0;
+      eng.targetEnemyIdx = 0;
+      eng.busy = false;
+      eng.victory = false;
+      eng.party.forEach(h => { h.hp = h.maxHp; h.mp = h.maxMp; h.defending = false; });
+
+      const ov = document.getElementById("dqQuizOverlay");
+      if (ov) ov.style.display = "none";
+      const vp = document.getElementById("dqViewport");
+      if (vp) vp.style.background = spec.bgCss;
+      eng.floorMat.color.setHex(spec.floorCol);
+
+      document.querySelectorAll("#dqStagePills .dq-stage-pill").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.st) === spec.idx);
+      });
+
+      // Clear old scenery & enemies
+      while (eng.envGroup.children.length > 0) eng.envGroup.remove(eng.envGroup.children[0]);
+      while (eng.enemyGroup.children.length > 0) eng.enemyGroup.remove(eng.enemyGroup.children[0]);
+      eng.enemies = [];
+
+      // Stage Scenery Props
+      if (spec.idx === 0 && window.__mmoTownTemplates && window.__mmoTownTemplates.tree_high_round) {
+        [[-7.5, -7.5], [7.5, -7.5], [-9.2, -3.2], [9.2, -3.2]].forEach(([tx, tz]) => {
+          const t = window.__mmoTownTemplates.tree_high_round.scene.clone(true);
+          t.scale.set(2.8, 2.8, 2.8); t.position.set(tx, 0, tz);
+          eng.envGroup.add(t);
+        });
+      } else if (window.__bossRaidTemplates && window.__bossRaidTemplates.column) {
+        [[-6.8, -6.5], [-3.2, -7.8], [3.2, -7.8], [6.8, -6.5]].forEach(([cx, cz]) => {
+          const c = window.__bossRaidTemplates.column.scene.clone(true);
+          c.scale.set(3.2, 3.6, 3.2); c.position.set(cx, 0, cz);
+          eng.envGroup.add(c);
+        });
+      }
+
+      // Spawn Stage Enemies (3D Slimes + Godot 4 Boss Models!)
+      spec.enemies.forEach((es, idx) => {
+        const holder = new THREE.Group();
+        holder.position.set(es.x, 0, es.z);
+        if (es.kind === "slime_blue") {
+          holder.add(createDqSlime3d(false));
+        } else if (es.kind === "slime_king") {
+          holder.add(createDqSlime3d(true));
+        } else {
+          const bt = window.__bossRaidTemplates || {};
+          const at = window.__animeTemplates || {};
+          let src = null, sc = 2.6, hy = 0;
+          if (es.kind === "bat" && at.bat) { src = at.bat; sc = 1.65; hy = 1.1; }
+          else if (es.kind === "beetle" && bt.beetle_bot) { src = bt.beetle_bot; sc = 2.6; }
+          else if (es.kind === "bee" && bt.bee_bot) { src = bt.bee_bot; sc = 4.0; hy = 1.0; }
+          else if (es.kind === "overlord" && bt.gdbot) { src = bt.gdbot; sc = 3.8; }
+
+          if (src) {
+            const m = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(src.scene) : src.scene.clone(true);
+            m.scale.set(sc, sc, sc);
+            m.position.y = hy;
+            holder.add(m);
+            const mx = new THREE.AnimationMixer(m);
+            const cl = (src.animations || []).find(a => /idle/i.test(a.name)) || (src.animations && src.animations[0]);
+            if (cl) mx.clipAction(cl).play();
+            eng.mixers.push(mx);
+          } else {
+            holder.add(createDqSlime3d(es.kind === "overlord"));
+          }
+
+          if (es.kind === "overlord") {
+            // Blazing Demon Lord Wings & Dark Violet Aura!
+            const wMat = new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide, transparent: true, opacity: 0.78 });
+            [-1, 1].forEach(s => {
+              const w = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.8, 4), wMat);
+              w.position.set(s * 1.9, 2.2, -0.5);
+              w.rotation.z = s * -0.9;
+              holder.add(w);
+            });
+            const aura = new THREE.Mesh(new THREE.RingGeometry(1.8, 2.25, 32), new THREE.MeshBasicMaterial({ color: 0xe879f9, side: THREE.DoubleSide }));
+            aura.rotation.x = -Math.PI / 2; aura.position.y = 0.06;
+            holder.add(aura);
+          }
+        }
+        eng.enemyGroup.add(holder);
+        eng.enemies.push({
+          idx, name: es.name, kind: es.kind,
+          hp: es.maxHp, maxHp: es.maxHp, atk: es.atk,
+          baseX: es.x, baseZ: es.z, mesh: holder, recoil: 0
+        });
+      });
+
+      eng.camTargetPos.set(0, 4.4, 9.8);
+      eng.camTargetLook.set(0, 1.4, -2.5);
+      DQ_SYMPHONIC_AUDIO.startTrack(spec.bgm);
+      renderDqHud(eng);
+      dqTypeLog(`▶ 【${spec.name}】${spec.enemies.map(e => e.name).join("、")} 出現了！請選擇【${eng.party[0].name}】的指令！`);
+    }
+
+    function renderDqHud(eng) {
+      const ps = document.getElementById("dqPartyStrip");
+      if (ps) {
+        ps.innerHTML = eng.party.map((h, i) => {
+          const pct = h.hp / Math.max(1, h.maxHp);
+          const cls = pct <= 0.2 ? "hp-crit" : (pct <= 0.45 ? "hp-warn" : "");
+          return `
+            <div class="dq-win dq-hero-box ${cls} ${i === eng.activeHeroIdx && !eng.busy && !eng.victory ? 'active-turn' : ''}">
+              <div style="display:flex;justify-content:space-between;">
+                <span>${h.name}</span><span style="color:#fde047;">Lv.${h.lv}</span>
+              </div>
+              <div class="dq-stat-line"><span>HP</span><span>${h.hp}/${h.maxHp}</span></div>
+              <div class="dq-stat-line"><span style="color:#7dd3fc;">MP</span><span style="color:#7dd3fc;">${h.mp}/${h.maxMp}</span></div>
+            </div>`;
+        }).join("");
+      }
+
+      const eb = document.getElementById("dqEnemyBar");
+      if (eb) {
+        eb.innerHTML = eng.enemies.map((e, i) => `
+          <button type="button" class="dq-enemy-chip ${i === eng.targetEnemyIdx ? 'targeted' : ''} ${e.hp <= 0 ? 'dead' : ''}" onclick="dqSelectEnemy(${i})">
+            <span>${i === eng.targetEnemyIdx ? '🎯' : '👾'} ${e.name}</span>
+            <span style="color:#fde047;">${e.hp}/${e.maxHp}</span>
+          </button>`).join("");
+      }
+
+      const hero = eng.party[eng.activeHeroIdx] || eng.party[0];
+      const spBtn = document.getElementById("dqBtnSpell");
+      if (spBtn) spBtn.innerHTML = `<span class="dq-cursor-tri">▶</span><span>${hero.spell}(答題會心)</span>`;
+      document.querySelectorAll("#dqCmdWin .dq-cmd-btn").forEach(b => { b.disabled = eng.busy || eng.victory; });
+    }
+
+    function dqSelectEnemy(idx) {
+      const eng = window.__dqRpgEng;
+      if (!eng || !eng.enemies[idx] || eng.enemies[idx].hp <= 0) return;
+      eng.targetEnemyIdx = idx;
+      DQ_SYMPHONIC_AUDIO.playSfx("cursor");
+      renderDqHud(eng);
+    }
+
+    function spawnDqSpellVfx(eng, spellType, tx, tz) {
+      if (spellType === "thunder") {
+        // Nine-Heavens Sky Lightning Bolt + Expanding Shockwave Ring!
+        const bolt = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 0.95, 16, 12),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+        );
+        bolt.position.set(tx, 8.0, tz);
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.8, 1.8, 28),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
+        );
+        ring.rotation.x = -Math.PI / 2; ring.position.set(tx, 0.1, tz);
+        eng.vfxGroup.add(bolt, ring);
+        eng.vfxItems.push({ mesh: bolt, kind: "pillar", life: 0.85 }, { mesh: ring, kind: "ring", life: 0.85 });
+      } else if (spellType === "fire") {
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(1.25, 18, 14),
+          new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending })
+        );
+        orb.position.set(tx, 1.3, tz);
+        eng.vfxGroup.add(orb);
+        eng.vfxItems.push({ mesh: orb, kind: "boom", life: 0.85 });
+      } else if (spellType === "ice") {
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2;
+          const ic = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.8, 5), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.9 }));
+          ic.position.set(tx + Math.cos(a) * 1.4, 0.9, tz + Math.sin(a) * 1.4);
+          eng.vfxGroup.add(ic);
+          eng.vfxItems.push({ mesh: ic, kind: "pillar", life: 0.85 });
+        }
+      } else if (spellType === "heal") {
+        eng.party.forEach(h => {
+          const pl = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.65, 0.65, 6.0, 14, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
+          );
+          pl.position.set(h.x, 3.0, h.z);
+          eng.vfxGroup.add(pl);
+          eng.vfxItems.push({ mesh: pl, kind: "pillar", life: 0.9 });
+        });
+      }
+    }
+
+    function dqChooseCommand(cmd) {
+      const eng = window.__dqRpgEng;
+      if (!eng || eng.busy || eng.victory) return;
+      DQ_SYMPHONIC_AUDIO.playSfx("confirm");
+      const hero = eng.party[eng.activeHeroIdx];
+      let target = eng.enemies[eng.targetEnemyIdx];
+      if (!target || target.hp <= 0) {
+        const aliveIdx = eng.enemies.findIndex(e => e.hp > 0);
+        if (aliveIdx === -1) return;
+        eng.targetEnemyIdx = aliveIdx;
+        target = eng.enemies[aliveIdx];
+      }
+
+      if (cmd === "spell") {
+        openDqSpellQuiz(eng, hero, target);
+        return;
+      }
+
+      eng.busy = true;
+      renderDqHud(eng);
+
+      if (cmd === "attack") {
+        const isCrit = Math.random() < 0.25;
+        const dmg = Math.round(hero.atk * (isCrit ? 2.1 : (0.95 + Math.random() * 0.22)));
+        eng.camTargetPos.set(hero.x * 0.7, 3.6, 7.6);
+        eng.camTargetLook.set(target.baseX, 1.3, target.baseZ);
+        hero.mesh.position.z = hero.z - 1.5;
+        DQ_SYMPHONIC_AUDIO.playSfx(isCrit ? "critical" : "slash");
+        if (isCrit) { dqFlashScreen("#fef08a"); eng.camShake = 0.45; }
+        target.hp = Math.max(0, target.hp - dmg);
+        target.recoil = 1.0;
+        dqSpawnFloatDmg(isCrit ? `會心一擊！！${dmg}!` : `${dmg}`, isCrit ? "#fde047" : "#ffffff", 50 + target.baseX * 7, 36);
+        dqTypeLog(isCrit ? `▶ ${hero.name} 的攻擊！會心一擊！！對 ${target.name} 造成了 ${dmg} 點驚人傷害！` : `▶ ${hero.name} 揮劍攻擊！對 ${target.name} 造成了 ${dmg} 點傷害！`);
+        setTimeout(() => { hero.mesh.position.z = hero.z; finishHeroTurn(eng); }, 780);
+      } else if (cmd === "defend") {
+        hero.defending = true;
+        dqTypeLog(`▶ ${hero.name} 架起了鋼鐵防禦姿態！本回合所受傷害減半！`);
+        setTimeout(() => finishHeroTurn(eng), 580);
+      } else if (cmd === "heal") {
+        const healAmt = 55;
+        hero.hp = Math.min(hero.maxHp, hero.hp + healAmt);
+        DQ_SYMPHONIC_AUDIO.playSfx("heal");
+        spawnDqSpellVfx(eng, "heal", hero.x, hero.z);
+        dqSpawnFloatDmg(`+${healAmt} HP`, "#4ade80", 48, 62);
+        dqTypeLog(`▶ ${hero.name} 使用了上等藥草！HP 回復了 ${healAmt} 點！`);
+        setTimeout(() => finishHeroTurn(eng), 680);
+      }
+    }
+
+    function openDqSpellQuiz(eng, hero, target) {
+      const subj = document.getElementById("dqSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__dqRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__dqRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__dqRecentQIds.add(chosen.id);
+      eng.quizSess = {
+        hero, target,
+        card: buildShuffledQuestionCard(chosen),
+        answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderDqQuizOverlay(eng);
+    }
+
+    function renderDqQuizOverlay(eng) {
+      const ov = document.getElementById("dqQuizOverlay");
+      const s = eng.quizSess;
+      if (!ov || !s) return;
+      const c = s.card;
+      ov.style.display = "flex";
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(15, 23, 42, 0.95)", bd = "rgba(255,255,255,0.45)";
+        if (s.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.45)"; bd = "#4ade80"; }
+          else if (s.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.45)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" ${s.answered ? "disabled" : ""} onclick="answerDqSpellQuiz(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:10px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${s.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>`;
+      }).join("");
+
+      let fbHtml = "";
+      if (s.answered && !s.isCorrect) {
+        fbHtml = `
+          <div style="margin-top:10px;background:rgba(220,38,38,0.28);border:1.5px solid #f87171;border-radius:10px;padding:9px 12px;">
+            <div style="font-weight:900;color:#fca5a5;">💨 魔咒詠唱失靈（0 傷害）！看懂詳解立即重洗選項再詠唱一次！</div>
+            <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;">📖 <strong>正確解析</strong>：${c.exp}</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+              <button type="button" onclick="retryDqSpellQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！立即重新詠唱</button>
+              <button type="button" onclick="closeDqQuizOverlay()" style="background:#475569;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:800;cursor:pointer;">取消咒文</button>
+            </div>
+          </div>`;
+      }
+
+      ov.innerHTML = `
+        <div class="dq-win dq-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.76rem;font-weight:900;">✨ ${s.hero.name} 詠唱【${s.hero.spell}】➔ 答對必中會心 ×2.8 倍！</span>
+            <button type="button" onclick="closeDqQuizOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.94rem;font-weight:900;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+          ${fbHtml}
+        </div>`;
+    }
+
+    function answerDqSpellQuiz(slotIdx) {
+      const eng = window.__dqRpgEng;
+      if (!eng || !eng.quizSess || eng.quizSess.answered) return;
+      const s = eng.quizSess;
+      const chosen = s.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+      s.answered = true;
+      s.pickedSlot = slotIdx;
+      s.isCorrect = !!chosen.isCorrect;
+
+      if (s.isCorrect) {
+        closeDqQuizOverlay();
+        executeDqSuperSpell(eng, s.hero, s.target);
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === s.card.id);
+        s.retryCard = origQ ? buildShuffledQuestionCard(origQ) : s.card;
+        DQ_SYMPHONIC_AUDIO.playSfx("cursor");
+        renderDqQuizOverlay(eng);
+      }
+    }
+
+    function retryDqSpellQuizNow() {
+      const eng = window.__dqRpgEng;
+      if (!eng || !eng.quizSess || !eng.quizSess.retryCard) return;
+      eng.quizSess = {
+        hero: eng.quizSess.hero, target: eng.quizSess.target,
+        card: eng.quizSess.retryCard, answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderDqQuizOverlay(eng);
+    }
+
+    function closeDqQuizOverlay() {
+      const ov = document.getElementById("dqQuizOverlay");
+      if (ov) ov.style.display = "none";
+      if (window.__dqRpgEng) window.__dqRpgEng.quizSess = null;
+    }
+
+    function executeDqSuperSpell(eng, hero, target) {
+      eng.busy = true;
+      renderDqHud(eng);
+      DQ_SYMPHONIC_AUDIO.playSfx("spell_cast");
+      eng.camTargetPos.set(hero.x * 0.5, 3.2, 6.9);
+      eng.camTargetLook.set(target.baseX, 1.5, target.baseZ);
+
+      setTimeout(() => {
+        DQ_SYMPHONIC_AUDIO.playSfx(hero.spellType);
+        DQ_SYMPHONIC_AUDIO.playSfx("critical");
+        dqFlashScreen(hero.spellType === "heal" ? "#86efac" : "#fef08a");
+        eng.camShake = 0.65;
+        spawnDqSpellVfx(eng, hero.spellType, target.baseX, target.baseZ);
+
+        if (hero.spellType === "heal") {
+          eng.party.forEach(h => { if (h.hp > 0) h.hp = Math.min(h.maxHp, h.hp + 85); });
+          dqSpawnFloatDmg("全體 +85 HP!", "#4ade80", 50, 56);
+          dqTypeLog(`▶ ${hero.name} 詠唱【${hero.spell}】！神聖光芒籠罩全隊，全員 HP 回復 85 點！`);
+        } else {
+          const dmg = Math.round(hero.atk * 2.85 + 65);
+          target.hp = Math.max(0, target.hp - dmg);
+          target.recoil = 1.4;
+          dqSpawnFloatDmg(`會心一擊！！${dmg}!`, "#fde047", 50 + target.baseX * 6, 32);
+          dqTypeLog(`▶ ${hero.name} 詠唱【${hero.spell}】！會心一擊！！對 ${target.name} 造成了 ${dmg} 點毀滅傷害（0 MP）！`);
+        }
+        renderDqHud(eng);
+        setTimeout(() => finishHeroTurn(eng), 860);
+      }, 280);
+    }
+
+    function finishHeroTurn(eng) {
+      eng.camTargetPos.set(0, 4.4, 9.8);
+      eng.camTargetLook.set(0, 1.4, -2.5);
+      // Hide defeated enemies
+      eng.enemies.forEach(e => { if (e.hp <= 0) e.mesh.visible = false; });
+
+      // Check Victory!
+      if (eng.enemies.every(e => e.hp <= 0)) {
+        handleDqVictory(eng);
+        return;
+      }
+
+      // Advance to next alive hero or Enemy Turn
+      let nextHero = eng.activeHeroIdx + 1;
+      while (nextHero < eng.party.length && eng.party[nextHero].hp <= 0) nextHero++;
+      if (nextHero < eng.party.length) {
+        eng.activeHeroIdx = nextHero;
+        eng.busy = false;
+        renderDqHud(eng);
+        dqTypeLog(`▶ 輪到【${eng.party[nextHero].name}】行動了！`);
+      } else {
+        // Enemy Counter-Attack Phase
+        const attacker = eng.enemies.find(e => e.hp > 0);
+        const aliveHeroes = eng.party.filter(h => h.hp > 0);
+        if (attacker && aliveHeroes.length > 0) {
+          const vic = aliveHeroes[Math.floor(Math.random() * aliveHeroes.length)];
+          const rawDmg = Math.max(4, Math.round(attacker.atk * (vic.defending ? 0.45 : 0.9)));
+          vic.hp = Math.max(1, vic.hp - rawDmg); // Kid-friendly: leaves 1 HP clutch chance!
+          attacker.recoil = -0.8;
+          DQ_SYMPHONIC_AUDIO.playSfx("slash");
+          dqFlashScreen("#ef4444");
+          eng.camShake = 0.25;
+          dqTypeLog(`▶ ${attacker.name} 發動反擊！${vic.name} 受到了 ${rawDmg} 點傷害！`);
+        }
+        eng.party.forEach(h => { h.defending = false; });
+        setTimeout(() => {
+          eng.activeHeroIdx = 0;
+          eng.busy = false;
+          renderDqHud(eng);
+        }, 720);
+      }
+    }
+
+    function handleDqVictory(eng) {
+      eng.victory = true;
+      eng.busy = false;
+      const spec = DQ_STAGES[eng.stageIdx] || DQ_STAGES[0];
+      DQ_SYMPHONIC_AUDIO.stop();
+      DQ_SYMPHONIC_AUDIO.playSfx("level_up");
+      dqFlashScreen("#fde047");
+
+      eng.rpgExp += spec.expReward;
+      let lvUpMsg = "";
+      if (eng.rpgExp >= 60) {
+        eng.rpgExp -= 60;
+        eng.party.forEach(h => { h.lv += 1; h.maxHp += 14; h.hp = h.maxHp; h.maxMp += 6; h.mp = h.maxMp; h.atk += 7; });
+        lvUpMsg = `🎺 LEVEL UP!! 全隊升到了 Lv.${eng.party[0].lv}（HP+14、MP+6、攻擊+7）！`;
+      }
+
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      g.coins = (g.coins || 0) + spec.coinReward;
+      g.xp = (g.xp || 0) + spec.expReward;
+      g.starrDrops = (g.starrDrops || 0) + 1;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateGameHudValues === "function") updateGameHudValues();
+
+      renderDqHud(eng);
+      dqTypeLog(`▶ 戰鬥勝利！！獲得 ${spec.expReward} 經驗值與 ${spec.coinReward} 枚金幣！${lvUpMsg}`);
+
+      const ov = document.getElementById("dqQuizOverlay");
+      if (ov) {
+        ov.style.display = "flex";
+        ov.innerHTML = `
+          <div class="dq-win dq-quiz-card" style="text-align:center;border-color:#fde047;">
+            <div style="font-size:2.4rem;">🏆</div>
+            <div style="font-size:1.22rem;font-weight:900;color:#fde047;margin-top:4px;">【${spec.name}】魔物討伐勝利！</div>
+            <div style="font-size:0.88rem;color:#86efac;margin:8px 0;font-weight:900;">${lvUpMsg || "全隊默契大幅提升！"}</div>
+            <div style="font-size:0.84rem;color:#e2e8f0;margin-bottom:12px;">🎁 獲得：+${spec.coinReward} 🪙 金幣 ＋ ${spec.expReward} EXP ＋ 1 顆 ⭐ 星妙驚喜！</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              ${eng.stageIdx < 3 ? `<button type="button" onclick="selectDqRpgStage(${eng.stageIdx + 1})" style="background:#2563eb;color:#fff;border:2px solid #fde047;border-radius:10px;padding:8px 18px;font-weight:900;cursor:pointer;">⚔️ 前往下一張地圖！</button>` : ''}
+              <button type="button" onclick="selectDqRpgStage(${eng.stageIdx})" style="background:#16a34a;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font-weight:900;cursor:pointer;">🔄 再戰本關</button>
+              <button type="button" onclick="closeDqRpg3dModal()" style="background:#334155;color:#fff;border:1.5px solid #fff;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;">返回主城</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    function stepDqRpg3d(eng, dt, now) {
+      const tSec = now * 0.001;
+      eng.mixers.forEach(m => m.update(dt));
+
+      // Squishy DQ Slime Bounce & Enemy Recoil!
+      eng.enemies.forEach((e, i) => {
+        if (e.hp <= 0) return;
+        e.recoil *= Math.pow(0.02, dt);
+        const bounce = (e.kind.startsWith("slime")) ? Math.abs(Math.sin(tSec * 3.8 + i)) * 0.35 : Math.sin(tSec * 2.4 + i) * 0.12;
+        e.mesh.position.set(e.baseX, bounce, e.baseZ - e.recoil * 0.85);
+        if (e.kind.startsWith("slime")) {
+          const sq = 1.0 + Math.sin(tSec * 7.6 + i) * 0.08;
+          e.mesh.scale.set(1.0 / sq, sq, 1.0 / sq);
+        }
+      });
+
+      // Step 3D Spell VFX
+      for (let i = eng.vfxItems.length - 1; i >= 0; i--) {
+        const it = eng.vfxItems[i];
+        it.life -= dt;
+        if (it.life <= 0) {
+          eng.vfxGroup.remove(it.mesh);
+          eng.vfxItems.splice(i, 1);
+        } else {
+          if (it.kind === "ring") it.mesh.scale.addScalar(dt * 4.5);
+          else if (it.kind === "boom") it.mesh.scale.addScalar(dt * 3.2);
+          else it.mesh.rotation.y += dt * 7;
+          if (it.mesh.material) it.mesh.material.opacity = Math.max(0, it.life * 1.1);
+        }
+      }
+
+      // Dynamic DQ XI Action Camera Lerp + Shake
+      eng.camera.position.lerp(eng.camTargetPos, Math.min(1, dt * 6));
+      if (eng.camShake > 0.005) {
+        eng.camShake *= Math.pow(0.04, dt);
+        eng.camera.position.x += (Math.random() - 0.5) * eng.camShake;
+        eng.camera.position.y += (Math.random() - 0.5) * eng.camShake;
+      }
+      eng.camera.lookAt(eng.camTargetLook);
+    }
+
+    function mountOrSyncDqRpg3d() {
+      const mount = document.getElementById("dq3dMount");
+      if (!mount || typeof THREE === "undefined") return;
+      const eng = initDqRpg3dOnce();
+      if (!eng) return;
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 960;
+      const ph = mount.clientHeight || 460;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+    }
+  </script>
 
 
   <!-- ==================== 🎮 GODOT4_NATIVE_WORLD_BRIDGE_V1 MODAL ==================== -->
