@@ -9774,6 +9774,68 @@
       .anime-spells-bar { grid-template-columns: 1fr; }
     }
 
+    /* === 🎮 GODOT4_NATIVE_WORLD_BRIDGE_V1 STYLES === */
+    #godotNativeWorldModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10055;
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      padding: 8px;
+      gap: 6px;
+    }
+    .gnw-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border-radius: 14px;
+      padding: 6px 14px;
+      color: #fff;
+    }
+    .gnw-stage-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      background: #020617;
+    }
+    #godotNativeFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #godotNativeQuizOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .gnw-quiz-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92%;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
     /* === 👹 GODOT_BOSS_RAID_3D_V1 STYLES === */
     #bossRaid3dModal {
       position: fixed;
@@ -21382,6 +21444,10 @@ function enterGameStage(stage) {
 
             <!-- Right-Edge Sleek Vertical MMO Quick-Warp Dock -->
             <div class="mmo-right-dock">
+              <button type="button" class="mmo-right-btn" id="simBtnGodotNative" style="border-color:#fde047;background:linear-gradient(135deg,rgba(37,99,235,0.92),rgba(124,58,237,0.92));" onclick="openGodotNativeWorld()">
+                <span class="mmo-right-badge" style="background:#eab308;color:#0f172a;">4.3</span>
+                <span>🎮</span><span class="mmo-r-lbl">Godot 樂園</span>
+              </button>
               <button type="button" class="mmo-right-btn" id="simBtnBossRaid3d" style="border-color:#ef4444;" onclick="openBossRaid3dModal()">
                 <span class="mmo-right-badge" style="background:#dc2626;">BOSS</span>
                 <span>👹</span><span class="mmo-r-lbl">3D 打魔王</span>
@@ -34876,6 +34942,210 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+  <!-- ==================== 🎮 GODOT4_NATIVE_WORLD_BRIDGE_V1 MODAL ==================== -->
+  <div id="godotNativeWorldModal">
+    <div class="gnw-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:1rem;font-weight:900;color:#fde047;">🎮 原生 Godot 4.3 全 3D 快樂學習樂園（蛋仔跑酷塔 × 3D 奇蹟孵蛋 × 90秒打魔王）</span>
+        <span id="gnwBridgeStatus" style="font-size:0.72rem;background:#0284c7;padding:2px 9px;border-radius:99px;font-weight:900;">⚡ WebAssembly 載入中...</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <select id="gnwSubjSelect" style="background:#1e293b;color:#fde047;border:1.5px solid #38bdf8;border-radius:99px;padding:4px 10px;font-size:0.74rem;font-weight:900;">
+          <option value="all">🌟 五科綜合題庫</option>
+          <option value="數學">📐 數學</option>
+          <option value="國語">📖 國語</option>
+          <option value="自然">🔬 自然</option>
+          <option value="社會">🗺️ 社會</option>
+          <option value="英語">🔤 英語</option>
+        </select>
+        <button type="button" onclick="closeGodotNativeWorld()" style="background:#ef4444;color:#fff;border:none;border-radius:10px;padding:5px 14px;font-weight:900;cursor:pointer;">✕ 離開 Godot 樂園</button>
+      </div>
+    </div>
+    <div class="gnw-stage-wrap">
+      <iframe id="godotNativeFrame" title="Native Godot 4.3 3D Learning World" allow="autoplay; fullscreen"></iframe>
+      <div id="godotNativeQuizOverlay"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       🎮 GODOT4_NATIVE_WORLD_BRIDGE_V1 — Bidirectional Godot 4.3 Wasm Bridge
+       ========================================================================= */
+    window.__godotNativeOpen = false;
+    window.__godotNativeReady = false;
+    window.__godotNativeQuizSess = null;
+    window.__godotNativeRecentQIds = new Set();
+
+    function openGodotNativeWorld() {
+      window.__heavyModalActive = true;
+      window.__godotNativeOpen = true;
+      window.__godotNativeReady = false;
+      const m = document.getElementById("godotNativeWorldModal");
+      const f = document.getElementById("godotNativeFrame");
+      const st = document.getElementById("gnwBridgeStatus");
+      if (st) { st.textContent = "⚡ Godot 4.3 Wasm 啟動中..."; st.style.background = "#0284c7"; }
+      if (m) m.style.display = "flex";
+      if (f) f.src = "godot_world/index.html";
+    }
+
+    function closeGodotNativeWorld() {
+      window.__heavyModalActive = false;
+      window.__godotNativeOpen = false;
+      window.__godotNativeReady = false;
+      const m = document.getElementById("godotNativeWorldModal");
+      const f = document.getElementById("godotNativeFrame");
+      const ov = document.getElementById("godotNativeQuizOverlay");
+      if (ov) ov.style.display = "none";
+      if (f) f.src = "about:blank"; // 100% 0% GPU & Wasm memory release!
+      if (m) m.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function postToGodotNative(payload) {
+      const f = document.getElementById("godotNativeFrame");
+      if (f && f.contentWindow) {
+        f.contentWindow.postMessage(Object.assign({ source: "QUNYOU_PORTAL" }, payload), "*");
+      }
+    }
+
+    function openGodotNativeQuizModal(contextId, titleHint) {
+      const subj = document.getElementById("gnwSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__godotNativeRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__godotNativeRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__godotNativeRecentQIds.add(chosen.id);
+      window.__godotNativeQuizSess = {
+        context: contextId || "qblock",
+        title: titleHint || "答對 1 題釋放 Godot 4.3 3D 魔法！",
+        card: buildShuffledQuestionCard(chosen),
+        answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderGodotNativeQuizOverlay();
+    }
+
+    function renderGodotNativeQuizOverlay() {
+      const ov = document.getElementById("godotNativeQuizOverlay");
+      const sess = window.__godotNativeQuizSess;
+      if (!ov || !sess) return;
+      const c = sess.card;
+      ov.style.display = "flex";
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 41, 59, 0.95)", bd = "#475569";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.42)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.42)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" ${sess.answered ? "disabled" : ""} onclick="answerGodotNativeQuiz(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:12px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>`;
+      }).join("");
+
+      let fbHtml = "";
+      if (sess.answered) {
+        if (sess.isCorrect) {
+          fbHtml = `
+            <div style="margin-top:10px;background:rgba(22,163,74,0.25);border:1.5px solid #4ade80;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#86efac;font-size:0.9rem;">🎉 完全正確！已傳送能量回 Godot 4.3 3D 世界（+25 🪙）！</div>
+              <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;">💡 <strong>解析</strong>：${c.exp}</div>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button type="button" onclick="closeGodotNativeQuizOverlay(true)" style="background:#22c55e;color:#052e16;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">✨ 回到 Godot 3D 看特效！</button>
+              </div>
+            </div>`;
+        } else {
+          fbHtml = `
+            <div style="margin-top:10px;background:rgba(220,38,38,0.25);border:1.5px solid #f87171;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#fca5a5;font-size:0.9rem;">💪 差一點點！看懂詳解再答一次就能在 3D 世界發動特效！</div>
+              <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;">📖 <strong>正確解析</strong>：${c.exp}</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" onclick="retryGodotNativeQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+                <button type="button" onclick="closeGodotNativeQuizOverlay(false)" style="background:#475569;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;">返回 3D 世界</button>
+              </div>
+            </div>`;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="gnw-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.75rem;font-weight:900;">🎮 ${sess.title}</span>
+            <button type="button" onclick="closeGodotNativeQuizOverlay(false)" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.95rem;font-weight:900;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+          ${fbHtml}
+        </div>`;
+    }
+
+    function answerGodotNativeQuiz(slotIdx) {
+      const sess = window.__godotNativeQuizSess;
+      if (!sess || sess.answered) return;
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      if (sess.isCorrect) {
+        const g = (userState && userState.gamification) || getDefaultGamification();
+        g.coins = (g.coins || 0) + 25;
+        g.xp = (g.xp || 0) + 25;
+        if (typeof saveProgressState === "function") saveProgressState();
+        if (typeof updateGameHudValues === "function") updateGameHudValues();
+        postToGodotNative({ type: "QUIZ_RESULT", context: sess.context, correct: true, rewardCoins: 25 });
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === sess.card.id);
+        sess.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+        postToGodotNative({ type: "QUIZ_RESULT", context: sess.context, correct: false, rewardCoins: 0 });
+      }
+      renderGodotNativeQuizOverlay();
+    }
+
+    function retryGodotNativeQuizNow() {
+      const sess = window.__godotNativeQuizSess;
+      if (!sess || !sess.retryCard) return;
+      window.__godotNativeQuizSess = {
+        context: sess.context, title: sess.title, card: sess.retryCard,
+        answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderGodotNativeQuizOverlay();
+    }
+
+    function closeGodotNativeQuizOverlay() {
+      const ov = document.getElementById("godotNativeQuizOverlay");
+      if (ov) ov.style.display = "none";
+      window.__godotNativeQuizSess = null;
+    }
+
+    window.addEventListener("message", ev => {
+      const d = ev && ev.data;
+      if (!d || d.source !== "GODOT_4_WORLD") return;
+      if (d.type === "GODOT_READY") {
+        window.__godotNativeReady = true;
+        const st = document.getElementById("gnwBridgeStatus");
+        if (st) { st.textContent = "✅ Godot 4.3 引擎已就緒 (60 FPS)"; st.style.background = "#16a34a"; }
+        const g = (userState && userState.gamification) || getDefaultGamification();
+        postToGodotNative({ type: "SYNC_STATE", coins: g.coins || 0, xp: g.xp || 0, heroName: (userState && userState.displayName) || "Hero" });
+      } else if (d.type === "REQUEST_QUIZ") {
+        openGodotNativeQuizModal(d.context, d.title);
+      } else if (d.type === "GODOT_REWARD") {
+        const g = (userState && userState.gamification) || getDefaultGamification();
+        g.coins = (g.coins || 0) + (Number(d.coins) || 0);
+        g.xp = (g.xp || 0) + (Number(d.xp) || 0);
+        if (typeof saveProgressState === "function") saveProgressState();
+        if (typeof updateGameHudValues === "function") updateGameHudValues();
+      }
+    });
+  </script>
 
 
   <!-- ==================== 👹 GODOT_BOSS_RAID_3D_V1 MODAL ==================== -->
