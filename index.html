@@ -9774,6 +9774,252 @@
       .anime-spells-bar { grid-template-columns: 1fr; }
     }
 
+    /* === 👹 GODOT_BOSS_RAID_3D_V1 STYLES === */
+    #bossRaid3dModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10040;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .br3d-shell {
+      width: 100%;
+      max-width: 1020px;
+      background: linear-gradient(180deg, #1a0b1e 0%, #0f172a 100%);
+      border: 2px solid rgba(248, 113, 113, 0.72);
+      border-radius: 22px;
+      padding: 10px 12px 12px;
+      color: #fff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), 0 0 36px rgba(239, 68, 68, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 96vh;
+    }
+    .br3d-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .br3d-stage-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .br3d-stage-tab {
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .br3d-stage-tab.active {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      border-color: #fef08a;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    }
+    .br3d-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(430px, 60vh, 560px);
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #450a0a 0%, #1e1b4b 55%, #020617 100%);
+      border: 2px solid rgba(251, 146, 60, 0.55);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #bossRaid3dMount {
+      width: 100%;
+      height: 100%;
+    }
+    /* Boss Cinematic Top Health Bar */
+    .br3d-boss-hud {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 84%);
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(248, 113, 113, 0.72);
+      border-radius: 14px;
+      padding: 6px 12px;
+      pointer-events: none;
+    }
+    .br3d-boss-hp-track {
+      height: 13px;
+      background: #090d16;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 4px;
+      position: relative;
+    }
+    .br3d-boss-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #dc2626 0%, #f97316 55%, #facc15 100%);
+      transition: width 0.12s ease-out;
+    }
+    .br3d-boss-hp-fill.shielded {
+      background: linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #e879f9 100%);
+      box-shadow: 0 0 12px #c084fc;
+    }
+    /* Hero HP & Ult Charge HUD (Bottom-Left) */
+    .br3d-hero-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border-radius: 14px;
+      padding: 7px 11px;
+      width: 215px;
+      pointer-events: none;
+    }
+    .br3d-bar-mini {
+      height: 8px;
+      background: #090d16;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    /* Floating Combat Action Buttons (Bottom-Right) */
+    .br3d-action-cluster {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 7;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .br3d-ult-btn {
+      border-radius: 16px;
+      border: 2px solid #fde047;
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      animation: br3dUltPulse 1.1s ease-in-out infinite;
+    }
+    .br3d-ult-btn.locked {
+      background: rgba(30, 41, 59, 0.82);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #94a3b8;
+      box-shadow: none;
+      animation: none;
+      cursor: not-allowed;
+    }
+    .br3d-ult-btn.shield-break {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      border-color: #f5d0fe;
+      box-shadow: 0 0 26px rgba(192, 132, 252, 0.85);
+    }
+    @keyframes br3dUltPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .br3d-dash-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc 0%, #0284c7 65%, #0c4a6e 100%);
+      border: 3px solid #fff;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.55);
+    }
+    .br3d-dash-btn:active { transform: scale(0.92); }
+
+    .br3d-float-txt {
+      position: absolute;
+      z-index: 8;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 12px rgba(250, 204, 21, 0.7);
+      pointer-events: none;
+      animation: br3dFloatUp 0.9s ease-out forwards;
+    }
+    @keyframes br3dFloatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.88); }
+      25% { opacity: 1; transform: translate(-50%, -18px) scale(1.16); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+
+    /* Quiz & Victory Overlays */
+    .br3d-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .br3d-quiz-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 94%;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+      border: 2.5px solid #facc15;
+      border-radius: 20px;
+      padding: 14px 16px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+    .br3d-joy-ring {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.7);
+      background: rgba(15, 23, 42, 0.3);
+      pointer-events: none;
+      display: none;
+      z-index: 6;
+      transform: translate(-50%, -50%);
+    }
+    .br3d-joy-knob {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #fff;
+      transform: translate(-50%, -50%);
+    }
+
     /* === 🎯 SNIPE_FOR_ANIMALS_3D_V1 STYLES === */
     .snipe-modal-backdrop {
       display: none;
@@ -21136,6 +21382,10 @@ function enterGameStage(stage) {
 
             <!-- Right-Edge Sleek Vertical MMO Quick-Warp Dock -->
             <div class="mmo-right-dock">
+              <button type="button" class="mmo-right-btn" id="simBtnBossRaid3d" style="border-color:#ef4444;" onclick="openBossRaid3dModal()">
+                <span class="mmo-right-badge" style="background:#dc2626;">BOSS</span>
+                <span>👹</span><span class="mmo-r-lbl">3D 打魔王</span>
+              </button>
               <button type="button" class="mmo-right-btn" id="simBtnAnimeMerge" style="border-color:#f472b6;" onclick="openAnimeMergeModal()">
                 <span class="mmo-right-badge" style="background:#db2777;">NEW</span>
                 <span>🌸</span><span class="mmo-r-lbl">星願合成屋</span>
@@ -34626,6 +34876,1221 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+  <!-- ==================== 👹 GODOT_BOSS_RAID_3D_V1 MODAL ==================== -->
+  <div id="bossRaid3dModal">
+    <div class="br3d-shell">
+      <div class="br3d-topbar">
+        <div>
+          <div style="font-size:1.05rem;font-weight:900;color:#fde047;">⚔️ 3D 諸神競技場・魔王討伐戰（Godot 4 Action Raid）</div>
+          <div style="font-size:0.71rem;color:#cbd5e1;">WASD/搖桿閃避紅圈彈幕 ｜ 空白鍵極限衝刺充能 ｜ 答 1 題釋放天降星光軌道砲＆轟碎魔王金盾！</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="br3d-stage-tabs" id="br3dStageTabs">
+            <button type="button" class="br3d-stage-tab active" data-stage="0" onclick="selectBossRaid3dStage(0)">🪲 獨角仙巨像</button>
+            <button type="button" class="br3d-stage-tab" data-stage="1" onclick="selectBossRaid3dStage(1)">🐝 機甲蜂王</button>
+            <button type="button" class="br3d-stage-tab" data-stage="2" onclick="selectBossRaid3dStage(2)">🤖 混沌機神</button>
+          </div>
+          <select id="br3dSubjSelect" style="background:#1e293b;color:#fde047;border:1.5px solid #f59e0b;border-radius:99px;padding:4px 9px;font-size:0.72rem;font-weight:900;">
+            <option value="all">🌟 五科綜合</option>
+            <option value="數學">📐 數學</option>
+            <option value="國語">📖 國語</option>
+            <option value="自然">🔬 自然</option>
+            <option value="社會">🗺️ 社會</option>
+            <option value="英語">🔤 英語</option>
+          </select>
+          <button type="button" onclick="closeBossRaid3dModal()" style="background:#ef4444;color:#fff;border:none;border-radius:50%;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+      </div>
+
+      <div class="br3d-viewport" id="br3dViewport">
+        <!-- Boss HP Bar -->
+        <div class="br3d-boss-hud">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:900;">
+            <span id="br3dBossTitle" style="color:#fca5a5;">🪲 Stage 1｜裝甲獨角仙巨像</span>
+            <span id="br3dBossHpTxt" style="color:#fde047;">1000 / 1000 HP</span>
+          </div>
+          <div class="br3d-boss-hp-track">
+            <div class="br3d-boss-hp-fill" id="br3dBossHpFill"></div>
+          </div>
+          <div id="br3dBossStatusTxt" style="font-size:0.66rem;color:#e2e8f0;margin-top:3px;text-align:center;">
+            🔥 紅圈預警展開時按【空白鍵】衝刺閃避，極限閃避加速充能必殺技！
+          </div>
+        </div>
+
+        <!-- Hero HP & Ult Charge -->
+        <div class="br3d-hero-hud">
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:900;">
+            <span style="color:#7dd3fc;">🛡️ 勇者血量</span>
+            <span id="br3dHeroHpTxt" style="color:#86efac;">100 / 100</span>
+          </div>
+          <div class="br3d-bar-mini"><div id="br3dHeroHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#4ade80);"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.7rem;font-weight:900;margin-top:5px;">
+            <span style="color:#fde047;">⚡ 星光必殺能量</span>
+            <span id="br3dUltTxt" style="color:#fde047;">35%</span>
+          </div>
+          <div class="br3d-bar-mini"><div id="br3dUltFill" style="height:100%;width:35%;background:linear-gradient(90deg,#f59e0b,#fde047);"></div></div>
+        </div>
+
+        <!-- Action Cluster: Ult/Shield-Break Quiz Button + Dash Button -->
+        <div class="br3d-action-cluster">
+          <button type="button" class="br3d-ult-btn locked" id="br3dUltBtn" onclick="triggerBossRaidQuizAction()">
+            <span id="br3dUltBtnTitle">⚡ 必殺充能中 (35%)</span>
+            <span id="br3dUltBtnSub" style="font-size:0.65rem;opacity:0.9;">滿 100% 按 [Q] 答題轟炸！</span>
+          </button>
+          <button type="button" class="br3d-dash-btn" id="br3dDashBtn" onpointerdown="event.stopPropagation();triggerBossRaidDash()">
+            <span style="font-size:1.35rem;line-height:1;">💨</span>
+            <span>衝刺</span>
+          </button>
+        </div>
+
+        <div class="br3d-joy-ring" id="br3dJoyRing"><div class="br3d-joy-knob" id="br3dJoyKnob"></div></div>
+        <div id="bossRaid3dMount"></div>
+        <div class="br3d-overlay" id="bossRaidQuizOverlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/godot_boss_raid_bundle.js"></script>
+  <script>
+    /* =========================================================================
+       👹 GODOT_BOSS_RAID_3D_V1 — 3D Action Boss Raid Engine (Three.js r160)
+       ========================================================================= */
+    const BOSS_RAID_STAGES = [
+      {
+        idx: 0, id: "beetle", glbKey: "beetle_bot", name: "裝甲獨角仙巨像", icon: "🪲",
+        maxHp: 1000, scale: 3.4, hoverY: 0.0, speed: 3.6, color: "#f97316",
+        rewardCoins: 60, rewardXp: 80, attackRate: 2.35, pattern: "slam_charge"
+      },
+      {
+        idx: 1, id: "bee", glbKey: "bee_bot", name: "深淵機甲蜂王", icon: "🐝",
+        maxHp: 1400, scale: 5.0, hoverY: 1.05, speed: 4.5, color: "#eab308",
+        rewardCoins: 95, rewardXp: 120, attackRate: 2.05, pattern: "bullet_ring"
+      },
+      {
+        idx: 2, id: "gdbot", glbKey: "gdbot", name: "終極混沌機神・Prime", icon: "🤖",
+        maxHp: 1850, scale: 4.1, hoverY: 0.0, speed: 4.2, color: "#c084fc",
+        rewardCoins: 140, rewardXp: 180, attackRate: 1.85, pattern: "laser_meteor"
+      }
+    ];
+
+    window.__bossRaid3dEng = null;
+    window.__bossRaid3dPaused = true;
+    window.__bossRaidTemplates = null;
+    window.__bossRaidLoadPromise = null;
+    window.__bossRaidRecentQIds = new Set();
+
+    function loadAllBossRaidTemplates() {
+      if (window.__bossRaidTemplates) return Promise.resolve(window.__bossRaidTemplates);
+      if (window.__bossRaidLoadPromise) return window.__bossRaidLoadPromise;
+      const bundle = window.GODOT_BOSS_RAID_BUNDLE || {};
+      const keys = Object.keys(bundle);
+      if (!keys.length || typeof THREE === "undefined" || !THREE.GLTFLoader) return Promise.resolve({});
+      const loader = new THREE.GLTFLoader();
+      window.__bossRaidLoadPromise = Promise.all(keys.map(k => new Promise(resolve => {
+        try {
+          const bin = atob(bundle[k]);
+          const u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          loader.parse(u8.buffer, "", gltf => {
+            gltf.scene.traverse(n => {
+              if (n.isMesh) {
+                n.frustumCulled = false;
+                if (n.material && n.material.map) { n.material.map.colorSpace = THREE.SRGBColorSpace; n.material.needsUpdate = true; }
+              }
+            });
+            resolve([k, gltf]);
+          }, () => resolve([k, null]));
+        } catch (e) { resolve([k, null]); }
+      }))).then(entries => {
+        const map = {};
+        entries.forEach(([k, v]) => { if (v) map[k] = v; });
+        window.__bossRaidTemplates = map;
+        return map;
+      });
+      return window.__bossRaidLoadPromise;
+    }
+
+    function makeBossArenaCircleTex() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const cx = 256, cy = 256;
+      const rg = ctx.createRadialGradient(cx, cy, 30, cx, cy, 245);
+      rg.addColorStop(0, "rgba(239, 68, 68, 0.32)");
+      rg.addColorStop(0.65, "rgba(249, 115, 22, 0.2)");
+      rg.addColorStop(1, "rgba(239, 68, 68, 0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = "#f97316";
+      ctx.shadowColor = "#ef4444";
+      ctx.shadowBlur = 10;
+      [235, 212, 138].forEach((r, i) => {
+        ctx.lineWidth = i === 0 ? 6 : 3.5;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 4;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * 138, cy + Math.sin(a) * 138);
+        ctx.lineTo(cx + Math.cos(a) * 212, cy + Math.sin(a) * 212);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeMoltenMagmaTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#2b0909";
+      ctx.fillRect(0, 0, 512, 512);
+      // Glowing molten lava veins & magma pools
+      for (let i = 0; i < 48; i++) {
+        const x = (i * 97) % 512, y = (i * 151) % 512, r = 34 + (i % 5) * 18;
+        const rg = ctx.createRadialGradient(x, y, 4, x, y, r);
+        rg.addColorStop(0, "rgba(254, 240, 138, 0.92)");
+        rg.addColorStop(0.35, "rgba(249, 115, 22, 0.72)");
+        rg.addColorStop(0.75, "rgba(185, 28, 28, 0.35)");
+        rg.addColorStop(1, "rgba(43, 9, 9, 0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      ctx.strokeStyle = "rgba(253, 224, 71, 0.55)";
+      ctx.lineWidth = 5;
+      for (let k = 0; k < 14; k++) {
+        ctx.beginPath();
+        ctx.moveTo((k * 43) % 512, 0);
+        ctx.bezierCurveTo((k * 127) % 512, 170, (k * 73) % 512, 340, (k * 193) % 512, 512);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeBrazierFlameTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext("2d");
+      const rg = ctx.createRadialGradient(64, 82, 6, 64, 64, 56);
+      rg.addColorStop(0, "rgba(255, 255, 255, 1)");
+      rg.addColorStop(0.28, "rgba(254, 240, 138, 0.95)");
+      rg.addColorStop(0.6, "rgba(249, 115, 22, 0.72)");
+      rg.addColorStop(1, "rgba(220, 38, 38, 0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function spawnBossRaidFloatText(txt, colorHex) {
+      const vp = document.getElementById("br3dViewport");
+      if (!vp) return;
+      const slot = (window.__br3dFloatSlot || 0) % 3;
+      window.__br3dFloatSlot = slot + 1;
+      const d = document.createElement("div");
+      d.className = "br3d-float-txt";
+      d.style.left = (44 + (slot - 1) * 8) + "%";
+      d.style.top = (28 + slot * 11) + "%";
+      d.style.fontSize = txt.includes("9999") || txt.includes("破盾") ? "1.35rem" : "1.02rem";
+      d.style.color = colorHex || "#fde047";
+      d.textContent = txt;
+      vp.appendChild(d);
+      setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 920);
+    }
+
+    function openBossRaid3dModal(stageIdx) {
+      window.__heavyModalActive = true;
+      const m = document.getElementById("bossRaid3dModal");
+      if (!m) return;
+      m.style.display = "flex";
+      const eng = initBossRaid3dOnce();
+      mountOrSyncBossRaid3d();
+      if (eng) startBossRaidStage(eng, typeof stageIdx === "number" ? stageIdx : eng.stageIdx);
+    }
+
+    function closeBossRaid3dModal() {
+      window.__heavyModalActive = false;
+      window.__bossRaid3dPaused = true;
+      const m = document.getElementById("bossRaid3dModal");
+      if (m) m.style.display = "none";
+      const ov = document.getElementById("bossRaidQuizOverlay");
+      if (ov) ov.style.display = "none";
+      if (window.__bossRaid3dEng) {
+        window.__bossRaid3dEng.quizOpen = false;
+        window.__bossRaid3dEng.activeQuizSess = null;
+      }
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function selectBossRaid3dStage(idx) {
+      const eng = window.__bossRaid3dEng || initBossRaid3dOnce();
+      if (!eng) return;
+      startBossRaidStage(eng, idx);
+    }
+
+    function initBossRaid3dOnce() {
+      if (window.__bossRaid3dEng || typeof THREE === "undefined") return window.__bossRaid3dEng;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x1a0b1e, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(46, 1.85, 0.1, 140);
+      camera.position.set(0, 12.2, 16.5);
+      camera.lookAt(0, 1.2, -1.5);
+
+      let renderer = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+      } catch (e) { return null; }
+      renderer.domElement.id = "bossRaid3dCanvas";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+
+      // Dramatic Colosseum Volcanic + Celestial Lighting
+      scene.add(new THREE.HemisphereLight(0xfef3c7, 0x450a0a, 1.2));
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.65);
+      keyLight.position.set(10, 18, 12);
+      scene.add(keyLight);
+      const lavaRim = new THREE.DirectionalLight(0xf97316, 1.15);
+      lavaRim.position.set(-10, 8, -12);
+      scene.add(lavaRim);
+      const bossSpot = new THREE.PointLight(0xef4444, 1.8, 18);
+      bossSpot.position.set(0, 5.5, -3.5);
+      scene.add(bossSpot);
+
+      // ==================== VOLCANIC COLOSSEUM ARENA ====================
+      const arenaGroup = new THREE.Group();
+      scene.add(arenaGroup);
+
+      // Molten Lava Sea below Arena (Animated Magma Rivers Texture!)
+      const magmaTex = makeMoltenMagmaTexture();
+      const lavaSea = new THREE.Mesh(
+        new THREE.CircleGeometry(46, 48),
+        new THREE.MeshBasicMaterial({ map: magmaTex })
+      );
+      lavaSea.rotation.x = -Math.PI / 2;
+      lavaSea.position.y = -1.6;
+      arenaGroup.add(lavaSea);
+
+      const lavaGlowRing = new THREE.Mesh(
+        new THREE.RingGeometry(12.2, 14.2, 48),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
+      );
+      lavaGlowRing.rotation.x = -Math.PI / 2;
+      lavaGlowRing.position.y = -0.3;
+      arenaGroup.add(lavaGlowRing);
+
+      // Obsidian Colosseum Floor (Radius 12.2)
+      const floorMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(12.2, 11.4, 1.4, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.25 })
+      );
+      floorMesh.position.y = -0.7;
+      arenaGroup.add(floorMesh);
+
+      const floorRim = new THREE.Mesh(
+        new THREE.TorusGeometry(12.15, 0.35, 10, 48),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.3 })
+      );
+      floorRim.rotation.x = Math.PI / 2;
+      floorRim.position.y = 0.05;
+      arenaGroup.add(floorRim);
+
+      // Rotating Glowing Arcane Rune Circle on Floor
+      const runeCircle = new THREE.Mesh(
+        new THREE.PlaneGeometry(14.5, 14.5),
+        new THREE.MeshBasicMaterial({ map: makeBossArenaCircleTex(), transparent: true, opacity: 0.85, depthWrite: false })
+      );
+      runeCircle.rotation.x = -Math.PI / 2;
+      runeCircle.position.y = 0.03;
+      arenaGroup.add(runeCircle);
+
+      // Rising Fiery Ember Particles (60 glowing sparks)
+      const embers = [];
+      const emberGeo = new THREE.OctahedronGeometry(0.11, 0);
+      const emberMat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+      for (let i = 0; i < 60; i++) {
+        const em = new THREE.Mesh(emberGeo, emberMat);
+        const a = Math.random() * Math.PI * 2;
+        const r = 4 + Math.random() * 14;
+        em.position.set(Math.cos(a) * r, Math.random() * 9, Math.sin(a) * r);
+        arenaGroup.add(em);
+        embers.push({ mesh: em, vy: 0.8 + Math.random() * 1.4, phase: Math.random() * 6.28 });
+      }
+
+      // Dynamic Groups
+      const propsGroup = new THREE.Group();
+      const bossHolder = new THREE.Group();
+      const heroHolder = new THREE.Group();
+      const hazardsGroup = new THREE.Group();
+      const shotsGroup = new THREE.Group();
+      const vfxGroup = new THREE.Group();
+      const chestHolder = new THREE.Group();
+      chestHolder.visible = false;
+      scene.add(propsGroup, bossHolder, heroHolder, hazardsGroup, shotsGroup, vfxGroup, chestHolder);
+
+      // Boss Aegis Knowledge Shield Sphere (50% HP phase!)
+      const shieldSphere = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.65, 2),
+        new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.88 })
+      );
+      const shieldCore = new THREE.Mesh(
+        new THREE.SphereGeometry(2.55, 20, 16),
+        new THREE.MeshBasicMaterial({ color: 0x9333ea, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+      );
+      const shieldGroup = new THREE.Group();
+      shieldGroup.add(shieldSphere, shieldCore);
+      shieldGroup.position.y = 1.65;
+      shieldGroup.visible = false;
+      bossHolder.add(shieldGroup);
+
+      // Boss Ground Danger Shadow Ring
+      const bossAuraRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.75, 2.05, 32),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+      );
+      bossAuraRing.rotation.x = -Math.PI / 2;
+      bossAuraRing.position.y = 0.06;
+      bossHolder.add(bossAuraRing);
+
+      // Triple-Layer Cinema Orbital Starlight Cannon Ultimate Pillar VFX
+      const ultBeam = new THREE.Group();
+      const ultBeamMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+      const ultCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+      const ultRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+      const ultOuterMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.9, 24, 24, 1, true), ultBeamMat);
+      const ultCoreMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.35, 24, 20, 1, true), ultCoreMat);
+      const ultShockRing = new THREE.Mesh(new THREE.RingGeometry(2.2, 3.6, 36), ultRingMat);
+      ultShockRing.rotation.x = -Math.PI / 2;
+      ultShockRing.position.y = -10.85;
+      ultBeam.add(ultOuterMesh, ultCoreMesh, ultShockRing);
+      ultBeam.position.y = 11;
+      vfxGroup.add(ultBeam);
+
+      // Hero Fallback + Glowing Ring + Sword Anchor
+      const heroFallback = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.42, 0.85, 6, 12),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1, emissiveIntensity: 0.35 })
+      );
+      heroFallback.position.y = 0.9;
+      heroHolder.add(heroFallback);
+
+      const heroRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.68, 0.86, 24),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+      );
+      heroRing.rotation.x = -Math.PI / 2;
+      heroRing.position.y = 0.05;
+      heroHolder.add(heroRing);
+
+      const swordAnchor = new THREE.Group();
+      swordAnchor.position.set(0.68, 1.05, 0.35);
+      heroHolder.add(swordAnchor);
+
+      const eng = {
+        scene, camera, renderer, runeCircle, lavaGlowRing, magmaTex, embers, bossSpot,
+        propsGroup, bossHolder, heroHolder, heroFallback, heroRing, swordAnchor,
+        shieldGroup, shieldSphere, bossAuraRing, ultBeam, ultBeamMat, ultCoreMat, ultRingMat, ultShockRing,
+        flameSprites: [],
+        hazardsGroup, shotsGroup, vfxGroup, chestHolder,
+        assetsLoaded: false,
+        loadedGlbs: [],
+        stageIdx: 0,
+        bossModel: null, bossMixer: null, bossActions: {},
+        heroModel: null, heroMixer: null,
+        chestModel: null, chestMixer: null, chestOpenAction: null,
+        // Combat State
+        heroX: 0, heroZ: 6.8, heroHp: 100, heroMaxHp: 100,
+        dashUntil: 0, dashCdUntil: 0, invulnUntil: 0, dashVx: 0, dashVz: 0,
+        ultCharge: 35,
+        bossX: 0, bossZ: -3.2, bossHp: 1000, bossMaxHp: 1000,
+        shieldTriggered: false, shieldActive: false,
+        stunUntil: 0, bossNextAtkAt: 0, victory: false,
+        ultBeamLife: 0, camShake: 0,
+        autoFireAt: 0,
+        telegraphs: [],
+        bossBullets: [],
+        heroShots: [],
+        vfxSparks: [],
+        keys: { w: false, a: false, s: false, d: false },
+        joyVec: { x: 0, y: 0 },
+        quizOpen: false,
+        activeQuizSess: null,
+        baseCamPos: new THREE.Vector3(0, 12.2, 16.5)
+      };
+
+      // Load 12 Godot 4 Boss Raid GLBs (3 Bosses + 9 Colosseum Arena Props)
+      loadAllBossRaidTemplates().then(tpls => {
+        eng.loadedGlbs = Object.keys(tpls);
+        eng.assetsLoaded = eng.loadedGlbs.length > 0;
+
+        // Build Scenic Colosseum Arc of 6 Pillars + Flickering Flame Braziers (Open South Foreground!)
+        const flameTex = makeBrazierFlameTexture();
+        [-2.75, -2.15, -1.85, -1.29, -0.99, -0.39].forEach((ang, i) => {
+          const px = Math.cos(ang) * 11.4, pz = Math.sin(ang) * 11.4;
+          if (tpls.column) {
+            const col = tpls.column.scene.clone(true);
+            col.scale.set(3.4, 3.6, 3.4);
+            col.position.set(px, 0, pz);
+            eng.propsGroup.add(col);
+          }
+          // Glowing Additive Brazier Flame Sprite atop each pillar!
+          const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          fl.position.set(px, 4.55, pz);
+          fl.scale.set(2.2, 2.6, 1);
+          eng.propsGroup.add(fl);
+          eng.flameSprites.push({ sprite: fl, phase: i * 1.1 });
+          if (tpls.banner && i % 2 === 0) {
+            const bn = tpls.banner.scene.clone(true);
+            bn.scale.set(2.8, 2.8, 2.8);
+            bn.position.set(Math.cos(ang) * 10.6, 0.2, Math.sin(ang) * 10.6);
+            bn.lookAt(0, 0.2, 0);
+            eng.propsGroup.add(bn);
+          }
+        });
+        if (tpls.gate) {
+          const gt = tpls.gate.scene.clone(true);
+          gt.scale.set(4.5, 4.2, 4.5);
+          gt.position.set(0, 0, -11.6);
+          eng.propsGroup.add(gt);
+        }
+        if (tpls.rocks) {
+          [[-9.6, -5.8], [9.6, -5.8], [-10.8, 1.5], [10.8, 1.5]].forEach(([rx, rz], i) => {
+            const rk = tpls.rocks.scene.clone(true);
+            rk.scale.set(3.0, 2.4, 3.0);
+            rk.position.set(rx, 0, rz);
+            rk.rotation.y = i * 1.4;
+            eng.propsGroup.add(rk);
+          });
+        }
+        if (tpls.weapon_sword) {
+          const sw = tpls.weapon_sword.scene.clone(true);
+          sw.scale.set(2.4, 2.4, 2.4);
+          sw.rotation.x = 0.65;
+          eng.swordAnchor.add(sw);
+        }
+        if (tpls.chest) {
+          const ch = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(tpls.chest.scene) : tpls.chest.scene.clone(true);
+          ch.scale.set(3.4, 3.4, 3.4);
+          eng.chestHolder.add(ch);
+          eng.chestModel = ch;
+          const cm = new THREE.AnimationMixer(ch);
+          eng.chestMixer = cm;
+          const openClip = (tpls.chest.animations || []).find(a => a.name.toLowerCase() === "open") || tpls.chest.animations[0];
+          if (openClip) {
+            eng.chestOpenAction = cm.clipAction(openClip);
+            eng.chestOpenAction.setLoop(THREE.LoopOnce);
+            eng.chestOpenAction.clampWhenFinished = true;
+          }
+        }
+        spawnBossModelForStage(eng, eng.stageIdx);
+      });
+
+      // Load Playable Anime Hero (Sophia!) from GDQuest Anime Bundle
+      if (typeof loadAllAnimeCharsOnce === "function") {
+        loadAllAnimeCharsOnce().then(atpls => {
+          if (atpls && atpls.sophia) {
+            const sh = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(atpls.sophia.scene) : atpls.sophia.scene.clone(true);
+            sh.scale.set(1.38, 1.38, 1.38);
+            eng.heroFallback.visible = false;
+            eng.heroHolder.add(sh);
+            eng.heroModel = sh;
+            const hm = new THREE.AnimationMixer(sh);
+            const runClip = (atpls.sophia.animations || []).find(a => /run|idle/i.test(a.name)) || atpls.sophia.animations[0];
+            if (runClip) hm.clipAction(runClip).play();
+            eng.heroMixer = hm;
+          }
+        });
+      }
+
+      // Keyboard + Mobile Touch Joystick Controls
+      window.addEventListener("keydown", e => {
+        if (window.__bossRaid3dPaused || eng.quizOpen) return;
+        const k = e.key.toLowerCase();
+        if (k === "w" || k === "arrowup") eng.keys.w = true;
+        if (k === "s" || k === "arrowdown") eng.keys.s = true;
+        if (k === "a" || k === "arrowleft") eng.keys.a = true;
+        if (k === "d" || k === "arrowright") eng.keys.d = true;
+        if (e.code === "Space") { e.preventDefault(); triggerBossRaidDash(); }
+        if (k === "q") { e.preventDefault(); triggerBossRaidQuizAction(); }
+      });
+      window.addEventListener("keyup", e => {
+        const k = e.key.toLowerCase();
+        if (k === "w" || k === "arrowup") eng.keys.w = false;
+        if (k === "s" || k === "arrowdown") eng.keys.s = false;
+        if (k === "a" || k === "arrowleft") eng.keys.a = false;
+        if (k === "d" || k === "arrowright") eng.keys.d = false;
+      });
+
+      let joyActive = false, jx0 = 0, jy0 = 0;
+      renderer.domElement.addEventListener("pointerdown", e => {
+        if (eng.quizOpen) return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        joyActive = true;
+        jx0 = e.clientX - rect.left; jy0 = e.clientY - rect.top;
+        const jr = document.getElementById("br3dJoyRing");
+        if (jr) { jr.style.left = jx0 + "px"; jr.style.top = jy0 + "px"; jr.style.display = "block"; }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!joyActive) return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        const vx = (e.clientX - rect.left) - jx0, vy = (e.clientY - rect.top) - jy0;
+        const len = Math.min(40, Math.hypot(vx, vy));
+        const ang = Math.atan2(vy, vx);
+        eng.joyVec.x = (Math.cos(ang) * len) / 40;
+        eng.joyVec.y = (Math.sin(ang) * len) / 40;
+        const jk = document.getElementById("br3dJoyKnob");
+        if (jk) jk.style.transform = `translate(calc(-50% + ${Math.cos(ang) * len}px), calc(-50% + ${Math.sin(ang) * len}px))`;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!joyActive) return;
+        joyActive = false;
+        eng.joyVec.x = 0; eng.joyVec.y = 0;
+        const jr = document.getElementById("br3dJoyRing");
+        if (jr) jr.style.display = "none";
+      });
+
+      window.__bossRaid3dEng = eng;
+
+      let lastTs = performance.now();
+      function tick(now) {
+        requestAnimationFrame(tick);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        const modal = document.getElementById("bossRaid3dModal");
+        const visible = !!modal && modal.style.display === "flex";
+        window.__bossRaid3dPaused = !visible;
+        if (!visible) return;
+        stepBossRaid3d(eng, dt, now);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(tick);
+      return eng;
+    }
+
+    function spawnBossModelForStage(eng, stageIdx) {
+      if (eng.bossModel) { eng.bossHolder.remove(eng.bossModel); eng.bossModel = null; }
+      eng.bossMixer = null; eng.bossActions = {};
+      const spec = BOSS_RAID_STAGES[stageIdx] || BOSS_RAID_STAGES[0];
+      const tpl = window.__bossRaidTemplates && window.__bossRaidTemplates[spec.glbKey];
+      if (!tpl) return;
+      const clone = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(tpl.scene) : tpl.scene.clone(true);
+      clone.scale.set(spec.scale, spec.scale, spec.scale);
+      clone.position.y = spec.hoverY;
+      eng.bossHolder.add(clone);
+      eng.bossModel = clone;
+      const mixer = new THREE.AnimationMixer(clone);
+      eng.bossMixer = mixer;
+      (tpl.animations || []).forEach(clip => {
+        eng.bossActions[clip.name.toLowerCase()] = mixer.clipAction(clip);
+      });
+      const idleAct = eng.bossActions.idle || eng.bossActions.bob || Object.values(eng.bossActions)[0];
+      if (idleAct) idleAct.play();
+    }
+
+    function startBossRaidStage(eng, stageIdx) {
+      const spec = BOSS_RAID_STAGES[stageIdx] || BOSS_RAID_STAGES[0];
+      eng.stageIdx = spec.idx;
+      eng.bossHp = spec.maxHp;
+      eng.bossMaxHp = spec.maxHp;
+      eng.bossX = 0; eng.bossZ = -3.6;
+      eng.heroX = 0; eng.heroZ = 6.8;
+      eng.heroHp = eng.heroMaxHp;
+      eng.ultCharge = 35;
+      eng.shieldTriggered = false;
+      eng.shieldActive = false;
+      eng.shieldGroup.visible = false;
+      eng.stunUntil = 0;
+      eng.victory = false;
+      eng.chestHolder.visible = false;
+      eng.bossHolder.visible = true;
+      eng.bossNextAtkAt = performance.now() + 1400;
+      eng.quizOpen = false;
+      eng.activeQuizSess = null;
+      const ov = document.getElementById("bossRaidQuizOverlay");
+      if (ov) ov.style.display = "none";
+
+      // Clear active hazards & bullets
+      eng.telegraphs.forEach(t => eng.hazardsGroup.remove(t.group)); eng.telegraphs = [];
+      eng.bossBullets.forEach(b => eng.hazardsGroup.remove(b.mesh)); eng.bossBullets = [];
+      eng.heroShots.forEach(s => eng.shotsGroup.remove(s.mesh)); eng.heroShots = [];
+
+      document.querySelectorAll("#br3dStageTabs .br3d-stage-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.stage) === spec.idx);
+      });
+      spawnBossModelForStage(eng, spec.idx);
+      syncBossRaidHud(eng);
+    }
+
+    function triggerBossRaidDash() {
+      const eng = window.__bossRaid3dEng;
+      if (!eng || eng.quizOpen || eng.victory) return;
+      const now = performance.now();
+      if (now < eng.dashCdUntil) return;
+
+      let dx = 0, dz = 0;
+      if (eng.keys.w) dz -= 1;
+      if (eng.keys.s) dz += 1;
+      if (eng.keys.a) dx -= 1;
+      if (eng.keys.d) dx += 1;
+      if (Math.hypot(eng.joyVec.x, eng.joyVec.y) > 0.1) { dx = eng.joyVec.x; dz = eng.joyVec.y; }
+      if (Math.hypot(dx, dz) < 0.05) { dx = 1; dz = 0; }
+      const len = Math.hypot(dx, dz);
+      eng.dashVx = (dx / len) * 20.5;
+      eng.dashVz = (dz / len) * 20.5;
+      eng.dashUntil = now + 240;
+      eng.invulnUntil = now + 420;
+      eng.dashCdUntil = now + 720;
+
+      // Check Perfect Dodge (dashing out of an active crimson telegraph danger zone!)
+      const inDanger = eng.telegraphs.some(t => Math.hypot(eng.heroX - t.x, eng.heroZ - t.z) < t.r + 0.6);
+      if (inDanger) {
+        eng.ultCharge = Math.min(100, eng.ultCharge + 35);
+        spawnBossRaidFloatText("✨ 極限閃避！+35% 必殺能量!", "#38bdf8");
+      }
+      spawnBossRaidBurst(eng, eng.heroX, 0.8, eng.heroZ, 0x38bdf8, 8);
+      if (typeof playSlotTone === "function") playSlotTone(620, 0.08, "triangle", 0.08);
+      syncBossRaidHud(eng);
+    }
+
+    function spawnBossRaidTelegraph(eng, x, z, radius, durationSec) {
+      const g = new THREE.Group();
+      g.position.set(x, 0.07, z);
+      const outer = new THREE.Mesh(
+        new THREE.RingGeometry(radius - 0.14, radius, 32),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      outer.rotation.x = -Math.PI / 2;
+      const fill = new THREE.Mesh(
+        new THREE.CircleGeometry(radius, 32),
+        new THREE.MeshBasicMaterial({ color: 0xdc2626, side: THREE.DoubleSide, transparent: true, opacity: 0.38 })
+      );
+      fill.rotation.x = -Math.PI / 2;
+      fill.scale.set(0.05, 0.05, 1);
+      g.add(outer, fill);
+      eng.hazardsGroup.add(g);
+      eng.telegraphs.push({ group: g, fill, x, z, r: radius, elapsed: 0, dur: durationSec || 1.15 });
+    }
+
+    function spawnBossRaidBurst(eng, x, y, z, colorHex, count) {
+      const geo = new THREE.OctahedronGeometry(0.18, 0);
+      const mat = new THREE.MeshBasicMaterial({ color: colorHex || 0xfde047 });
+      for (let i = 0; i < (count || 10); i++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z);
+        eng.vfxGroup.add(m);
+        const a = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 5.2;
+        eng.vfxSparks.push({ mesh: m, vx: Math.cos(a) * spd, vy: 2.5 + Math.random() * 4.5, vz: Math.sin(a) * spd, life: 0.55 });
+      }
+    }
+
+    function damageBoss3d(eng, dmg, isUlt) {
+      if (eng.victory) return;
+      if (eng.shieldActive && !isUlt) {
+        spawnBossRaidFloatText("🛡️ 護盾免疫！快按右鍵答題破盾！", "#e879f9");
+        return;
+      }
+      const mult = (performance.now() < eng.stunUntil && !isUlt) ? 2.5 : 1.0;
+      const finalDmg = Math.round(dmg * mult);
+      eng.bossHp = Math.max(0, eng.bossHp - finalDmg);
+      spawnBossRaidBurst(eng, eng.bossX, 1.5, eng.bossZ, isUlt ? 0xfde047 : 0x38bdf8, isUlt ? 24 : 5);
+
+      // Trigger 50% HP Aegis Knowledge Shield Phase!
+      if (!eng.shieldTriggered && eng.bossHp > 0 && eng.bossHp <= eng.bossMaxHp * 0.52) {
+        eng.shieldTriggered = true;
+        eng.shieldActive = true;
+        eng.shieldGroup.visible = true;
+        eng.camShake = 0.45;
+        spawnBossRaidFloatText("🛡️ 魔王展開混沌知識護盾！答 1 題轟碎它！", "#e879f9");
+        if (typeof playSlotTone === "function") playSlotTone(280, 0.25, "sawtooth", 0.1);
+      }
+
+      if (eng.bossHp <= 0) {
+        handleBossRaidVictory(eng);
+      }
+      syncBossRaidHud(eng);
+    }
+
+    function handleBossRaidVictory(eng) {
+      eng.victory = true;
+      eng.shieldActive = false;
+      eng.shieldGroup.visible = false;
+      eng.bossHolder.visible = false;
+      eng.telegraphs.forEach(t => eng.hazardsGroup.remove(t.group)); eng.telegraphs = [];
+      eng.bossBullets.forEach(b => eng.hazardsGroup.remove(b.mesh)); eng.bossBullets = [];
+      eng.camShake = 0.75;
+      spawnBossRaidBurst(eng, eng.bossX, 1.8, eng.bossZ, 0xfacc15, 34);
+
+      // Drop & Open 3D Treasure Chest!
+      eng.chestHolder.position.set(0, 0.1, -1.8);
+      eng.chestHolder.visible = true;
+      if (eng.chestOpenAction) { eng.chestOpenAction.reset().play(); }
+
+      const spec = BOSS_RAID_STAGES[eng.stageIdx] || BOSS_RAID_STAGES[0];
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      g.coins = (g.coins || 0) + spec.rewardCoins;
+      g.xp = (g.xp || 0) + spec.rewardXp;
+      g.starrDrops = (g.starrDrops || 0) + 1;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateGameHudValues === "function") updateGameHudValues();
+
+      spawnBossRaidFloatText(`🏆 討伐成功！+${spec.rewardCoins}🪙 +1⭐星妙驚喜!`, "#4ade80");
+      const ov = document.getElementById("bossRaidQuizOverlay");
+      if (ov) {
+        ov.style.display = "flex";
+        ov.innerHTML = `
+          <div class="br3d-quiz-card" style="text-align:center;border-color:#4ade80;">
+            <div style="font-size:2.4rem;">🏆</div>
+            <div style="font-size:1.25rem;font-weight:900;color:#86efac;margin-top:4px;">成功討伐【${spec.icon} ${spec.name}】！</div>
+            <div style="font-size:0.88rem;color:#fde047;margin:10px 0;font-weight:800;">
+              🎁 3D 黃金寶箱開啟獎勵：+${spec.rewardCoins} 🪙 金幣 ＋ ${spec.rewardXp} XP ＋ 1 顆 ⭐ 星妙驚喜！
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+              ${eng.stageIdx < 2 ? `<button type="button" onclick="selectBossRaid3dStage(${eng.stageIdx + 1})" style="background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:none;border-radius:12px;padding:9px 18px;font-weight:900;cursor:pointer;">⚔️ 挑戰下一位魔王！</button>` : ''}
+              <button type="button" onclick="selectBossRaid3dStage(${eng.stageIdx})" style="background:#38bdf8;color:#0f172a;border:none;border-radius:12px;padding:9px 16px;font-weight:900;cursor:pointer;">🔄 再戰一次</button>
+              <button type="button" onclick="closeBossRaid3dModal()" style="background:#334155;color:#fff;border:none;border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;">返回主城</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    function syncBossRaidHud(eng) {
+      const spec = BOSS_RAID_STAGES[eng.stageIdx] || BOSS_RAID_STAGES[0];
+      const bt = document.getElementById("br3dBossTitle");
+      const bh = document.getElementById("br3dBossHpTxt");
+      const bf = document.getElementById("br3dBossHpFill");
+      const bs = document.getElementById("br3dBossStatusTxt");
+      if (bt) bt.textContent = `${spec.icon} Stage ${spec.idx + 1}｜${spec.name}`;
+      if (bh) bh.textContent = `${eng.bossHp} / ${eng.bossMaxHp} HP`;
+      if (bf) {
+        bf.style.width = Math.max(0, Math.round((eng.bossHp / Math.max(1, eng.bossMaxHp)) * 100)) + "%";
+        bf.classList.toggle("shielded", eng.shieldActive);
+      }
+      if (bs) {
+        if (eng.victory) bs.textContent = "🏆 魔王已被討伐！3D 黃金寶箱已降臨競技場！";
+        else if (eng.shieldActive) bs.textContent = "🛡️ 混沌知識護盾啟動中！普攻免疫 ➔ 快點右下【答題轟碎護盾】！";
+        else if (performance.now() < eng.stunUntil) bs.textContent = "💫 魔王眩暈倒地中！所有攻擊傷害 ×2.5 倍！";
+        else bs.textContent = "🔥 紅圈預警展開時按【空白鍵】衝刺閃避，極限閃避加速充能必殺技！";
+      }
+
+      const hh = document.getElementById("br3dHeroHpTxt");
+      const hf = document.getElementById("br3dHeroHpFill");
+      const ut = document.getElementById("br3dUltTxt");
+      const uf = document.getElementById("br3dUltFill");
+      if (hh) hh.textContent = `${Math.max(0, Math.round(eng.heroHp))} / ${eng.heroMaxHp}`;
+      if (hf) hf.style.width = Math.max(0, Math.round((eng.heroHp / eng.heroMaxHp) * 100)) + "%";
+      const pct = Math.min(100, Math.round(eng.ultCharge));
+      if (ut) ut.textContent = pct + "%";
+      if (uf) uf.style.width = pct + "%";
+
+      const ub = document.getElementById("br3dUltBtn");
+      const ubt = document.getElementById("br3dUltBtnTitle");
+      const ubs = document.getElementById("br3dUltBtnSub");
+      if (ub && ubt && ubs) {
+        if (eng.shieldActive) {
+          ub.className = "br3d-ult-btn shield-break";
+          ubt.textContent = "🛡️ 答 1 題轟碎知識護盾！";
+          ubs.textContent = "按 [Q] 或點此立即破盾＋反傷!";
+        } else if (pct >= 100) {
+          ub.className = "br3d-ult-btn";
+          ubt.textContent = "⚡ 釋放天降星光軌道砲！";
+          ubs.textContent = "按 [Q] 答 1 題轟炸＋眩暈魔王!";
+        } else {
+          ub.className = "br3d-ult-btn locked";
+          ubt.textContent = `⚡ 必殺充能中 (${pct}%)`;
+          ubs.textContent = "閃避紅圈與普攻快速蓄能!";
+        }
+      }
+    }
+
+    function stepBossRaid3d(eng, dt, now) {
+      const tSec = now * 0.001;
+      eng.runeCircle.rotation.z += dt * (eng.shieldActive ? 1.8 : 0.42);
+      if (eng.magmaTex) {
+        eng.magmaTex.offset.x = (tSec * 0.03) % 1;
+        eng.magmaTex.offset.y = (tSec * 0.02) % 1;
+      }
+      eng.flameSprites.forEach(f => {
+        const sc = 2.05 + Math.sin(tSec * 9 + f.phase) * 0.35;
+        f.sprite.scale.set(sc, sc * 1.25, 1);
+      });
+      eng.shieldSphere.rotation.y += dt * 2.2;
+      eng.shieldSphere.rotation.x += dt * 1.1;
+      eng.embers.forEach(em => {
+        em.mesh.position.y += em.vy * dt;
+        em.mesh.position.x += Math.sin(tSec * 2 + em.phase) * 0.4 * dt;
+        if (em.mesh.position.y > 9.5) em.mesh.position.y = -0.5;
+      });
+      if (eng.bossMixer) eng.bossMixer.update(dt);
+      if (eng.heroMixer) eng.heroMixer.update(dt);
+      if (eng.chestMixer) eng.chestMixer.update(dt);
+
+      if (eng.ultBeamLife > 0) {
+        eng.ultBeamLife = Math.max(0, eng.ultBeamLife - dt * 0.95);
+        eng.ultBeamMat.opacity = eng.ultBeamLife * 0.78;
+        eng.ultCoreMat.opacity = eng.ultBeamLife * 0.95;
+        eng.ultRingMat.opacity = eng.ultBeamLife * 0.92;
+        const rScale = 1.0 + (1.0 - eng.ultBeamLife) * 2.8;
+        eng.ultShockRing.scale.set(rScale, rScale, 1);
+        eng.ultBeam.rotation.y += dt * 7;
+      } else {
+        eng.ultBeamMat.opacity = 0;
+        eng.ultCoreMat.opacity = 0;
+        eng.ultRingMat.opacity = 0;
+      }
+
+      if (eng.quizOpen || eng.victory) {
+        // Keep sparks & camera shake smooth even on victory
+        stepBossRaidSparksAndCam(eng, dt);
+        return;
+      }
+
+      // 1) Hero Movement & Dash i-Frames
+      if (now < eng.dashUntil) {
+        eng.heroX += eng.dashVx * dt;
+        eng.heroZ += eng.dashVz * dt;
+      } else {
+        let ix = 0, iz = 0;
+        if (eng.keys.w) iz -= 1;
+        if (eng.keys.s) iz += 1;
+        if (eng.keys.a) ix -= 1;
+        if (eng.keys.d) ix += 1;
+        if (Math.hypot(eng.joyVec.x, eng.joyVec.y) > 0.1) { ix = eng.joyVec.x; iz = eng.joyVec.y; }
+        const len = Math.hypot(ix, iz);
+        if (len > 0.05) {
+          eng.heroX += (ix / len) * 7.8 * dt;
+          eng.heroZ += (iz / len) * 7.8 * dt;
+        }
+      }
+      const hr = Math.hypot(eng.heroX, eng.heroZ);
+      if (hr > 10.6) { eng.heroX = (eng.heroX / hr) * 10.6; eng.heroZ = (eng.heroZ / hr) * 10.6; }
+      eng.heroHolder.position.set(eng.heroX, 0, eng.heroZ);
+      eng.heroHolder.rotation.y = Math.atan2(eng.bossX - eng.heroX, eng.bossZ - eng.heroZ);
+      eng.heroRing.material.color.setHex(now < eng.invulnUntil ? 0xfde047 : 0x38bdf8);
+
+      // 2) Auto-Fire Glowing Starlight Crescent Blade Waves toward Boss!
+      if (now > eng.autoFireAt) {
+        eng.autoFireAt = now + 290;
+        const dx = eng.bossX - eng.heroX, dz = eng.bossZ - eng.heroZ;
+        const dist = Math.max(0.1, Math.hypot(dx, dz));
+        const sm = new THREE.Mesh(
+          new THREE.TorusGeometry(0.55, 0.12, 8, 16, Math.PI),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.95 })
+        );
+        sm.rotation.x = Math.PI / 2;
+        sm.rotation.z = Math.atan2(dx, dz) - Math.PI / 2;
+        sm.position.set(eng.heroX, 1.15, eng.heroZ);
+        eng.shotsGroup.add(sm);
+        eng.heroShots.push({ mesh: sm, vx: (dx / dist) * 18, vz: (dz / dist) * 18, life: 1.4 });
+      }
+      for (let i = eng.heroShots.length - 1; i >= 0; i--) {
+        const s = eng.heroShots[i];
+        s.life -= dt;
+        s.mesh.position.x += s.vx * dt;
+        s.mesh.position.z += s.vz * dt;
+        s.mesh.rotation.y += dt * 12;
+        if (Math.hypot(s.mesh.position.x - eng.bossX, s.mesh.position.z - eng.bossZ) < 1.85) {
+          eng.shotsGroup.remove(s.mesh); eng.heroShots.splice(i, 1);
+          if (!eng.shieldActive) {
+            eng.ultCharge = Math.min(100, eng.ultCharge + 5.5);
+            damageBoss3d(eng, 26, false);
+          } else {
+            spawnBossRaidBurst(eng, eng.bossX, 1.4, eng.bossZ, 0xc084fc, 4);
+          }
+        } else if (s.life <= 0) {
+          eng.shotsGroup.remove(s.mesh); eng.heroShots.splice(i, 1);
+        }
+      }
+
+      // 3) Boss AI & Telegraphed Red Danger Zones!
+      const spec = BOSS_RAID_STAGES[eng.stageIdx] || BOSS_RAID_STAGES[0];
+      if (now >= eng.stunUntil) {
+        const bdx = eng.heroX - eng.bossX, bdz = eng.heroZ - eng.bossZ;
+        const bDist = Math.max(0.1, Math.hypot(bdx, bdz));
+        if (bDist > 3.6) {
+          eng.bossX += (bdx / bDist) * spec.speed * 0.45 * dt;
+          eng.bossZ += (bdz / bDist) * spec.speed * 0.45 * dt;
+        }
+        eng.bossHolder.rotation.y = Math.atan2(bdx, bdz);
+
+        if (now > eng.bossNextAtkAt) {
+          eng.bossNextAtkAt = now + spec.attackRate * 1000;
+          if (spec.pattern === "slam_charge") {
+            spawnBossRaidTelegraph(eng, eng.heroX, eng.heroZ, 2.75, 1.15);
+            spawnBossRaidTelegraph(eng, eng.bossX, eng.bossZ, 3.4, 1.05);
+          } else if (spec.pattern === "bullet_ring") {
+            spawnBossRaidTelegraph(eng, eng.heroX, eng.heroZ, 2.5, 1.1);
+            for (let k = 0; k < 10; k++) {
+              const a = (k / 10) * Math.PI * 2 + tSec;
+              const bm = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+              bm.position.set(eng.bossX, 1.1, eng.bossZ);
+              eng.hazardsGroup.add(bm);
+              eng.bossBullets.push({ mesh: bm, vx: Math.cos(a) * 6.8, vz: Math.sin(a) * 6.8, life: 2.6 });
+            }
+          } else {
+            // Stage 3: Triple Meteor Red Zones + Radial Plasma Burst!
+            spawnBossRaidTelegraph(eng, eng.heroX, eng.heroZ, 2.8, 1.1);
+            spawnBossRaidTelegraph(eng, eng.heroX + 3.2, eng.heroZ - 1.8, 2.3, 1.25);
+            spawnBossRaidTelegraph(eng, eng.heroX - 3.2, eng.heroZ - 1.8, 2.3, 1.25);
+          }
+        }
+      }
+      eng.bossHolder.position.set(eng.bossX, 0, eng.bossZ);
+
+      // Step Telegraphs -> Detonate!
+      for (let i = eng.telegraphs.length - 1; i >= 0; i--) {
+        const t = eng.telegraphs[i];
+        t.elapsed += dt;
+        const prog = Math.min(1, t.elapsed / t.dur);
+        t.fill.scale.set(prog, prog, 1);
+        if (t.elapsed >= t.dur) {
+          spawnBossRaidBurst(eng, t.x, 0.8, t.z, 0xef4444, 14);
+          eng.camShake = Math.max(eng.camShake, 0.25);
+          if (Math.hypot(eng.heroX - t.x, eng.heroZ - t.z) < t.r && now > eng.invulnUntil) {
+            damageHero3d(eng, 18);
+          }
+          eng.hazardsGroup.remove(t.group);
+          eng.telegraphs.splice(i, 1);
+        }
+      }
+
+      // Step Boss Plasma Bullets
+      for (let i = eng.bossBullets.length - 1; i >= 0; i--) {
+        const b = eng.bossBullets[i];
+        b.life -= dt;
+        b.mesh.position.x += b.vx * dt;
+        b.mesh.position.z += b.vz * dt;
+        if (Math.hypot(b.mesh.position.x - eng.heroX, b.mesh.position.z - eng.heroZ) < 0.85 && now > eng.invulnUntil) {
+          damageHero3d(eng, 12);
+          eng.hazardsGroup.remove(b.mesh); eng.bossBullets.splice(i, 1);
+        } else if (b.life <= 0) {
+          eng.hazardsGroup.remove(b.mesh); eng.bossBullets.splice(i, 1);
+        }
+      }
+
+      stepBossRaidSparksAndCam(eng, dt);
+    }
+
+    function stepBossRaidSparksAndCam(eng, dt) {
+      for (let i = eng.vfxSparks.length - 1; i >= 0; i--) {
+        const sp = eng.vfxSparks[i];
+        sp.life -= dt;
+        if (sp.life <= 0) { eng.vfxGroup.remove(sp.mesh); eng.vfxSparks.splice(i, 1); }
+        else {
+          sp.vy -= 14 * dt;
+          sp.mesh.position.x += sp.vx * dt; sp.mesh.position.y += sp.vy * dt; sp.mesh.position.z += sp.vz * dt;
+          sp.mesh.scale.setScalar(Math.max(0.05, sp.life * 1.6));
+        }
+      }
+      if (eng.camShake > 0.005) {
+        eng.camShake *= Math.pow(0.05, dt);
+        eng.camera.position.set(
+          eng.baseCamPos.x + (Math.random() - 0.5) * eng.camShake,
+          eng.baseCamPos.y + (Math.random() - 0.5) * eng.camShake,
+          eng.baseCamPos.z
+        );
+      } else {
+        eng.camera.position.copy(eng.baseCamPos);
+      }
+      eng.camera.lookAt(0, 1.2, -1.2);
+    }
+
+    function damageHero3d(eng, dmg) {
+      eng.heroHp = Math.max(0, eng.heroHp - dmg);
+      eng.invulnUntil = performance.now() + 650;
+      eng.camShake = 0.35;
+      spawnBossRaidFloatText(`-${dmg} HP!`, "#f87171");
+      syncBossRaidHud(eng);
+      if (eng.heroHp <= 0) {
+        openBossRaidQuiz(eng, "revive");
+      }
+    }
+
+    // =========================================================================
+    // ⚡ ANSWER-TO-UNLEASH ORBITAL ULTIMATE / SHIELD BREAK / REVIVE (HONEST!)
+    // =========================================================================
+    function triggerBossRaidQuizAction() {
+      const eng = window.__bossRaid3dEng;
+      if (!eng || eng.quizOpen || eng.victory) return;
+      if (eng.shieldActive) openBossRaidQuiz(eng, "shield");
+      else if (eng.ultCharge >= 100) openBossRaidQuiz(eng, "ult");
+    }
+
+    function openBossRaidQuiz(eng, mode) {
+      const subj = document.getElementById("br3dSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__bossRaidRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__bossRaidRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__bossRaidRecentQIds.add(chosen.id);
+      eng.quizOpen = true;
+      eng.keys = { w: false, a: false, s: false, d: false };
+      eng.activeQuizSess = { mode, card: buildShuffledQuestionCard(chosen), answered: false, isCorrect: false, pickedSlot: null, retryCard: null };
+      renderBossRaidQuizOverlay();
+    }
+
+    function renderBossRaidQuizOverlay() {
+      const ov = document.getElementById("bossRaidQuizOverlay");
+      const eng = window.__bossRaid3dEng;
+      if (!ov || !eng || !eng.activeQuizSess) return;
+      const sess = eng.activeQuizSess;
+      const c = sess.card;
+      const titles = {
+        ult: "⚡ 釋放天降星光軌道砲（答對爆擊＋眩暈 4 秒！）",
+        shield: "🛡️ 轟碎魔王混沌知識護盾（答對破盾＋反傷 22%！）",
+        revive: "💖 聖光女神復活試煉（答對滿血復活＋3 秒無敵！）"
+      };
+      ov.style.display = "flex";
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(30, 41, 59, 0.95)", bd = "#475569";
+        if (sess.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.42)"; bd = "#4ade80"; }
+          else if (sess.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.42)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" ${sess.answered ? "disabled" : ""} onclick="answerBossRaidQuiz(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:12px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${sess.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>`;
+      }).join("");
+
+      let fbHtml = "";
+      if (sess.answered) {
+        if (sess.isCorrect) {
+          fbHtml = `
+            <div style="margin-top:10px;background:rgba(22,163,74,0.25);border:1.5px solid #4ade80;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#86efac;font-size:0.9rem;">🔥 觀念完全正確！技能已全力發動！</div>
+              <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;">💡 <strong>解析</strong>：${c.exp}</div>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button type="button" onclick="closeBossRaidQuizOverlay()" style="background:#22c55e;color:#052e16;border:none;border-radius:10px;padding:7px 16px;font-weight:900;cursor:pointer;">⚔️ 回到戰場繼續狂攻！</button>
+              </div>
+            </div>`;
+        } else {
+          fbHtml = `
+            <div style="margin-top:10px;background:rgba(220,38,38,0.25);border:1.5px solid #f87171;border-radius:12px;padding:9px 12px;">
+              <div style="font-weight:900;color:#fca5a5;font-size:0.9rem;">💪 差一點點！技能未發動（0 傷害），看懂詳解立即再答一次！</div>
+              <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;">📖 <strong>正確解析</strong>：${c.exp}</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" onclick="retryBossRaidQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:10px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+                <button type="button" onclick="closeBossRaidQuizOverlay()" style="background:#475569;color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;">返回閃避</button>
+              </div>
+            </div>`;
+        }
+      }
+
+      ov.innerHTML = `
+        <div class="br3d-quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.74rem;font-weight:900;">${titles[sess.mode] || "必殺試煉"}</span>
+            <button type="button" onclick="closeBossRaidQuizOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.94rem;font-weight:900;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+          ${fbHtml}
+        </div>`;
+    }
+
+    function answerBossRaidQuiz(slotIdx) {
+      const eng = window.__bossRaid3dEng;
+      if (!eng || !eng.activeQuizSess || eng.activeQuizSess.answered) return;
+      const sess = eng.activeQuizSess;
+      const chosen = sess.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+      sess.answered = true;
+      sess.pickedSlot = slotIdx;
+      sess.isCorrect = !!chosen.isCorrect;
+
+      if (sess.isCorrect) {
+        executeBossRaidSkillEffect(eng, sess.mode);
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === sess.card.id);
+        sess.retryCard = origQ ? buildShuffledQuestionCard(origQ) : sess.card;
+        if (typeof playSlotTone === "function") playSlotTone(210, 0.16, "sawtooth", 0.08);
+      }
+      if (!eng.victory) renderBossRaidQuizOverlay();
+    }
+
+    function executeBossRaidSkillEffect(eng, mode) {
+      const now = performance.now();
+      eng.ultBeam.position.set(eng.bossX, 11, eng.bossZ);
+      eng.ultBeamLife = 1.0;
+      eng.camShake = 0.72;
+      if (mode === "shield") {
+        eng.shieldActive = false;
+        eng.shieldGroup.visible = false;
+        eng.stunUntil = now + 4500;
+        spawnBossRaidFloatText("💥 護盾轟碎！反傷暴擊＋魔王眩暈!", "#e879f9");
+        damageBoss3d(eng, Math.round(eng.bossMaxHp * 0.24), true);
+      } else if (mode === "ult") {
+        eng.ultCharge = 0;
+        eng.stunUntil = now + 4200;
+        spawnBossRaidFloatText("⚡ 天降星光軌道砲！9999 極限暴擊!", "#fde047");
+        damageBoss3d(eng, Math.round(eng.bossMaxHp * 0.34), true);
+      } else if (mode === "revive") {
+        eng.heroHp = eng.heroMaxHp;
+        eng.invulnUntil = now + 3200;
+        spawnBossRaidFloatText("💖 女神聖光滿血復活！3 秒無敵!", "#4ade80");
+      }
+      if (typeof playSlotTone === "function") playSlotTone(880, 0.22, "triangle", 0.12);
+      syncBossRaidHud(eng);
+    }
+
+    function retryBossRaidQuizNow() {
+      const eng = window.__bossRaid3dEng;
+      if (!eng || !eng.activeQuizSess || !eng.activeQuizSess.retryCard) return;
+      eng.activeQuizSess = {
+        mode: eng.activeQuizSess.mode,
+        card: eng.activeQuizSess.retryCard,
+        answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderBossRaidQuizOverlay();
+    }
+
+    function closeBossRaidQuizOverlay() {
+      const ov = document.getElementById("bossRaidQuizOverlay");
+      if (ov) ov.style.display = "none";
+      const eng = window.__bossRaid3dEng;
+      if (eng) { eng.quizOpen = false; eng.activeQuizSess = null; }
+    }
+
+    function mountOrSyncBossRaid3d() {
+      const mount = document.getElementById("bossRaid3dMount");
+      if (!mount || typeof THREE === "undefined") return;
+      const eng = initBossRaid3dOnce();
+      if (!eng) return;
+      if (eng.renderer.domElement.parentElement !== mount) {
+        mount.innerHTML = "";
+        mount.appendChild(eng.renderer.domElement);
+      }
+      const pw = mount.clientWidth || 880;
+      const ph = mount.clientHeight || 480;
+      eng.renderer.setSize(pw, ph, false);
+      eng.camera.aspect = pw / Math.max(1, ph);
+      eng.camera.updateProjectionMatrix();
+    }
+  </script>
 
 
   <!-- ==================== 🌸 GODOT_ANIME_MERGE_3D_V1 MODAL ==================== -->
