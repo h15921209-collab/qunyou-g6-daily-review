@@ -11892,7 +11892,7 @@
             <div class="bgm-bar" id="bgmBar">
               <button class="bgm-btn" id="bgmToggleBtn" onclick="toggleBgmPlayback()" title="播放 / 暫停 Roblox 遊戲背景音樂">🎵 BGM:開</button>
               <select class="bgm-select" id="bgmTrackSelect" onchange="selectBgmTrack(this.value)" title="選擇 Roblox 熱門遊戲音樂 (全數 -16 LUFS 均勻音量)"></select>
-              <button class="bgm-btn" id="bgmModeBtn" style="background:#4f46e5;padding:3px 7px;" onclick="cycleBgmMode()" title="切換播放模式：循序連播 / 隨機播放 / 單曲循環">🔁連播</button>
+              <button class="bgm-btn" id="bgmModeBtn" style="background:#4f46e5;padding:3px 7px;" onclick="cycleBgmMode()" title="切換播放模式：循序連播 / 隨機播放 / 單曲循環">🔁連播</button><!-- SCENE_BGM_BTN_V1_START --><button class="bgm-btn" id="bgmSceneAutoBtn" style="background:#059669;padding:3px 7px;" onclick="toggleSceneAutoBgm()" title="切換全站 12 大遊戲場景自動切換專屬配樂 / 鎖定自選曲">🎼 場景自動</button><!-- SCENE_BGM_BTN_V1_END -->
               <button class="bgm-btn" id="bgmVolBtn" style="background:#334155;padding:3px 7px;" onclick="cycleBgmVolume()" title="切換音量大小">🔉</button>
             </div>
             <button class="gm-btn" id="robloxThemeBtn" onclick="cycleRobloxTheme()" title="一鍵切換 3 大 Roblox 世界皮膚">🌌 賽博世界</button>
@@ -42530,5 +42530,298 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+
+<!-- SCENE_BGM_MANAGER_V1_START -->
+<script>
+(function() {
+  /* =========================================================================
+     🎵 SCENE_BGM_MANAGER_V1 — 12-Scene Auto-Switching Crossfade BGM Manager
+     Obeys Invariant 11 (visibilitychange / pagehide / mute) + Zero-Overlap DQ
+     ========================================================================= */
+  const SCENE_BGM_TRACKS = [
+    { id: "scene_sky_town",          title: "🏰《天空之城》奇幻主城序曲",         src: "assets/bgm/scenes/scene_sky_town.mp3" },
+    { id: "scene_arcana_tavern",     title: "🃏《星界牌館》浮空酒館魔導曲",       src: "assets/bgm/scenes/scene_arcana_tavern.mp3" },
+    { id: "scene_arcana_boss",       title: "🐉《時空鐘塔》克洛諾斯終極戰歌",     src: "assets/bgm/scenes/scene_arcana_boss.mp3" },
+    { id: "scene_boss_raid",         title: "👹《諸神競技場》史詩魔王團戰曲",     src: "assets/bgm/scenes/scene_boss_raid.mp3" },
+    { id: "scene_godot_world",       title: "🎮《原生 3D 樂園》彩虹島冒險曲",     src: "assets/bgm/scenes/scene_godot_world.mp3" },
+    { id: "scene_fishing_harbor",    title: "🎣《陽光航海漁港》海風烏克麗麗",     src: "assets/bgm/scenes/scene_fishing_harbor.mp3" },
+    { id: "scene_snipe_safari",      title: "🎯《奇獸狙擊 3D》叢林潛行狩獵曲",    src: "assets/bgm/scenes/scene_snipe_safari.mp3" },
+    { id: "scene_anime_merge",       title: "✨《蘇菲亞合成屋》星空治癒音樂盒",   src: "assets/bgm/scenes/scene_anime_merge.mp3" },
+    { id: "scene_bloomguard_forest", title: "🌱《淨化聖林》跳躍冒險圓舞曲",       src: "assets/bgm/scenes/scene_bloomguard_forest.mp3" },
+    { id: "scene_dungeon_crawl",     title: "🏰《16-bit 地下城》經典地牢探險曲",  src: "assets/bgm/scenes/scene_dungeon_crawl.mp3" },
+    { id: "scene_study_lofi",        title: "📚《秘密講義學院》專注暖心 Lo-Fi",   src: "assets/bgm/scenes/scene_study_lofi.mp3" }
+  ];
+
+  const SCENE_BGM_MAP = {
+    lobby:          "scene_sky_town",
+    arcana_tavern:  "scene_arcana_tavern",
+    arcana_boss:    "scene_arcana_boss",
+    dq_rpg:         null,
+    boss_raid:      "scene_boss_raid",
+    godot_world:    "scene_godot_world",
+    fishing_harbor: "scene_fishing_harbor",
+    snipe_safari:   "scene_snipe_safari",
+    anime_merge:    "scene_anime_merge",
+    bloomguard:     "scene_bloomguard_forest",
+    dungeon:        "scene_dungeon_crawl",
+    study_focus:    "scene_study_lofi"
+  };
+
+  window.SCENE_BGM_TRACKS = SCENE_BGM_TRACKS;
+  window.SCENE_BGM_MAP = SCENE_BGM_MAP;
+  window.__activeSceneBgmId = "lobby";
+  window.__sceneBgmFadeTimer = null;
+  window.__sceneBgmPausedForDq = false;
+
+  // Register all 11 curated scene tracks into global BGM_TRACKS jukebox
+  if (typeof BGM_TRACKS !== "undefined" && Array.isArray(BGM_TRACKS)) {
+    SCENE_BGM_TRACKS.forEach(st => {
+      if (!BGM_TRACKS.some(x => x.id === st.id)) {
+        BGM_TRACKS.push(st);
+      }
+    });
+    const sel = document.getElementById("bgmTrackSelect");
+    if (sel && sel.options.length > 0 && sel.options.length < BGM_TRACKS.length) {
+      sel.innerHTML = BGM_TRACKS.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
+    }
+  }
+
+  function clearSceneFadeTimer() {
+    if (window.__sceneBgmFadeTimer) {
+      clearInterval(window.__sceneBgmFadeTimer);
+      window.__sceneBgmFadeTimer = null;
+    }
+  }
+
+  function isSceneAutoEnabled() {
+    return !(typeof userState !== "undefined" && userState && userState.bgmAutoScene === false);
+  }
+
+  function syncSceneAutoBtnUi() {
+    const btn = document.getElementById("bgmSceneAutoBtn");
+    if (!btn) return;
+    const on = isSceneAutoEnabled();
+    btn.textContent = on ? "🎼 場景自動" : "🔒 鎖定自選";
+    btn.style.background = on ? "#059669" : "#64748b";
+  }
+  window.syncSceneAutoBtnUi = syncSceneAutoBtnUi;
+
+  function toggleSceneAutoBgm() {
+    if (typeof userState === "undefined" || !userState) return;
+    userState.bgmAutoScene = !isSceneAutoEnabled();
+    if (typeof saveProgressState === "function") saveProgressState();
+    syncSceneAutoBtnUi();
+    if (userState.bgmAutoScene) {
+      enterSceneBgm(window.__activeSceneBgmId || "lobby", true);
+    }
+  }
+  window.toggleSceneAutoBgm = toggleSceneAutoBgm;
+
+  function getTrackObjById(tid) {
+    if (typeof BGM_TRACKS !== "undefined" && Array.isArray(BGM_TRACKS)) {
+      const found = BGM_TRACKS.find(t => t.id === tid);
+      if (found) return found;
+    }
+    return SCENE_BGM_TRACKS.find(t => t.id === tid) || SCENE_BGM_TRACKS[0];
+  }
+
+  function applySceneTrackWithFade(trk, shouldLoop) {
+    const aud = document.getElementById("robloxBgmAudio");
+    if (!aud || !trk) return;
+    clearSceneFadeTimer();
+
+    const enabled = !!(typeof userState !== "undefined" && userState && userState.bgmEnabled && !userState.soundMuted);
+    const targetVol = Math.max(0.05, Math.min(1, (typeof userState !== "undefined" && userState && typeof userState.bgmVolume === "number") ? userState.bgmVolume : 0.32));
+
+    // Update UI indicators
+    const sel = document.getElementById("bgmTrackSelect");
+    if (sel) sel.value = trk.id;
+    const heroTitle = document.getElementById("heroBgmTitle");
+    if (heroTitle && enabled) {
+      const shortTitle = trk.title.includes("《") ? trk.title.split("《")[1].split("》")[0] : trk.title;
+      heroTitle.textContent = shortTitle;
+    }
+
+    if (aud.getAttribute("data-track") === trk.id) {
+      aud.loop = !!shouldLoop;
+      if (enabled && aud.paused) {
+        aud.volume = targetVol;
+        try { const p = aud.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+      }
+      return;
+    }
+
+    const commitSwapAndFadeIn = () => {
+      aud.src = trk.src;
+      aud.setAttribute("data-track", trk.id);
+      aud.loop = !!shouldLoop;
+      if (!enabled) {
+        aud.volume = targetVol;
+        return;
+      }
+      aud.volume = Math.max(0.02, targetVol * 0.15);
+      try {
+        const p = aud.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (e) {}
+      let step = 0;
+      const steps = 6;
+      window.__sceneBgmFadeTimer = setInterval(() => {
+        step += 1;
+        if (typeof userState === "undefined" || !userState || !userState.bgmEnabled || userState.soundMuted) {
+          clearSceneFadeTimer();
+          if (!aud.paused) try { aud.pause(); } catch (e) {}
+          return;
+        }
+        aud.volume = Math.min(targetVol, targetVol * (0.15 + 0.85 * (step / steps)));
+        if (step >= steps) {
+          aud.volume = targetVol;
+          clearSceneFadeTimer();
+        }
+      }, 35);
+    };
+
+    // Smooth quick fade-out ONLY if audio is actively outputting sound; otherwise swap immediately!
+    if (enabled && !aud.paused && aud.currentTime > 0.15 && aud.volume > 0.05) {
+      aud.setAttribute("data-track", trk.id);
+      let outStep = 0;
+      const startVol = aud.volume;
+      window.__sceneBgmFadeTimer = setInterval(() => {
+        outStep += 1;
+        aud.volume = Math.max(0.01, startVol * (1 - outStep / 4));
+        if (outStep >= 4) {
+          clearSceneFadeTimer();
+          commitSwapAndFadeIn();
+        }
+      }, 35);
+    } else {
+      commitSwapAndFadeIn();
+    }
+  }
+
+  function enterSceneBgm(sceneId, force) {
+    const sid = (sceneId && Object.prototype.hasOwnProperty.call(SCENE_BGM_MAP, sceneId)) ? sceneId : "lobby";
+    window.__activeSceneBgmId = sid;
+    syncSceneAutoBtnUi();
+
+    const aud = document.getElementById("robloxBgmAudio");
+
+    // Special Zero-Overlap Rule for Dragon Quest 3D RPG (has its own DQ_SYMPHONIC_AUDIO)
+    if (sid === "dq_rpg") {
+      clearSceneFadeTimer();
+      if (aud && !aud.paused) {
+        window.__sceneBgmPausedForDq = true;
+        try { aud.pause(); } catch (e) {}
+      }
+      return;
+    }
+
+    // Leaving DQ RPG -> restore audio if it was paused for DQ
+    if (window.__sceneBgmPausedForDq) {
+      window.__sceneBgmPausedForDq = false;
+    }
+
+    if (!force && !isSceneAutoEnabled()) {
+      // User locked their custom track: only resume if coming back from DQ RPG
+      if (aud && typeof userState !== "undefined" && userState && userState.bgmEnabled && !userState.soundMuted && aud.paused) {
+        if (typeof tryPlayBgmNow === "function") tryPlayBgmNow();
+      }
+      return;
+    }
+
+    let targetTrackId = SCENE_BGM_MAP[sid];
+    let shouldLoop = true;
+    if (sid === "lobby") {
+      // In lobby, respect user's manually chosen track if they picked a non-scene track, else play Sky Town!
+      const userTid = (typeof userState !== "undefined" && userState && userState.bgmTrackId) ? userState.bgmTrackId : "scene_sky_town";
+      const isSceneOnly = SCENE_BGM_TRACKS.some(s => s.id === userTid && s.id !== "scene_sky_town");
+      targetTrackId = isSceneOnly ? "scene_sky_town" : userTid;
+      shouldLoop = ((typeof userState !== "undefined" && userState && userState.bgmMode) === "one");
+    }
+    const trk = getTrackObjById(targetTrackId);
+    applySceneTrackWithFade(trk, shouldLoop);
+  }
+  window.enterSceneBgm = enterSceneBgm;
+
+  function exitSceneBgm() {
+    const stg = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
+    if (stg === "notes" || stg === "quiz" || stg === "review" || stg === "drill") {
+      enterSceneBgm("study_focus");
+    } else {
+      enterSceneBgm("lobby");
+    }
+  }
+  window.exitSceneBgm = exitSceneBgm;
+
+  // Wrap pauseAllGameAudio so Invariant 11 always clears fade timers cleanly
+  if (typeof window.pauseAllGameAudio === "function" && !window.__sceneBgmWrappedPause) {
+    window.__sceneBgmWrappedPause = true;
+    const _origPauseAll = window.pauseAllGameAudio;
+    window.pauseAllGameAudio = function(isPermanentExit) {
+      clearSceneFadeTimer();
+      return _origPauseAll.apply(this, arguments);
+    };
+  }
+
+  // Helper to wrap global open/close/stage functions non-destructively
+  function wrapGlobalFn(fnName, afterFn) {
+    const orig = window[fnName];
+    if (typeof orig !== "function" || orig.__sceneBgmWrapped) return;
+    const wrapped = function() {
+      const ret = orig.apply(this, arguments);
+      try { afterFn.apply(this, arguments); } catch (e) {}
+      return ret;
+    };
+    wrapped.__sceneBgmWrapped = true;
+    window[fnName] = wrapped;
+  }
+
+  function attachAllSceneBgmHooks() {
+    wrapGlobalFn("openArcanaDeckModal",     () => enterSceneBgm("arcana_tavern"));
+    wrapGlobalFn("initArcanaBattle",        (run, actIdx) => enterSceneBgm((actIdx >= 2) ? "arcana_boss" : "arcana_tavern"));
+    wrapGlobalFn("closeArcanaDeckModal",    () => exitSceneBgm());
+
+    wrapGlobalFn("openDqRpg3dModal",        () => enterSceneBgm("dq_rpg"));
+    wrapGlobalFn("closeDqRpg3dModal",       () => exitSceneBgm());
+
+    wrapGlobalFn("openBossRaid3dModal",     () => enterSceneBgm("boss_raid"));
+    wrapGlobalFn("closeBossRaid3dModal",    () => exitSceneBgm());
+
+    wrapGlobalFn("openGodotNativeWorld",    () => enterSceneBgm("godot_world"));
+    wrapGlobalFn("closeGodotNativeWorld",   () => exitSceneBgm());
+
+    wrapGlobalFn("openFishingPierModal",    () => enterSceneBgm("fishing_harbor"));
+    wrapGlobalFn("closeFishingPierModal",   () => exitSceneBgm());
+
+    wrapGlobalFn("openSnipeAnimalsModal",   () => enterSceneBgm("snipe_safari"));
+    wrapGlobalFn("closeSnipeAnimalsModal",  () => exitSceneBgm());
+
+    wrapGlobalFn("openAnimeMergeModal",     () => enterSceneBgm("anime_merge"));
+    wrapGlobalFn("closeAnimeMergeModal",    () => exitSceneBgm());
+
+    wrapGlobalFn("openBloomguardModal",     () => enterSceneBgm("bloomguard"));
+    wrapGlobalFn("closeBloomguardModal",    () => exitSceneBgm());
+
+    wrapGlobalFn("openDungeonCampaignModal",() => enterSceneBgm("dungeon"));
+    wrapGlobalFn("closeDungeonCampaignModal",() => exitSceneBgm());
+
+    wrapGlobalFn("enterGameStage", (stage) => {
+      if (stage === "lobby") enterSceneBgm("lobby");
+      else if (stage === "notes" || stage === "quiz" || stage === "review" || stage === "drill") enterSceneBgm("study_focus");
+    });
+
+    syncSceneAutoBtnUi();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAllSceneBgmHooks);
+  } else {
+    attachAllSceneBgmHooks();
+  }
+})();
+</script>
+<!-- SCENE_BGM_MANAGER_V1_END -->
 </body>
 </html>
