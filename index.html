@@ -11588,6 +11588,377 @@
       transform: translate(-50%, -50%);
     }
 
+
+
+
+
+
+/* === WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_CSS_START === */
+    /* =========================================================================
+       🌍 WORLD_LOBBY_V4: 100vw × 100vh TRUE FULL-SCREEN 3D WORLD LOBBY
+       ========================================================================= */
+    body.game-stage-lobby .roblox-topbar-hud,
+    body.game-stage-lobby .no-print-bar,
+    body.game-stage-lobby .roblox-bottom-hotbar,
+    body.game-stage-lobby .roblox-chat-fab {
+      display: none !important;
+    }
+    body.game-stage-lobby #gameLobbyScreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 30 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    body.game-stage-lobby .godot-overworld-wrapper {
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 0 !important;
+    }
+    body.game-stage-lobby .lobby-3d-stage-shell {
+      width: 100vw !important;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Top-Center Smart Next-Step Guide Compass */
+    .world-guide-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.86));
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(253, 224, 71, 0.85);
+      border-radius: 999px;
+      padding: 6px 10px 6px 14px;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55), 0 0 18px rgba(253, 224, 71, 0.25);
+      max-width: min(500px, calc(100vw - 660px));
+    }
+    .world-guide-step-pill {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .world-guide-text {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .world-guide-go-btn {
+      background: linear-gradient(135deg, #22c55e, #059669);
+      color: #fff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.45);
+    }
+    .world-guide-walk-btn {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1.5px solid rgba(125, 211, 252, 0.65);
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Top-Right Sleek Icon Cluster */
+    .world-top-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .world-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+    .world-icon-circle:hover { transform: translateY(-2px) scale(1.06); border-color: #fde047; }
+    .world-hud-fishing-slot #heroFishingPill {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 4px;
+      height: 38px;
+      padding: 0 11px !important;
+      border-radius: 99px !important;
+      background: rgba(14, 116, 144, 0.88) !important;
+      border: 1.5px solid #67e8f9 !important;
+      color: #fff !important;
+      font-size: 0.75rem !important;
+      font-weight: 900 !important;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+    }
+
+    /* Bottom-Center Clean 2-Button Main Quest Bar (Zero Overlap!) */
+    .world-v4-bottom-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .world-v4-cta {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      border-radius: 18px;
+      padding: 10px 22px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 175px;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .world-v4-cta:hover { transform: translateY(-3px) scale(1.03); }
+    .world-v4-cta.next-pulse {
+      border-color: #fde047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.35), 0 12px 30px rgba(2, 6, 23, 0.65);
+    }
+
+    /* Bottom-Right Atlas + Jump Cluster */
+    .world-v4-br-cluster {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 12;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .world-atlas-fab {
+      background: linear-gradient(135deg, #6366f1, #db2777);
+      color: #fff;
+      border: 2.5px solid #fde047;
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.55);
+      transition: transform 0.14s ease;
+    }
+    .world-atlas-fab:hover { transform: translateY(-3px) scale(1.04); }
+
+    /* World Portal Atlas Overlay (Replaces 12-Button Clutter Tower!) */
+    #worldPortalAtlasModal, #worldSysMenuModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(10px);
+      padding: 16px;
+    }
+    .world-atlas-panel {
+      width: min(880px, 96vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.96));
+      border: 2px solid rgba(253, 224, 71, 0.75);
+      border-radius: 24px;
+      padding: 18px 20px;
+      color: #fff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    .world-atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .world-atlas-card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .world-atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: #fde047;
+      background: rgba(51, 65, 85, 0.95);
+    }
+
+    /* =========================================================================
+       🗺️ QUIZ STAGE-ADVENTURE MAP (勇者闖關地圖式寫考卷)
+       ========================================================================= */
+    .quiz-adventure-map {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border: 2px solid rgba(253, 224, 71, 0.65);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35);
+    }
+    .quiz-adv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .quiz-adv-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 18px 8px 8px;
+      scrollbar-width: thin;
+    }
+    .quiz-adv-node-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .quiz-adv-line {
+      width: 24px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 99px;
+      transition: background 0.25s;
+    }
+    .quiz-adv-line.lit {
+      background: linear-gradient(90deg, #facc15, #4ade80);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+    }
+    .quiz-adv-node {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(148, 163, 184, 0.6);
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-adv-node.answered { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+    .quiz-adv-node.q-ok { background: #16a34a; border-color: #86efac; color: #fff; }
+    .quiz-adv-node.q-bad { background: #dc2626; border-color: #fca5a5; color: #fff; }
+    .quiz-adv-node.chest-node { border-color: #f59e0b; }
+    .quiz-adv-node.boss-node { border-color: #f43f5e; width: 46px; height: 46px; }
+    .quiz-adv-node.cur {
+      transform: scale(1.16);
+      border-color: #fde047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.38);
+      z-index: 2;
+    }
+    .quiz-adv-hero-pin {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.95rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+    .a4-sticky-lobby-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 0 auto 10px;
+      max-width: 960px;
+      color: #fff;
+    }
+
+    @media (max-width: 1220px) {
+      .world-guide-banner {
+        top: 68px;
+        max-width: min(560px, calc(100vw - 24px));
+        padding: 5px 10px 5px 12px;
+      }
+    }
+    @media (max-width: 768px) {
+      .world-guide-banner {
+        top: 64px;
+        max-width: calc(100vw - 20px);
+        padding: 5px 8px 5px 10px;
+      }
+      .world-guide-walk-btn { display: none; }
+      .world-v4-cta { min-width: 138px; padding: 8px 12px; font-size: 0.8rem; }
+      .world-atlas-fab { padding: 9px 12px; font-size: 0.8rem; }
+    }
+/* === WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_CSS_END === */
 </style>
 </head>
 <body>
@@ -42823,5 +43194,500 @@ setPierBattleFocusLayout(false);
 })();
 </script>
 <!-- SCENE_BGM_MANAGER_V1_END -->
+
+
+
+
+
+<!-- WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_JS_START -->
+  <!-- 🌍 WORLD PORTAL ATLAS MODAL (All 9 Games + Rewards Cleanly Organized) -->
+  <div id="worldPortalAtlasModal" onclick="if(event.target===this) closeWorldPortalAtlas()">
+    <div class="world-atlas-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:10px;">
+        <div>
+          <div style="font-size:1.18rem;font-weight:900;color:#fde047;">🗺️ 星界天空島・秘境遊樂場傳送門</div>
+          <div style="font-size:0.76rem;color:#bae6fd;font-weight:700;">完成今日講義與闖關考卷後，隨時挑選喜愛的 3D／卡牌／RPG 秘境暢玩！</div>
+        </div>
+        <button type="button" onclick="closeWorldPortalAtlas()" style="background:#dc2626;color:#fff;border:none;border-radius:99px;padding:6px 14px;font-weight:900;cursor:pointer;">✕ 關閉</button>
+      </div>
+
+      <div style="margin-top:12px;font-size:0.78rem;font-weight:900;color:#fde047;">🔥 主打旗艦大作</div>
+      <div class="world-atlas-grid">
+        <button type="button" class="world-atlas-card" id="simBtnArcanaDeck" style="border-color:#fde047;" onclick="closeWorldPortalAtlas();openArcanaDeckModal()">
+          <span style="font-size:1.7rem;">🃏</span>
+          <div><div style="font-weight:900;color:#fde047;">星界牌館 Deluxe</div><div style="font-size:0.7rem;color:#cbd5e1;">地端 AI 原畫 Roguelike 卡牌</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnDqRpg" style="border-color:#60a5fa;" onclick="closeWorldPortalAtlas();openDqRpg3dModal()">
+          <span style="font-size:1.7rem;">⚔️</span>
+          <div><div style="font-weight:900;color:#93c5fd;">勇者星願傳說 3D</div><div style="font-size:0.7rem;color:#cbd5e1;">經典交響回合制 RPG</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnGodotNative" style="border-color:#a78bfa;" onclick="closeWorldPortalAtlas();openGodotNativeWorld()">
+          <span style="font-size:1.7rem;">🎮</span>
+          <div><div style="font-weight:900;color:#c4b5fd;">Godot 4.3 原生樂園</div><div style="font-size:0.7rem;color:#cbd5e1;">真實 3D 物理引擎箱庭世界</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnBossRaid3d" style="border-color:#f87171;" onclick="closeWorldPortalAtlas();openBossRaid3dModal()">
+          <span style="font-size:1.7rem;">👹</span>
+          <div><div style="font-weight:900;color:#fca5a5;">3D 諸神競技場</div><div style="font-size:0.7rem;color:#cbd5e1;">動作閃避＋星辰大招討伐</div></div>
+        </button>
+      </div>
+
+      <div style="margin-top:14px;font-size:0.78rem;font-weight:900;color:#7dd3fc;">🎮 3D 冒險與休閒秘境</div>
+      <div class="world-atlas-grid">
+        <button type="button" class="world-atlas-card" id="simBtnAnimeMerge" onclick="closeWorldPortalAtlas();openAnimeMergeModal()">
+          <span style="font-size:1.6rem;">🌸</span>
+          <div><div style="font-weight:900;color:#f9a8d4;">蘇菲亞星願合成屋</div><div style="font-size:0.7rem;color:#cbd5e1;">3D 治癒重力球合成</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnSnipe" onclick="closeWorldPortalAtlas();openSnipeAnimalsModal()">
+          <span style="font-size:1.6rem;">🎯</span>
+          <div><div style="font-weight:900;color:#7dd3fc;">奇獸狙擊 3D</div><div style="font-size:0.7rem;color:#cbd5e1;">狙擊鏡捕捉傳說奇獸</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldPortalAtlas();openFishingPierModal()">
+          <span style="font-size:1.6rem;">🎣</span>
+          <div><div style="font-weight:900;color:#67e8f9;">3D 航海漁港</div><div style="font-size:0.7rem;color:#cbd5e1;">解鎖海盜船釣深海神魚</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnBloomguard" onclick="closeWorldPortalAtlas();openBloomguardModal()">
+          <span style="font-size:1.6rem;">🌱</span>
+          <div><div style="font-weight:900;color:#86efac;">Bloomguard 淨化花園</div><div style="font-size:0.7rem;color:#cbd5e1;">連踩跳躍淨化 3D 冒險</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" id="simBtnDungeon" onclick="closeWorldPortalAtlas();openDungeonCampaignModal()">
+          <span style="font-size:1.6rem;">🏰</span>
+          <div><div style="font-weight:900;color:#d8b4fe;">16-bit 地下城冒險</div><div style="font-size:0.7rem;color:#cbd5e1;">Phaser 3 橫向關卡挑戰</div></div>
+        </button>
+      </div>
+
+      <div style="margin-top:14px;font-size:0.78rem;font-weight:900;color:#86efac;">🎁 勇者成長與獎勵中心</div>
+      <div class="world-atlas-grid">
+        <button type="button" class="world-atlas-card" onclick="closeWorldPortalAtlas();openDailyQuestsModal()">
+          <span style="font-size:1.5rem;">📋</span>
+          <div><div style="font-weight:900;">每日任務寶箱</div><div style="font-size:0.7rem;color:#cbd5e1;">領取金幣與盲盒券</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldPortalAtlas();openRewardModal('gacha')">
+          <span style="font-size:1.5rem;">🎁</span>
+          <div><div style="font-weight:900;">盲盒軍火與寵物</div><div style="font-size:0.7rem;color:#cbd5e1;">抽神兵與傳說夥伴</div></div>
+        </button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldPortalAtlas();enterGameStage('mistake')">
+          <span style="font-size:1.5rem;">📕</span>
+          <div><div style="font-weight:900;color:#fca5a5;">錯題宿敵回收本</div><div style="font-size:0.7rem;color:#cbd5e1;">清零錯題拿大懸賞</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⚙️ WORLD SYSTEM & BGM QUICK DRAWER -->
+  <div id="worldSysMenuModal" onclick="if(event.target===this) closeWorldSysMenu()">
+    <div class="world-atlas-panel" style="width:min(460px,94vw);">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:8px;margin-bottom:12px;">
+        <span style="font-size:1.05rem;font-weight:900;color:#fde047;">⚙️ 星界天空島・系統與音樂選單</span>
+        <button type="button" onclick="closeWorldSysMenu()" style="background:#334155;color:#fff;border:none;border-radius:99px;padding:4px 12px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="world-atlas-card" onclick="toggleBgmPlayback();renderWorldSysStatus()"><span>🎵</span><div><div style="font-weight:900;font-size:0.82rem;" id="wsBgmStateTxt">切換背景音樂</div><div style="font-size:0.68rem;color:#94a3b8;">開關全站配樂</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="toggleSceneAutoBgm();renderWorldSysStatus()"><span>🎼</span><div><div style="font-weight:900;font-size:0.82rem;" id="wsAutoBgmTxt">場景自動換曲</div><div style="font-size:0.68rem;color:#94a3b8;">12 場景專屬配樂</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldSysMenu();openLeaderboardModal()"><span>🏆</span><div><div style="font-weight:900;font-size:0.82rem;">班級榮譽榜</div><div style="font-size:0.68rem;color:#94a3b8;">查看勇者排行</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldSysMenu();openSocialHubModal()"><span>💌</span><div><div style="font-weight:900;font-size:0.82rem;">好友與信箱</div><div style="font-size:0.68rem;color:#94a3b8;">收發獎勵與互動</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldSysMenu();enterGameStage('a4')"><span>📄</span><div><div style="font-weight:900;font-size:0.82rem;">A4 紙本考卷</div><div style="font-size:0.68rem;color:#94a3b8;">整卷預覽與列印</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldSysMenu();openHeroProfileModal('overview')"><span>👤</span><div><div style="font-weight:900;font-size:0.82rem;">勇者檔案換裝</div><div style="font-size:0.68rem;color:#94a3b8;">成就與外觀稱號</div></div></button>
+        <button type="button" class="world-atlas-card" onclick="closeWorldSysMenu();openAccountModal()"><span>🔄</span><div><div style="font-weight:900;font-size:0.82rem;">切換玩家帳號</div><div style="font-size:0.68rem;color:#94a3b8;">登入其他帳號</div></div></button>
+        <button type="button" class="world-atlas-card" style="border-color:#ef4444;" onclick="closeWorldSysMenu();logoutAccount()"><span>🚪</span><div><div style="font-weight:900;font-size:0.82rem;color:#fca5a5;">安全登出</div><div style="font-size:0.68rem;color:#94a3b8;">存檔並離開</div></div></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    /* =========================================================================
+       🌍 WORLD_LOBBY_V4 + 🛠️ RETURN-TO-LOBBY FIX + 🗺️ QUIZ STAGE-ADVENTURE
+       ========================================================================= */
+    window.openWorldPortalAtlas = function() {
+      const m = document.getElementById("worldPortalAtlasModal");
+      if (m) m.style.display = "flex";
+    };
+    window.closeWorldPortalAtlas = function() {
+      const m = document.getElementById("worldPortalAtlasModal");
+      if (m) m.style.display = "none";
+    };
+    window.renderWorldSysStatus = function() {
+      const t1 = document.getElementById("wsBgmStateTxt");
+      const t2 = document.getElementById("wsAutoBgmTxt");
+      const on = !!(typeof userState !== "undefined" && userState && userState.bgmEnabled && !userState.soundMuted);
+      const autoOn = !(typeof userState !== "undefined" && userState && userState.bgmAutoScene === false);
+      if (t1) t1.textContent = on ? "🎵 音樂：開啟中" : "🔇 音樂：已靜音";
+      if (t2) t2.textContent = autoOn ? "🎼 場景自動：開" : "🔒 鎖定自選曲";
+    };
+    window.openWorldSysMenu = function() {
+      renderWorldSysStatus();
+      const m = document.getElementById("worldSysMenuModal");
+      if (m) m.style.display = "flex";
+    };
+    window.closeWorldSysMenu = function() {
+      const m = document.getElementById("worldSysMenuModal");
+      if (m) m.style.display = "none";
+    };
+    window.cycleLobbySkyQuick = function() {
+      const cur = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
+      const next = cur === "day" ? "sunset" : (cur === "sunset" ? "night" : "day");
+      if (typeof setGodotLobbySky === "function") setGodotLobbySky(next);
+    };
+    window.toggleLobbySkinDrawer = function() {
+      const el = document.getElementById("worldSkinDrawer");
+      if (el) el.style.display = (el.style.display === "flex") ? "none" : "flex";
+    };
+
+    // Auto-walk hero in 3D Sky-Town along the golden guide trail toward target portal!
+    window.autoWalkToNextQuestPortal = function() {
+      const eng = window.__lobby3dEngine;
+      const qSt = (typeof getDailyQuestStatus === "function") ? getDailyQuestStatus() : { clozeReady: false, graded: false };
+      const targetId = !qSt.clozeReady ? "notes" : (!qSt.graded ? "quiz" : null);
+      if (!targetId) { openWorldPortalAtlas(); return; }
+      if (eng && eng.portalObjs) {
+        const tp = eng.portalObjs.find(p => p.spec && p.spec.id === targetId);
+        if (tp) {
+          eng.walkTarget = new THREE.Vector3(tp.spec.x, 0, tp.spec.z);
+          if (eng.walkRing) {
+            eng.walkRing.position.set(tp.spec.x, 0.08, tp.spec.z);
+            eng.walkRing.visible = true;
+          }
+          if (typeof showRobloxBadgeToast === "function") {
+            showRobloxBadgeToast("🧭", "勇者自動出發！", `正沿著金光路徑前往【${tp.spec.title}】...`);
+          }
+          return;
+        }
+      }
+      if (typeof warpToGameStage === "function") warpToGameStage(targetId);
+    };
+
+    // Keep unique #heroFishingPill mounted inside Full-Screen Lobby HUD when in lobby, and return to original parent when leaving!
+    let __origFishingParent = null;
+    let __origFishingNext = null;
+    function syncFishingPillMount(inLobby) {
+      const pill = document.getElementById("heroFishingPill");
+      if (!pill) return;
+      if (!__origFishingParent) {
+        __origFishingParent = pill.parentNode;
+        __origFishingNext = pill.nextSibling;
+      }
+      const slot = document.getElementById("worldHudFishingSlot");
+      if (inLobby && slot) {
+        if (pill.parentNode !== slot) slot.appendChild(pill);
+      } else if (__origFishingParent && pill.parentNode !== __origFishingParent) {
+        if (__origFishingNext && __origFishingNext.parentNode === __origFishingParent) {
+          __origFishingParent.insertBefore(pill, __origFishingNext);
+        } else {
+          __origFishingParent.appendChild(pill);
+        }
+      }
+    }
+
+    // 1. FIX RETURN-TO-LOBBY INFINITE PORTAL WARP BUG + SAFE CENTRAL SPAWN!
+    if (typeof window.enterGameStage === "function" && !window.enterGameStage.__v4LobbyFixWrapped) {
+      const _origEnterStage = window.enterGameStage;
+      const _wrappedEnterStage = function(stage) {
+        // Clear any pending quiz auto-advance timer immediately
+        if (typeof __battleAutoTimer !== "undefined" && __battleAutoTimer) {
+          clearTimeout(__battleAutoTimer);
+          __battleAutoTimer = null;
+        }
+        closeWorldPortalAtlas();
+        closeWorldSysMenu();
+
+        if (!stage || stage === "lobby") {
+          // CRITICAL FIX: Reset 3D hero back to Safe Central Plaza (0, 0, 2.2) far from all 5 portals + 2.6s cooldown!
+          const eng = window.__lobby3dEngine;
+          if (eng && eng.rig && eng.rig.heroRoot) {
+            eng.rig.heroRoot.position.set(0, 0, 2.2);
+            eng.walkTarget = null;
+            if (eng.walkRing) eng.walkRing.visible = false;
+            eng.portalCooldownUntil = performance.now() + 2600;
+          }
+          window.__heavyModalActive = false;
+        }
+
+        const ret = _origEnterStage.apply(this, arguments);
+
+        const curStage = (typeof userState !== "undefined" && userState && userState.gameStage) || "lobby";
+        syncFishingPillMount(curStage === "lobby");
+
+        // Trigger clean 3D resize for full-screen 100vw x 100vh lobby
+        if (curStage === "lobby") {
+          setTimeout(() => {
+            window.dispatchEvent(new Event("resize"));
+          }, 60);
+        }
+
+        // Inject sticky Return-to-Lobby + Adventure-Mode bar on A4 paper stage
+        if (curStage === "a4") {
+          const ws = document.getElementById("workspace");
+          if (ws && !ws.querySelector(".a4-sticky-lobby-bar")) {
+            const bar = document.createElement("div");
+            bar.className = "a4-sticky-lobby-bar no-print";
+            bar.innerHTML = `
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="stage-cmd-btn" style="background:#475569;" onclick="enterGameStage('lobby')">◀ 回遊戲大廳</button>
+                <button type="button" class="stage-cmd-btn" style="background:linear-gradient(135deg,#f97316,#dc2626);" onclick="enterGameStage('quiz')">🗺️ 切回勇者闖關寫考卷</button>
+              </div>
+              <span style="font-size:0.78rem;font-weight:800;color:#bae6fd;">📄 A4 紙本雙面預覽模式</span>
+            `;
+            ws.insertBefore(bar, ws.firstChild);
+          }
+        }
+        return ret;
+      };
+      _wrappedEnterStage.__v4LobbyFixWrapped = true;
+      window.enterGameStage = _wrappedEnterStage;
+    }
+
+    // 2. UPGRADE LOBBY RENDERER TO FULL-SCREEN WORLD LOBBY V4 (80% DECLUTTER + SMART GUIDE + ATLAS!)
+    if (typeof window.renderGameLobby === "function" && !window.renderGameLobby.__v4WorldWrapped) {
+      const _origRenderLobby = window.renderGameLobby;
+      const _wrappedRenderLobby = function() {
+        // Rescue #heroFishingPill BEFORE box.innerHTML wipes it!
+        syncFishingPillMount(false);
+        const ret = _origRenderLobby.apply(this, arguments);
+        const shell = document.getElementById("lobbyHeroStageActor");
+        if (!shell) return ret;
+
+        const qSt = (typeof getDailyQuestStatus === "function") ? getDailyQuestStatus() : { clozeReady: false, graded: false, clozesDone: 0, clozesTotal: 1, answeredQs: 0, totalQs: 1 };
+        const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : { coins: 0, gems: 0 };
+        const curSky = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
+        const skyIcon = curSky === "day" ? "☀️" : (curSky === "sunset" ? "🌇" : "🌌");
+
+        // Remove cluttered 12-button right tower, old bottom-left emote clutter, old bottom CTA bar, and old sky bar
+        shell.querySelectorAll(".mmo-right-dock, .gd-hud-bottom-left, .mmo-bottom-cta-bar, .gd-sky-bar, .gd-quest-tracker-hud").forEach(el => el.remove());
+
+        // Compact Top-Left: turn avatar skin bar into collapsible toggle under Hero Crest
+        const topLeft = shell.querySelector(".gd-hud-top-left");
+        const subPills = topLeft ? topLeft.querySelector(".mmo-sub-pills") : null;
+        if (subPills) {
+          subPills.id = "worldSkinDrawer";
+          subPills.style.display = "none";
+          const miniRow = document.createElement("div");
+          miniRow.style.cssText = "display:flex;align-items:center;gap:6px;margin-top:2px;";
+          miniRow.innerHTML = `
+            <span style="background:rgba(15,23,42,0.82);border:1.5px solid rgba(250,204,21,0.7);border-radius:99px;padding:3px 10px;font-size:0.74rem;font-weight:900;color:#fde047;">🪙 ${(g.coins || 0).toLocaleString()}</span>
+            <span style="background:rgba(15,23,42,0.82);border:1.5px solid rgba(96,165,250,0.7);border-radius:99px;padding:3px 10px;font-size:0.74rem;font-weight:900;color:#93c5fd;">💎 ${(g.gems || 0).toLocaleString()}</span>
+            <button type="button" onclick="toggleLobbySkinDrawer()" style="background:rgba(15,23,42,0.82);border:1.5px solid rgba(255,255,255,0.4);border-radius:99px;padding:3px 10px;font-size:0.72rem;font-weight:900;color:#fff;cursor:pointer;">🎭 換造型 ▾</button>
+          `;
+          topLeft.insertBefore(miniRow, subPills);
+        }
+
+        // Inject Top-Center Smart Next-Step Guide Compass
+        let stepBadge = "步驟 1 / 3";
+        let guideMsg = `前往【秘密講義學院】破譯黃金封印（剩 ${Math.max(0, (qSt.clozesTotal || 0) - (qSt.clozesDone || 0))} 格）`;
+        let goLabel = "📖 讀講義 ▶";
+        let goAction = "warpToGameStage('notes')";
+        let nextStage = "notes";
+        if (qSt.clozeReady && !qSt.graded) {
+          stepBadge = "步驟 2 / 3";
+          guideMsg = `講義破譯完成！前往【魔王考場】闖關寫考卷（${qSt.answeredQs || 0}/${qSt.totalQs || 0} 關）`;
+          goLabel = "⚔️ 闖關寫考卷 ▶";
+          goAction = "warpToGameStage('quiz')";
+          nextStage = "quiz";
+        } else if (qSt.graded) {
+          stepBadge = "🏅 今日通關";
+          guideMsg = "今日主線完成！打開【🗺️ 秘境遊樂場】暢玩 9 大遊戲吧！";
+          goLabel = "🗺️ 秘境遊樂場 ▶";
+          goAction = "openWorldPortalAtlas()";
+          nextStage = "done";
+        }
+
+        const oldGuide = shell.querySelector("#worldGuideBanner");
+        if (oldGuide) oldGuide.remove();
+        const guideEl = document.createElement("div");
+        guideEl.id = "worldGuideBanner";
+        guideEl.className = "world-guide-banner";
+        guideEl.innerHTML = `
+          <span class="world-guide-step-pill">${stepBadge}</span>
+          <span class="world-guide-text">${guideMsg}</span>
+          ${nextStage !== "done" ? `<button type="button" class="world-guide-walk-btn" onclick="autoWalkToNextQuestPortal()">👣 帶我走去</button>` : ""}
+          <button type="button" class="world-guide-go-btn" onclick="${goAction}">${goLabel}</button>
+        `;
+        shell.appendChild(guideEl);
+
+        // Clean Top-Right: Icons next to Circular Mini-Map
+        const topRight = shell.querySelector(".gd-hud-top-right");
+        if (topRight) {
+          const mmRow = topRight.querySelector(".mmo-minimap-row");
+          if (mmRow && !mmRow.querySelector(".world-top-icons")) {
+            const icons = document.createElement("div");
+            icons.className = "world-top-icons";
+            icons.innerHTML = `
+              <span class="world-hud-fishing-slot" id="worldHudFishingSlot"></span>
+              <button type="button" class="world-icon-circle" onclick="cycleLobbySkyQuick()" title="切換天空時段（晴空/夕陽/星夜）">${skyIcon}</button>
+              <button type="button" class="world-icon-circle" onclick="toggleBgmPlayback()" title="開關背景音樂">🎵</button>
+              <button type="button" class="world-icon-circle" onclick="openWorldSysMenu()" title="系統選單（榮譽榜/A4/家長/登出）">⚙️</button>
+            `;
+            mmRow.insertBefore(icons, mmRow.firstChild);
+          }
+        }
+
+        // Clean Bottom-Center: ONLY 2 Big Main-Quest Buttons (Zero Overlap!)
+        const oldBot = shell.querySelector(".world-v4-bottom-bar");
+        if (oldBot) oldBot.remove();
+        const botBar = document.createElement("div");
+        botBar.className = "world-v4-bottom-bar";
+        botBar.innerHTML = `
+          <button type="button" class="world-v4-cta ${nextStage === 'notes' ? 'next-pulse' : ''}" id="lobbyBtnNotes" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="warpToGameStage('notes')">
+            <span>📖 第一關：讀今日講義</span>
+            <span style="font-size:0.68rem;opacity:0.92;">${qSt.clozeReady ? '✅ 已破譯完成' : `剩 ${Math.max(0, (qSt.clozesTotal||0)-(qSt.clozesDone||0))} 格黃金封印`}</span>
+          </button>
+          <button type="button" class="world-v4-cta ${nextStage === 'quiz' ? 'next-pulse' : ''}" id="lobbyBtnQuiz" style="background:linear-gradient(135deg,#f97316,#dc2626);" onclick="warpToGameStage('quiz')">
+            <span>⚔️ 第二關：闖關寫考卷</span>
+            <span style="font-size:0.68rem;opacity:0.92;">${qSt.graded ? '🏅 今日已完成交卷' : `已破 ${qSt.answeredQs || 0} / ${qSt.totalQs || 0} 關`}</span>
+          </button>
+        `;
+        shell.appendChild(botBar);
+
+        // Clean Bottom-Right: Single World Portal Atlas FAB + Jump Button
+        const brOld = shell.querySelector(".gd-hud-bottom-right");
+        if (brOld) {
+          brOld.className = "world-v4-br-cluster";
+          if (!brOld.querySelector("#worldAtlasFabBtn")) {
+            const atlasBtn = document.createElement("button");
+            atlasBtn.type = "button";
+            atlasBtn.id = "worldAtlasFabBtn";
+            atlasBtn.className = "world-atlas-fab";
+            atlasBtn.onclick = openWorldPortalAtlas;
+            atlasBtn.innerHTML = `<span style="font-size:1.2rem;">🗺️</span><span>秘境遊樂場 (9款)</span>`;
+            brOld.insertBefore(atlasBtn, brOld.firstChild);
+          }
+        }
+
+        syncFishingPillMount(((typeof userState !== "undefined" && userState && userState.gameStage) || "lobby") === "lobby");
+        return ret;
+      };
+      _wrappedRenderLobby.__v4WorldWrapped = true;
+      window.renderGameLobby = _wrappedRenderLobby;
+    }
+
+    // 3. 3D GOLDEN BREADCRUMB TRAIL + PHYSICAL PORTAL PUSH-AWAY GUARD
+    if (typeof window.stepGodotHubPhysics === "function" && !window.stepGodotHubPhysics.__v4GuideWrapped) {
+      const _origStep = window.stepGodotHubPhysics;
+      const _wrappedStep = function(state, dt, now) {
+        // Push hero safely away from portal if about to trigger
+        if (state && state.rig && state.rig.heroRoot && state.portalObjs && now > state.portalCooldownUntil && !state.qBlockQuizOpen) {
+          const pos = state.rig.heroRoot.position;
+          for (const p of state.portalObjs) {
+            const d = Math.hypot(pos.x - p.spec.x, pos.z - p.spec.z);
+            if (d < 1.55) {
+              // Before original step warps, nudge hero smoothly toward safe plaza so returning NEVER re-triggers!
+              const ret = _origStep.apply(this, arguments);
+              pos.set(0, 0, 2.2);
+              state.walkTarget = null;
+              if (state.walkRing) state.walkRing.visible = false;
+              state.portalCooldownUntil = now + 2600;
+              return ret;
+            }
+          }
+        }
+
+        const ret = _origStep.apply(this, arguments);
+
+        // Animate 8 Golden Breadcrumb Trail Beads from Hero toward Next-Step Portal!
+        try {
+          if (state && state.scene && state.rig && state.rig.heroRoot && state.portalObjs && typeof THREE !== "undefined") {
+            if (!state.v4GuideBeads) {
+              state.v4GuideBeads = [];
+              const geo = new THREE.SphereGeometry(0.18, 12, 12);
+              const mat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.88 });
+              for (let i = 0; i < 8; i++) {
+                const m = new THREE.Mesh(geo, mat);
+                m.visible = false;
+                state.scene.add(m);
+                state.v4GuideBeads.push(m);
+              }
+            }
+            const qSt = (typeof getDailyQuestStatus === "function") ? getDailyQuestStatus() : { clozeReady: false, graded: false };
+            const targetId = !qSt.clozeReady ? "notes" : (!qSt.graded ? "quiz" : null);
+            const tp = targetId ? state.portalObjs.find(p => p.spec && p.spec.id === targetId) : null;
+            if (!tp) {
+              state.v4GuideBeads.forEach(b => b.visible = false);
+            } else {
+              const hx = state.rig.heroRoot.position.x, hz = state.rig.heroRoot.position.z;
+              const tx = tp.spec.x, tz = tp.spec.z;
+              const phase = (now * 0.0012) % 1;
+              state.v4GuideBeads.forEach((b, idx) => {
+                const t = ((idx / state.v4GuideBeads.length) + phase) % 1;
+                b.visible = true;
+                b.position.set(hx + (tx - hx) * t, 0.35 + Math.sin(t * Math.PI) * 0.42, hz + (tz - hz) * t);
+                const s = 0.65 + Math.sin(t * Math.PI) * 0.65;
+                b.scale.setScalar(s);
+              });
+            }
+          }
+        } catch (e) {}
+        return ret;
+      };
+      _wrappedStep.__v4GuideWrapped = true;
+      window.stepGodotHubPhysics = _wrappedStep;
+    }
+
+    // 4. UPGRADE QUIZ BATTLE ARENA WITH VISUAL STAGE-ADVENTURE MAP!
+    if (typeof window.renderQuizBattleArena === "function" && !window.renderQuizBattleArena.__v4AdvWrapped) {
+      const _origRenderQuiz = window.renderQuizBattleArena;
+      const _wrappedRenderQuiz = function() {
+        const ret = _origRenderQuiz.apply(this, arguments);
+        const arena = document.getElementById("rpgBattleArena");
+        if (!arena) return ret;
+        const oldDots = arena.querySelector(".battle-q-dots");
+        if (!oldDots) return ret;
+
+        const allQs = [...(window.currentRenderedQuiz || []), ...(window.currentRenderedWorkouts || [])];
+        if (allQs.length === 0) return ret;
+        const isGraded = (typeof isCurrentSheetGraded === "function") && isCurrentSheetGraded();
+        const curIdx = (typeof __battleQIdx === "number") ? __battleQIdx : 0;
+        const midIdx = Math.max(1, Math.floor(allQs.length / 2) - 1);
+        const lastIdx = allQs.length - 1;
+        const answeredCount = allQs.filter(q => !!getAnswerForQuestion(userState, q.id)).length;
+
+        let chapterTitle = "🌿 前哨營地・熱身開戰";
+        if (curIdx === lastIdx) chapterTitle = "👑 最終魔王決戰關！答完釋放必殺交卷！";
+        else if (curIdx === midIdx) chapterTitle = "🎁 中途補給寶箱關！已抵達半程里程碑！";
+        else if (curIdx > midIdx) chapterTitle = "🔥 魔王城內殿・衝刺破關中！";
+
+        const nodesHtml = allQs.map((itemQ, idx) => {
+          const picked = getAnswerForQuestion(userState, itemQ.id);
+          const isCur = (idx === curIdx);
+          const isChest = (idx === midIdx && allQs.length >= 4);
+          const isBoss = (idx === lastIdx);
+          let cls = picked ? "answered" : "";
+          let lbl = isBoss ? "👑" : (isChest ? "🎁" : String(idx + 1));
+          if (isGraded) {
+            const ok = isAnsCorrect(picked, itemQ.ans);
+            cls = ok ? "q-ok" : "q-bad";
+            lbl = ok ? "✓" : "✗";
+          }
+          const lineLit = idx > 0 && !!getAnswerForQuestion(userState, allQs[idx - 1].id);
+          return `
+            <div class="quiz-adv-node-wrap">
+              ${idx > 0 ? `<div class="quiz-adv-line ${lineLit ? 'lit' : ''}"></div>` : ''}
+              <button type="button" class="quiz-adv-node ${cls} ${isCur ? 'cur' : ''} ${isChest ? 'chest-node' : ''} ${isBoss ? 'boss-node' : ''}"
+                      onclick="battleGoTo(${idx})" title="第 ${idx + 1} 關${isChest ? '（中途寶箱關）' : (isBoss ? '（最終魔王關）' : '')}">
+                ${isCur ? '<span class="quiz-adv-hero-pin">🦸</span>' : ''}
+                <span>${lbl}</span>
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        const mapEl = document.createElement("div");
+        mapEl.className = "quiz-adventure-map";
+        mapEl.innerHTML = `
+          <div class="quiz-adv-header">
+            <span style="color:#fde047;">🗺️ 勇者闖關冒險地圖：${chapterTitle}</span>
+            <span style="background:rgba(56,189,248,0.22);border:1px solid #38bdf8;color:#7dd3fc;padding:2px 10px;border-radius:99px;">
+              已破關 ${answeredCount} / ${allQs.length} 關
+            </span>
+          </div>
+          <div class="quiz-adv-track">${nodesHtml}</div>
+        `;
+        oldDots.replaceWith(mapEl);
+        return ret;
+      };
+      _wrappedRenderQuiz.__v4AdvWrapped = true;
+      window.renderQuizBattleArena = _wrappedRenderQuiz;
+    }
+  })();
+  </script>
+<!-- WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_JS_END -->
 </body>
 </html>
