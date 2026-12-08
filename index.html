@@ -11959,6 +11959,162 @@
       .world-atlas-fab { padding: 9px 12px; font-size: 0.8rem; }
     }
 /* === WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_CSS_END === */
+
+
+
+/* === WORLD_LOBBY_V45_AND_3D_AVATARS_CSS_START === */
+    /* =========================================================================
+       🌍 WORLD_LOBBY_V45: ZERO RIGHT-SIDE WHITESPACE + MMO SIDE GUIDE + WARDROBE
+       ========================================================================= */
+    body.game-stage-lobby #gameLobbyScreen,
+    body.game-stage-lobby #gameLobbyScreen.game-lobby-screen,
+    body.game-stage-lobby .godot-overworld-wrapper,
+    body.game-stage-lobby .lobby-3d-stage-shell {
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.game-stage-lobby #lobby3dMount,
+    body.game-stage-lobby #lobby3dMount canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+    }
+    body.game-stage-lobby #robloxToastHost {
+      bottom: 92px !important;
+    }
+
+    /* MMO-Style Collapsible Left-Side Adventure Quest & 9 Mini-Games Guide Panel */
+    .mmo-side-guide-panel {
+      margin-top: 6px;
+      width: 248px;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.86), rgba(30, 27, 75, 0.82));
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(125, 211, 252, 0.58);
+      border-radius: 16px;
+      padding: 8px 10px;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+      pointer-events: auto;
+    }
+    .mmo-sg-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #fde047;
+      user-select: none;
+    }
+    .mmo-sg-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 7px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mmo-sg-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .mmo-sg-step:hover { border-color: #fde047; background: rgba(51, 65, 85, 0.9); }
+    .mmo-sg-step.done { color: #86efac; border-color: rgba(74, 222, 128, 0.45); }
+    .mmo-sg-games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .mmo-sg-game-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.38);
+      border-radius: 10px;
+      padding: 5px 6px;
+      color: #f8fafc;
+      font-size: 0.69rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .mmo-sg-game-btn:hover {
+      transform: translateY(-1px);
+      border-color: #fde047;
+      background: rgba(51, 65, 85, 0.96);
+    }
+    .mmo-sg-game-btn.featured {
+      border-color: rgba(250, 204, 21, 0.75);
+      background: linear-gradient(135deg, rgba(67, 56, 202, 0.85), rgba(157, 23, 77, 0.78));
+    }
+
+    /* 7-Avatar 3D Wardrobe & Turnaround Viewer Modal */
+    #worldAvatarWardrobeModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(12px);
+      padding: 16px;
+    }
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .wardrobe-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      border-radius: 16px;
+      padding: 10px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .wardrobe-card.active {
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.35);
+    }
+    .wardrobe-turn-img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .mmo-side-guide-panel { width: 210px; padding: 6px 8px; }
+    }
+/* === WORLD_LOBBY_V45_AND_3D_AVATARS_CSS_END === */
 </style>
 </head>
 <body>
@@ -33714,6 +33870,8 @@ setPierBattleFocusLayout(false);
   <script src="assets/vendor/gltf_loader_r160.js"></script>
   <script src="assets/vendor/godot_kit_bundle.js"></script>
   <script src="assets/vendor/godot_mmo_town_bundle.js"></script>
+  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><script src="assets/3d_avatars/ai_3d_avatars_bundle.js"></script><!-- AI_3D_AVATARS_BUNDLE_TAG_END -->
+  
   <script>
     /* =========================================================================
        🏰 GODOT_MMO_TOWN_HUB_V3 — Full-Viewport 38x38 MMO Fantasy Sky-Town Plaza
@@ -43689,5 +43847,542 @@ setPierBattleFocusLayout(false);
   })();
   </script>
 <!-- WORLD_LOBBY_V4_AND_QUIZ_ADVENTURE_JS_END -->
+
+
+
+<!-- WORLD_LOBBY_V45_AND_3D_AVATARS_JS_START -->
+  <!-- 🦸 7-AVATAR 3D WARDROBE & LOCAL AI 3-VIEW TURNAROUND SHOWCASE -->
+  <div id="worldAvatarWardrobeModal" onclick="if(event.target===this) closeAvatarWardrobeModal()">
+    <div class="world-atlas-panel" style="width:min(920px,96vw);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:10px;">
+        <div>
+          <div style="font-size:1.2rem;font-weight:900;color:#fde047;">🦸 3D 勇者變身衣櫃（地端 RTX 5060 三視圖 ➔ 真實 3D 模型）</div>
+          <div style="font-size:0.76rem;color:#bae6fd;font-weight:700;">選擇任意角色即刻於 3D 天空島華麗變身！點擊三視圖可放大檢視正面／側面／背面設定稿。</div>
+        </div>
+        <button type="button" onclick="closeAvatarWardrobeModal()" style="background:#dc2626;color:#fff;border:none;border-radius:99px;padding:6px 14px;font-weight:900;cursor:pointer;">✕ 關閉</button>
+      </div>
+      <div id="worldAvatarWardrobeGrid" class="wardrobe-grid"></div>
+      <div id="wardrobeTurnaroundZoom" style="display:none;margin-top:12px;background:#0f172a;border:2px solid #fde047;border-radius:14px;padding:10px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span id="wardrobeZoomTitle" style="font-size:0.86rem;font-weight:900;color:#fde047;">角色三視圖設定稿</span>
+          <button type="button" onclick="document.getElementById('wardrobeTurnaroundZoom').style.display='none'" style="background:#334155;color:#fff;border:none;border-radius:99px;padding:2px 10px;font-size:0.75rem;font-weight:900;cursor:pointer;">收合大圖</button>
+        </div>
+        <img id="wardrobeZoomImg" src="" alt="三視圖" style="width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:#fff;">
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    /* =========================================================================
+       🏰 WORLD_LOBBY_V45: ZERO WHITESPACE + MMO SIDE GUIDE + ROYAL CITADEL VFX
+       🦸 + 4 LOCAL AI 3-VIEW -> REAL 3D GLB AVATARS INSTANT TRANSFORMATION
+       ========================================================================= */
+    const AI_3D_AVATAR_SPECS = [
+      { id: "lumina",   name: "🌟 星界騎士・露米娜", aura: 0x38bdf8, turnImg: "assets/3d_avatars/turnarounds/lumina_turnaround.png",   desc: "銀白雙馬尾＋藍金星紋甲（地端 AI 3D）" },
+      { id: "kael",     name: "🐉 蒼炎龍騎・凱爾",   aura: 0xf97316, turnImg: "assets/3d_avatars/turnarounds/kael_turnaround.png",     desc: "黑金龍鱗重甲＋熾焰斗篷（地端 AI 3D）" },
+      { id: "cyber",    name: "⚡ 雷神機甲・賽博",   aura: 0x22d3ee, turnImg: "assets/3d_avatars/turnarounds/cyber_turnaround.png",    desc: "未來白青裝甲＋雙翼推進（地端 AI 3D）" },
+      { id: "poseidon", name: "🔱 深海海神・波賽頓", aura: 0x2dd4bf, turnImg: "assets/3d_avatars/turnarounds/poseidon_turnaround.png", desc: "黃金珊瑚王冠＋海霧披風（地端 AI 3D）" }
+    ];
+    const CLASSIC_3D_AVATARS = [
+      { id: "hero",   name: "🤖 星光勇者 (經典)", aura: 0x60a5fa, icon: "🤖", desc: "經典 Godot 3D 冒險主角" },
+      { id: "sophia", name: "🎀 蘇菲亞 (動漫)",   aura: 0xf472b6, icon: "🎀", desc: "可愛雙馬尾 3D 動漫夥伴" },
+      { id: "gobot",  name: "⚡ 小哥布 (機甲)",   aura: 0x38bdf8, icon: "⚡", desc: "元氣藍色 3D 小機器人" }
+    ];
+    window.AI_3D_AVATAR_SPECS = AI_3D_AVATAR_SPECS;
+
+    function base64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    // Load all 4 local TripoSR 3D GLB avatars into eng.rig.ai3dModels!
+    function loadAi3dAvatarsIntoRig(eng) {
+      if (!eng || !eng.rig || eng.ai3dAvatarsLoaded || eng.ai3dAvatarsLoading) return;
+      if (typeof THREE === "undefined" || !THREE.GLTFLoader) return;
+      const bundle = window.AI_3D_AVATARS_BUNDLE && window.AI_3D_AVATARS_BUNDLE.models;
+      if (!bundle) return;
+      eng.ai3dAvatarsLoading = true;
+      eng.rig.ai3dModels = eng.rig.ai3dModels || {};
+      const loader = new THREE.GLTFLoader();
+      const keys = Object.keys(bundle);
+      let done = 0;
+
+      keys.forEach(aid => {
+        try {
+          const ab = base64ToArrayBuffer(bundle[aid]);
+          loader.parse(ab, "", (gltf) => {
+            const root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+            if (root) {
+              root.traverse(obj => {
+                if (obj.isMesh) {
+                  if (obj.geometry && typeof obj.geometry.computeVertexNormals === "function") {
+                    obj.geometry.computeVertexNormals();
+                  }
+                  const hasVC = !!(obj.geometry && obj.geometry.attributes && obj.geometry.attributes.color);
+                  obj.material = new THREE.MeshBasicMaterial({
+                    vertexColors: hasVC,
+                    color: 0xffffff,
+                    side: THREE.DoubleSide
+                  });
+                  obj.castShadow = true;
+                  obj.receiveShadow = false;
+                }
+              });
+              root.scale.set(1.12, 1.12, 1.12);
+              root.visible = (eng.activeSkinId === aid);
+              eng.rig.visualBody.add(root);
+              eng.rig.ai3dModels[aid] = root;
+            }
+            done += 1;
+            if (done >= keys.length) {
+              eng.ai3dAvatarsLoaded = true;
+              eng.ai3dAvatarsLoading = false;
+              if (typeof applyMmoAvatarSkinOnRig === "function") {
+                applyMmoAvatarSkinOnRig(eng, eng.activeSkinId || "hero");
+              }
+            }
+          }, () => {
+            done += 1;
+            if (done >= keys.length) { eng.ai3dAvatarsLoading = false; }
+          });
+        } catch (e) {
+          done += 1;
+        }
+      });
+    }
+    window.loadAi3dAvatarsIntoRig = loadAi3dAvatarsIntoRig;
+
+    // 3D Transformation Burst VFX on Skin Swap!
+    function triggerAvatarTransformBurst(eng, hexColor) {
+      if (!eng || !eng.fxGroup || !eng.rig || typeof THREE === "undefined") return;
+      const pos = eng.rig.heroRoot.position;
+      const col = hexColor || 0xfde047;
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        const m = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.16, 0),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? col : 0xfde047 })
+        );
+        m.position.set(pos.x + Math.cos(ang) * 0.4, pos.y + 0.9, pos.z + Math.sin(ang) * 0.4);
+        eng.fxGroup.add(m);
+        eng.coinBursts.push({ mesh: m, vx: Math.cos(ang) * 3.8, vy: 4.5 + Math.random() * 2.5, vz: Math.sin(ang) * 3.8, life: 0.72 });
+      }
+      if (typeof playSlotTone === "function") {
+        playSlotTone(523, 0.08, "triangle", 0.09);
+        setTimeout(() => playSlotTone(784, 0.12, "triangle", 0.09), 70);
+        setTimeout(() => playSlotTone(1046, 0.16, "sine", 0.1), 150);
+      }
+    }
+
+    // Enhance applyMmoAvatarSkinOnRig to support all 7 3D characters!
+    if (typeof window.applyMmoAvatarSkinOnRig === "function" && !window.applyMmoAvatarSkinOnRig.__v45Ai3dWrapped) {
+      const _origApplySkin = window.applyMmoAvatarSkinOnRig;
+      const _wrappedApplySkin = function(eng, skinId) {
+        const sid = skinId || "hero";
+        loadAi3dAvatarsIntoRig(eng);
+        _origApplySkin.apply(this, [eng, sid]);
+        if (!eng || !eng.rig) return;
+        const aiMap = eng.rig.ai3dModels || {};
+        let matchedAi = false;
+        Object.keys(aiMap).forEach(k => {
+          const show = (k === sid);
+          if (aiMap[k]) aiMap[k].visible = show;
+          if (show) matchedAi = true;
+        });
+        if (matchedAi) {
+          if (eng.rig.godotHeroModel) eng.rig.godotHeroModel.visible = false;
+          if (eng.rig.sophiaAvatarModel) eng.rig.sophiaAvatarModel.visible = false;
+          if (eng.rig.gobotAvatarModel) eng.rig.gobotAvatarModel.visible = false;
+          if (eng.rig.fallbackBodyGroup) eng.rig.fallbackBodyGroup.visible = false;
+          if (eng.rig.crown) eng.rig.crown.visible = false;
+          const spec = AI_3D_AVATAR_SPECS.find(s => s.id === sid);
+          if (spec && eng.rig.auraOuter) eng.rig.auraOuter.material.color.setHex(spec.aura);
+        }
+      };
+      _wrappedApplySkin.__v45Ai3dWrapped = true;
+      window.applyMmoAvatarSkinOnRig = _wrappedApplySkin;
+    }
+
+    // Enhance setMmoLobbyAvatarSkin to trigger 3D Transformation Burst!
+    if (typeof window.setMmoLobbyAvatarSkin === "function" && !window.setMmoLobbyAvatarSkin.__v45BurstWrapped) {
+      const _origSetSkin = window.setMmoLobbyAvatarSkin;
+      const _wrappedSetSkin = function(skinId) {
+        const ret = _origSetSkin.apply(this, arguments);
+        const eng = window.__lobby3dEngine;
+        const spec = AI_3D_AVATAR_SPECS.find(s => s.id === skinId) || CLASSIC_3D_AVATARS.find(s => s.id === skinId);
+        if (eng) {
+          applyMmoAvatarSkinOnRig(eng, skinId);
+          triggerAvatarTransformBurst(eng, spec ? spec.aura : 0xfde047);
+        }
+        if (spec && typeof showRobloxBadgeToast === "function") {
+          showRobloxBadgeToast("✨", `已變身【${spec.name}】！`, "3D 造型已即時套用，快跑城旋轉欣賞吧！");
+        }
+        return ret;
+      };
+      _wrappedSetSkin.__v45BurstWrapped = true;
+      window.setMmoLobbyAvatarSkin = _wrappedSetSkin;
+    }
+
+    // Open / Close 7-Avatar 3D Wardrobe Modal
+    window.openAvatarWardrobeModal = function() {
+      const m = document.getElementById("worldAvatarWardrobeModal");
+      const grid = document.getElementById("worldAvatarWardrobeGrid");
+      if (!m || !grid) return;
+      const curSkin = (typeof userState !== "undefined" && userState && userState.mmoAvatarSkin) || "hero";
+      const aiHtml = AI_3D_AVATAR_SPECS.map(a => `
+        <div class="wardrobe-card ${curSkin === a.id ? 'active' : ''}">
+          <img class="wardrobe-turn-img" src="${a.turnImg}" alt="${a.name}" onclick="zoomWardrobeTurnaround('${a.name}','${a.turnImg}')" title="點擊放大檢視地端三視圖">
+          <div style="font-size:0.84rem;font-weight:900;color:#fde047;">${a.name}</div>
+          <div style="font-size:0.68rem;color:#cbd5e1;">${a.desc}</div>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button type="button" onclick="setMmoLobbyAvatarSkin('${a.id}');closeAvatarWardrobeModal();" style="flex:1;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:1.5px solid #fde047;border-radius:10px;padding:6px;font-size:0.75rem;font-weight:900;cursor:pointer;">✨ 立即變身</button>
+            <button type="button" onclick="zoomWardrobeTurnaround('${a.name}','${a.turnImg}')" style="background:#334155;color:#fff;border:none;border-radius:10px;padding:6px 8px;font-size:0.72rem;font-weight:900;cursor:pointer;">🖼️ 三視圖</button>
+          </div>
+        </div>
+      `).join("");
+      const clsHtml = CLASSIC_3D_AVATARS.map(c => `
+        <div class="wardrobe-card ${curSkin === c.id ? 'active' : ''}">
+          <div style="height:64px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:rgba(30,41,59,0.85);border-radius:10px;">${c.icon}</div>
+          <div style="font-size:0.82rem;font-weight:900;">${c.name}</div>
+          <div style="font-size:0.68rem;color:#94a3b8;">${c.desc}</div>
+          <button type="button" onclick="setMmoLobbyAvatarSkin('${c.id}');closeAvatarWardrobeModal();" style="margin-top:auto;background:#0f766e;color:#fff;border:1.5px solid #5eead4;border-radius:10px;padding:6px;font-size:0.75rem;font-weight:900;cursor:pointer;">✨ 切換造型</button>
+        </div>
+      `).join("");
+      grid.innerHTML = aiHtml + clsHtml;
+      m.style.display = "flex";
+    };
+    window.closeAvatarWardrobeModal = function() {
+      const m = document.getElementById("worldAvatarWardrobeModal");
+      if (m) m.style.display = "none";
+    };
+    window.zoomWardrobeTurnaround = function(title, src) {
+      const box = document.getElementById("wardrobeTurnaroundZoom");
+      const im = document.getElementById("wardrobeZoomImg");
+      const tt = document.getElementById("wardrobeZoomTitle");
+      if (box && im && tt) {
+        tt.textContent = `🖼️ ${title} — 地端 RTX 5060 正面／側面／背面三視圖設定稿`;
+        im.src = src;
+        box.style.display = "block";
+      }
+    };
+    // Override V4's toggleLobbySkinDrawer so clicking "🎭 換造型" opens the full 7-Avatar 3D Wardrobe!
+    window.toggleLobbySkinDrawer = window.openAvatarWardrobeModal;
+
+    // 1. ZERO RIGHT-SIDE WHITESPACE: Live Canvas Resize Sync + ResizeObserver!
+    function syncLobby3dCanvasSize(eng) {
+      if (!eng || !eng.renderer || !eng.camera) return;
+      const mount = document.getElementById("lobby3dMount");
+      if (!mount) return;
+      const pw = Math.round(mount.clientWidth);
+      const ph = Math.round(mount.clientHeight);
+      if (pw < 100 || ph < 100) return;
+      if (eng.__lastW !== pw || eng.__lastH !== ph) {
+        eng.__lastW = pw;
+        eng.__lastH = ph;
+        eng.renderer.setSize(pw, ph, false);
+        eng.camera.aspect = pw / Math.max(1, ph);
+        eng.camera.updateProjectionMatrix();
+      }
+    }
+    window.syncLobby3dCanvasSize = syncLobby3dCanvasSize;
+    window.addEventListener("resize", () => syncLobby3dCanvasSize(window.__lobby3dEngine));
+
+    // 2. ROYAL FANTASY CITADEL (28+ Extra Kenney Buildings) + 6 ANIMATED 3D MAGIC VFX!
+    function buildLobbyV45CitadelAndVfx(state) {
+      if (!state || !state.scene || state.v45CitadelBuilt || typeof THREE === "undefined") return;
+      state.v45CitadelBuilt = true;
+      const group = new THREE.Group();
+      state.scene.add(group);
+      state.v45Group = group;
+
+      // A. Add 28+ Royal Citadel Buildings once Kenney Town GLBs are loaded
+      const addRoyalBuildings = () => {
+        if (!state.mmoTownLoaded || state.v45BuildingsAdded || typeof instantiateMmoTownModel !== "function") return;
+        state.v45BuildingsAdded = true;
+        const addB = (key, x, y, z, s, ry) => {
+          const m = instantiateMmoTownModel(key, s || 2.2);
+          if (!m) return;
+          m.position.set(x, y, z);
+          if (ry) m.rotation.y = ry;
+          state.townBuildingsGroup.add(m);
+        };
+        // North Royal Twin-Spire Citadel behind Infinite Throne
+        [-6.8, -3.4, 3.4, 6.8].forEach(x => addB("wall_stone", x, 0, -16.8, 2.5, 0));
+        [-6.8, 6.8].forEach(x => {
+          addB("wall_stone", x, 2.6, -16.8, 2.5, 0);
+          addB("roof_high_point", x, 5.2, -16.8, 2.75, 0);
+          addB("banner_red", x, 1.0, -15.3, 2.3, 0);
+        });
+        addB("roof_high_gable", 0, 3.8, -16.8, 2.8, 0);
+        // NW Arcane Academy Spire & Library Wing
+        addB("wall_wood_window", -13.4, 0, -8.0, 2.3, 0.7);
+        addB("wall_wood_window", -13.4, 2.3, -8.0, 2.3, 0.7);
+        addB("roof_high_point", -13.4, 4.6, -8.0, 2.5, 0.7);
+        addB("pillar_stone", -7.2, 0, -12.6, 2.5, 0.35);
+        // NE Arena Grand Colonnade & Twin Spires
+        addB("wall_stone", 13.4, 0, -8.0, 2.4, -0.7);
+        addB("wall_stone", 13.4, 2.4, -8.0, 2.4, -0.7);
+        addB("roof_high_point", 13.4, 4.8, -8.0, 2.6, -0.7);
+        addB("pillar_stone", 7.2, 0, -12.6, 2.5, -0.35);
+        // East & West Cozy Fantasy Cottages & Extra Market Stalls
+        addB("wall_door", -14.8, 0, 7.6, 2.2, 1.15);
+        addB("roof_high_gable", -14.8, 2.2, 7.6, 2.35, 1.15);
+        addB("wall_door", 14.8, 0, 7.6, 2.2, -1.15);
+        addB("roof_high_gable", 14.8, 2.2, 7.6, 2.35, -1.15);
+        addB("stall_green", -9.2, 0, 8.6, 2.0, 0.5);
+        addB("stall_red", 9.2, 0, 8.6, 2.0, -0.5);
+        // South Grand Welcome Promenade Archway & Lanterns
+        addB("pillar_stone", -4.4, 0, 13.5, 2.6, 0);
+        addB("pillar_stone", 4.4, 0, 13.5, 2.6, 0);
+        addB("banner_green", -4.4, 0.9, 12.6, 2.2, 0);
+        addB("banner_red", 4.4, 0.9, 12.6, 2.2, 0);
+        addB("lantern", -6.2, 0, 11.4, 2.2, 0);
+        addB("lantern", 6.2, 0, 11.4, 2.2, 0);
+      };
+      addRoyalBuildings();
+      state.v45TryAddBuildings = addRoyalBuildings;
+
+      // VFX 1: Floating Rotating Arcane Crystal + Twin Golden Rune Rings above Fountain!
+      const crysGrp = new THREE.Group();
+      crysGrp.position.set(0, 5.2, -0.4);
+      const crysMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.92, 0),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.75, metalness: 0.35, roughness: 0.15, transparent: true, opacity: 0.92 })
+      );
+      crysMesh.scale.set(0.85, 1.45, 0.85);
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.06, 12, 40), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+      ring1.rotation.x = Math.PI / 2.6;
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.05, 12, 40), new THREE.MeshBasicMaterial({ color: 0x67e8f9 }));
+      ring2.rotation.x = -Math.PI / 3.2;
+      crysGrp.add(crysMesh, ring1, ring2);
+      group.add(crysGrp);
+      state.v45ArcaneCrystal = { grp: crysGrp, crys: crysMesh, r1: ring1, r2: ring2 };
+
+      // VFX 2: Giant Translucent Sky-Island Rainbow Arc!
+      const rbGrp = new THREE.Group();
+      rbGrp.position.set(0, -1.5, -18.5);
+      const rbColors = [0xf87171, 0xfb923c, 0xfde047, 0x4ade80, 0x38bdf8, 0xa78bfa];
+      rbColors.forEach((col, i) => {
+        const arc = new THREE.Mesh(
+          new THREE.TorusGeometry(22.5 - i * 0.55, 0.24, 8, 56, Math.PI),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
+        );
+        rbGrp.add(arc);
+      });
+      group.add(rbGrp);
+      state.v45RainbowArc = rbGrp;
+
+      // VFX 3: 4 Floating Satellite Sky Islets with Glowing Crystal Spires!
+      state.v45FloatingIslets = [];
+      const isletSpecs = [
+        [-25, 5.5, -18, 3.2, 0x38bdf8],
+        [ 25, 6.2, -17, 3.4, 0xf472b6],
+        [-27, 4.4,   5, 2.8, 0x4ade80],
+        [ 27, 4.8,   6, 3.0, 0xfacc15]
+      ];
+      isletSpecs.forEach(([ix, iy, iz, rad, col], idx) => {
+        const ig = new THREE.Group();
+        ig.position.set(ix, iy, iz);
+        const rock = new THREE.Mesh(new THREE.ConeGeometry(rad, rad * 1.4, 7), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 }));
+        rock.rotation.x = Math.PI;
+        rock.position.y = -rad * 0.7;
+        const grass = new THREE.Mesh(new THREE.CylinderGeometry(rad * 1.04, rad * 0.95, 0.55, 7), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.75 }));
+        const spire = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.55 }));
+        spire.scale.set(0.7, 1.8, 0.7);
+        spire.position.y = 1.9;
+        ig.add(rock, grass, spire);
+        group.add(ig);
+        state.v45FloatingIslets.push({ grp: ig, baseY: iy, phase: idx * 1.5 });
+      });
+
+      // VFX 4: 80 Ambient Floating Stardust / Firefly Particles!
+      const pCount = 80;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3]     = (Math.random() - 0.5) * 36;
+        pPos[i * 3 + 1] = 1.0 + Math.random() * 11;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 34;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xfef08a, size: 0.28, transparent: true, opacity: 0.85 }));
+      group.add(pts);
+      state.v45StardustPts = pts;
+
+      // VFX 5: Animated Fountain Water Jets!
+      state.v45FountainDrops = [];
+      const dropGeo = new THREE.SphereGeometry(0.11, 8, 8);
+      const dropMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.82 });
+      for (let i = 0; i < 18; i++) {
+        const d = new THREE.Mesh(dropGeo, dropMat);
+        group.add(d);
+        state.v45FountainDrops.push({ mesh: d, angle: (i / 18) * Math.PI * 2, phase: (i % 6) / 6 });
+      }
+
+      // VFX 6: Drifting Volumetric Cloud Clusters!
+      state.v45Clouds = [];
+      const clMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, transparent: true, opacity: 0.86 });
+      [[-24, 15.5, -24], [-6, 17.2, -28], [14, 16.0, -25], [28, 15.0, -18]].forEach(([cx, cy, cz], idx) => {
+        const cg = new THREE.Group();
+        cg.position.set(cx, cy, cz);
+        [[0,0,0,2.2], [-1.8,-0.3,0.4,1.6], [1.9,-0.2,-0.3,1.7], [0.4,0.8,0,1.5]].forEach(([ox,oy,oz,r]) => {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 10), clMat);
+          puff.position.set(ox, oy, oz);
+          cg.add(puff);
+        });
+        group.add(cg);
+        state.v45Clouds.push({ grp: cg, speed: 0.45 + idx * 0.12 });
+      });
+    }
+
+    // Hook stepGodotHubPhysics to keep canvas 100% synced + animate V4.5 VFX + animate AI 3D avatars!
+    if (typeof window.stepGodotHubPhysics === "function" && !window.stepGodotHubPhysics.__v45VfxWrapped) {
+      const _origStep45 = window.stepGodotHubPhysics;
+      const _wrappedStep45 = function(state, dt, now) {
+        syncLobby3dCanvasSize(state);
+        loadAi3dAvatarsIntoRig(state);
+        buildLobbyV45CitadelAndVfx(state);
+        if (state && state.v45TryAddBuildings) state.v45TryAddBuildings();
+
+        const ret = _origStep45.apply(this, arguments);
+        const t = now * 0.001;
+
+        try {
+          // Animate Arcane Crystal
+          if (state.v45ArcaneCrystal) {
+            state.v45ArcaneCrystal.grp.position.y = 5.2 + Math.sin(t * 1.8) * 0.35;
+            state.v45ArcaneCrystal.crys.rotation.y = t * 1.1;
+            state.v45ArcaneCrystal.r1.rotation.z = t * 1.3;
+            state.v45ArcaneCrystal.r2.rotation.z = -t * 0.95;
+          }
+          // Animate 4 Floating Islets
+          if (state.v45FloatingIslets) {
+            state.v45FloatingIslets.forEach(it => {
+              it.grp.position.y = it.baseY + Math.sin(t * 0.9 + it.phase) * 0.55;
+            });
+          }
+          // Animate 80 Stardust Fireflies
+          if (state.v45StardustPts) {
+            state.v45StardustPts.rotation.y = t * 0.045;
+            state.v45StardustPts.position.y = Math.sin(t * 0.8) * 0.35;
+          }
+          // Animate Fountain Water Jets
+          if (state.v45FountainDrops) {
+            state.v45FountainDrops.forEach(fd => {
+              const p = (t * 0.95 + fd.phase) % 1;
+              const rad = 0.25 + p * 1.65;
+              const y = 1.65 + (4.2 * p - 4.8 * p * p);
+              fd.mesh.position.set(Math.cos(fd.angle) * rad, Math.max(0.45, y), -0.4 + Math.sin(fd.angle) * rad);
+            });
+          }
+          // Animate Drifting Clouds
+          if (state.v45Clouds) {
+            state.v45Clouds.forEach(cl => {
+              cl.grp.position.x += cl.speed * dt;
+              if (cl.grp.position.x > 36) cl.grp.position.x = -36;
+            });
+          }
+          // Lively breathing + bounce animation on AI 3D GLB Avatar!
+          if (state.rig && state.rig.ai3dModels && state.rig.ai3dModels[state.activeSkinId]) {
+            const m = state.rig.ai3dModels[state.activeSkinId];
+            const spd = Math.hypot(state.velX || 0, state.velZ || 0);
+            if (spd > 0.6) {
+              m.position.y = Math.abs(Math.sin(t * 11)) * 0.16;
+              m.rotation.z = Math.sin(t * 11) * 0.06;
+            } else {
+              m.position.y = Math.sin(t * 2.6) * 0.04;
+              m.rotation.z = 0;
+            }
+          }
+        } catch (e) {}
+        return ret;
+      };
+      _wrappedStep45.__v45VfxWrapped = true;
+      window.stepGodotHubPhysics = _wrappedStep45;
+    }
+
+    // 3. INJECT MMO-STYLE COLLAPSIBLE LEFT-SIDE QUEST & 9 MINI-GAMES GUIDE PANEL!
+    window.__mmoSideGuideCollapsed = (window.innerWidth < 900);
+    window.toggleMmoSideGuide = function() {
+      window.__mmoSideGuideCollapsed = !window.__mmoSideGuideCollapsed;
+      const body = document.getElementById("mmoSideGuideBody");
+      const caret = document.getElementById("mmoSideGuideCaret");
+      if (body) body.style.display = window.__mmoSideGuideCollapsed ? "none" : "block";
+      if (caret) caret.textContent = window.__mmoSideGuideCollapsed ? "展開 ▾" : "收合 ▴";
+    };
+
+    if (typeof window.renderGameLobby === "function" && !window.renderGameLobby.__v45SideGuideWrapped) {
+      const _origRender45 = window.renderGameLobby;
+      const _wrappedRender45 = function() {
+        const ret = _origRender45.apply(this, arguments);
+        const shell = document.getElementById("lobbyHeroStageActor");
+        const topLeft = shell ? shell.querySelector(".gd-hud-top-left") : null;
+        if (!shell || !topLeft) return ret;
+
+        const qSt = (typeof getDailyQuestStatus === "function") ? getDailyQuestStatus() : { clozeReady: false, graded: false, clozesDone: 0, clozesTotal: 1, answeredQs: 0, totalQs: 1 };
+        const oldPanel = topLeft.querySelector(".mmo-side-guide-panel");
+        if (oldPanel) oldPanel.remove();
+
+        const collapsed = !!window.__mmoSideGuideCollapsed;
+        const panel = document.createElement("div");
+        panel.className = "mmo-side-guide-panel";
+        panel.innerHTML = `
+          <div class="mmo-sg-hdr" onclick="toggleMmoSideGuide()">
+            <span>📜 冒險引導＆秘境傳送門</span>
+            <span id="mmoSideGuideCaret" style="background:rgba(255,255,255,0.14);padding:1px 7px;border-radius:99px;font-size:0.65rem;color:#e2e8f0;">${collapsed ? '展開 ▾' : '收合 ▴'}</span>
+          </div>
+          <div id="mmoSideGuideBody" style="display:${collapsed ? 'none' : 'block'};">
+            <div class="mmo-sg-steps">
+              <div class="mmo-sg-step ${qSt.clozeReady ? 'done' : ''}" onclick="warpToGameStage('notes')">
+                <span>${qSt.clozeReady ? '✅' : '①'} 讀今日講義</span>
+                <span>${qSt.clozesDone || 0}/${qSt.clozesTotal || 0}</span>
+              </div>
+              <div class="mmo-sg-step ${qSt.graded ? 'done' : ''}" onclick="warpToGameStage('quiz')">
+                <span>${qSt.graded ? '✅' : '②'} 闖關寫考卷</span>
+                <span>${qSt.answeredQs || 0}/${qSt.totalQs || 0}</span>
+              </div>
+              <div class="mmo-sg-step" onclick="openAvatarWardrobeModal()">
+                <span>🦸 3D 變身衣櫃</span>
+                <span style="color:#fde047;">7 款造型 ▶</span>
+              </div>
+            </div>
+            <div style="font-size:0.66rem;font-weight:900;color:#7dd3fc;margin-top:6px;">🎮 9 大秘境小遊戲直達</div>
+            <div class="mmo-sg-games-grid">
+              <button type="button" class="mmo-sg-game-btn featured" onclick="openArcanaDeckModal()">🃏 星界牌館</button>
+              <button type="button" class="mmo-sg-game-btn featured" onclick="openDqRpg3dModal()">⚔️ 勇者傳說</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openGodotNativeWorld()">🎮 Godot樂園</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openBossRaid3dModal()">👹 3D打魔王</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openAnimeMergeModal()">🌸 星願合成</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openSnipeAnimalsModal()">🎯 奇獸狙擊</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openFishingPierModal()">🎣 3D 漁港</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openBloomguardModal()">🌱 花園 3D</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openDungeonCampaignModal()">🏰 地下城</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="enterGameStage('mistake')">📕 錯題宿敵</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openRewardModal('gacha')">🎁 盲盒軍火</button>
+              <button type="button" class="mmo-sg-game-btn" onclick="openDailyQuestsModal()">📋 每日任務</button>
+            </div>
+          </div>
+        `;
+        topLeft.appendChild(panel);
+
+        // Attach ResizeObserver to #lobbyHeroStageActor so 1920x1080 / live resize NEVER leaves whitespace!
+        if (typeof ResizeObserver !== "undefined" && !shell.__v45ResizeObs) {
+          const ro = new ResizeObserver(() => syncLobby3dCanvasSize(window.__lobby3dEngine));
+          ro.observe(shell);
+          shell.__v45ResizeObs = ro;
+        }
+        setTimeout(() => syncLobby3dCanvasSize(window.__lobby3dEngine), 50);
+        return ret;
+      };
+      _wrappedRender45.__v45SideGuideWrapped = true;
+      window.renderGameLobby = _wrappedRender45;
+    }
+  })();
+  </script>
+<!-- WORLD_LOBBY_V45_AND_3D_AVATARS_JS_END -->
 </body>
 </html>
