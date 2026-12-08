@@ -9774,6 +9774,341 @@
       .anime-spells-bar { grid-template-columns: 1fr; }
     }
 
+    /* === 🃏 ARCANA_DECKBOUND_V1 STYLES === */
+    #arcanaDeckModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10065;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .arc-shell {
+      width: 100%;
+      max-width: 1120px;
+      height: min(95vh, 800px);
+      border-radius: 22px;
+      border: 2.5px solid rgba(250, 204, 21, 0.78);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.92), 0 0 42px rgba(99, 102, 241, 0.42);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      color: #fff;
+      background: #070b1e url('assets/arcana_deck/bg_starlight_tavern.png') center/cover no-repeat;
+    }
+    .arc-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 30, 0.76) 0%, rgba(15, 23, 42, 0.42) 48%, rgba(5, 8, 22, 0.92) 100%);
+      pointer-events: none;
+    }
+    .arc-topbar, .arc-joker-row, .arc-arena, .arc-hand-deck { position: relative; z-index: 2; }
+
+    .arc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(5, 8, 22, 0.84);
+      border-bottom: 1.5px solid rgba(250, 204, 21, 0.38);
+      flex-wrap: wrap;
+    }
+    /* Balatro 4-Slot Joker Bar + 3-Slot Potion Belt */
+    .arc-joker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      flex-wrap: wrap;
+    }
+    .arc-jokers { display: flex; gap: 7px; flex-wrap: wrap; }
+    .arc-joker-chip {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.92), rgba(49, 46, 129, 0.85));
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+    .arc-joker-chip.pop {
+      transform: scale(1.22) translateY(-4px);
+      border-color: #ffffff;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.95);
+    }
+    .arc-potions { display: flex; gap: 6px; }
+    .arc-potion-btn {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid #38bdf8;
+      border-radius: 99px;
+      padding: 4px 10px;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .arc-potion-btn:hover:not(:disabled) { transform: scale(1.08); filter: brightness(1.15); border-color: #fde047; }
+    .arc-potion-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Center Duel Stage: Lumina (Left) vs Multiplier Core (Center) vs Boss (Right) */
+    .arc-arena {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 240px 1fr 270px;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 22px;
+      min-height: 250px;
+    }
+    .arc-fighter-card {
+      background: rgba(9, 13, 30, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(125, 211, 252, 0.72);
+      border-radius: 18px;
+      padding: 8px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.14s ease;
+      position: relative;
+    }
+    .arc-fighter-card.boss-card { border-color: rgba(248, 113, 113, 0.85); }
+    .arc-fighter-card.hit-shake { animation: arcHitShake 0.28s ease-out; }
+    @keyframes arcHitShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px) rotate(-2deg); filter: brightness(1.6); }
+      65% { transform: translateX(10px) rotate(2deg); }
+    }
+    .arc-portrait-img {
+      width: 100%;
+      height: 196px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: block;
+    }
+    .arc-hp-track {
+      height: 12px;
+      background: #020617;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .arc-intent-pill {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      border: 2px solid #fef08a;
+      border-radius: 99px;
+      padding: 2px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.65);
+    }
+
+    /* Center Balatro Multiplier Core + Overdrive Quiz Button */
+    .arc-center-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .arc-mult-orb {
+      background: radial-gradient(circle at 35% 30%, #fef08a 0%, #f97316 52%, #991b1b 100%);
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 8px 22px;
+      box-shadow: 0 0 32px rgba(249, 115, 22, 0.72);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .arc-overdrive-btn {
+      background: linear-gradient(135deg, #eab308, #ec4899, #8b5cf6);
+      color: #fff;
+      border: 2px solid #fef08a;
+      border-radius: 14px;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.62);
+      animation: arcPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes arcPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* 3D Holographic Fanned Hand Deck */
+    .arc-hand-deck {
+      padding: 8px 14px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 226px;
+    }
+    .arc-energy-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #bae6fd 0%, #0284c7 62%, #1e1b4b 100%);
+      border: 3px solid #fde047;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.72);
+      flex-shrink: 0;
+    }
+    .arc-hand-fan {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      perspective: 900px;
+      padding-bottom: 4px;
+    }
+    .arc-card {
+      width: 142px;
+      height: 204px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #1e1b4b 0%, #090d1e 100%);
+      border: 2.5px solid #94a3b8;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+    }
+    .arc-card.rarity-ssr { border-color: #fde047; box-shadow: 0 0 18px rgba(250, 204, 21, 0.55); }
+    .arc-card.rarity-sr  { border-color: #38bdf8; }
+    .arc-card.rarity-curse { border-color: #ef4444; background: linear-gradient(180deg, #450a0a 0%, #090d1e 100%); }
+    .arc-card.upgraded { border-color: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.85); }
+    .arc-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 20%, rgba(255,255,255,0.22) 48%, rgba(244,114,182,0.18) 54%, transparent 80%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .arc-card:hover {
+      transform: translateY(-26px) scale(1.12) rotateZ(0deg) !important;
+      z-index: 12;
+      border-color: #ffffff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.82);
+    }
+    .arc-card:hover::after { opacity: 1; }
+    .arc-card.unplayable { opacity: 0.48; filter: grayscale(0.45); }
+    .arc-card-cost {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8, #1d4ed8);
+      border: 2px solid #fde047;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .arc-card-art {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .arc-card-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #fde047;
+      margin-top: 4px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arc-card-desc {
+      font-size: 0.65rem;
+      color: #e2e8f0;
+      line-height: 1.32;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .arc-float-dmg {
+      position: absolute;
+      z-index: 15;
+      font-weight: 900;
+      text-shadow: 0 3px 0 #000, 0 0 14px rgba(250, 204, 21, 0.85);
+      pointer-events: none;
+      animation: arcFloatPop 0.9s ease-out forwards;
+    }
+    @keyframes arcFloatPop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -22px) scale(1.28); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+    }
+
+    #arcanaOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .arc-modal-card {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92%;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1e1b4b 0%, #090d1e 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+    }
+    @media (max-width: 820px) {
+      .arc-arena { grid-template-columns: 1fr 1fr; }
+      .arc-center-core { grid-column: 1 / -1; order: -1; }
+      .arc-card { width: 112px; height: 170px; }
+      .arc-card-art { height: 84px; }
+    }
+
     /* === ⚔️ DQ_RPG_3D_V1 STYLES === */
     #dqRpg3dModal {
       position: fixed;
@@ -21682,6 +22017,10 @@ function enterGameStage(stage) {
 
             <!-- Right-Edge Sleek Vertical MMO Quick-Warp Dock -->
             <div class="mmo-right-dock">
+              <button type="button" class="mmo-right-btn" id="simBtnArcanaDeck" style="border-color:#fde047;background:linear-gradient(135deg,rgba(79,70,229,0.95),rgba(190,24,93,0.92));" onclick="openArcanaDeckModal()">
+                <span class="mmo-right-badge" style="background:#f59e0b;color:#0f172a;">AI牌</span>
+                <span>🃏</span><span class="mmo-r-lbl">星界牌館</span>
+              </button>
               <button type="button" class="mmo-right-btn" id="simBtnDqRpg" style="border-color:#fde047;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,64,175,0.92));" onclick="openDqRpg3dModal()">
                 <span class="mmo-right-badge" style="background:#eab308;color:#0f172a;">DQ</span>
                 <span>⚔️</span><span class="mmo-r-lbl">勇者傳說</span>
@@ -35184,6 +35523,706 @@ setPierBattleFocusLayout(false);
     }
   </script>
 
+
+
+  <!-- ==================== 🃏 ARCANA_DECKBOUND_V1 MODAL ==================== -->
+  <div id="arcanaDeckModal">
+    <div class="arc-shell" id="arcanaShell">
+      <div class="arc-topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:1.02rem;font-weight:900;color:#fde047;">🃏 星界秘境・浮空卡牌酒館 Deluxe（地端 RTX 5060 原創美術）</span>
+          <span id="arcActBadge" style="background:#4f46e5;padding:2px 10px;border-radius:99px;font-size:0.74rem;font-weight:900;">Act 1 / 3｜熔岩秘境</span>
+          <span id="arcDeckCounts" style="font-size:0.72rem;color:#bae6fd;font-weight:800;">牌庫: 10｜抽牌: 5｜棄牌: 0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="arcSubjSelect" style="background:#0f172a;color:#fde047;border:1.5px solid #fde047;border-radius:99px;padding:3px 9px;font-size:0.72rem;font-weight:900;">
+            <option value="all">🌟 五科綜合</option>
+            <option value="數學">📐 數學</option>
+            <option value="國語">📖 國語</option>
+            <option value="自然">🔬 自然</option>
+            <option value="社會">🗺️ 社會</option>
+            <option value="英語">🔤 英語</option>
+          </select>
+          <button type="button" onclick="startNewArcanaRun()" style="background:#0284c7;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:4px 10px;font-size:0.74rem;font-weight:900;cursor:pointer;">🔄 重新爬塔</button>
+          <button type="button" onclick="closeArcanaDeckModal()" style="background:#dc2626;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:4px 11px;font-size:0.74rem;font-weight:900;cursor:pointer;">✕ 離開</button>
+        </div>
+      </div>
+
+      <!-- Balatro 4-Slot Joker/Relic Bar + 3-Slot Potion Belt -->
+      <div class="arc-joker-row">
+        <div class="arc-jokers" id="arcanaJokerBar"></div>
+        <div class="arc-potions" id="arcanaPotionBelt"></div>
+      </div>
+
+      <!-- Center Duel Arena -->
+      <div class="arc-arena">
+        <!-- Hero: Lumina -->
+        <div class="arc-fighter-card" id="arcHeroCard">
+          <img class="arc-portrait-img" src="assets/arcana_deck/hero_lumina.png" alt="星界魔導騎士 露米娜">
+          <div style="font-size:0.86rem;font-weight:900;color:#7dd3fc;margin-top:5px;">⚔️ 星界騎士・露米娜</div>
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:900;margin-top:2px;">
+            <span id="arcHeroHpTxt" style="color:#86efac;">85 / 85 HP</span>
+            <span id="arcHeroBlockTxt" style="color:#38bdf8;">🛡️ 8</span>
+          </div>
+          <div class="arc-hp-track"><div id="arcHeroHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
+        </div>
+
+        <!-- Center Balatro Multiplier Core & Overdrive Quiz -->
+        <div class="arc-center-core">
+          <div class="arc-mult-orb" id="arcMultOrb">
+            <div style="font-size:0.68rem;font-weight:900;letter-spacing:0.06em;opacity:0.95;">🔥 BALATRO 連擊倍率</div>
+            <div id="arcMultTxt" style="font-size:1.85rem;font-weight:900;line-height:1.1;">×1.0</div>
+          </div>
+          <div id="arcEchoBanner" style="display:none;background:#7c3aed;border:1.5px solid #fde047;border-radius:99px;padding:3px 12px;font-size:0.74rem;font-weight:900;">
+            ⏳ 時光雙重迴響啟動中：下一張卡觸發 ×2 次！
+          </div>
+          <button type="button" class="arc-overdrive-btn" id="arcOverdriveBtn" onclick="openArcanaQuizModal('overdrive', null)">
+            ⚡ 答 1 題・星界超載！（+2抽牌 +2能量 +金卡升階）
+          </button>
+          <div id="arcBattleLog" style="background:rgba(5,8,22,0.82);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:6px 12px;font-size:0.76rem;color:#fef08a;font-weight:800;max-width:420px;">
+            ✨ 選擇下方 3D 全息手牌出擊！留意右側魔王下回合意圖！
+          </div>
+        </div>
+
+        <!-- Boss Portrait & Intent Telegraph -->
+        <div class="arc-fighter-card boss-card" id="arcBossCard">
+          <div class="arc-intent-pill" id="arcBossIntent">⚔️ 下回合意圖：重擊 18</div>
+          <img class="arc-portrait-img" id="arcBossImg" src="assets/arcana_deck/boss_ember_golem.png" alt="秘境魔王">
+          <div id="arcBossName" style="font-size:0.86rem;font-weight:900;color:#fca5a5;margin-top:5px;">🌋 熔岩守衛・炎核巨像</div>
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:900;margin-top:2px;">
+            <span id="arcBossHpTxt" style="color:#fde047;">110 / 110 HP</span>
+            <span id="arcBossBlockTxt" style="color:#c084fc;">🛡️ 0</span>
+          </div>
+          <div class="arc-hp-track"><div id="arcBossHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#dc2626,#f97316);"></div></div>
+        </div>
+      </div>
+
+      <!-- Bottom 3D Holographic Fanned Hand + Energy + End Turn -->
+      <div class="arc-hand-deck">
+        <div class="arc-energy-orb">
+          <span style="font-size:0.62rem;color:#bae6fd;">星界能量</span>
+          <span id="arcEnergyTxt" style="font-size:1.55rem;line-height:1;color:#fde047;">3/3</span>
+        </div>
+        <div class="arc-hand-fan" id="arcHandFan"></div>
+        <button type="button" id="arcEndTurnBtn" onclick="endArcanaTurn()" style="background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:2.5px solid #fef08a;border-radius:16px;padding:14px 18px;font-size:0.88rem;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,0.55);flex-shrink:0;">
+          結束回合 ⏭️
+        </button>
+      </div>
+
+      <div id="arcanaOverlay"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       🃏 ARCANA_DECKBOUND_V1 — Data-Driven Roguelike Deckbuilder (card-game + game-feel)
+       ========================================================================= */
+    const ARCANA_CARD_DB = {
+      crimson_slash: {
+        id: "crimson_slash", name: "星焰破空斬", cost: 1, rarity: "common", type: "attack",
+        art: "assets/arcana_deck/card_crimson_slash.png", baseDmg: 14, baseBlock: 0, draw: 0,
+        desc: (c) => `造成 ${Math.round(c.baseDmg * (c.upgraded ? 1.5 : 1))} 點星焰傷害`
+      },
+      aegis_prism: {
+        id: "aegis_prism", name: "星晶稜鏡結界", cost: 1, rarity: "sr", type: "skill",
+        art: "assets/arcana_deck/card_aegis_prism.png", baseDmg: 0, baseBlock: 13, draw: 0,
+        desc: (c) => `獲得 ${Math.round(c.baseBlock * (c.upgraded ? 1.5 : 1))} 點星晶護盾`
+      },
+      meteor_nova: {
+        id: "meteor_nova", name: "九天星隕超新星", cost: 2, rarity: "ssr", type: "attack",
+        art: "assets/arcana_deck/card_meteor_nova.png", baseDmg: 32, baseBlock: 0, draw: 0,
+        desc: (c) => `召喚超新星造成 ${Math.round(c.baseDmg * (c.upgraded ? 1.5 : 1))} 巨額傷害！`
+      },
+      time_echo: {
+        id: "time_echo", name: "時光雙重迴響", cost: 1, rarity: "ssr", type: "skill",
+        art: "assets/arcana_deck/card_time_echo.png", baseDmg: 0, baseBlock: 6, draw: 1, echo: true,
+        desc: (c) => `抽 ${c.upgraded ? 2 : 1} 張牌，下張打出卡牌觸發 ×2 次！`
+      },
+      star_insight: {
+        id: "star_insight", name: "星界洞察結界", cost: 1, rarity: "sr", type: "skill",
+        art: "assets/arcana_deck/card_aegis_prism.png", baseDmg: 0, baseBlock: 9, draw: 2,
+        desc: (c) => `獲得 ${c.upgraded ? 14 : 9} 護盾並抽 2 張牌`
+      },
+      chronos_curse: {
+        id: "chronos_curse", name: "⛓️ 時空枷鎖(詛咒)", cost: 0, rarity: "curse", type: "curse",
+        art: "assets/arcana_deck/boss_chronos_wyrm.png", baseDmg: 0, baseBlock: 0, draw: 0,
+        desc: () => `點擊答對 1 題震碎淨化，反噬古龍 55 真傷＋抽 1 牌！`
+      }
+    };
+
+    const ARCANA_JOKERS_DB = [
+      { id: "pyro_joker",   icon: "🔥", name: "烈焰小丑", desc: "每張攻擊牌 +0.5× 倍率" },
+      { id: "prism_relic",  icon: "🛡️", name: "鏡像聖盾", desc: "回合始 +8 盾且保留 50%" },
+      { id: "twin_star",    icon: "⚡", name: "雙星共鳴", desc: "超載後下張牌自動重發！" },
+      { id: "greed_gem",    icon: "💎", name: "貪婪寶石", desc: "單擊 ≥60 傷額外 +15🪙" }
+    ];
+
+    const ARCANA_ACTS = [
+      { act: 1, zone: "熔岩秘境", name: "🌋 熔岩守衛・炎核巨像", img: "assets/arcana_deck/boss_ember_golem.png", maxHp: 115, atk: 16, blockAmt: 10, coinReward: 65 },
+      { act: 2, zone: "星耀裂谷", name: "🔥 烈焰破城・雙核巨像", img: "assets/arcana_deck/boss_ember_golem.png", maxHp: 170, atk: 22, blockAmt: 14, coinReward: 95 },
+      { act: 3, zone: "時空鐘塔", name: "🐉 時空齒輪古龍・克洛諾斯", img: "assets/arcana_deck/boss_chronos_wyrm.png", maxHp: 245, atk: 27, blockAmt: 18, coinReward: 160, injectsCurse: true }
+    ];
+
+    window.__arcanaRun = null;
+    window.__arcanaRecentQIds = new Set();
+
+    function arcShuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function makeArcCardInstance(key, uidSeq, upgraded) {
+      const tpl = ARCANA_CARD_DB[key] || ARCANA_CARD_DB.crimson_slash;
+      return {
+        uid: "ac_" + uidSeq,
+        key: tpl.id,
+        name: tpl.name,
+        cost: tpl.cost,
+        rarity: tpl.rarity,
+        type: tpl.type,
+        art: tpl.art,
+        baseDmg: tpl.baseDmg,
+        baseBlock: tpl.baseBlock,
+        draw: tpl.draw || 0,
+        echo: !!tpl.echo,
+        upgraded: !!upgraded
+      };
+    }
+
+    function openArcanaDeckModal() {
+      window.__heavyModalActive = true;
+      const m = document.getElementById("arcanaDeckModal");
+      if (!m) return;
+      m.style.display = "flex";
+      if (!window.__arcanaRun) startNewArcanaRun();
+      else renderArcanaUi();
+    }
+
+    function closeArcanaDeckModal() {
+      window.__heavyModalActive = false;
+      const m = document.getElementById("arcanaDeckModal");
+      if (m) m.style.display = "none";
+      const ov = document.getElementById("arcanaOverlay");
+      if (ov) ov.style.display = "none";
+      if (typeof renderGameLobby === "function" && (userState.gameStage || "lobby") === "lobby") {
+        renderGameLobby();
+      }
+    }
+
+    function startNewArcanaRun() {
+      let uid = 1;
+      const starterKeys = ["crimson_slash","crimson_slash","crimson_slash","crimson_slash","aegis_prism","aegis_prism","aegis_prism","meteor_nova","time_echo","star_insight"];
+      const masterDeck = starterKeys.map(k => makeArcCardInstance(k, uid++, false));
+      window.__arcanaRun = {
+        uidSeq: uid,
+        actIdx: 0,
+        heroHp: 85, heroMaxHp: 85, heroBlock: 0,
+        energy: 3, maxEnergy: 3,
+        comboMult: 1.0,
+        echoCharges: 0,
+        jokers: ["pyro_joker", "prism_relic"],
+        potions: [
+          { id: "fire",  label: "🔥 爆炎藥水", used: false },
+          { id: "heal",  label: "💧 聖泉藥水", used: false },
+          { id: "swift", label: "⚡ 迅捷藥水", used: false }
+        ],
+        masterDeck,
+        drawPile: [], hand: [], discardPile: [],
+        bossHp: 115, bossMaxHp: 115, bossBlock: 0,
+        turnNum: 1,
+        bossIntent: { kind: "attack", val: 16, label: "⚔️ 炎核重擊 16" },
+        log: "✨ 星界浮空酒館開戰！連擊出牌推進 Balatro 倍率，或答題啟動【星界超載】！",
+        quizSess: null,
+        inPostBattle: false
+      };
+      initArcanaBattle(window.__arcanaRun, 0);
+    }
+
+    function initArcanaBattle(run, actIdx) {
+      const act = ARCANA_ACTS[actIdx] || ARCANA_ACTS[0];
+      run.actIdx = actIdx;
+      run.bossHp = act.maxHp;
+      run.bossMaxHp = act.maxHp;
+      run.bossBlock = 0;
+      run.turnNum = 1;
+      run.inPostBattle = false;
+      run.heroBlock = run.jokers.includes("prism_relic") ? 8 : 0;
+      run.energy = run.maxEnergy;
+      run.comboMult = 1.0;
+      run.echoCharges = 0;
+
+      // Strict Zone Reset: every masterDeck card enters drawPile with unique uid
+      run.drawPile = arcShuffle(run.masterDeck.map(c => Object.assign({}, c)));
+      run.hand = [];
+      run.discardPile = [];
+      drawArcanaCards(run, 5);
+      rollBossIntent(run);
+      const ov = document.getElementById("arcanaOverlay");
+      if (ov) ov.style.display = "none";
+      renderArcanaUi();
+    }
+
+    function rollBossIntent(run) {
+      const act = ARCANA_ACTS[run.actIdx] || ARCANA_ACTS[0];
+      if (act.injectsCurse && run.turnNum === 2) {
+        run.bossIntent = { kind: "curse", val: Math.round(act.atk * 0.7), label: `⛓️ 龍息 ${Math.round(act.atk * 0.7)} ＋ 塞入時空詛咒！` };
+      } else if (run.turnNum % 3 === 0) {
+        run.bossIntent = { kind: "defend", val: act.blockAmt, label: `🛡️ 強化護甲 +${act.blockAmt}` };
+      } else {
+        const v = act.atk + (run.turnNum > 2 ? 4 : 0);
+        run.bossIntent = { kind: "attack", val: v, label: `⚔️ 蓄力猛擊 ${v}` };
+      }
+    }
+
+    function drawArcanaCards(run, count) {
+      for (let i = 0; i < count; i++) {
+        if (run.hand.length >= 8) break;
+        if (run.drawPile.length === 0) {
+          if (run.discardPile.length === 0) break;
+          run.drawPile = arcShuffle(run.discardPile.splice(0));
+        }
+        if (run.drawPile.length > 0) run.hand.push(run.drawPile.pop());
+      }
+    }
+
+    function popArcanaJoker(jokerId) {
+      const el = document.querySelector(`.arc-joker-chip[data-jid="${jokerId}"]`);
+      if (el) {
+        el.classList.add("pop");
+        setTimeout(() => el.classList.remove("pop"), 320);
+      }
+      if (typeof playSlotTone === "function") playSlotTone(784 + Math.random() * 240, 0.09, "triangle", 0.08);
+    }
+
+    function spawnArcanaFloat(txt, col, targetElId) {
+      const shell = document.getElementById("arcanaShell");
+      if (!shell) return;
+      const d = document.createElement("div");
+      d.className = "arc-float-dmg";
+      d.style.left = targetElId === "arcHeroCard" ? "20%" : (targetElId === "arcBossCard" ? "80%" : "50%");
+      d.style.top = "36%";
+      d.style.fontSize = txt.includes("!") ? "1.55rem" : "1.2rem";
+      d.style.color = col || "#fde047";
+      d.textContent = txt;
+      shell.appendChild(d);
+      setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 920);
+    }
+
+    function playArcanaCard(uid) {
+      const run = window.__arcanaRun;
+      if (!run || run.inPostBattle || run.quizSess) return;
+      const idx = run.hand.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+      const card = run.hand[idx];
+
+      // Curse card -> click to Answer 1 Q & Purge for 55 True Damage!
+      if (card.type === "curse") {
+        openArcanaQuizModal("purge_curse", card.uid);
+        return;
+      }
+      if (run.energy < card.cost) {
+        run.log = "⚡ 能量不足！可點中央【⚡ 答 1 題・星界超載】立刻回滿能量並多抽 2 張牌！";
+        renderArcanaUi();
+        return;
+      }
+
+      run.energy -= card.cost;
+      run.hand.splice(idx, 1);
+      run.discardPile.push(card);
+
+      const repeats = (run.echoCharges > 0 && !card.echo) ? 2 : 1;
+      if (repeats > 1) run.echoCharges -= 1;
+
+      for (let r = 0; r < repeats; r++) {
+        // Balatro Left-to-Right Multiplier Pipeline!
+        if (card.type === "attack" && run.jokers.includes("pyro_joker")) {
+          run.comboMult = Number((run.comboMult + 0.5).toFixed(1));
+          popArcanaJoker("pyro_joker");
+        }
+        const upgMult = card.upgraded ? 1.5 : 1.0;
+
+        if (card.baseDmg > 0) {
+          const totalDmg = Math.round(card.baseDmg * upgMult * run.comboMult);
+          let rem = totalDmg;
+          if (run.bossBlock > 0) {
+            const abs = Math.min(run.bossBlock, rem);
+            run.bossBlock -= abs;
+            rem -= abs;
+          }
+          run.bossHp = Math.max(0, run.bossHp - rem);
+          const bc = document.getElementById("arcBossCard");
+          if (bc) { bc.classList.remove("hit-shake"); void bc.offsetWidth; bc.classList.add("hit-shake"); }
+          spawnArcanaFloat(`💥 -${totalDmg}!`, totalDmg >= 50 ? "#fde047" : "#fb923c", "arcBossCard");
+          if (typeof playSlotTone === "function") playSlotTone(440 + Math.min(600, run.comboMult * 140), 0.12, "sawtooth", 0.09);
+
+          if (totalDmg >= 60 && run.jokers.includes("greed_gem")) {
+            popArcanaJoker("greed_gem");
+            const g = (userState && userState.gamification) || getDefaultGamification();
+            g.coins = (g.coins || 0) + 15;
+            if (typeof saveProgressState === "function") saveProgressState();
+            spawnArcanaFloat("+15🪙 貪婪寶石!", "#fde047", "arcCenter");
+          }
+          run.log = `🔥 打出【${card.name}${card.upgraded ? '+' : ''}】(${run.comboMult}× 倍率) 造成 ${totalDmg} 傷害${repeats > 1 ? '（雙重迴響！）' : ''}！`;
+        }
+        if (card.baseBlock > 0) {
+          const gainBlk = Math.round(card.baseBlock * upgMult);
+          run.heroBlock += gainBlk;
+          spawnArcanaFloat(`🛡️ +${gainBlk}`, "#38bdf8", "arcHeroCard");
+          if (typeof playSlotTone === "function") playSlotTone(660, 0.1, "triangle", 0.08);
+          run.log = `🛡️ 展開【${card.name}${card.upgraded ? '+' : ''}】獲得 +${gainBlk} 星晶護盾！`;
+        }
+        if (card.draw > 0) {
+          drawArcanaCards(run, card.draw + (card.upgraded && card.echo ? 1 : 0));
+        }
+        if (card.echo) {
+          run.echoCharges += 1;
+          run.log = `⏳ 啟動【時光雙重迴響】！下一張打出的卡牌將自動觸發 ×2 次！`;
+        }
+      }
+
+      if (run.bossHp <= 0) {
+        handleArcanaBattleVictory(run);
+        return;
+      }
+      renderArcanaUi();
+    }
+
+    function useArcanaPotion(potId) {
+      const run = window.__arcanaRun;
+      if (!run || run.inPostBattle || run.quizSess) return;
+      const p = run.potions.find(x => x.id === potId && !x.used);
+      if (!p) return;
+      p.used = true;
+      if (potId === "fire") {
+        run.bossHp = Math.max(0, run.bossHp - 28);
+        spawnArcanaFloat("🔥 -28 爆炎藥水!", "#f97316", "arcBossCard");
+        run.log = "🧪 擲出【爆炎藥水】造成 28 點火焰傷害！";
+      } else if (potId === "heal") {
+        run.heroHp = Math.min(run.heroMaxHp, run.heroHp + 28);
+        spawnArcanaFloat("💧 +28 HP!", "#4ade80", "arcHeroCard");
+        run.log = "🧪 飲下【聖泉藥水】回復 28 點生命值！";
+      } else if (potId === "swift") {
+        drawArcanaCards(run, 3);
+        spawnArcanaFloat("⚡ 抽 3 張牌!", "#38bdf8", "arcHeroCard");
+        run.log = "🧪 飲下【迅捷藥水】立刻抽取 3 張手牌！";
+      }
+      if (run.bossHp <= 0) handleArcanaBattleVictory(run);
+      else renderArcanaUi();
+    }
+
+    function endArcanaTurn() {
+      const run = window.__arcanaRun;
+      if (!run || run.inPostBattle || run.quizSess) return;
+      // Discard remaining hand cleanly (1-card-in-1-zone invariant!)
+      while (run.hand.length > 0) {
+        const c = run.hand.pop();
+        if (c.type !== "curse") run.discardPile.push(c);
+      }
+
+      // Execute Boss Intent
+      const intent = run.bossIntent;
+      if (intent.kind === "attack" || intent.kind === "curse") {
+        let dmg = intent.val;
+        const blocked = Math.min(run.heroBlock, dmg);
+        run.heroBlock -= blocked;
+        dmg -= blocked;
+        run.heroHp = Math.max(1, run.heroHp - dmg); // Kid-friendly 1 HP clutch survival
+        if (dmg > 0) spawnArcanaFloat(`-${dmg} HP`, "#f87171", "arcHeroCard");
+        else spawnArcanaFloat("🛡️ 完全格擋!", "#38bdf8", "arcHeroCard");
+        if (intent.kind === "curse") {
+          run.hand.push(makeArcCardInstance("chronos_curse", run.uidSeq++, false));
+          run.log = `⛓️ 時空古龍塞入了【時空枷鎖詛咒牌】！快點它答 1 題震碎反噬 55 真傷！`;
+        } else {
+          run.log = `👹 魔王發動攻擊（格擋 ${blocked}，承受 ${dmg} 傷）！輪到你的新回合！`;
+        }
+      } else if (intent.kind === "defend") {
+        run.bossBlock += intent.val;
+        spawnArcanaFloat(`🛡️ +${intent.val}`, "#c084fc", "arcBossCard");
+        run.log = `🛡️ 魔王架起了 +${intent.val} 點護甲！`;
+      }
+
+      // Start Next Player Turn
+      run.turnNum += 1;
+      run.energy = run.maxEnergy;
+      run.comboMult = 1.0;
+      if (run.jokers.includes("prism_relic")) {
+        run.heroBlock = Math.floor(run.heroBlock * 0.5) + 8;
+        popArcanaJoker("prism_relic");
+      } else {
+        run.heroBlock = 0;
+      }
+      drawArcanaCards(run, 5);
+      rollBossIntent(run);
+      renderArcanaUi();
+    }
+
+    function openArcanaQuizModal(mode, curseUid) {
+      const run = window.__arcanaRun;
+      if (!run || run.inPostBattle) return;
+      const subj = document.getElementById("arcSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__arcanaRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__arcanaRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__arcanaRecentQIds.add(chosen.id);
+      run.quizSess = {
+        mode, curseUid,
+        card: buildShuffledQuestionCard(chosen),
+        answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderArcanaQuizOverlay(run);
+    }
+
+    function renderArcanaQuizOverlay(run) {
+      const ov = document.getElementById("arcanaOverlay");
+      const s = run.quizSess;
+      if (!ov || !s) return;
+      const c = s.card;
+      ov.style.display = "flex";
+      const title = s.mode === "purge_curse"
+        ? "⛓️ 震碎時空詛咒牌（答對反噬古龍 55 真傷＋抽 1 牌！）"
+        : "⚡ 星界超載試煉（答對 +2 能量 ＋ 抽 2 張牌 ＋ 手牌升階金卡！）";
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(15, 23, 42, 0.95)", bd = "rgba(255,255,255,0.45)";
+        if (s.answered) {
+          if (op.isCorrect) { bg = "rgba(22, 163, 74, 0.45)"; bd = "#4ade80"; }
+          else if (s.pickedSlot === op.slotIdx) { bg = "rgba(220, 38, 38, 0.45)"; bd = "#f87171"; }
+        }
+        return `
+          <button type="button" ${s.answered ? "disabled" : ""} onclick="answerArcanaQuiz(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:10px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:${s.answered ? 'default' : 'pointer'};display:flex;gap:8px;align-items:flex-start;">
+            <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;flex-shrink:0;">${op.label}</span>
+            <span>${op.txt}</span>
+          </button>`;
+      }).join("");
+
+      let fbHtml = "";
+      if (s.answered && !s.isCorrect) {
+        fbHtml = `
+          <div style="margin-top:10px;background:rgba(220,38,38,0.28);border:1.5px solid #f87171;border-radius:10px;padding:9px 12px;">
+            <div style="font-weight:900;color:#fca5a5;">💪 差一點點！本次超載未發動（0 獎勵），看懂詳解再答一次！</div>
+            <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;">📖 <strong>正確解析</strong>：${c.exp}</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+              <button type="button" onclick="retryArcanaQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！重洗選項再答</button>
+              <button type="button" onclick="closeArcanaQuizOverlay()" style="background:#475569;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:800;cursor:pointer;">返回牌局</button>
+            </div>
+          </div>`;
+      }
+      ov.innerHTML = `
+        <div class="arc-modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.75rem;font-weight:900;">${title}</span>
+            <button type="button" onclick="closeArcanaQuizOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:0.95rem;font-weight:900;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+          ${fbHtml}
+        </div>`;
+    }
+
+    function answerArcanaQuiz(slotIdx) {
+      const run = window.__arcanaRun;
+      if (!run || !run.quizSess || run.quizSess.answered) return;
+      const s = run.quizSess;
+      const chosen = s.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+      s.answered = true;
+      s.pickedSlot = slotIdx;
+      s.isCorrect = !!chosen.isCorrect;
+
+      if (s.isCorrect) {
+        closeArcanaQuizOverlay();
+        if (s.mode === "purge_curse") {
+          const ci = run.hand.findIndex(c => c.uid === s.curseUid);
+          if (ci !== -1) run.hand.splice(ci, 1);
+          run.bossHp = Math.max(0, run.bossHp - 55);
+          drawArcanaCards(run, 1);
+          spawnArcanaFloat("⛓️ 詛咒反噬 -55!", "#e879f9", "arcBossCard");
+          run.log = "✨ 完美震碎【時空枷鎖】！反噬時空古龍 55 點真實傷害並抽 1 張牌！";
+          if (run.bossHp <= 0) { handleArcanaBattleVictory(run); return; }
+        } else {
+          run.energy += 2;
+          drawArcanaCards(run, 2);
+          const targetCard = run.hand.find(c => !c.upgraded && c.type !== "curse");
+          if (targetCard) targetCard.upgraded = true;
+          if (run.jokers.includes("twin_star")) { run.echoCharges += 1; popArcanaJoker("twin_star"); }
+          spawnArcanaFloat("⚡ 星界超載！+2能量 +2抽牌!", "#fde047", "arcCenter");
+          run.log = `⚡ 星界超載大成功！+2 能量、+2 抽牌${targetCard ? `，【${targetCard.name}】升階為金框 + 強卡！` : '！'}`;
+        }
+        renderArcanaUi();
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === s.card.id);
+        s.retryCard = origQ ? buildShuffledQuestionCard(origQ) : s.card;
+        renderArcanaQuizOverlay(run);
+      }
+    }
+
+    function retryArcanaQuizNow() {
+      const run = window.__arcanaRun;
+      if (!run || !run.quizSess || !run.quizSess.retryCard) return;
+      run.quizSess = {
+        mode: run.quizSess.mode, curseUid: run.quizSess.curseUid,
+        card: run.quizSess.retryCard, answered: false, isCorrect: false, pickedSlot: null, retryCard: null
+      };
+      renderArcanaQuizOverlay(run);
+    }
+
+    function closeArcanaQuizOverlay() {
+      const ov = document.getElementById("arcanaOverlay");
+      if (ov) ov.style.display = "none";
+      if (window.__arcanaRun) window.__arcanaRun.quizSess = null;
+    }
+
+    function handleArcanaBattleVictory(run) {
+      run.inPostBattle = true;
+      const act = ARCANA_ACTS[run.actIdx] || ARCANA_ACTS[0];
+      const g = (userState && userState.gamification) || getDefaultGamification();
+      g.coins = (g.coins || 0) + act.coinReward;
+      g.xp = (g.xp || 0) + act.coinReward;
+      if (run.actIdx === 2) g.starrDrops = (g.starrDrops || 0) + 1;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateGameHudValues === "function") updateGameHudValues();
+      renderArcanaUi();
+
+      const ov = document.getElementById("arcanaOverlay");
+      if (!ov) return;
+      ov.style.display = "flex";
+
+      if (run.actIdx >= 2) {
+        ov.innerHTML = `
+          <div class="arc-modal-card" style="text-align:center;border-color:#4ade80;">
+            <div style="font-size:2.6rem;">👑</div>
+            <div style="font-size:1.3rem;font-weight:900;color:#fde047;">全破星界秘境！擊敗時空齒輪古龍！</div>
+            <div style="font-size:0.88rem;color:#86efac;margin:10px 0;font-weight:800;">
+              🎁 通關大獎：+${act.coinReward} 🪙 金幣 ＋ ${act.coinReward} XP ＋ 1 顆 ⭐ 星妙驚喜！
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
+              <button type="button" onclick="startNewArcanaRun()" style="background:#eab308;color:#0f172a;border:none;border-radius:12px;padding:9px 18px;font-weight:900;cursor:pointer;">🔄 開啟新一輪爬塔</button>
+              <button type="button" onclick="closeArcanaDeckModal()" style="background:#334155;color:#fff;border:none;border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;">返回主城</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Post-Battle 3-Choose-1 Card Draft + Campfire Event (Forge / Thin Deck / New Joker!)
+      const draftChoices = ["meteor_nova", "time_echo", "star_insight"];
+      ov.innerHTML = `
+        <div class="arc-modal-card" style="text-align:center;">
+          <div style="font-size:1.18rem;font-weight:900;color:#fde047;">🏆 擊敗【${act.name}】！獲得 +${act.coinReward} 🪙！</div>
+          <div style="font-size:0.8rem;color:#bae6fd;margin:4px 0 10px;">🔥 星界篝火＆酒館：選擇 1 張神卡入牌組，或選擇篝火強化／刪牌壓縮！</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+            ${draftChoices.map(k => {
+              const t = ARCANA_CARD_DB[k];
+              return `
+                <button type="button" onclick="arcanaPickReward('card','${k}')" style="background:#0f172a;border:2px solid #fde047;border-radius:12px;padding:7px;color:#fff;cursor:pointer;text-align:center;">
+                  <img src="${t.art}" style="width:100%;height:96px;object-fit:cover;border-radius:8px;">
+                  <div style="font-size:0.78rem;font-weight:900;color:#fde047;margin-top:4px;">${t.name}</div>
+                  <div style="font-size:0.65rem;color:#cbd5e1;">${t.desc({baseDmg:t.baseDmg,baseBlock:t.baseBlock,upgraded:false})}</div>
+                </button>`;
+            }).join("")}
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" onclick="arcanaPickReward('forge','')" style="background:#d97706;color:#fff;border:1.5px solid #fef08a;border-radius:10px;padding:7px 13px;font-size:0.78rem;font-weight:900;cursor:pointer;">⚒️ 篝火鍛造：升級 1 張主力卡為金卡</button>
+            <button type="button" onclick="arcanaPickReward('thin','')" style="background:#dc2626;color:#fff;border:1.5px solid #fca5a5;border-radius:10px;padding:7px 13px;font-size:0.78rem;font-weight:900;cursor:pointer;">🗑️ 淨化刪牌：移除 1 張基礎弱牌</button>
+            <button type="button" onclick="arcanaPickReward('joker','')" style="background:#7c3aed;color:#fff;border:1.5px solid #e879f9;border-radius:10px;padding:7px 13px;font-size:0.78rem;font-weight:900;cursor:pointer;">🃏 領取全新 Balatro 小丑遺物！</button>
+          </div>
+        </div>`;
+    }
+
+    function arcanaPickReward(action, param) {
+      const run = window.__arcanaRun;
+      if (!run) return;
+      if (action === "card" && ARCANA_CARD_DB[param]) {
+        run.masterDeck.push(makeArcCardInstance(param, run.uidSeq++, false));
+      } else if (action === "forge") {
+        const t = run.masterDeck.find(c => !c.upgraded);
+        if (t) t.upgraded = true;
+      } else if (action === "thin") {
+        const idx = run.masterDeck.findIndex(c => c.key === "crimson_slash" && !c.upgraded);
+        if (idx !== -1 && run.masterDeck.length > 5) run.masterDeck.splice(idx, 1);
+      } else if (action === "joker") {
+        const nextJ = ARCANA_JOKERS_DB.find(j => !run.jokers.includes(j.id));
+        if (nextJ) run.jokers.push(nextJ.id);
+      }
+      run.heroHp = Math.min(run.heroMaxHp, run.heroHp + 20);
+      initArcanaBattle(run, run.actIdx + 1);
+    }
+
+    function renderArcanaUi() {
+      const run = window.__arcanaRun;
+      if (!run) return;
+      const act = ARCANA_ACTS[run.actIdx] || ARCANA_ACTS[0];
+      const ab = document.getElementById("arcActBadge");
+      if (ab) ab.textContent = `Act ${act.act} / 3｜${act.zone}`;
+      const dc = document.getElementById("arcDeckCounts");
+      if (dc) dc.textContent = `總牌庫: ${run.masterDeck.length}｜抽牌堆: ${run.drawPile.length}｜棄牌堆: ${run.discardPile.length}`;
+
+      // Jokers Bar
+      const jb = document.getElementById("arcanaJokerBar");
+      if (jb) {
+        jb.innerHTML = run.jokers.map(jid => {
+          const j = ARCANA_JOKERS_DB.find(x => x.id === jid);
+          return j ? `<div class="arc-joker-chip" data-jid="${j.id}" title="${j.desc}"><span>${j.icon}</span><span>${j.name}</span><span style="color:#fde047;font-size:0.65rem;">(${j.desc})</span></div>` : "";
+        }).join("");
+      }
+      // Potions Belt
+      const pb = document.getElementById("arcanaPotionBelt");
+      if (pb) {
+        pb.innerHTML = run.potions.map(p => `<button type="button" class="arc-potion-btn" ${p.used ? "disabled" : ""} onclick="useArcanaPotion('${p.id}')">${p.label}</button>`).join("");
+      }
+
+      // Hero & Boss HUD
+      const hh = document.getElementById("arcHeroHpTxt"), hf = document.getElementById("arcHeroHpFill"), hb = document.getElementById("arcHeroBlockTxt");
+      if (hh) hh.textContent = `${run.heroHp} / ${run.heroMaxHp} HP`;
+      if (hf) hf.style.width = Math.round((run.heroHp / run.heroMaxHp) * 100) + "%";
+      if (hb) hb.textContent = `🛡️ ${run.heroBlock}`;
+
+      const bi = document.getElementById("arcBossImg"), bn = document.getElementById("arcBossName"), bh = document.getElementById("arcBossHpTxt"), bf = document.getElementById("arcBossHpFill"), bb = document.getElementById("arcBossBlockTxt"), bint = document.getElementById("arcBossIntent");
+      if (bi && !bi.src.endsWith(act.img)) bi.src = act.img;
+      if (bn) bn.textContent = act.name;
+      if (bh) bh.textContent = `${run.bossHp} / ${run.bossMaxHp} HP`;
+      if (bf) bf.style.width = Math.round((run.bossHp / run.bossMaxHp) * 100) + "%";
+      if (bb) bb.textContent = `🛡️ ${run.bossBlock}`;
+      if (bint) bint.textContent = `下回合：${run.bossIntent.label}`;
+
+      // Center Core & Energy
+      const mt = document.getElementById("arcMultTxt");
+      if (mt) mt.textContent = `×${run.comboMult.toFixed(1)}`;
+      const eb = document.getElementById("arcEchoBanner");
+      if (eb) eb.style.display = run.echoCharges > 0 ? "block" : "none";
+      const lg = document.getElementById("arcBattleLog");
+      if (lg) lg.textContent = run.log;
+      const en = document.getElementById("arcEnergyTxt");
+      if (en) en.textContent = `${run.energy}/${run.maxEnergy}`;
+
+      // 3D Fanned Hand Cards!
+      const fan = document.getElementById("arcHandFan");
+      if (fan) {
+        const n = run.hand.length;
+        fan.innerHTML = run.hand.map((c, i) => {
+          const tpl = ARCANA_CARD_DB[c.key] || ARCANA_CARD_DB.crimson_slash;
+          const mid = (n - 1) / 2;
+          const rot = (i - mid) * 4.5;
+          const yOff = Math.abs(i - mid) * 7;
+          const cantPlay = (c.type !== "curse" && run.energy < c.cost);
+          return `
+            <div class="arc-card rarity-${c.rarity} ${c.upgraded ? 'upgraded' : ''} ${cantPlay ? 'unplayable' : ''}"
+                 style="transform: translateY(${yOff}px) rotateZ(${rot}deg);"
+                 onclick="playArcanaCard('${c.uid}')">
+              <div class="arc-card-cost">${c.type === 'curse' ? '⛓️' : c.cost}</div>
+              <img class="arc-card-art" src="${c.art}" alt="${c.name}">
+              <div class="arc-card-title">${c.name}${c.upgraded ? ' +' : ''}</div>
+              <div class="arc-card-desc">${tpl.desc(c)}</div>
+            </div>`;
+        }).join("");
+      }
+    }
+  </script>
 
 
   <!-- ==================== ⚔️ DQ_RPG_3D_V1 MODAL ==================== -->
