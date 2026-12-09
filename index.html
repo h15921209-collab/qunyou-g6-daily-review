@@ -12432,19 +12432,155 @@
 
 /* === INTERACTIVE_NOTES_LAB_V1_CSS_START === */
     /* =========================================================================
-       🔬 INTERACTIVE_NOTES_LAB_V2 — ALL 5 SUBJECTS (10 Retina 60FPS Labs)
-          Math(5) + Science(2) + Chinese(1) + Social(1) + English(1)
+       🎬 INTERACTIVE_NOTES_LAB_V3 — ZERO CLOZE SPOILERS!
+          100% Daily-Progress-Synced All-5-Subjects Animated Visual Notes
        ========================================================================= */
+    /* 🗑️ COMPLETELY REMOVE ALL GOLD CLOZE SPOILER MASKS ON TEXT NOTES! */
+    #sheetPage1 .hl-yellow, #sheetPage1 .hl-green, #sheetPage1 .hl-pink,
+    body.stage-notes #sheetPage1 .hl-yellow,
+    body.stage-notes #sheetPage1 .hl-green,
+    body.stage-notes #sheetPage1 .hl-pink,
+    .cloze-masked, .cloze-sealed {
+      color: #0f172a !important;
+      background: rgba(254, 240, 138, 0.58) !important;
+      border-bottom: 2px solid #f59e0b !important;
+      border-radius: 4px !important;
+      padding: 0 3px !important;
+      filter: none !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      user-select: auto !important;
+      cursor: default !important;
+      pointer-events: auto !important;
+    }
+    #sheetPage1 .hl-yellow::before, #sheetPage1 .hl-green::before, #sheetPage1 .hl-pink::before,
+    #sheetPage1 .hl-yellow::after,  #sheetPage1 .hl-green::after,  #sheetPage1 .hl-pink::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    /* Clean collapsible text-reference drawer below the Animated Notes Lab */
+    body.stage-notes #sheetPage1.v3-notes-collapsed {
+      display: none !important;
+    }
+    .v3-ref-toggle-bar {
+      max-width: 980px;
+      margin: 6px auto 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .v3-ref-toggle-btn {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v3-ref-toggle-btn:hover { background: rgba(56, 189, 248, 0.36); color: #fff; }
+
+    /* Hide legacy clutter banners inside notes stage so student sees 1 crystal-clear focus! */
+    body.stage-notes #conceptBlitzBanner {
+      display: none !important;
+    }
+
     .vlab-card {
       max-width: 980px;
-      margin: 10px auto 14px;
+      margin: 8px auto 10px;
       background: linear-gradient(155deg, #0b1120 0%, #17203a 55%, #1e1b4b 100%);
-      border: 2.5px solid rgba(253, 224, 71, 0.78);
-      border-radius: 20px;
+      border: 2.5px solid rgba(253, 224, 71, 0.82);
+      border-radius: 22px;
       padding: 14px 16px;
       color: #f8fafc;
-      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.55), inset 0 0 28px rgba(56, 189, 248, 0.12);
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.58), inset 0 0 28px rgba(56, 189, 248, 0.14);
     }
+    .v3-daily-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.22);
+    }
+    .v3-daily-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .v3-mode-switch {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .v3-mode-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(148, 163, 184, 0.42);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .v3-mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #7dd3fc;
+      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Crystal-Clear Daily Step Cards (Only today's 2~4 subjects!) */
+    .v3-daily-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .v3-step-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid rgba(148, 163, 184, 0.38);
+      border-radius: 14px;
+      padding: 8px 12px;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .v3-step-card:hover { border-color: #fde047; transform: translateY(-1px); }
+    .v3-step-card.active {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(88, 28, 135, 0.82));
+      border-color: #fde047;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32);
+    }
+    .v3-step-card.done {
+      border-color: #4ade80;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.72), rgba(15, 23, 42, 0.92));
+    }
+
     .vlab-subj-bar {
       display: flex;
       gap: 6px;
@@ -12462,33 +12598,17 @@
       font-weight: 900;
       color: #cbd5e1;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .vlab-subj-pill:hover { border-color: #fde047; color: #fff; }
     .vlab-subj-pill.active {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
       color: #0f172a;
       border-color: #fff;
-      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.45);
-    }
-    .vlab-subj-pill[data-subj="all"].active  { background: linear-gradient(135deg, #fde047, #f59e0b); }
-    .vlab-subj-pill[data-subj="math"].active { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
-    .vlab-subj-pill[data-subj="sci"].active  { background: linear-gradient(135deg, #4ade80, #059669); color: #052e16; }
-    .vlab-subj-pill[data-subj="chi"].active  { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
-    .vlab-subj-pill[data-subj="soc"].active  { background: linear-gradient(135deg, #fb923c, #ea580c); color: #fff; }
-    .vlab-subj-pill[data-subj="eng"].active  { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; }
-
-    .vlab-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
     }
     .vlab-tabs {
       display: flex;
       gap: 5px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
     .vlab-tab {
       background: rgba(30, 41, 59, 0.85);
@@ -12499,37 +12619,34 @@
       font-weight: 900;
       color: #cbd5e1;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .vlab-tab:hover { border-color: #fde047; color: #fff; }
     .vlab-tab.active {
       background: linear-gradient(135deg, #facc15, #f59e0b);
       color: #0f172a;
       border-color: #fef08a;
-      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
     }
     .vlab-canvas-wrap {
       position: relative;
       width: 100%;
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(56, 189, 248, 0.5);
+      border: 2px solid rgba(56, 189, 248, 0.55);
       background: #060b18;
       box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.7);
     }
     #vlabCanvas {
       width: 100%;
-      height: 315px;
+      height: 276px;
       display: block;
     }
     .vlab-formula-bridge {
       margin-top: 10px;
-      background: rgba(2, 6, 23, 0.78);
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      background: rgba(2, 6, 23, 0.82);
+      border: 1.5px solid rgba(250, 204, 21, 0.6);
       border-radius: 12px;
       padding: 9px 14px;
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 1.0rem;
       font-weight: 900;
       letter-spacing: 0.3px;
       line-height: 1.5;
@@ -12541,8 +12658,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: rgba(30, 41, 59, 0.68);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.32);
       border-radius: 12px;
       padding: 9px 12px;
     }
@@ -12564,7 +12681,6 @@
       font-size: 0.75rem;
       font-weight: 900;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
     .vlab-pill-btn.on {
       background: linear-gradient(135deg, #0284c7, #2563eb);
@@ -12585,8 +12701,8 @@
     }
     .vlab-poe-box {
       margin-top: 10px;
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.42), rgba(15, 23, 42, 0.88));
-      border: 2px solid rgba(192, 132, 252, 0.7);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 23, 42, 0.9));
+      border: 2px solid rgba(192, 132, 252, 0.75);
       border-radius: 14px;
       padding: 10px 14px;
     }
@@ -12606,7 +12722,6 @@
       font-weight: 900;
       cursor: pointer;
       text-align: left;
-      transition: all 0.14s ease;
     }
     .vlab-poe-opt:hover:not(:disabled) { border-color: #fde047; background: rgba(30, 58, 138, 0.85); }
     .vlab-poe-opt:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -46342,14 +46457,12 @@ setPierBattleFocusLayout(false);
   <script>
   (function() {
     /* =========================================================================
-       🔬 INTERACTIVE_NOTES_LAB_V2 — ALL 5 SUBJECTS (10 Retina 60FPS Labs)
-          Math(5) + Science(2) + Chinese(1) + Social(1) + English(1)
-          + Color-Locked Formula Bridge + Anti-Mindless-Clicking POE Guardrails
+       🎬 INTERACTIVE_NOTES_LAB_V3 — ZERO CLOZE SPOILERS!
+          100% Daily-Progress-Synced All-5-Subjects Interactive Animation Notes
        ========================================================================= */
     const LAB_SPECS = [
-      // === 📐 MATH (5 Labs) ===
       {
-        id: "intervals", subj: "math", week: "W15", tab: "🌳 植樹/爬樓梯(數)",
+        id: "intervals", subj: "math", subjLbl: "📐 數學", week: "W15", tab: "🌳 植樹/爬樓梯(數)",
         title: "📐 數學｜🌳 植樹／爬樓梯／敲鐘／圓形花圃 — 4合1間隔互動實驗室",
         taskHint: "🎯 動手任務：將上方切換為【兩端都種】且【間隔數調到 5】，親眼數一數共有幾棵樹！",
         poeQ: "看上方動畫：道路【兩端都種樹】，若共分成 5 個間隔，總共種了幾棵樹？（爬樓梯從 1 樓到 6 樓也是同樣道理！）",
@@ -46361,8 +46474,8 @@ setPierBattleFocusLayout(false);
         poeExp: "看動畫！每段金色間隔的頭尾都有樹，所以【兩端都種】永遠是「間隔數 ＋ 1 = 6 棵」！"
       },
       {
-        id: "circle_pi", subj: "math", week: "W12", tab: "⭕ 圓周長3.14(數)",
-        title: "📐 數學｜⭕ 圓周長 3.14 滾輪展開動畫實驗室（Mathigon 原理）",
+        id: "circle_pi", subj: "math", subjLbl: "📐 數學", week: "W12", tab: "⭕ 圓周長3.14(數)",
+        title: "📐 數學｜⭕ 圓周長 3.14 滾輪展開動畫實驗室",
         taskHint: "🎯 動手任務：點擊【▶ 滾動一圈展開！】按鈕，親眼見證圓周攤平後剛好落在 3.14 倍直徑！",
         poeQ: "看上方滾輪展開動畫：當直徑為 10 公分的圓滾動完整 1 圈，展開後的圓周長約是多少公分？",
         poeOpts: [
@@ -46373,8 +46486,8 @@ setPierBattleFocusLayout(false);
         poeExp: "不論圓有多大，滾動完整一圈攤平後的金色圓周永遠精準等於「直徑 × 3.14」！"
       },
       {
-        id: "sector_2r", subj: "math", week: "W13", tab: "🍕 扇形防漏2r(數)",
-        title: "📐 數學｜🍕 扇形周長「防忘記加 2r」拆解動畫實驗室（Brilliant 風格）",
+        id: "sector_2r", subj: "math", subjLbl: "📐 數學", week: "W13", tab: "🍕 扇形防漏2r(數)",
+        title: "📐 數學｜🍕 扇形周長「防忘記加 2r」拆解動畫實驗室",
         taskHint: "🎯 動手任務：調整圓心角並點擊【▶ 分步拆解周長！】，看清楚紅色閃爍的兩條半徑！",
         poeQ: "計算扇形「周長」時，算完外圍彎彎的藍色弧長之後，最後一定要加上什麼才不會被扣分？",
         poeOpts: [
@@ -46385,7 +46498,7 @@ setPierBattleFocusLayout(false);
         poeExp: "扇形周長是封閉外框一圈＝「藍色弧長 ＋ 兩條紅金半徑 (2r)」，90% 失分都是忘記加 2r！"
       },
       {
-        id: "scale_k2", subj: "math", week: "W14", tab: "📐 面積平方倍(數)",
+        id: "scale_k2", subj: "math", subjLbl: "📐 數學", week: "W14", tab: "📐 面積平方倍(數)",
         title: "📐 數學｜📐 放大縮小比例尺與「面積 k² 平方倍」拼磚動畫",
         taskHint: "🎯 動手任務：把放大倍率滑桿拉到【3 倍】，親眼數數看裡面塞進了幾塊原圖方磚！",
         poeQ: "看上方拼磚動畫：當一個正方形的邊長放大為原來的 3 倍時，它的面積會變成原來的幾倍？",
@@ -46397,7 +46510,7 @@ setPierBattleFocusLayout(false);
         poeExp: "長變 3 倍、寬也變 3 倍，所以面積會鋪滿 3×3 = 9 塊原圖（平方倍）！"
       },
       {
-        id: "ratio_bars", subj: "math", week: "W11", tab: "📊 基準比較量(數)",
+        id: "ratio_bars", subj: "math", subjLbl: "📐 數學", week: "W11", tab: "📊 基準比較量(數)",
         title: "📐 數學｜📊 基準量 × 比較量（母子和／母子差）積木對齊實驗室",
         taskHint: "🎯 動手任務：把比較量倍數滑桿調整到【3 倍】，觀察母子和共幾份、母子差相差幾份！",
         poeQ: "若哥哥的錢（比較量）是弟弟（基準量 1 份）的 3 倍，兩人「合計（母子和）」共有基準量的幾倍？",
@@ -46408,11 +46521,9 @@ setPierBattleFocusLayout(false);
         ],
         poeExp: "看積木條！基準量是 1 份、比較量是 3 份，合起來（母子和）是 1+3=4 份，相差（母子差）才是 3-1=2 份！"
       },
-
-      // === 🔬 SCIENCE (2 Labs) ===
       {
-        id: "electromagnet", subj: "sci", week: "W16", tab: "🧲 電磁鐵模擬(自)",
-        title: "🔬 自然｜🧲 厄斯特電流磁效應＆電磁鐵實驗室（PhET 物理互動）",
+        id: "electromagnet", subj: "sci", subjLbl: "🔬 自然", week: "W16", tab: "🧲 電磁鐵模擬(自)",
+        title: "🔬 自然｜🧲 厄斯特電流磁效應＆電磁鐵實驗室",
         taskHint: "🎯 動手任務：打開通電開關、插入軟鐵棒並調整電池/線圈，讓電磁鐵吸起【12 根以上】迴紋針！",
         poeQ: "看上方實驗動畫：如果想讓電磁鐵的磁力變得更強、吸起更多迴紋針，哪種做法有效？",
         poeOpts: [
@@ -46420,10 +46531,10 @@ setPierBattleFocusLayout(false);
           { txt: "B. 把電池反接就能讓磁力變成 3 倍", ok: false },
           { txt: "C. 切斷電源開關並拔出軟鐵棒", ok: false }
         ],
-        poeExp: "電池反接只會讓指北針【偏轉方向相反】（南北極互換），並不會增強磁力；增加串聯電池數、線圈數與插入軟鐵棒才會讓吸力暴增！"
+        poeExp: "電池反接只會讓指北針【偏轉方向相反】（南北極互換），增加串聯電池數、線圈數與插入軟鐵棒才會讓吸力暴增！"
       },
       {
-        id: "science_river_mohs", subj: "sci", week: "W12", tab: "⛰️ 流水×莫氏硬度(自)",
+        id: "science_river_mohs", subj: "sci", subjLbl: "🔬 自然", week: "W12", tab: "⛰️ 流水×莫氏硬度(自)",
         title: "🔬 自然｜⛰️ 流水侵蝕搬運堆積 × 莫氏硬度互刮試驗台",
         taskHint: "🎯 動手任務：切換到【💎 莫氏硬度互刮台】，點【⚡ 開始互刮！】親眼看哪一塊礦物被刮出傷痕！",
         poeQ: "看上方莫氏硬度互刮實驗：若用【石英(硬度7)】去刮【方解石(硬度3)】，會觀察到什麼現象？",
@@ -46434,11 +46545,9 @@ setPierBattleFocusLayout(false);
         ],
         poeExp: "莫氏硬度口訣：硬度數字越大越硬，硬的永遠能刮傷軟的（石英 7 > 方解石 3 > 滑石 1）！"
       },
-
-      // === 📖 CHINESE (1 Lab) ===
       {
-        id: "chinese_rhetoric", subj: "chi", week: "W13", tab: "✍️ 修辭×因果拆解(國)",
-        title: "📖 國語｜✍️ 修辭色塊偵探（排比/誇飾/譬喻/設問/轉化）× 故事因果圖",
+        id: "chinese_rhetoric", subj: "chi", subjLbl: "📖 國語", week: "W13", tab: "✍️ 修辭×因果拆解(國)",
+        title: "📖 國語｜✍️ 修辭色塊偵探 × 課文故事因果脈絡圖",
         taskHint: "🎯 動手任務：點擊切換觀察至少【3 種不同修辭】，看清色塊如何拆出句子結構！",
         poeQ: "看上方修辭色塊拆解：「火舌像一條巨大的赤龍，吞沒了連環戰船」這句話中，「像」是什麼成分？屬於哪種修辭？",
         poeOpts: [
@@ -46448,11 +46557,9 @@ setPierBattleFocusLayout(false);
         ],
         poeExp: "看到「像、彷彿、如同、宛如」把 A 比喻成 B，就是標準的【譬喻修辭（明喻）】！"
       },
-
-      // === 🌏 SOCIAL STUDIES (1 Lab) ===
       {
-        id: "social_taiwan", subj: "soc", week: "W14", tab: "⏳ 臺灣經濟時光機(社)",
-        title: "🌏 社會｜⏳ 臺灣 1950→2026 經濟起飛時光沙盤 × 熱島效應與 SDG11",
+        id: "social_taiwan", subj: "soc", subjLbl: "🌏 社會", week: "W14", tab: "⏳ 臺灣經濟時光機(社)",
+        title: "🌏 社會｜⏳ 臺灣 1950→2026 經濟起飛時光沙盤 × 熱島與 SDG11",
         taskHint: "🎯 動手任務：拉動年代滑桿，親眼見證【1980 科技島】與【2026 永續城鄉】的景觀與溫度變化！",
         poeQ: "看上方臺灣時光沙盤：都市化高度發展後為何容易產生「都市熱島效應」，又該如何呼應 SDG11 改善？",
         poeOpts: [
@@ -46462,11 +46569,9 @@ setPierBattleFocusLayout(false);
         ],
         poeExp: "都市建築密、綠地少造成熱島升溫！透過綠建築、植樹、大眾運輸與青年返鄉城鄉互補，就能實現 SDG11 永續城鄉！"
       },
-
-      // === 🔤 ENGLISH (1 Lab) ===
       {
-        id: "english_food_phonics", subj: "eng", week: "W12", tab: "🍔 可數×Phonics聲波(英)",
-        title: "🔤 英語｜🍔 可數/不可數點餐分類機 × Phonics (ar/or/ir/ur) 真人朗讀聲波",
+        id: "english_food_phonics", subj: "eng", subjLbl: "🔤 英語", week: "W12", tab: "🍔 可數×Phonics聲波(英)",
+        title: "🔤 英語｜🍔 可數/不可數點餐分類機 × Phonics 真人朗讀聲波",
         taskHint: "🎯 動手任務：點擊【3 張食物卡】分類至正確托盤，或切換 Phonics 點擊【2 個單字】聽真人朗讀！",
         poeQ: "看上方點餐分類機：詢問「碗裡有多少飯（rice）」時，因為 rice 是不可數名詞，應該用哪個疑問詞？",
         poeOpts: [
@@ -46477,6 +46582,79 @@ setPierBattleFocusLayout(false);
         poeExp: "超重要必考！可數名詞用「How many + 複數」，不可數名詞（rice/water/soup/bread）絕不加 s，一律用「How much + is」！"
       }
     ];
+
+    const DAY_ZH = { mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六", sun: "週日" };
+
+    // 📅 35-Day Daily Progress Smart Mapper (W11-W17 × Mon-Fri)!
+    function getDailyLabPlan(wk, dayKey) {
+      const weekObj = (typeof WEEK_CONFIG !== "undefined" && WEEK_CONFIG && WEEK_CONFIG[wk]) ? WEEK_CONFIG[wk] : null;
+      const dayObj = (weekObj && weekObj.days && weekObj.days[dayKey]) ? weekObj.days[dayKey] : null;
+      const topic = (dayObj && dayObj.topic) ? dayObj.topic : ((weekObj && weekObj.summary) || "每日五科重點互動複習");
+
+      const labs = [];
+      const presets = {};
+
+      // 1. Math Lab matched precisely to today's topic!
+      if (/扇形|跑道|滾輪/.test(topic)) {
+        labs.push("sector_2r");
+      } else if (/圓周/.test(topic)) {
+        labs.push("circle_pi");
+      } else if (/比例尺|放大|縮小/.test(topic)) {
+        labs.push("scale_k2");
+      } else if (/兩量|基準量|母子|和差/.test(topic)) {
+        labs.push("ratio_bars");
+      } else {
+        labs.push("intervals");
+        if (/爬樓梯/.test(topic)) presets.ivMode = "stairs";
+        else if (/敲鐘|鋸木/.test(topic)) presets.ivMode = "bell";
+        else presets.ivMode = "both";
+      }
+
+      // 2. Science Lab if scheduled today!
+      if (/厄斯特|電磁鐵|指北針|地磁|鐵芯|電磁/.test(topic)) {
+        labs.push("electromagnet");
+      } else if (/流水|岩石|礦物|硬度|土壤|化石|凹凸岸/.test(topic)) {
+        labs.push("science_river_mohs");
+        presets.geoMode = /硬度|礦物/.test(topic) ? "mohs" : "river";
+      }
+
+      // 3. Social Studies Lab if scheduled today!
+      if (/土改|美援|加工|十大建設|科學園區|科技島|SDG|演進|年表|工業化|熱島|鄉村|生活圈|永續|臺灣向前行|城鄉/.test(topic)) {
+        labs.push("social_taiwan");
+        if (/SDG11|永續|返鄉|生活圈|城鄉/.test(topic)) presets.socEra = 4;
+        else if (/科學園區|科技島|SDG9|熱島|工業化/.test(topic)) presets.socEra = 3;
+        else if (/十大建設/.test(topic)) presets.socEra = 2;
+        else if (/加工/.test(topic)) presets.socEra = 1;
+        else presets.socEra = 0;
+      }
+
+      // 4. Chinese Lab (every study day has Chinese!)
+      if (/第\d+課|國語|成語|修辭|議論|赤壁|聊齋|借物|少年筆耕/.test(topic) || labs.length < 2) {
+        labs.push("chinese_rhetoric");
+        if (/火燒|赤壁|第9課/.test(topic)) presets.chiMode = "simile";
+        else if (/少年筆耕|愛的教育|第12課/.test(topic)) presets.chiMode = "parallel";
+        else if (/誇飾|戲術|聊齋|第10課/.test(topic)) presets.chiMode = "hyperbole";
+        else if (/明智|議論|第7課/.test(topic)) presets.chiMode = "question";
+        else presets.chiMode = "personify";
+      }
+
+      // 5. English Lab if scheduled today!
+      if (/L[1-4]|How many|How much|不可數|食物|點餐|Would you|Phonics|Review|Moon|Super Fun|文法/.test(topic)) {
+        labs.push("english_food_phonics");
+        presets.engMode = /Phonics|ar\/or/i.test(topic) ? "phonics" : "food";
+      }
+
+      const uniqueLabs = Array.from(new Set(labs));
+      return {
+        wk: wk || "W15",
+        dayKey: dayKey || "wed",
+        dayZh: DAY_ZH[dayKey] || "今日",
+        topic,
+        labs: uniqueLabs,
+        presets
+      };
+    }
+    window.getDailyLabPlan = getDailyLabPlan;
 
     const RHETORIC_DATA = {
       simile: {
@@ -46500,7 +46678,7 @@ setPierBattleFocusLayout(false);
         formula: `<span style="color:#f472b6;">結構相似 × 3 句並列</span> ➔ 語氣層層推進、節奏鏗鏘有力！`
       },
       hyperbole: {
-        name: "誇飾（極致放大）", lesson: "《火燒連環船》",
+        name: "誇飾（極致放大）", lesson: "《戲術／火燒連環船》",
         parts: [
           { label: "誇張主體", text: "喊殺聲震天動地", col: "#fb923c" },
           { label: "誇張效果", text: "連長江江水都彷彿沸騰起來！", col: "#f87171" }
@@ -46518,7 +46696,7 @@ setPierBattleFocusLayout(false);
         formula: `<span style="color:#fde047;">先提問吸引注意力</span> ➔ <span style="color:#4ade80;">再點出核心主旨</span>！`
       },
       personify: {
-        name: "轉化（擬人）", lesson: "《飢渴好火伴》",
+        name: "轉化（擬人）", lesson: "《飢渴好火伴／紀念照》",
         parts: [
           { label: "無生命物體", text: "乾涸的溪床與焦渴的樹葉", col: "#38bdf8" },
           { label: "賦予人類情感", text: "正無奈地嘆息、盼望雨水親吻！", col: "#f472b6" }
@@ -46529,36 +46707,11 @@ setPierBattleFocusLayout(false);
     };
 
     const TAIWAN_ERAS = [
-      {
-        year: "1950s", title: "戰後土改與美援", icon: "🌾", temp: 27.5,
-        key: "三七五減租・耕者有其田 ➔ 農業支撐工業",
-        color: "#4ade80", bgTop: "#0c4a6e", bgBot: "#14532d",
-        formula: `<span style="color:#4ade80;">🌾 1950 土地改革＋美援</span> ➔ 農民擁有土地提高產量，以農業培養工業起飛！`
-      },
-      {
-        year: "1966", title: "高雄加工出口區", icon: "🏭", temp: 29.5,
-        key: "紡織/成衣/雨傘代工 ➔ 外匯大增、經濟奇蹟",
-        color: "#fb923c", bgTop: "#1e3a8a", bgBot: "#431407",
-        formula: `<span style="color:#fb923c;">🏭 1966 加工出口區</span> ➔ 運用充沛勞力發展勞力密集輕工業，賺進大量外匯！`
-      },
-      {
-        year: "1974", title: "十大建設奠基", icon: "🛣️", temp: 31.8,
-        key: "中山高・中鋼・中船・石化 ➔ 重工業與交通動脈",
-        color: "#facc15", bgTop: "#1e293b", bgBot: "#451a03",
-        formula: `<span style="color:#facc15;">🛣️ 1974 十大建設</span> ➔ 打通南北高速公路與鋼鐵重工業，突破經濟瓶頸！`
-      },
-      {
-        year: "1980", title: "竹科邁向科技島", icon: "💻", temp: 35.6,
-        key: "半導體/晶圓廠・SDG9 產業創新 ➔ 熱島效應浮現",
-        color: "#38bdf8", bgTop: "#0f172a", bgBot: "#1e1b4b",
-        formula: `<span style="color:#38bdf8;">💻 1980 新竹科學園區 (SDG9)</span> ➔ 邁向高附加價值科技島，同時都市高密度引發 <span style="color:#f87171;">🔥 熱島效應 (35.6°C)</span>！`
-      },
-      {
-        year: "2026", title: "SDG11 永續城鄉", icon: "🌿", temp: 28.8,
-        key: "高鐵生活圈・綠建築降溫・青年返鄉城鄉互補",
-        color: "#34d399", bgTop: "#064e3b", bgBot: "#0f172a",
-        formula: `<span style="color:#34d399;">🌿 2026 SDG11 永續城鄉</span> ➔ 綠能＋大眾運輸＋青年返鄉城鄉互補，成功幫城市降溫！`
-      }
+      { year: "1950s", title: "戰後土改與美援", icon: "🌾", temp: 27.5, key: "三七五減租・耕者有其田 ➔ 農業支撐工業", color: "#4ade80", bgTop: "#0c4a6e", bgBot: "#14532d", formula: `<span style="color:#4ade80;">🌾 1950 土地改革＋美援</span> ➔ 農民擁有土地提高產量，以農業培養工業起飛！` },
+      { year: "1966", title: "高雄加工出口區", icon: "🏭", temp: 29.5, key: "紡織/成衣/雨傘代工 ➔ 外匯大增、經濟奇蹟", color: "#fb923c", bgTop: "#1e3a8a", bgBot: "#431407", formula: `<span style="color:#fb923c;">🏭 1966 加工出口區</span> ➔ 運用充沛勞力發展勞力密集輕工業，賺進大量外匯！` },
+      { year: "1974", title: "十大建設奠基", icon: "🛣️", temp: 31.8, key: "中山高・中鋼・中船・石化 ➔ 重工業與交通動脈", color: "#facc15", bgTop: "#1e293b", bgBot: "#451a03", formula: `<span style="color:#facc15;">🛣️ 1974 十大建設</span> ➔ 打通南北高速公路與鋼鐵重工業，突破經濟瓶頸！` },
+      { year: "1980", title: "竹科邁向科技島", icon: "💻", temp: 35.6, key: "半導體/晶圓廠・SDG9 產業創新 ➔ 熱島效應浮現", color: "#38bdf8", bgTop: "#0f172a", bgBot: "#1e1b4b", formula: `<span style="color:#38bdf8;">💻 1980 新竹科學園區 (SDG9)</span> ➔ 邁向高附加價值科技島，同時都市高密度引發 <span style="color:#f87171;">🔥 熱島效應 (35.6°C)</span>！` },
+      { year: "2026", title: "SDG11 永續城鄉", icon: "🌿", temp: 28.8, key: "高鐵生活圈・綠建築降溫・青年返鄉城鄉互補", color: "#34d399", bgTop: "#064e3b", bgBot: "#0f172a", formula: `<span style="color:#34d399;">🌿 2026 SDG11 永續城鄉</span> ➔ 綠能＋大眾運輸＋青年返鄉城鄉互補，成功幫城市降溫！` }
     ];
 
     const ENG_FOODS = [
@@ -46578,59 +46731,41 @@ setPierBattleFocusLayout(false);
     ];
 
     const MOHS_MINERALS = [
-      { id: "talc",    name: "滑石",   mohs: 1, col: "#e2e8f0", desc: "指甲(2.5)就能刮出白粉！" },
-      { id: "calcite", name: "方解石", mohs: 3, col: "#fde047", desc: "銅幣(3.5)可刮傷它" },
-      { id: "quartz",  name: "石英",   mohs: 7, col: "#38bdf8", desc: "比小刀(5.5)硬，能刮傷玻璃！" },
-      { id: "diamond", name: "金剛石", mohs: 10, col: "#c084fc", desc: "自然界最硬王者，能刮傷一切礦物！" }
+      { id: "talc",    name: "滑石",   mohs: 1, col: "#e2e8f0" },
+      { id: "calcite", name: "方解石", mohs: 3, col: "#fde047" },
+      { id: "quartz",  name: "石英",   mohs: 7, col: "#38bdf8" },
+      { id: "diamond", name: "金剛石", mohs: 10, col: "#c084fc" }
     ];
 
     window.__vlabState = {
+      viewMode: "daily", // "daily" (default: crystal-clear today's progress!) | "all" (10-lab full library)
       subjFilter: "all",
       activeId: "intervals",
+      lastSyncKey: "",
+      refExpanded: false,
       rafId: null,
-      // Math labs
       ivMode: "both", ivGaps: 4,
       emPower: true, emReverse: false, emBatteries: 2, emCoils: 25, emIronCore: true,
       piDiam: 6, piRollProg: 0, piRolling: false,
       secAngle: 90, secStep: 0,
       scaleK: 2,
       ratioK: 2.5,
-      // Science River & Mohs
-      geoMode: "river", // river | mohs
-      riverSlope: 2,    // 1=gentle, 2=medium, 3=steep
-      mohsA: "quartz",
-      mohsB: "calcite",
-      mohsScratchProg: 0,
-      mohsScratching: false,
-      mohsTested: false,
-      // Chinese Rhetoric
-      chiMode: "simile",
-      chiVisited: { simile: true },
-      // Social Taiwan Timeline
-      socEra: 0,
-      socVisited: { 0: true },
-      // English Food & Phonics
-      engMode: "food", // food | phonics
-      engSorted: {},
-      engLastPhrase: "點擊下方食物卡，看它自動飛入「可數」或「不可數」托盤！",
-      engFlyItem: null,
-      engPhonicsIdx: 0,
-      engPhonicsPlayed: {},
-      engWaveBoostUntil: 0,
-      // Task & POE
+      geoMode: "river", riverSlope: 2,
+      mohsA: "quartz", mohsB: "calcite", mohsScratchProg: 0, mohsScratching: false, mohsTested: false,
+      chiMode: "simile", chiVisited: { simile: true },
+      socEra: 0, socVisited: { 0: true },
+      engMode: "food", engSorted: {}, engLastPhrase: "點擊下方食物卡，看它自動飛入「可數」或「不可數」托盤！",
+      engFlyItem: null, engPhonicsIdx: 0, engPhonicsPlayed: {}, engWaveBoostUntil: 0,
       taskDone: {},
       poeDone: {},
       poeCooldownUntil: 0,
       poeFeedback: ""
     };
 
-    function getDefaultLabIdForWeek(wk) {
-      if (wk === "W11") return "ratio_bars";
-      if (wk === "W12") return "circle_pi";
-      if (wk === "W13") return "sector_2r";
-      if (wk === "W14") return "scale_k2";
-      if (wk === "W16") return "electromagnet";
-      return "intervals";
+    function isLabCompleted(labId) {
+      const st = window.__vlabState;
+      const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+      return !!(st.poeDone[labId] || (g && g.visualLabsDone && g.visualLabsDone[labId]));
     }
 
     function computeEmClips(st) {
@@ -46661,8 +46796,14 @@ setPierBattleFocusLayout(false);
       }
     }
 
+    window.setNotesLabViewMode = function(mode) {
+      window.__vlabState.viewMode = mode;
+      renderNotesVisualLabPanel();
+    };
+
     window.setNotesLabSubjectFilter = function(subj) {
       const st = window.__vlabState;
+      st.viewMode = "all";
       st.subjFilter = subj;
       const matching = subj === "all" ? LAB_SPECS : LAB_SPECS.filter(l => l.subj === subj);
       if (matching.length && !matching.some(l => l.id === st.activeId)) {
@@ -46678,6 +46819,26 @@ setPierBattleFocusLayout(false);
       renderNotesVisualLabPanel();
     };
 
+    window.toggleV3TextRefDrawer = function() {
+      window.__vlabState.refExpanded = !window.__vlabState.refExpanded;
+      syncTextRefDrawerState();
+    };
+
+    function syncTextRefDrawerState() {
+      const p1 = document.getElementById("sheetPage1");
+      const btn = document.getElementById("v3RefToggleBtn");
+      if (!p1) return;
+      const stage = (typeof userState !== "undefined" && userState && userState.gameStage) || "lobby";
+      if (stage === "notes") {
+        p1.classList.toggle("v3-notes-collapsed", !window.__vlabState.refExpanded);
+        // Force remove any legacy cloze mask classes
+        p1.querySelectorAll(".hl-yellow, .hl-green, .hl-pink").forEach(el => el.classList.add("revealed"));
+      } else {
+        p1.classList.remove("v3-notes-collapsed");
+      }
+      if (btn) btn.textContent = window.__vlabState.refExpanded ? "🔼 收合今日文字重點" : "📖 展開今日文字重點速查（無遮擋）";
+    }
+
     window.vlabSpeakEnglish = function(idx) {
       const st = window.__vlabState;
       const item = ENG_PHONICS[idx];
@@ -46690,8 +46851,7 @@ setPierBattleFocusLayout(false);
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(item.word + ". " + item.ex);
-          u.lang = "en-US";
-          u.rate = 0.88;
+          u.lang = "en-US"; u.rate = 0.88;
           window.speechSynthesis.speak(u);
         }
       } catch (e) {}
@@ -46715,29 +46875,15 @@ setPierBattleFocusLayout(false);
     window.vlabUpdateParam = function(key, val) {
       const st = window.__vlabState;
       st[key] = val;
-      if (key === "piRollTrigger") {
-        st.piRollProg = 0;
-        st.piRolling = true;
-      }
+      if (key === "piRollTrigger") { st.piRollProg = 0; st.piRolling = true; }
       if (key === "secStepTrigger") {
         st.secStep = 1;
-        setTimeout(() => {
-          st.secStep = 2;
-          checkLabTaskAchievement();
-          renderVlabFormulaAndControls();
-        }, 700);
+        setTimeout(() => { st.secStep = 2; checkLabTaskAchievement(); renderVlabFormulaAndControls(); }, 700);
       }
-      if (key === "chiMode") {
-        st.chiVisited[val] = true;
-      }
-      if (key === "socEra") {
-        st.socVisited[val] = true;
-      }
+      if (key === "chiMode") st.chiVisited[val] = true;
+      if (key === "socEra") st.socVisited[val] = true;
       if (key === "mohsScratchTrigger") {
-        st.geoMode = "mohs";
-        st.mohsScratchProg = 0;
-        st.mohsScratching = true;
-        st.mohsTested = true;
+        st.geoMode = "mohs"; st.mohsScratchProg = 0; st.mohsScratching = true; st.mohsTested = true;
         if (typeof playSlotTone === "function") playSlotTone(420, 0.12, "sawtooth", 0.07);
       }
       checkLabTaskAchievement();
@@ -46766,7 +46912,7 @@ setPierBattleFocusLayout(false);
             if (typeof saveProgressState === "function") saveProgressState();
             if (typeof updateGameHudValues === "function") updateGameHudValues();
             if (typeof showRobloxBadgeToast === "function") {
-              showRobloxBadgeToast("🔬", "互動實驗室觀念通關！", "誠實動手觀察＋驗證成功！獲得 +30🪙 ＋ 考場觀念破防 BUFF！");
+              showRobloxBadgeToast("🎬", "今日動畫觀念通關！", "動手操作＋驗證成功！獲得 +30🪙 ＋ 考場破防 BUFF！");
             }
           }
         }
@@ -46774,7 +46920,8 @@ setPierBattleFocusLayout(false);
           playSlotTone(660, 0.08, "triangle", 0.09);
           setTimeout(() => playSlotTone(990, 0.14, "triangle", 0.09), 90);
         }
-        renderVlabPoeSection();
+        renderNotesVisualLabPanel();
+        if (typeof renderNotesChargeBanner === "function") renderNotesChargeBanner();
       } else {
         st.poeCooldownUntil = now + 2500;
         st.poeFeedback = `<span style="color:#fca5a5;">🛑 別急著猜喔！（冷卻 2.5 秒）請抬頭再看一次上方動畫：${spec.poeExp}</span>`;
@@ -46848,7 +46995,7 @@ setPierBattleFocusLayout(false);
       } else if (st.activeId === "science_river_mohs") {
         if (st.geoMode === "river") {
           const sTxt = st.riverSlope === 3 ? "⚡ 陡坡急流（侵蝕最強！）" : (st.riverSlope === 2 ? "🌊 中等坡度（搬運圓石）" : "🏖️ 平緩水流（堆積成三角洲）");
-          fEl.innerHTML = `<span style="color:#38bdf8;">⛰️ 上游陡峭＝侵蝕 V 型谷</span> ➔ <span style="color:#facc15;">🪨 中游＝搬運磨成鵝卵石</span> ➔ <span style="color:#4ade80;">🏖️ 下游平緩＝堆積細沙三角洲</span> ｜ ${sTxt}`;
+          fEl.innerHTML = `<span style="color:#38bdf8;">⛰️ 上游＝侵蝕 V 型谷</span> ➔ <span style="color:#facc15;">🪨 中游＝搬運鵝卵石</span> ➔ <span style="color:#4ade80;">🏖️ 下游＝堆積三角洲</span> ｜ ${sTxt}`;
           cEl.innerHTML = `
             <button type="button" class="vlab-pill-btn on" onclick="vlabUpdateParam('geoMode','river')">🌊 流水地形作用</button>
             <button type="button" class="vlab-pill-btn" onclick="vlabUpdateParam('geoMode','mohs')">💎 切換：莫氏硬度互刮台</button>
@@ -46858,7 +47005,7 @@ setPierBattleFocusLayout(false);
           const mB = MOHS_MINERALS.find(m => m.id === st.mohsB) || MOHS_MINERALS[1];
           const cmp = mA.mohs > mB.mohs ? `<span style="color:#4ade80;">${mA.name}(${mA.mohs}) 刮傷 ${mB.name}(${mB.mohs})！</span>` :
                       (mB.mohs > mA.mohs ? `<span style="color:#f472b6;">${mB.name}(${mB.mohs}) 刮傷 ${mA.name}(${mA.mohs})！</span>` : `<span style="color:#fde047;">硬度相同，互不刮傷！</span>`);
-          fEl.innerHTML = `💎 莫氏硬度實測：<span style="color:#38bdf8;">左礦物 ${mA.name} (硬度 ${mA.mohs})</span> VS <span style="color:#fb923c;">右礦物 ${mB.name} (硬度 ${mB.mohs})</span> ➔ ${cmp}`;
+          fEl.innerHTML = `💎 莫氏硬度實測：<span style="color:#38bdf8;">左 ${mA.name}(${mA.mohs})</span> VS <span style="color:#fb923c;">右 ${mB.name}(${mB.mohs})</span> ➔ ${cmp}`;
           cEl.innerHTML = `
             <button type="button" class="vlab-pill-btn" onclick="vlabUpdateParam('geoMode','river')">🌊 流水地形</button>
             <button type="button" class="vlab-pill-btn on" onclick="vlabUpdateParam('geoMode','mohs')">💎 莫氏硬度互刮台</button>
@@ -46882,7 +47029,7 @@ setPierBattleFocusLayout(false);
         fEl.innerHTML = era.formula;
         cEl.innerHTML = `
           <div class="vlab-ctrl-group">⏳ 時光年份：<strong style="color:#fde047;">${era.year} ${era.title}</strong>
-            <input type="range" min="0" max="4" step="1" value="${st.socEra}" oninput="vlabUpdateParam('socEra', Number(this.value))" style="width:160px;accent-color:#fb923c;">
+            <input type="range" min="0" max="4" step="1" value="${st.socEra}" oninput="vlabUpdateParam('socEra', Number(this.value))" style="width:150px;accent-color:#fb923c;">
           </div>
           <div class="vlab-ctrl-group">
             ${TAIWAN_ERAS.map((e, i) => `<button type="button" class="vlab-pill-btn ${st.socEra===i?'on':''}" onclick="vlabUpdateParam('socEra',${i})">${e.icon} ${e.year}</button>`).join("")}
@@ -46914,27 +47061,37 @@ setPierBattleFocusLayout(false);
       const spec = LAB_SPECS.find(x => x.id === st.activeId);
       if (!spec) return;
       const doneTask = !!st.taskDone[spec.id];
-      const donePoe = !!st.poeDone[spec.id] || !!(typeof userState !== "undefined" && userState && userState.gamification && userState.gamification.visualLabsDone && userState.gamification.visualLabsDone[spec.id]);
+      const donePoe = isLabCompleted(spec.id);
       const cooling = Date.now() < st.poeCooldownUntil;
 
       if (!doneTask && !donePoe) {
         box.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span style="font-size:0.84rem;font-weight:900;color:#fde047;">${spec.taskHint}</span>
-            <span style="background:rgba(245,158,11,0.22);border:1px solid #f59e0b;color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">⏳ 請先動手操作上方動畫解鎖驗收題</span>
+            <span style="background:rgba(245,158,11,0.22);border:1px solid #f59e0b;color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">⏳ 先動手操作上方動畫即解鎖驗收題</span>
           </div>`;
         return;
       }
       if (donePoe) {
+        const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+        const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+        const plan = getDailyLabPlan(wk, ak);
+        const nextPending = plan.labs.find(id => !isLabCompleted(id));
+        const nextBtn = nextPending
+          ? `<button type="button" class="vlab-action-btn" onclick="selectNotesVisualLab('${nextPending}')">➡️ 繼續下一座今日動畫</button>`
+          : `<button type="button" id="v3AllDoneQuizBtn" class="vlab-action-btn" style="background:linear-gradient(135deg,#f59e0b,#dc2626);border-color:#fde047;" onclick="enterGameStage('quiz')">⚔️ 今日動畫全懂了！立刻進考卷闖關 ➔</button>`;
         box.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span style="font-size:0.86rem;font-weight:900;color:#4ade80;">✅ 本實驗室觀念已徹底打通（已入帳 +30🪙 與考場破防 BUFF）！</span>
-            <span style="font-size:0.76rem;color:#bae6fd;">${spec.poeExp}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:0.88rem;font-weight:900;color:#4ade80;">✅ 本座動畫觀念已徹底打通（已領 +30🪙）！</div>
+              <div style="font-size:0.76rem;color:#bae6fd;margin-top:2px;">${spec.poeExp}</div>
+            </div>
+            ${nextBtn}
           </div>`;
         return;
       }
       box.innerHTML = `
-        <div style="font-size:0.86rem;font-weight:900;color:#fde047;">🧠 實驗達成！1 題 POE 觀念驗收（答對領 +30🪙）：${spec.poeQ}</div>
+        <div style="font-size:0.86rem;font-weight:900;color:#fde047;">🧠 實驗達成！1 題觀念驗收（答對領 +30🪙）：${spec.poeQ}</div>
         <div class="vlab-poe-opts">
           ${spec.poeOpts.map((op, i) => `<button type="button" class="vlab-poe-opt" ${cooling ? 'disabled' : ''} onclick="answerVlabPoe(${i})">${op.txt}</button>`).join("")}
         </div>
@@ -46942,39 +47099,28 @@ setPierBattleFocusLayout(false);
       `;
     }
 
-    // 60FPS Retina 2x Canvas Renderer!
+    // 60FPS Retina 2x Canvas Renderer
     function drawVlabFrame(now) {
       const cvs = document.getElementById("vlabCanvas");
-      if (!cvs || cvs.offsetParent === null) {
-        window.__vlabState.rafId = null;
-        return;
-      }
+      if (!cvs || cvs.offsetParent === null) { window.__vlabState.rafId = null; return; }
       window.__vlabState.rafId = requestAnimationFrame(drawVlabFrame);
 
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cw = cvs.clientWidth || 860;
-      const ch = cvs.clientHeight || 315;
+      const cw = cvs.clientWidth || 860, ch = cvs.clientHeight || 315;
       if (cvs.width !== Math.round(cw * dpr) || cvs.height !== Math.round(ch * dpr)) {
-        cvs.width = Math.round(cw * dpr);
-        cvs.height = Math.round(ch * dpr);
+        cvs.width = Math.round(cw * dpr); cvs.height = Math.round(ch * dpr);
       }
       const ctx = cvs.getContext("2d");
-      ctx.save();
-      ctx.scale(dpr, dpr);
+      ctx.save(); ctx.scale(dpr, dpr);
 
       const bg = ctx.createLinearGradient(0, 0, 0, ch);
-      bg.addColorStop(0, "#091124");
-      bg.addColorStop(1, "#111b36");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.strokeStyle = "rgba(148,163,184,0.08)";
-      ctx.lineWidth = 1;
+      bg.addColorStop(0, "#091124"); bg.addColorStop(1, "#111b36");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = "rgba(148,163,184,0.08)"; ctx.lineWidth = 1;
       for (let x = 0; x < cw; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
       for (let y = 0; y < ch; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
 
-      const st = window.__vlabState;
-      const t = now * 0.001;
-
+      const st = window.__vlabState, t = now * 0.001;
       if (st.activeId === "intervals") drawIntervalsLab(ctx, cw, ch, st, t);
       else if (st.activeId === "electromagnet") drawElectromagnetLab(ctx, cw, ch, st, t);
       else if (st.activeId === "circle_pi") drawCirclePiLab(ctx, cw, ch, st, t);
@@ -46985,18 +47131,13 @@ setPierBattleFocusLayout(false);
       else if (st.activeId === "chinese_rhetoric") drawChineseRhetoricLab(ctx, cw, ch, st, t);
       else if (st.activeId === "social_taiwan") drawSocialTaiwanLab(ctx, cw, ch, st, t);
       else if (st.activeId === "english_food_phonics") drawEnglishFoodPhonicsLab(ctx, cw, ch, st, t, now);
-
       ctx.restore();
     }
 
     function drawRoundedBox(ctx, x, y, w, h, r, fill, stroke) {
       ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.stroke(); }
     }
@@ -47005,27 +47146,22 @@ setPierBattleFocusLayout(false);
       ctx.fillStyle = "#92400e"; ctx.fillRect(x - 5, y - 24, 10, 24);
       ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(x, y - 38, 20, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#4ade80"; ctx.beginPath(); ctx.arc(x - 5, y - 43, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(String(num), x, y - 33);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(num), x, y - 33);
     }
 
     function drawIntervalsLab(ctx, cw, ch, st, t) {
       const gaps = st.ivGaps;
       if (st.ivMode === "circle") {
         const cx = cw / 2, cy = ch / 2 + 8, R = Math.min(cw, ch) * 0.34;
-        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
         const hopAng = (t * 1.1) % (Math.PI * 2);
         ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cx + Math.cos(hopAng) * R, cy + Math.sin(hopAng) * R, 8, 0, Math.PI * 2); ctx.fill();
         for (let i = 0; i < gaps; i++) {
-          const a = (i / gaps) * Math.PI * 2 - Math.PI / 2;
-          const tx = cx + Math.cos(a) * R, ty = cy + Math.sin(a) * R;
+          const a = (i / gaps) * Math.PI * 2 - Math.PI / 2, tx = cx + Math.cos(a) * R, ty = cy + Math.sin(a) * R;
           ctx.fillStyle = "#4ade80"; ctx.beginPath(); ctx.arc(tx, ty, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(String(i + 1), tx, ty + 5);
+          ctx.fillStyle = "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(i + 1), tx, ty + 5);
           const ma = ((i + 0.5) / gaps) * Math.PI * 2 - Math.PI / 2;
-          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif";
-          ctx.fillText(`段${i+1}`, cx + Math.cos(ma) * (R + 24), cy + Math.sin(ma) * (R + 24) + 4);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.fillText(`段${i+1}`, cx + Math.cos(ma) * (R + 24), cy + Math.sin(ma) * (R + 24) + 4);
         }
         ctx.fillStyle = "#f8fafc"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
         ctx.fillText(`⭕ 封閉圓形：${gaps} 棵樹 ＝ ${gaps} 個間隔`, cx, cy + 5);
@@ -47038,14 +47174,12 @@ setPierBattleFocusLayout(false);
           const sx = x0 + i * stepX, sy = y0 - i * stepY;
           ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
           ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + stepX, sy); ctx.lineTo(sx + stepX, sy - stepY); ctx.stroke();
-          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(`第${i+1}段`, sx + stepX * 0.55, sy + 18);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`第${i+1}段`, sx + stepX * 0.55, sy + 18);
         }
         for (let f = 0; f < floors; f++) {
           const fx = x0 + f * stepX, fy = y0 - f * stepY;
           ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(fx, fy, 14, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#0f172a"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(`${f+1}F`, fx, fy + 4);
+          ctx.fillStyle = "#0f172a"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`${f+1}F`, fx, fy + 4);
         }
         const prog = (t * 0.55) % gaps, idx = Math.floor(prog), frac = prog - idx;
         ctx.font = "22px sans-serif"; ctx.textAlign = "center";
@@ -47059,8 +47193,7 @@ setPierBattleFocusLayout(false);
         const ax = x0 + i * segW, bx = ax + segW, mx = (ax + bx) / 2;
         ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(ax + 6, roadY + 14); ctx.quadraticCurveTo(mx, roadY + 42, bx - 6, roadY + 14); ctx.stroke();
-        ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(`間隔 ${i+1}`, mx, roadY + 46);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`間隔 ${i+1}`, mx, roadY + 46);
       }
       const hopP = (t * 0.9) % gaps, hi = Math.floor(hopP), hf = hopP - hi;
       ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(x0 + (hi + hf) * segW, roadY - 68 - Math.sin(hf * Math.PI) * 34, 8, 0, Math.PI * 2); ctx.fill();
@@ -47072,9 +47205,7 @@ setPierBattleFocusLayout(false);
           if (st.ivMode === "bell") {
             ctx.font = "28px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🔔", px, roadY - 22);
             ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.fillText(`第${num}下`, px, roadY - 52);
-          } else {
-            drawTreeIcon(ctx, px, roadY - 2, num);
-          }
+          } else drawTreeIcon(ctx, px, roadY - 2, num);
           num++;
         } else {
           ctx.strokeStyle = "#f87171"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, roadY - 12, 10, 0, Math.PI * 2); ctx.stroke();
@@ -47085,20 +47216,16 @@ setPierBattleFocusLayout(false);
 
     function drawElectromagnetLab(ctx, cw, ch, st, t) {
       const cx = cw * 0.44, cy = ch * 0.44;
-      ctx.strokeStyle = st.emPower ? "#f59e0b" : "#475569"; ctx.lineWidth = 5;
-      ctx.strokeRect(cx - 170, cy - 72, 340, 144);
+      ctx.strokeStyle = st.emPower ? "#f59e0b" : "#475569"; ctx.lineWidth = 5; ctx.strokeRect(cx - 170, cy - 72, 340, 144);
       for (let b = 0; b < st.emBatteries; b++) {
         const bx = cx - 188, by = cy - 46 + b * 36;
-        ctx.fillStyle = "#1e293b"; ctx.fillRect(bx, by, 36, 26);
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 36, 26);
-        ctx.fillStyle = "#fde047"; ctx.font = "900 11px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(st.emReverse ? "− +" : "+ −", bx + 18, by + 17);
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(bx, by, 36, 26); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 36, 26);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(st.emReverse ? "− +" : "+ −", bx + 18, by + 17);
       }
       if (st.emPower) {
         const dir = st.emReverse ? -1 : 1;
         for (let i = 0; i < 16; i++) {
-          const p = ((i / 16) + t * 0.35 * dir + 10) % 1;
-          let ex, ey;
+          const p = ((i / 16) + t * 0.35 * dir + 10) % 1; let ex, ey;
           if (p < 0.25) { ex = (cx - 170) + (p / 0.25) * 340; ey = cy - 72; }
           else if (p < 0.5) { ex = cx + 170; ey = (cy - 72) + ((p - 0.25) / 0.25) * 144; }
           else if (p < 0.75) { ex = (cx + 170) - ((p - 0.5) / 0.25) * 340; ey = cy + 72; }
@@ -47110,10 +47237,7 @@ setPierBattleFocusLayout(false);
       if (st.emIronCore) { ctx.fillStyle = "#94a3b8"; ctx.fillRect(coilX - 24, cy - 86, coilW + 48, 28); }
       const turns = Math.round(st.emCoils / 3.5);
       ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 4;
-      for (let i = 0; i < turns; i++) {
-        const tx = coilX + (i / Math.max(1, turns - 1)) * coilW;
-        ctx.beginPath(); ctx.moveTo(tx, cy - 92); ctx.lineTo(tx + 5, cy - 52); ctx.stroke();
-      }
+      for (let i = 0; i < turns; i++) { const tx = coilX + (i / Math.max(1, turns - 1)) * coilW; ctx.beginPath(); ctx.moveTo(tx, cy - 92); ctx.lineTo(tx + 5, cy - 52); ctx.stroke(); }
       const clips = computeEmClips(st);
       if (clips > 0) {
         ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 + Math.sin(t * 5) * 0.12})`; ctx.lineWidth = 2;
@@ -47131,24 +47255,18 @@ setPierBattleFocusLayout(false);
       ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(-8, 0); ctx.lineTo(8, 0); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.moveTo(0, 40); ctx.lineTo(-8, 0); ctx.lineTo(8, 0); ctx.closePath(); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("🧭 厄斯特指北針", cmpX, cmpY + 74);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🧭 厄斯特指北針", cmpX, cmpY + 74);
     }
 
     function drawCirclePiLab(ctx, cw, ch, st, t) {
-      if (st.piRolling) {
-        st.piRollProg = Math.min(1, st.piRollProg + 0.014);
-        if (st.piRollProg >= 1) { st.piRolling = false; checkLabTaskAchievement(); }
-      }
+      if (st.piRolling) { st.piRollProg = Math.min(1, st.piRollProg + 0.014); if (st.piRollProg >= 1) { st.piRolling = false; checkLabTaskAchievement(); } }
       const R = 36 + st.piDiam * 2.4, x0 = 95, lineY = ch - 68, dPx = R * 2, totalPx = dPx * 3.14;
       const scaleFit = Math.min(1, (cw - 170) / totalPx), effR = R * scaleFit, effD = dPx * scaleFit, effTotal = totalPx * scaleFit;
       ctx.strokeStyle = "#475569"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, lineY); ctx.lineTo(x0 + effTotal + 24, lineY); ctx.stroke();
       [0, 1, 2, 3, 3.14].forEach(m => {
         const tx = x0 + m * effD;
-        ctx.strokeStyle = m === 3.14 ? "#4ade80" : "#94a3b8"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(tx, lineY - 8); ctx.lineTo(tx, lineY + 8); ctx.stroke();
-        ctx.fillStyle = m === 3.14 ? "#4ade80" : "#cbd5e1"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(m === 3.14 ? "3.14d ✨" : `${m}d`, tx, lineY + 26);
+        ctx.strokeStyle = m === 3.14 ? "#4ade80" : "#94a3b8"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(tx, lineY - 8); ctx.lineTo(tx, lineY + 8); ctx.stroke();
+        ctx.fillStyle = m === 3.14 ? "#4ade80" : "#cbd5e1"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(m === 3.14 ? "3.14d ✨" : `${m}d`, tx, lineY + 26);
       });
       const curX = x0 + st.piRollProg * effTotal;
       ctx.strokeStyle = "#facc15"; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x0, lineY); ctx.lineTo(curX, lineY); ctx.stroke();
@@ -47162,44 +47280,32 @@ setPierBattleFocusLayout(false);
     function drawSector2rLab(ctx, cw, ch, st, t) {
       const cx = cw / 2, cy = ch / 2 + 24, R = 105;
       const startA = -Math.PI / 2 - (st.secAngle * Math.PI / 180) / 2, endA = startA + (st.secAngle * Math.PI / 180);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, startA, endA); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.2)"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, startA, endA); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, R, startA, endA); ctx.stroke();
       const pulse = st.secStep >= 2 ? (0.65 + Math.sin(t * 10) * 0.35) : 0.9;
       ctx.strokeStyle = st.secStep >= 2 ? `rgba(248, 113, 113, ${pulse})` : "#facc15"; ctx.lineWidth = st.secStep >= 2 ? 9 : 6;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(startA) * R, cy + Math.sin(startA) * R);
-      ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(endA) * R, cy + Math.sin(endA) * R);
-      ctx.stroke();
-      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`圓心角 ${st.secAngle}°`, cx, cy + 36);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(startA) * R, cy + Math.sin(startA) * R); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(endA) * R, cy + Math.sin(endA) * R); ctx.stroke();
+      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`圓心角 ${st.secAngle}°`, cx, cy + 36);
       if (st.secStep >= 2) { ctx.fillStyle = "#fca5a5"; ctx.font = "900 16px sans-serif"; ctx.fillText("⚠️ 千萬別忘記加上這 2 條紅線（+ 2r）！", cx, 36); }
     }
 
     function drawScaleK2Lab(ctx, cw, ch, st, t) {
       const k = st.scaleK, tile = 52, ox = cw * 0.24 - tile / 2, oy = ch / 2 - tile / 2;
-      ctx.fillStyle = "#38bdf8"; ctx.fillRect(ox, oy, tile, tile);
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.strokeRect(ox, oy, tile, tile);
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("原圖 1", ox + tile / 2, oy + tile / 2 + 5);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(ox, oy, tile, tile); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.strokeRect(ox, oy, tile, tile);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText("原圖 1", ox + tile / 2, oy + tile / 2 + 5);
       ctx.fillStyle = "#fde047"; ctx.font = "900 18px sans-serif"; ctx.fillText(`邊長 ×${k} ➔`, cw * 0.43, ch / 2 + 6);
-      const gx = cw * 0.68 - (k * tile) / 2, gy = ch / 2 - (k * tile) / 2;
-      let n = 1;
-      for (let r = 0; r < k; r++) {
-        for (let c = 0; c < k; c++) {
-          const tx = gx + c * tile, ty = gy + r * tile;
-          ctx.fillStyle = (r + c) % 2 === 0 ? "#facc15" : "#fb923c"; ctx.fillRect(tx + 2, ty + 2, tile - 4, tile - 4);
-          ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.fillText(String(n++), tx + tile / 2, ty + tile / 2 + 5);
-        }
+      const gx = cw * 0.68 - (k * tile) / 2, gy = ch / 2 - (k * tile) / 2; let n = 1;
+      for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) {
+        const tx = gx + c * tile, ty = gy + r * tile;
+        ctx.fillStyle = (r + c) % 2 === 0 ? "#facc15" : "#fb923c"; ctx.fillRect(tx + 2, ty + 2, tile - 4, tile - 4);
+        ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.fillText(String(n++), tx + tile / 2, ty + tile / 2 + 5);
       }
     }
 
     function drawRatioBarsLab(ctx, cw, ch, st, t) {
       const unitW = Math.min(130, (cw - 200) / 4.2), x0 = 120;
-      ctx.fillStyle = "#38bdf8"; ctx.fillRect(x0, 75, unitW, 44);
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.strokeRect(x0, 75, unitW, 44);
-      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("基準量 1 份", x0 + unitW / 2, 102);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(x0, 75, unitW, 44); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.strokeRect(x0, 75, unitW, 44);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText("基準量 1 份", x0 + unitW / 2, 102);
       const fullUnits = Math.floor(st.ratioK), half = st.ratioK - fullUnits;
       for (let i = 0; i < fullUnits; i++) {
         ctx.fillStyle = "#facc15"; ctx.fillRect(x0 + i * unitW, 155, unitW - 3, 44);
@@ -47213,297 +47319,163 @@ setPierBattleFocusLayout(false);
       ctx.fillText(`← 母子差：多出 ${(st.ratioK - 1).toFixed(1)} 份 →`, x0 + unitW + 8, 228);
     }
 
-    // === NEW LAB 7: 🔬 Science River Landform × Mohs Hardness Scratch Tester ===
     function drawScienceRiverMohsLab(ctx, cw, ch, st, t) {
       if (st.geoMode === "river") {
-        // Mountain slope profile from Upper (left) -> Mid -> Lower Delta (right)
         const hTop = 58 + (3 - st.riverSlope) * 26;
-        const riverY = (x) => {
-          const p = x / cw;
-          return hTop + Math.pow(p, 0.72) * (ch - 70 - hTop);
-        };
-        // Landmass
-        ctx.fillStyle = "#1e293b";
-        ctx.beginPath(); ctx.moveTo(0, ch);
+        const riverY = (x) => hTop + Math.pow(x / cw, 0.72) * (ch - 70 - hTop);
+        ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(0, ch);
         for (let x = 0; x <= cw; x += 20) ctx.lineTo(x, riverY(x));
         ctx.lineTo(cw, ch); ctx.closePath(); ctx.fill();
-
-        // Flowing blue water band
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 14;
-        ctx.beginPath();
-        for (let x = 0; x <= cw; x += 16) {
-          const y = riverY(x) - 6;
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 14; ctx.beginPath();
+        for (let x = 0; x <= cw; x += 16) { const y = riverY(x) - 6; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
         ctx.stroke();
-
-        // Animated boulders -> cobbles -> fine sand moving downriver!
         const speed = 0.08 + st.riverSlope * 0.06;
         for (let i = 0; i < 14; i++) {
-          const p = ((i / 14) + t * speed) % 1;
-          const x = p * cw;
-          const y = riverY(x) - 6 + Math.sin(t * 8 + i) * 3;
-          const rad = Math.max(2.8, 10 * (1 - p * 0.72));
+          const p = ((i / 14) + t * speed) % 1, x = p * cw, y = riverY(x) - 6 + Math.sin(t * 8 + i) * 3;
           ctx.fillStyle = p < 0.35 ? "#94a3b8" : (p < 0.7 ? "#cbd5e1" : "#fde047");
-          ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, Math.max(2.8, 10 * (1 - p * 0.72)), 0, Math.PI * 2); ctx.fill();
         }
-
-        // 3 Zone Callout Badges
-        const zones = [
-          { x: cw * 0.17, y: 42, title: "⛰️ 上游：侵蝕作用", sub: "坡陡流急・V型谷・大尖石", col: "#f87171" },
-          { x: cw * 0.50, y: 66, title: "🪨 中游：搬運作用", sub: "河道變寬・磨成光滑鵝卵石", col: "#facc15" },
-          { x: cw * 0.82, y: 92, title: "🏖️ 下游：堆積作用", sub: "坡緩流慢・細沙泥土三角洲", col: "#4ade80" }
-        ];
-        zones.forEach(z => {
+        [{ x: cw * 0.17, y: 42, title: "⛰️ 上游：侵蝕作用", sub: "坡陡流急・V型谷・大尖石", col: "#f87171" },
+         { x: cw * 0.50, y: 66, title: "🪨 中游：搬運作用", sub: "河道變寬・磨成光滑鵝卵石", col: "#facc15" },
+         { x: cw * 0.82, y: 92, title: "🏖️ 下游：堆積作用", sub: "坡緩流慢・細沙泥土三角洲", col: "#4ade80" }].forEach(z => {
           drawRoundedBox(ctx, z.x - 95, z.y - 22, 190, 48, 10, "rgba(15,23,42,0.88)", z.col);
-          ctx.fillStyle = z.col; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(z.title, z.x, z.y - 3);
-          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 11px sans-serif";
-          ctx.fillText(z.sub, z.x, z.y + 15);
+          ctx.fillStyle = z.col; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(z.title, z.x, z.y - 3);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 11px sans-serif"; ctx.fillText(z.sub, z.x, z.y + 15);
         });
         return;
       }
-
-      // Mohs Hardness Scratch Arena!
-      if (st.mohsScratching) {
-        st.mohsScratchProg = Math.min(1, st.mohsScratchProg + 0.025);
-        if (st.mohsScratchProg >= 1) st.mohsScratching = false;
-      }
+      if (st.mohsScratching) { st.mohsScratchProg = Math.min(1, st.mohsScratchProg + 0.025); if (st.mohsScratchProg >= 1) st.mohsScratching = false; }
       const mA = MOHS_MINERALS.find(m => m.id === st.mohsA) || MOHS_MINERALS[2];
       const mB = MOHS_MINERALS.find(m => m.id === st.mohsB) || MOHS_MINERALS[1];
-      const lunge = Math.sin(st.mohsScratchProg * Math.PI) * 95;
-      const ax = cw * 0.30 + lunge, bx = cw * 0.70 - lunge * 0.35, cy = ch * 0.5;
-
-      // Left Mineral Crystal
+      const lunge = Math.sin(st.mohsScratchProg * Math.PI) * 95, ax = cw * 0.30 + lunge, bx = cw * 0.70 - lunge * 0.35, cy = ch * 0.5;
       drawRoundedBox(ctx, ax - 74, cy - 58, 148, 116, 18, "rgba(30,41,59,0.92)", mA.col);
-      ctx.fillStyle = mA.col; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`💎 ${mA.name}`, ax, cy - 10);
-      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif";
-      ctx.fillText(`莫氏硬度：${mA.mohs}`, ax, cy + 20);
-      if (st.mohsTested && mB.mohs > mA.mohs) {
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(ax - 35, cy - 38); ctx.lineTo(ax + 35, cy + 32); ctx.stroke();
-        ctx.fillStyle = "#fca5a5"; ctx.font = "900 13px sans-serif"; ctx.fillText("💥 被刮出明顯傷痕！", ax, cy + 44);
-      }
-
-      // Right Mineral Crystal
+      ctx.fillStyle = mA.col; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`💎 ${mA.name}`, ax, cy - 10);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif"; ctx.fillText(`莫氏硬度：${mA.mohs}`, ax, cy + 20);
+      if (st.mohsTested && mB.mohs > mA.mohs) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax - 35, cy - 38); ctx.lineTo(ax + 35, cy + 32); ctx.stroke(); ctx.fillStyle = "#fca5a5"; ctx.font = "900 13px sans-serif"; ctx.fillText("💥 被刮出明顯傷痕！", ax, cy + 44); }
       drawRoundedBox(ctx, bx - 74, cy - 58, 148, 116, 18, "rgba(30,41,59,0.92)", mB.col);
-      ctx.fillStyle = mB.col; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`🪨 ${mB.name}`, bx, cy - 10);
-      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif";
-      ctx.fillText(`莫氏硬度：${mB.mohs}`, bx, cy + 20);
-      if (st.mohsTested && mA.mohs > mB.mohs) {
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(bx - 35, cy - 38); ctx.lineTo(bx + 35, cy + 32); ctx.stroke();
-        ctx.fillStyle = "#fca5a5"; ctx.font = "900 13px sans-serif"; ctx.fillText("💥 被刮出明顯傷痕！", bx, cy + 44);
-      }
-
-      // Spark burst at collision!
-      if (st.mohsScratching && st.mohsScratchProg > 0.35 && st.mohsScratchProg < 0.7) {
-        ctx.fillStyle = "#fde047";
-        for (let k = 0; k < 8; k++) {
-          const a = (k / 8) * Math.PI * 2 + t * 8;
-          ctx.beginPath(); ctx.arc(cw * 0.5 + Math.cos(a) * 28, cy + Math.sin(a) * 28, 4, 0, Math.PI * 2); ctx.fill();
-        }
-      }
+      ctx.fillStyle = mB.col; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`🪨 ${mB.name}`, bx, cy - 10);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif"; ctx.fillText(`莫氏硬度：${mB.mohs}`, bx, cy + 20);
+      if (st.mohsTested && mA.mohs > mB.mohs) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx - 35, cy - 38); ctx.lineTo(bx + 35, cy + 32); ctx.stroke(); ctx.fillStyle = "#fca5a5"; ctx.font = "900 13px sans-serif"; ctx.fillText("💥 被刮出明顯傷痕！", bx, cy + 44); }
       ctx.fillStyle = "#94a3b8"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("💎 硬度比大小口訣：滑石(1) < 指甲(2.5) < 方解石(3) < 小刀(5.5) < 石英(7) < 金剛石(10)", cw / 2, ch - 20);
     }
 
-    // === NEW LAB 8: 📖 Chinese Rhetoric Neon Color-Block Dissector + Story Arc ===
     function drawChineseRhetoricLab(ctx, cw, ch, st, t) {
       const rd = RHETORIC_DATA[st.chiMode] || RHETORIC_DATA.simile;
       ctx.fillStyle = "#fde047"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(`✨ ${rd.lesson} — 【${rd.name}】結構色塊透視圖`, cw / 2, 32);
-
-      // Draw Color-Locked Rhetoric Blocks across top half!
-      const n = rd.parts.length;
-      const gap = 26;
-      const boxW = Math.min(240, (cw - 80 - gap * (n - 1)) / n);
-      const totalW = boxW * n + gap * (n - 1);
-      const startX = (cw - totalW) / 2;
-
+      const n = rd.parts.length, gap = 26, boxW = Math.min(240, (cw - 80 - gap * (n - 1)) / n);
+      const startX = (cw - (boxW * n + gap * (n - 1))) / 2;
       rd.parts.forEach((p, idx) => {
-        const bx = startX + idx * (boxW + gap);
-        const pulseY = Math.sin(t * 3 + idx * 1.1) * 4;
-        const by = 54 + pulseY;
+        const bx = startX + idx * (boxW + gap), by = 54 + Math.sin(t * 3 + idx * 1.1) * 4;
         drawRoundedBox(ctx, bx, by, boxW, 88, 14, "rgba(15,23,42,0.92)", p.col);
-        ctx.fillStyle = p.col; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(p.label, bx + boxW / 2, by + 26);
-        ctx.fillStyle = "#fff"; ctx.font = "900 15px sans-serif";
-        ctx.fillText(p.text, bx + boxW / 2, by + 60);
-        if (idx < n - 1) {
-          ctx.fillStyle = "#fde047"; ctx.font = "900 18px sans-serif";
-          ctx.fillText("➔", bx + boxW + gap / 2, by + 48);
-        }
+        ctx.fillStyle = p.col; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(p.label, bx + boxW / 2, by + 26);
+        ctx.fillStyle = "#fff"; ctx.font = "900 15px sans-serif"; ctx.fillText(p.text, bx + boxW / 2, by + 60);
+        if (idx < n - 1) { ctx.fillStyle = "#fde047"; ctx.font = "900 18px sans-serif"; ctx.fillText("➔", bx + boxW + gap / 2, by + 48); }
       });
-
-      // Bottom half: Story Cause -> Climax -> Result 3-Node Arc!
       ctx.fillStyle = "#7dd3fc"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("🗺️ 課文故事因果脈絡圖（起因 ➔ 轉折 ➔ 結果啟示）", cw / 2, 184);
-      const sw = Math.min(250, (cw - 100) / 3);
-      const sGap = 24, sStart = (cw - (sw * 3 + sGap * 2)) / 2;
-      const sCols = ["#38bdf8", "#f472b6", "#4ade80"];
+      const sw = Math.min(250, (cw - 100) / 3), sGap = 24, sStart = (cw - (sw * 3 + sGap * 2)) / 2, sCols = ["#38bdf8", "#f472b6", "#4ade80"];
       rd.story.forEach((txt, i) => {
         const sx = sStart + i * (sw + sGap);
         drawRoundedBox(ctx, sx, 200, sw, 68, 12, "rgba(30,41,59,0.85)", sCols[i]);
-        ctx.fillStyle = "#f8fafc"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(txt, sx + sw / 2, 239);
-        if (i < 2) {
-          ctx.fillStyle = "#fde047"; ctx.font = "900 16px sans-serif";
-          ctx.fillText("➜", sx + sw + sGap / 2, 238);
-        }
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(txt, sx + sw / 2, 239);
+        if (i < 2) { ctx.fillStyle = "#fde047"; ctx.font = "900 16px sans-serif"; ctx.fillText("➜", sx + sw + sGap / 2, 238); }
       });
     }
 
-    // === NEW LAB 9: 🌏 Social Studies Taiwan 1950->2026 Time-Machine Sandbox ===
     function drawSocialTaiwanLab(ctx, cw, ch, st, t) {
       const era = TAIWAN_ERAS[st.socEra] || TAIWAN_ERAS[0];
       const sky = ctx.createLinearGradient(0, 0, 0, ch);
-      sky.addColorStop(0, era.bgTop);
-      sky.addColorStop(1, era.bgBot);
+      sky.addColorStop(0, era.bgTop); sky.addColorStop(1, era.bgBot);
       ctx.fillStyle = sky; ctx.fillRect(0, 0, cw, ch);
-
-      // Ground
       ctx.fillStyle = st.socEra === 0 ? "#166534" : (st.socEra === 4 ? "#065f46" : "#334155");
       ctx.fillRect(0, ch - 78, cw, 78);
-
-      // Dynamic Era Architecture!
       if (st.socEra === 0) {
-        // 1950 Rice paddies + farmhouses
-        for (let i = 0; i < 6; i++) {
-          ctx.fillStyle = "#4ade80";
-          ctx.fillRect(60 + i * 110, ch - 72 + Math.sin(t * 2 + i) * 2, 85, 22);
-        }
-        ctx.font = "44px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("🌾   🏡   🚜   🌾", cw * 0.42, ch - 86);
+        for (let i = 0; i < 6; i++) { ctx.fillStyle = "#4ade80"; ctx.fillRect(60 + i * 110, ch - 72 + Math.sin(t * 2 + i) * 2, 85, 22); }
+        ctx.font = "44px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌾   🏡   🚜   🌾", cw * 0.42, ch - 86);
       } else if (st.socEra === 1) {
-        // 1966 Export Processing Zone factories + container ship
-        for (let i = 0; i < 3; i++) {
-          ctx.fillStyle = "#9a3412"; ctx.fillRect(80 + i * 130, ch - 148, 95, 70);
-          ctx.fillStyle = "#fb923c"; ctx.fillRect(92 + i * 130, ch - 134, 24, 18);
-          ctx.fillRect(132 + i * 130, ch - 134, 24, 18);
-        }
-        ctx.font = "42px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("🚢", cw * 0.62 + Math.sin(t) * 14, ch - 84);
+        for (let i = 0; i < 3; i++) { ctx.fillStyle = "#9a3412"; ctx.fillRect(80 + i * 130, ch - 148, 95, 70); ctx.fillStyle = "#fb923c"; ctx.fillRect(92 + i * 130, ch - 134, 24, 18); ctx.fillRect(132 + i * 130, ch - 134, 24, 18); }
+        ctx.font = "42px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🚢", cw * 0.62 + Math.sin(t) * 14, ch - 84);
       } else if (st.socEra === 2) {
-        // 1974 Ten Major Construction Projects: Highway + Steel Plant
-        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(30, ch - 105); ctx.lineTo(cw * 0.72, ch - 105); ctx.stroke();
-        const carX = 40 + ((t * 110) % (cw * 0.64));
-        ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🚚", carX, ch - 112);
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(30, ch - 105); ctx.lineTo(cw * 0.72, ch - 105); ctx.stroke();
+        ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🚚", 40 + ((t * 110) % (cw * 0.64)), ch - 112);
         ctx.font = "42px sans-serif"; ctx.fillText("🏗️   🌉   🏭", cw * 0.36, ch - 150);
       } else if (st.socEra === 3) {
-        // 1980 Science Park Semiconductors + Urban Skyscrapers + Heat Waves!
-        for (let i = 0; i < 5; i++) {
-          const bh = 85 + (i % 3) * 38;
-          ctx.fillStyle = "#1e3a8a"; ctx.fillRect(70 + i * 95, ch - 78 - bh, 68, bh);
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(70 + i * 95, ch - 78 - bh, 68, bh);
-        }
-        ctx.font = "36px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("💻  🛰️  🔥熱島升溫", cw * 0.38, 72);
+        for (let i = 0; i < 5; i++) { const bh = 85 + (i % 3) * 38; ctx.fillStyle = "#1e3a8a"; ctx.fillRect(70 + i * 95, ch - 78 - bh, 68, bh); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(70 + i * 95, ch - 78 - bh, 68, bh); }
+        ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💻  🛰️  🔥熱島升溫", cw * 0.38, 102);
       } else {
-        // 2026 SDG11 Sustainable Eco-City + HSR Commuter Light Stream + Windmills!
-        for (let i = 0; i < 4; i++) {
-          const bh = 78 + (i % 2) * 32;
-          ctx.fillStyle = "#0f766e"; ctx.fillRect(80 + i * 115, ch - 78 - bh, 72, bh);
-          ctx.fillStyle = "#4ade80"; ctx.fillRect(80 + i * 115, ch - 86 - bh, 72, 10); // Green Roof!
-        }
-        const hsrX = 40 + ((t * 190) % (cw * 0.66));
-        ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🚄", hsrX, ch - 86);
+        for (let i = 0; i < 4; i++) { const bh = 78 + (i % 2) * 32; ctx.fillStyle = "#0f766e"; ctx.fillRect(80 + i * 115, ch - 78 - bh, 72, bh); ctx.fillStyle = "#4ade80"; ctx.fillRect(80 + i * 115, ch - 86 - bh, 72, 10); }
+        ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🚄", 40 + ((t * 190) % (cw * 0.66)), ch - 86);
         ctx.font = "28px sans-serif"; ctx.fillText("🌿  🌬️  ☀️  🏘️ 城鄉互補", cw * 0.38, 102);
       }
-
-      // Era Banner Top Left
       drawRoundedBox(ctx, 20, 16, cw * 0.66, 56, 12, "rgba(15,23,42,0.82)", era.color);
-      ctx.fillStyle = era.color; ctx.font = "900 17px sans-serif"; ctx.textAlign = "left";
-      ctx.fillText(`${era.icon} ${era.year}｜${era.title}`, 34, 41);
-      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 12px sans-serif";
-      ctx.fillText(era.key, 34, 61);
-
-      // Urban Heat Island Live Thermometer on Right!
+      ctx.fillStyle = era.color; ctx.font = "900 17px sans-serif"; ctx.textAlign = "left"; ctx.fillText(`${era.icon} ${era.year}｜${era.title}`, 34, 41);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 12px sans-serif"; ctx.fillText(era.key, 34, 61);
       const tx = cw - 92, ty = 34, th = 195;
       drawRoundedBox(ctx, tx - 46, ty - 14, 118, th + 54, 14, "rgba(15,23,42,0.88)", "#fde047");
-      ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("🌡️ 熱島溫度計", tx + 13, ty + 6);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌡️ 熱島溫度計", tx + 13, ty + 6);
       ctx.fillStyle = "#1e293b"; ctx.fillRect(tx + 3, ty + 20, 20, 140);
       const fillH = Math.min(136, Math.max(25, ((era.temp - 24) / 14) * 136));
       ctx.fillStyle = era.temp >= 34 ? "#ef4444" : (era.temp >= 30 ? "#f59e0b" : "#34d399");
       ctx.fillRect(tx + 5, ty + 158 - fillH, 16, fillH);
-      ctx.fillStyle = "#fff"; ctx.font = "900 16px sans-serif";
-      ctx.fillText(`${era.temp.toFixed(1)}°C`, tx + 13, ty + 188);
+      ctx.fillStyle = "#fff"; ctx.font = "900 16px sans-serif"; ctx.fillText(`${era.temp.toFixed(1)}°C`, tx + 13, ty + 188);
     }
 
-    // === NEW LAB 10: 🔤 English Countable/Uncountable Sorter + Phonics Waveform ===
     function drawEnglishFoodPhonicsLab(ctx, cw, ch, st, t, now) {
       if (st.engMode === "food") {
-        // Two glowing Trays: Left = Countable (How many), Right = Uncountable (How much)
         const tw = Math.min(340, cw * 0.43), ty = 48, th = ch - 72;
         drawRoundedBox(ctx, cw * 0.04, ty, tw, th, 16, "rgba(14,116,144,0.22)", "#38bdf8");
-        ctx.fillStyle = "#38bdf8"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("🟦 可數名詞 Countable", cw * 0.04 + tw / 2, ty + 28);
-        ctx.fillStyle = "#bae6fd"; ctx.font = "900 12px sans-serif";
-        ctx.fillText("用 How many ... are there?（可加 s / es）", cw * 0.04 + tw / 2, ty + 48);
-
+        ctx.fillStyle = "#38bdf8"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🟦 可數名詞 Countable", cw * 0.04 + tw / 2, ty + 28);
+        ctx.fillStyle = "#bae6fd"; ctx.font = "900 12px sans-serif"; ctx.fillText("用 How many ... are there?（可加 s / es）", cw * 0.04 + tw / 2, ty + 48);
         const rx = cw * 0.96 - tw;
         drawRoundedBox(ctx, rx, ty, tw, th, 16, "rgba(217,119,6,0.22)", "#facc15");
-        ctx.fillStyle = "#facc15"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("🟨 不可數名詞 Uncountable", rx + tw / 2, ty + 28);
-        ctx.fillStyle = "#fef08a"; ctx.font = "900 12px sans-serif";
-        ctx.fillText("用 How much ... is there?（絕不加 s！）", rx + tw / 2, ty + 48);
-
-        // Render sorted food items inside trays
+        ctx.fillStyle = "#facc15"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🟨 不可數名詞 Uncountable", rx + tw / 2, ty + 28);
+        ctx.fillStyle = "#fef08a"; ctx.font = "900 12px sans-serif"; ctx.fillText("用 How much ... is there?（絕不加 s！）", rx + tw / 2, ty + 48);
         let cIdx = 0, uIdx = 0;
         ENG_FOODS.forEach(f => {
           if (!st.engSorted[f.id]) return;
           if (f.countable) {
-            const iy = ty + 76 + cIdx * 48;
-            drawRoundedBox(ctx, cw * 0.04 + 24, iy, tw - 48, 36, 10, "rgba(56,189,248,0.28)", "#7dd3fc");
-            ctx.fillStyle = "#fff"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText(`${f.label} ✔`, cw * 0.04 + tw / 2, iy + 23);
-            cIdx++;
+            const iy = ty + 76 + cIdx * 48; drawRoundedBox(ctx, cw * 0.04 + 24, iy, tw - 48, 36, 10, "rgba(56,189,248,0.28)", "#7dd3fc");
+            ctx.fillStyle = "#fff"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`${f.label} ✔`, cw * 0.04 + tw / 2, iy + 23); cIdx++;
           } else {
-            const iy = ty + 76 + uIdx * 48;
-            drawRoundedBox(ctx, rx + 24, iy, tw - 48, 36, 10, "rgba(250,204,21,0.25)", "#fde047");
-            ctx.fillStyle = "#fff"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText(`${f.label} ✔`, rx + tw / 2, iy + 23);
-            uIdx++;
+            const iy = ty + 76 + uIdx * 48; drawRoundedBox(ctx, rx + 24, iy, tw - 48, 36, 10, "rgba(250,204,21,0.25)", "#fde047");
+            ctx.fillStyle = "#fff"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`${f.label} ✔`, rx + tw / 2, iy + 23); uIdx++;
           }
         });
-
-        // Flying food animation arc!
         if (st.engFlyItem) {
           const p = (now - st.engFlyItem.start) / 480;
           if (p <= 1) {
             const tx = st.engFlyItem.countable ? (cw * 0.04 + tw / 2) : (rx + tw / 2);
-            const fx = cw / 2 + (tx - cw / 2) * p;
-            const fy = ch - 30 - Math.sin(p * Math.PI) * 140;
             ctx.fillStyle = "#fde047"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText(st.engFlyItem.label, fx, fy);
+            ctx.fillText(st.engFlyItem.label, cw / 2 + (tx - cw / 2) * p, ch - 30 - Math.sin(p * Math.PI) * 140);
           }
         }
         return;
       }
-
-      // Phonics Animated Neon Audio Waveform Stage!
-      const p = ENG_PHONICS[st.engPhonicsIdx] || ENG_PHONICS[0];
-      const activeBoost = now < st.engWaveBoostUntil ? 1.0 : 0.25;
-      ctx.fillStyle = "#a78bfa"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`🔊 R-Controlled Phonics 聲波朗讀舞台：【${p.pat}】`, cw / 2, 36);
-
+      const p = ENG_PHONICS[st.engPhonicsIdx] || ENG_PHONICS[0], activeBoost = now < st.engWaveBoostUntil ? 1.0 : 0.25;
+      ctx.fillStyle = "#a78bfa"; ctx.font = "900 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`🔊 R-Controlled Phonics 聲波朗讀舞台：【${p.pat}】`, cw / 2, 36);
       drawRoundedBox(ctx, cw / 2 - 190, 52, 380, 108, 16, "rgba(30,27,75,0.9)", "#c084fc");
-      ctx.fillStyle = "#fde047"; ctx.font = "900 34px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`${p.word}  ${p.ipa}`, cw / 2, 102);
-      ctx.fillStyle = "#bae6fd"; ctx.font = "900 14px sans-serif";
-      ctx.fillText(`${p.zh} ｜ "${p.ex}"`, cw / 2, 138);
-
-      // Dancing 28-bar audio spectrum!
-      const bars = 28, bw = 12, gap = 8, totalW = bars * (bw + gap) - gap, sx = (cw - totalW) / 2;
+      ctx.fillStyle = "#fde047"; ctx.font = "900 34px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`${p.word}  ${p.ipa}`, cw / 2, 102);
+      ctx.fillStyle = "#bae6fd"; ctx.font = "900 14px sans-serif"; ctx.fillText(`${p.zh} ｜ "${p.ex}"`, cw / 2, 138);
+      const bars = 28, bw = 12, gap = 8, sx = (cw - (bars * (bw + gap) - gap)) / 2;
       for (let i = 0; i < bars; i++) {
         const amp = (16 + Math.abs(Math.sin(t * 9 + i * 0.55)) * 78) * activeBoost;
-        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#c084fc";
-        ctx.fillRect(sx + i * (bw + gap), ch - 36 - amp, bw, amp);
+        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#c084fc"; ctx.fillRect(sx + i * (bw + gap), ch - 36 - amp, bw, amp);
       }
+    }
+
+    function syncDailyPresetsIfDayChanged() {
+      const st = window.__vlabState;
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+      const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+      const key = wk + "::" + ak;
+      if (st.lastSyncKey === key) return;
+      st.lastSyncKey = key;
+      const plan = getDailyLabPlan(wk, ak);
+      st.activeId = plan.labs[0] || "intervals";
+      st.viewMode = "daily";
+      Object.keys(plan.presets || {}).forEach(k => { st[k] = plan.presets[k]; });
     }
 
     function renderNotesVisualLabPanel() {
@@ -47512,89 +47484,133 @@ setPierBattleFocusLayout(false);
       const stage = (typeof userState !== "undefined" && userState && userState.gameStage) || "lobby";
       if (stage !== "notes") {
         if (window.__vlabState.rafId) { cancelAnimationFrame(window.__vlabState.rafId); window.__vlabState.rafId = null; }
+        syncTextRefDrawerState();
         return;
       }
+      syncDailyPresetsIfDayChanged();
 
-      let wrap = document.getElementById("notesVisualLabHost");
-      if (!wrap) {
-        wrap = document.createElement("div");
-        wrap.id = "notesVisualLabHost";
-        host.appendChild(wrap);
-      }
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+      const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+      const plan = getDailyLabPlan(wk, ak);
       const st = window.__vlabState;
-      const visibleLabs = st.subjFilter === "all" ? LAB_SPECS : LAB_SPECS.filter(l => l.subj === st.subjFilter);
+      const doneToday = plan.labs.filter(id => isLabCompleted(id)).length;
+      const pct = Math.round((doneToday / Math.max(1, plan.labs.length)) * 100);
       const spec = LAB_SPECS.find(x => x.id === st.activeId) || LAB_SPECS[0];
 
-      const subjs = [
-        { id: "all",  lbl: "🌟 全五科 (10)" },
-        { id: "math", lbl: "📐 數學 (5)" },
-        { id: "sci",  lbl: "🔬 自然 (2)" },
-        { id: "chi",  lbl: "📖 國語 (1)" },
-        { id: "soc",  lbl: "🌏 社會 (1)" },
-        { id: "eng",  lbl: "🔤 英語 (1)" }
-      ];
-
-      wrap.innerHTML = `
-        <div class="vlab-card">
-          <div class="vlab-subj-bar">
-            ${subjs.map(s => `<button type="button" class="vlab-subj-pill ${st.subjFilter === s.id ? 'active' : ''}" data-subj="${s.id}" onclick="setNotesLabSubjectFilter('${s.id}')">${s.lbl}</button>`).join("")}
-          </div>
-          <div class="vlab-top-row">
+      // Replace the ENTIRE host with 1 ultra-clean, zero-clutter Daily Animated Notes Experience!
+      const dailyStepCardsHtml = plan.labs.map((lid, idx) => {
+        const ls = LAB_SPECS.find(x => x.id === lid);
+        if (!ls) return "";
+        const isDone = isLabCompleted(lid);
+        const isAct = st.activeId === lid;
+        return `
+          <button type="button" class="v3-step-card ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}" data-daily-lab="${lid}" onclick="selectNotesVisualLab('${lid}')">
             <div>
-              <div style="font-size:0.98rem;font-weight:900;color:#fde047;">${spec.title}</div>
-              <div style="font-size:0.72rem;color:#bae6fd;font-weight:700;">🔬 全五科互動示意圖動畫（動手操作 ➔ 解鎖 POE 驗收領 +30🪙），看完一目了然絕不靠死背！</div>
+              <div style="font-size:0.68rem;color:#fde047;font-weight:900;">今日第 ${idx + 1} 站｜${ls.subjLbl}</div>
+              <div style="font-size:0.82rem;font-weight:900;color:#fff;margin-top:2px;">${ls.tab}</div>
             </div>
-            <div class="vlab-tabs">
-              ${visibleLabs.map(l => `<button type="button" class="vlab-tab ${l.id === st.activeId ? 'active' : ''}" onclick="selectNotesVisualLab('${l.id}')">${l.tab}</button>`).join("")}
+            <span style="font-size:0.74rem;font-weight:900;color:${isDone ? '#4ade80' : '#94a3b8'};">${isDone ? '✅ 已懂' : '▶ 觀看'}</span>
+          </button>`;
+      }).join("");
+
+      const allSubjs = [
+        { id: "all", lbl: "🌟 全五科 (10)" }, { id: "math", lbl: "📐 數學 (5)" },
+        { id: "sci", lbl: "🔬 自然 (2)" }, { id: "chi", lbl: "📖 國語 (1)" },
+        { id: "soc", lbl: "🌏 社會 (1)" }, { id: "eng", lbl: "🔤 英語 (1)" }
+      ];
+      const visibleAllLabs = st.subjFilter === "all" ? LAB_SPECS : LAB_SPECS.filter(l => l.subj === st.subjFilter);
+
+      const navHtml = st.viewMode === "daily"
+        ? `<div class="v3-daily-steps">${dailyStepCardsHtml}</div>`
+        : `
+          <div class="vlab-subj-bar">
+            ${allSubjs.map(s => `<button type="button" class="vlab-subj-pill ${st.subjFilter === s.id ? 'active' : ''}" data-subj="${s.id}" onclick="setNotesLabSubjectFilter('${s.id}')">${s.lbl}</button>`).join("")}
+          </div>
+          <div class="vlab-tabs">
+            ${visibleAllLabs.map(l => `<button type="button" class="vlab-tab ${l.id === st.activeId ? 'active' : ''}" onclick="selectNotesVisualLab('${l.id}')">${l.tab}</button>`).join("")}
+          </div>`;
+
+      host.innerHTML = `
+        <div class="vlab-card" id="notesVisualLabHost">
+          <div class="v3-daily-header">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="v3-daily-badge">📅 ${plan.wk} ${plan.dayZh} 今日進度（${doneToday}/${plan.labs.length} 座動畫・${pct}%）</span>
+              <span style="font-size:0.76rem;color:#bae6fd;font-weight:800;">${plan.topic}</span>
+            </div>
+            <div class="v3-mode-switch">
+              <button type="button" class="v3-mode-btn ${st.viewMode==='daily'?'active':''}" onclick="setNotesLabViewMode('daily')">📅 今日必看 (${plan.labs.length})</button>
+              <button type="button" class="v3-mode-btn ${st.viewMode==='all'?'active':''}" onclick="setNotesLabViewMode('all')">📚 全五科總覽 (10)</button>
             </div>
           </div>
+          ${navHtml}
+          <div style="font-size:0.94rem;font-weight:900;color:#fde047;margin-bottom:6px;">${spec.title}</div>
           <div class="vlab-canvas-wrap"><canvas id="vlabCanvas"></canvas></div>
           <div id="vlabFormulaBridge" class="vlab-formula-bridge"></div>
           <div id="vlabControls" class="vlab-controls"></div>
           <div id="vlabPoeBox" class="vlab-poe-box"></div>
         </div>
+        <div class="v3-ref-toggle-bar">
+          <span>📖 今日講義已全面升級互動動畫（零遮擋！），如需文字對照或列印 A4 可點右側展開：</span>
+          <button type="button" id="v3RefToggleBtn" class="v3-ref-toggle-btn" onclick="toggleV3TextRefDrawer()"></button>
+        </div>
       `;
       renderVlabFormulaAndControls();
       renderVlabPoeSection();
+      syncTextRefDrawerState();
       if (!st.rafId) st.rafId = requestAnimationFrame(drawVlabFrame);
     }
     window.renderNotesVisualLabPanel = renderNotesVisualLabPanel;
     window.__VLAB_ALL5_SPECS = LAB_SPECS;
 
-    if (typeof window.renderNotesChargeBanner === "function" && !window.renderNotesChargeBanner.__vlabWrapped) {
-      const _origNotesBanner = window.renderNotesChargeBanner;
-      const _wrappedNotesBanner = function() {
-        const ret = _origNotesBanner.apply(this, arguments);
-        const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
-        if (window.__vlabLastAutoWeek !== wk) {
-          window.__vlabLastAutoWeek = wk;
-          window.__vlabState.activeId = getDefaultLabIdForWeek(wk);
-        }
-        renderNotesVisualLabPanel();
+    // Override renderNotesChargeBanner cleanly: ZERO old "黃金封印 0/6 格" clutter!
+    window.renderNotesChargeBanner = function() {
+      const host = document.getElementById("stageNotesChargeHost");
+      if (!host) return;
+      const stage = (typeof userState !== "undefined" && userState && userState.gameStage) || "lobby";
+      if (stage !== "notes" || (typeof isCurrentSheetFutureLocked === "function" && isCurrentSheetFutureLocked())) {
+        host.innerHTML = "";
+        syncTextRefDrawerState();
+        return;
+      }
+      renderNotesVisualLabPanel();
+    };
+    window.renderNotesChargeBanner.__vlabWrapped = true;
+
+    // Hook getDailyQuestStatus so today's animated labs drive lobby guide & buffs!
+    if (typeof window.getDailyQuestStatus === "function" && !window.getDailyQuestStatus.__v3DailyWrapped) {
+      const _origQSt = window.getDailyQuestStatus;
+      const _wrappedQSt = function() {
+        const ret = _origQSt.apply(this, arguments);
+        try {
+          const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+          const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+          const plan = getDailyLabPlan(wk, ak);
+          const doneToday = plan.labs.filter(id => isLabCompleted(id)).length;
+          ret.clozesTotal = plan.labs.length;
+          ret.clozesDone = doneToday;
+          ret.clozeReady = ret.clozeReady || (doneToday >= plan.labs.length);
+        } catch (e) {}
         return ret;
       };
-      _wrappedNotesBanner.__vlabWrapped = true;
-      window.renderNotesChargeBanner = _wrappedNotesBanner;
+      _wrappedQSt.__v3DailyWrapped = true;
+      window.getDailyQuestStatus = _wrappedQSt;
     }
 
-    // Anti-Spam Cloze Pacing Guard
-    let __lastClozeClickAt = 0;
-    let __rapidClozeCount = 0;
-    document.addEventListener("click", (e) => {
-      const cl = e.target && e.target.closest ? e.target.closest(".cloze") : null;
-      if (!cl) return;
-      const now = Date.now();
-      if (now - __lastClozeClickAt < 750) {
-        __rapidClozeCount += 1;
-        if (__rapidClozeCount >= 3 && typeof showRobloxBadgeToast === "function") {
-          showRobloxBadgeToast("🧠", "先在心裡默唸答案喔！", "點太快會記不住喔～先動手玩上方五科互動動畫，記憶力直接翻倍！");
-          __rapidClozeCount = 0;
-        }
-      } else {
-        __rapidClozeCount = 0;
+    // Cleanly replace any legacy "破譯黃金封印" wording in Lobby Guide Banner with Animated Notes wording!
+    function cleanLegacyClozeWordingInLobby() {
+      const gb = document.getElementById("worldGuideBanner");
+      if (gb && gb.innerHTML.indexOf("破譯黃金封印") !== -1) {
+        gb.innerHTML = gb.innerHTML
+          .replace(/破譯黃金封印（剩\s*(\d+)\s*格）/g, "完成今日互動動畫講義（剩 $1 座）")
+          .replace(/講義破譯完成！/g, "今日動畫全懂了！");
       }
-      __lastClozeClickAt = now;
-    }, true);
+      document.querySelectorAll(".mmo-guide-sub, .lobby-stage-sub").forEach(el => {
+        if (el.textContent && el.textContent.indexOf("黃金封印") !== -1) {
+          el.textContent = el.textContent.replace(/黃金封印/g, "今日互動動畫").replace(/格/g, "座");
+        }
+      });
+    }
+    setInterval(cleanLegacyClozeWordingInLobby, 500);
   })();
   </script>
 <!-- INTERACTIVE_NOTES_LAB_V1_JS_END -->
