@@ -12115,6 +12115,237 @@
       .mmo-side-guide-panel { width: 210px; padding: 6px 8px; }
     }
 /* === WORLD_LOBBY_V45_AND_3D_AVATARS_CSS_END === */
+
+/* === BACKPACK_BATTLES_V1_CSS_START === */
+    /* =========================================================================
+       🎒 BACKPACK_BATTLES_V1 — Spatial Inventory-Grid Roguelite Auto-Battler
+       ========================================================================= */
+    #backpackBattlesModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10025;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+    }
+    .bp-shell {
+      position: relative;
+      width: min(1160px, 98vw);
+      height: min(810px, 95vh);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2.5px solid rgba(253, 224, 71, 0.82);
+      background: #0b1120 url('assets/backpack_battles/bg_forge_arena.png') center/cover no-repeat;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+    .bp-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 12, 28, 0.72) 0%, rgba(10, 15, 34, 0.58) 50%, rgba(8, 12, 28, 0.86) 100%);
+      pointer-events: none;
+    }
+    .bp-hdr, .bp-body { position: relative; z-index: 2; }
+    .bp-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.4);
+    }
+    .bp-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      padding: 12px 14px;
+      overflow-y: auto;
+    }
+    .bp-panel {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(125, 211, 252, 0.42);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bp-grid-stage {
+      position: relative;
+      width: 456px;
+      height: 304px;
+      margin: 4px auto;
+      background: rgba(2, 6, 23, 0.72);
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(6, 76px);
+      grid-template-rows: repeat(4, 76px);
+      overflow: hidden;
+      user-select: none;
+    }
+    .bp-cell {
+      width: 76px;
+      height: 76px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .bp-cell.unlocked { background: rgba(30, 41, 59, 0.62); }
+    .bp-cell.unlocked:hover { background: rgba(56, 189, 248, 0.28); }
+    .bp-cell.locked {
+      background: repeating-linear-gradient(45deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85) 8px, rgba(30, 41, 59, 0.75) 8px, rgba(30, 41, 59, 0.75) 16px);
+      color: rgba(148, 163, 184, 0.55);
+      cursor: not-allowed;
+    }
+    .bp-placed-item {
+      position: absolute;
+      border-radius: 11px;
+      border: 2px solid #38bdf8;
+      background: #0f172a;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease, border-color 0.14s ease;
+      z-index: 4;
+    }
+    .bp-placed-item:hover { transform: scale(1.03); border-color: #fde047; z-index: 6; }
+    .bp-placed-item.lv2 {
+      border-color: #facc15;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+    }
+    .bp-placed-item.synergy-lit {
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+    }
+    .bp-placed-item.firing {
+      transform: scale(1.09);
+      border-color: #fef08a;
+    }
+    .bp-placed-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bp-cd-fill {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 0%;
+      background: rgba(250, 204, 21, 0.34);
+      pointer-events: none;
+      transition: height 0.05s linear;
+    }
+    .bp-item-tag {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde047;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .bp-syn-badge {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      background: rgba(234, 179, 8, 0.92);
+      color: #0f172a;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .bp-shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .bp-shop-card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      border-radius: 12px;
+      padding: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #fff;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .bp-shop-card:hover { transform: translateY(-2px); border-color: #fde047; }
+    .bp-shop-card.selected { border-color: #4ade80; box-shadow: 0 0 14px rgba(74, 222, 128, 0.45); }
+    .bp-shop-card img {
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .bp-vs-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+    .bp-hp-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    #bpOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+    }
+    .bp-float-txt {
+      position: absolute;
+      z-index: 15;
+      font-weight: 900;
+      font-size: 1.25rem;
+      pointer-events: none;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+      animation: arcFloatUp 0.85s ease-out forwards;
+    }
+    @media (max-width: 920px) {
+      .bp-body { grid-template-columns: 1fr; }
+      .bp-grid-stage { transform: scale(0.82); transform-origin: top center; margin-bottom: -48px; }
+    }
+/* === BACKPACK_BATTLES_V1_CSS_END === */
 </style>
 </head>
 <body>
@@ -44384,5 +44615,747 @@ setPierBattleFocusLayout(false);
   })();
   </script>
 <!-- WORLD_LOBBY_V45_AND_3D_AVATARS_JS_END -->
+
+<!-- BACKPACK_BATTLES_V1_JS_START -->
+  <!-- 🎒 STARLIGHT BACKPACK BATTLES MODAL -->
+  <div id="backpackBattlesModal">
+    <div class="bp-shell" id="bpShell">
+      <div class="bp-hdr">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:1.05rem;font-weight:900;color:#fde047;">🎒 星界背包亂鬥・神裝共振（地端 RTX 5060 原創美術）</span>
+          <span id="bpRoundBadge" style="background:#4f46e5;padding:2px 10px;border-radius:99px;font-size:0.74rem;font-weight:900;">第 1 / 5 戰</span>
+          <span id="bpGoldBadge" style="background:rgba(234,179,8,0.22);border:1.5px solid #facc15;color:#fde047;padding:2px 10px;border-radius:99px;font-size:0.78rem;font-weight:900;">🪙 18G</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="bpSubjSelect" style="background:#1e293b;color:#fde047;border:1.5px solid #facc15;border-radius:99px;padding:3px 9px;font-size:0.74rem;font-weight:900;">
+            <option value="all">🌟 五科綜合</option>
+            <option value="math">📐 數學</option>
+            <option value="chinese">📖 國語</option>
+            <option value="science">🔬 自然</option>
+            <option value="social">🌏 社會</option>
+            <option value="english">🔤 英語</option>
+          </select>
+          <button type="button" onclick="startNewBackpackRun()" style="background:#0284c7;color:#fff;border:none;border-radius:99px;padding:5px 11px;font-size:0.74rem;font-weight:900;cursor:pointer;">🔄 重新開局</button>
+          <button type="button" onclick="closeBackpackBattlesModal()" style="background:#dc2626;color:#fff;border:none;border-radius:99px;padding:5px 12px;font-size:0.74rem;font-weight:900;cursor:pointer;">✕ 離開</button>
+        </div>
+      </div>
+
+      <div class="bp-body">
+        <!-- LEFT: 6x4 Spatial Backpack Grid + Controls -->
+        <div class="bp-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:0.86rem;font-weight:900;color:#7dd3fc;">🧩 6×4 魔導格子背包（相鄰 ⭐ 星標觸發共振！）</span>
+            <span id="bpStatsSummary" style="font-size:0.72rem;font-weight:900;color:#fde047;">已裝備 0 件｜⭐ 共振 0</span>
+          </div>
+          <div id="bpGridStage" class="bp-grid-stage"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <div id="bpHoldingBanner" style="font-size:0.76rem;font-weight:800;color:#e2e8f0;">👆 點右側商店購買裝備，再點背包空格擺放！</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="bpRotateBtn" onclick="rotateSelectedBagItem()" style="background:#4f46e5;color:#fff;border:1.5px solid #a5b4fc;border-radius:10px;padding:5px 10px;font-size:0.74rem;font-weight:900;cursor:pointer;">🔄 旋轉 90°</button>
+              <button type="button" id="bpAutoPlaceBtn" onclick="autoPlaceSelectedBagItem()" style="background:#059669;color:#fff;border:1.5px solid #6ee7b7;border-radius:10px;padding:5px 10px;font-size:0.74rem;font-weight:900;cursor:pointer;">✨ 自動放入</button>
+              <button type="button" id="bpMergeBtn" onclick="mergeAdjacentBagItems()" style="display:none;background:linear-gradient(135deg,#eab308,#ea580c);color:#0f172a;border:1.5px solid #fef08a;border-radius:10px;padding:5px 11px;font-size:0.74rem;font-weight:900;cursor:pointer;">⚒️ 融合進化 Lv.2！</button>
+            </div>
+          </div>
+          <div id="bpBattleLog" style="background:rgba(2,6,23,0.72);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:6px 10px;font-size:0.76rem;font-weight:800;color:#bae6fd;">
+            ✨ 把💎紅寶石或⏱️懷錶擺在武器旁邊，立刻觸發星標共振強化！
+          </div>
+        </div>
+
+        <!-- RIGHT: Hero vs Goblin King + Forge Shop + Honest Quiz Expansion -->
+        <div class="bp-panel">
+          <div class="bp-vs-box">
+            <div>
+              <div style="font-size:0.78rem;font-weight:900;color:#7dd3fc;">🦸 星界勇者</div>
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:900;">
+                <span id="bpHeroHpTxt" style="color:#4ade80;">120/120 HP</span>
+                <span id="bpHeroBlkTxt" style="color:#38bdf8;">🛡️0</span>
+              </div>
+              <div class="bp-hp-track"><div id="bpHeroHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
+            </div>
+            <div style="font-size:1.15rem;font-weight:900;color:#fde047;">VS</div>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <div style="flex:1;">
+                <div id="bpBossNameTxt" style="font-size:0.76rem;font-weight:900;color:#fca5a5;">👹 黃金哥布林戰車王</div>
+                <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:900;">
+                  <span id="bpBossHpTxt" style="color:#fde047;">110/110 HP</span>
+                  <span id="bpBossBlkTxt" style="color:#c084fc;">🛡️0</span>
+                </div>
+                <div class="bp-hp-track"><div id="bpBossHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#dc2626,#f97316);"></div></div>
+              </div>
+              <img src="assets/backpack_battles/boss_goblin_king.png" alt="魔王" style="width:52px;height:52px;border-radius:10px;border:2px solid #facc15;object-fit:cover;">
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.84rem;font-weight:900;color:#fde047;">🛒 星界鍛造商店</span>
+            <button type="button" onclick="rerollBackpackShop(false)" style="background:#334155;color:#fff;border:1px solid #94a3b8;border-radius:99px;padding:3px 10px;font-size:0.72rem;font-weight:900;cursor:pointer;">🔄 刷新 (2G)</button>
+          </div>
+          <div id="bpShopGrid" class="bp-shop-grid"></div>
+
+          <button type="button" id="bpQuizExpandBtn" onclick="openBackpackQuizModal()" style="width:100%;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:2px solid #fde047;border-radius:12px;padding:8px 12px;font-size:0.8rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(219,39,119,0.42);">
+            ⚡ 答 1 題・擴充 +2 背包格 ＋ 免費刷新傳說商店 (+4G)！
+          </button>
+
+          <button type="button" id="bpFightBtn" onclick="startBackpackBattle()" style="margin-top:auto;width:100%;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;border:2.5px solid #fef08a;border-radius:14px;padding:12px;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(220,38,38,0.55);">
+            ⚔️ 擺好背包・自動連射開戰！
+          </button>
+        </div>
+      </div>
+
+      <div id="bpOverlay"></div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    /* =========================================================================
+       🎒 BACKPACK_BATTLES_V1 — Spatial Grid + Star Synergy + Lv.2 Merge + Auto-Battle
+       ========================================================================= */
+    const BP_COLS = 6, BP_ROWS = 4, BP_CELL = 76;
+
+    const BP_ITEMS_DB = {
+      flame_sword:    { id: "flame_sword",    name: "🔥 烈焰魔劍",   w: 1, h: 2, cost: 6, kind: "weapon", dmg: 16, block: 0,  heal: 0,  cd: 1.8, img: "assets/backpack_battles/item_flame_sword.png",    desc: "每1.8s 斬16傷" },
+      thunder_staff:  { id: "thunder_staff",  name: "⚡ 雷鳴法杖",   w: 1, h: 2, cost: 7, kind: "weapon", dmg: 21, block: 0,  heal: 0,  cd: 2.1, img: "assets/backpack_battles/item_thunder_staff.png",  desc: "每2.1s 落雷21傷" },
+      aegis_shield:   { id: "aegis_shield",   name: "🛡️ 星晶大盾",  w: 2, h: 2, cost: 7, kind: "shield", dmg: 0,  block: 24, heal: 0,  cd: 2.2, img: "assets/backpack_battles/item_aegis_shield.png",   desc: "每2.2s +24護盾" },
+      frost_shuriken: { id: "frost_shuriken", name: "❄️ 寒冰飛鏢",  w: 2, h: 1, cost: 5, kind: "weapon", dmg: 11, block: 0,  heal: 0,  cd: 1.2, img: "assets/backpack_battles/item_frost_shuriken.png", desc: "每1.2s 極速11傷" },
+      dragon_axe:     { id: "dragon_axe",     name: "🐉 炎龍戰斧",   w: 2, h: 2, cost: 9, kind: "weapon", dmg: 35, block: 0,  heal: 0,  cd: 2.6, img: "assets/backpack_battles/item_dragon_axe.png",     desc: "每2.6s 巨劈35傷" },
+      ruby_gem:       { id: "ruby_gem",       name: "💎 暴擊紅寶石", w: 1, h: 1, cost: 5, kind: "buff",   dmg: 0,  block: 0,  heal: 0,  cd: 0,   img: "assets/backpack_battles/item_ruby_gem.png",       desc: "⭐相鄰+30%傷+35%暴" },
+      chrono_watch:   { id: "chrono_watch",   name: "⏱️ 時光懷錶",  w: 1, h: 1, cost: 5, kind: "buff",   dmg: 0,  block: 0,  heal: 0,  cd: 0,   img: "assets/backpack_battles/item_chrono_watch.png",   desc: "⭐相鄰攻速+40%" },
+      holy_potion:    { id: "holy_potion",    name: "💧 聖泉藥水",   w: 1, h: 1, cost: 4, kind: "heal",   dmg: 0,  block: 6,  heal: 16, cd: 2.4, img: "assets/backpack_battles/item_holy_potion.png",    desc: "每2.4s 回16血+6盾" }
+    };
+    const BP_ITEM_KEYS = Object.keys(BP_ITEMS_DB);
+
+    const BP_ROUNDS = [
+      { round: 1, name: "👹 哥布林斥候車",     maxHp: 110, atk: 12, cd: 2.1, reward: 55 },
+      { round: 2, name: "💣 爆裂哥布林工匠",   maxHp: 165, atk: 16, cd: 1.9, reward: 70 },
+      { round: 3, name: "🛡️ 鐵壁哥布林隊長",  maxHp: 230, atk: 20, cd: 1.8, reward: 90 },
+      { round: 4, name: "⚡ 雷電哥布林魔導",   maxHp: 300, atk: 24, cd: 1.6, reward: 115 },
+      { round: 5, name: "👑 黃金哥布林戰車王", maxHp: 390, atk: 28, cd: 1.5, reward: 160 }
+    ];
+
+    window.__bpRun = null;
+    window.__bpBattleTimer = null;
+    window.__bpRecentQIds = new Set();
+
+    function makeInitialUnlockedGrid() {
+      const u = Array.from({ length: BP_ROWS }, () => Array(BP_COLS).fill(false));
+      // Unlock center 4x3 = 12 cells!
+      for (let r = 0; r < 3; r++) {
+        for (let c = 1; c < 5; c++) u[r][c] = true;
+      }
+      return u;
+    }
+
+    function unlockExtraBagCells(run, count) {
+      let added = 0;
+      for (let r = 0; r < BP_ROWS && added < count; r++) {
+        for (let c = 0; c < BP_COLS && added < count; c++) {
+          if (!run.unlocked[r][c]) {
+            run.unlocked[r][c] = true;
+            added += 1;
+          }
+        }
+      }
+      return added;
+    }
+
+    function generateShopOffers() {
+      const picks = [];
+      for (let i = 0; i < 4; i++) {
+        const k = BP_ITEM_KEYS[Math.floor(Math.random() * BP_ITEM_KEYS.length)];
+        picks.push({ offerId: "of_" + Math.random().toString(36).slice(2, 8), key: k, sold: false });
+      }
+      return picks;
+    }
+
+    function openBackpackBattlesModal() {
+      window.__heavyModalActive = true;
+      const m = document.getElementById("backpackBattlesModal");
+      if (!m) return;
+      m.style.display = "flex";
+      if (!window.__bpRun) startNewBackpackRun();
+      else renderBackpackUi();
+      if (typeof enterSceneBgm === "function") enterSceneBgm("boss_raid");
+    }
+    window.openBackpackBattlesModal = openBackpackBattlesModal;
+
+    function closeBackpackBattlesModal() {
+      stopBackpackBattleLoop();
+      window.__heavyModalActive = false;
+      const m = document.getElementById("backpackBattlesModal");
+      if (m) m.style.display = "none";
+      const ov = document.getElementById("bpOverlay");
+      if (ov) ov.style.display = "none";
+      if (typeof exitSceneBgm === "function") exitSceneBgm();
+    }
+    window.closeBackpackBattlesModal = closeBackpackBattlesModal;
+
+    function stopBackpackBattleLoop() {
+      if (window.__bpBattleTimer) {
+        clearInterval(window.__bpBattleTimer);
+        window.__bpBattleTimer = null;
+      }
+    }
+
+    function startNewBackpackRun() {
+      stopBackpackBattleLoop();
+      const run = {
+        uidSeq: 1,
+        roundIdx: 0,
+        gold: 18,
+        heroHp: 120, heroMaxHp: 120, heroBlock: 0,
+        bossHp: BP_ROUNDS[0].maxHp, bossMaxHp: BP_ROUNDS[0].maxHp, bossBlock: 0,
+        bossCdProg: 0,
+        unlocked: makeInitialUnlockedGrid(),
+        placed: [],
+        shop: generateShopOffers(),
+        holding: null, // { key, w, h, cost, offerId, fromPlacedUid }
+        inBattle: false,
+        log: "✨ 歡迎來到星界背包亂鬥！先買裝備擺進格子，把💎紅寶石或⏱️懷錶放武器旁邊觸發共振！",
+        quizSess: null
+      };
+      // Starter Flame Sword placed cleanly at (col=1, row=0)
+      run.placed.push({ uid: "bp_" + (run.uidSeq++), key: "flame_sword", c: 1, r: 0, w: 1, h: 2, lv: 1, cdProg: 0 });
+      window.__bpRun = run;
+      const ov = document.getElementById("bpOverlay");
+      if (ov) ov.style.display = "none";
+      renderBackpackUi();
+    }
+    window.startNewBackpackRun = startNewBackpackRun;
+
+    function canPlaceBagItem(run, c, r, w, h, ignoreUid) {
+      if (c < 0 || r < 0 || c + w > BP_COLS || r + h > BP_ROWS) return false;
+      for (let rr = r; rr < r + h; rr++) {
+        for (let cc = c; cc < c + w; cc++) {
+          if (!run.unlocked[rr][cc]) return false;
+        }
+      }
+      for (const it of run.placed) {
+        if (ignoreUid && it.uid === ignoreUid) continue;
+        const overlap = !(c + w <= it.c || c >= it.c + it.w || r + h <= it.r || r >= it.r + it.h);
+        if (overlap) return false;
+      }
+      return true;
+    }
+    window.canPlaceBagItem = canPlaceBagItem;
+
+    function areBagItemsAdjacent(a, b) {
+      if (a.uid === b.uid) return false;
+      const horizTouch = (a.c + a.w === b.c || b.c + b.w === a.c) && !(a.r + a.h <= b.r || b.r + b.h <= a.r);
+      const vertTouch  = (a.r + a.h === b.r || b.r + b.h === a.r) && !(a.c + a.w <= b.c || b.c + b.w <= a.c);
+      return horizTouch || vertTouch;
+    }
+
+    function computeBagSynergies(run) {
+      const map = {};
+      let totalStars = 0;
+      run.placed.forEach(it => {
+        const tpl = BP_ITEMS_DB[it.key];
+        let dmgMult = it.lv >= 2 ? 1.85 : 1.0;
+        let spdMult = it.lv >= 2 ? 1.2 : 1.0;
+        let critPct = 10;
+        let stars = 0;
+        if (tpl.kind !== "buff") {
+          run.placed.forEach(other => {
+            if (!areBagItemsAdjacent(it, other)) return;
+            if (other.key === "ruby_gem") {
+              dmgMult += 0.30;
+              critPct += 35;
+              stars += 1;
+            } else if (other.key === "chrono_watch") {
+              spdMult += 0.40;
+              stars += 1;
+            }
+          });
+        }
+        totalStars += stars;
+        map[it.uid] = { dmgMult, spdMult, critPct, stars };
+      });
+      return { map, totalStars };
+    }
+    window.computeBagSynergies = computeBagSynergies;
+
+    function findMergeablePair(run) {
+      for (let i = 0; i < run.placed.length; i++) {
+        for (let j = i + 1; j < run.placed.length; j++) {
+          const a = run.placed[i], b = run.placed[j];
+          if (a.key === b.key && a.lv === 1 && b.lv === 1 && BP_ITEMS_DB[a.key].kind !== "buff" && areBagItemsAdjacent(a, b)) {
+            return [a, b];
+          }
+        }
+      }
+      return null;
+    }
+
+    function mergeAdjacentBagItems() {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return false;
+      const pair = findMergeablePair(run);
+      if (!pair) return false;
+      const [a, b] = pair;
+      a.lv = 2;
+      run.placed = run.placed.filter(x => x.uid !== b.uid);
+      run.log = `⚒️ 融合進化大成功！【${BP_ITEMS_DB[a.key].name}】升級為 ✨ Lv.2 傳說超武（傷害×1.85、攻速×1.2）！`;
+      if (typeof playSlotTone === "function") playSlotTone(880, 0.16, "triangle", 0.1);
+      renderBackpackUi();
+      return true;
+    }
+    window.mergeAdjacentBagItems = mergeAdjacentBagItems;
+
+    function selectShopOffer(offerId) {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return;
+      const of = run.shop.find(x => x.offerId === offerId && !x.sold);
+      if (!of) return;
+      const tpl = BP_ITEMS_DB[of.key];
+      if (run.gold < tpl.cost) {
+        run.log = `🪙 金幣不足（需要 ${tpl.cost}G）！可答題擴充領 +4G 或先開戰贏獎金！`;
+        renderBackpackUi();
+        return;
+      }
+      run.holding = { key: of.key, w: tpl.w, h: tpl.h, cost: tpl.cost, offerId: of.offerId };
+      run.log = `🖐️ 已選取【${tpl.name} (${tpl.w}×${tpl.h})】，點背包空格擺放，或按【✨ 自動放入】！`;
+      renderBackpackUi();
+    }
+    window.selectShopOffer = selectShopOffer;
+
+    function rotateSelectedBagItem() {
+      const run = window.__bpRun;
+      if (!run || !run.holding || run.inBattle) return;
+      const tmp = run.holding.w;
+      run.holding.w = run.holding.h;
+      run.holding.h = tmp;
+      run.log = `🔄 已旋轉為 ${run.holding.w}×${run.holding.h}！點擊空格放置吧！`;
+      renderBackpackUi();
+    }
+    window.rotateSelectedBagItem = rotateSelectedBagItem;
+
+    function placeHoldingAt(c, r) {
+      const run = window.__bpRun;
+      if (!run || !run.holding || run.inBattle) return false;
+      const h = run.holding;
+      if (!canPlaceBagItem(run, c, r, h.w, h.h, null)) {
+        run.log = "🚫 這裡放不下（超出解鎖範圍或與其他裝備重疊），試試旋轉 90° 或換一格！";
+        renderBackpackUi();
+        return false;
+      }
+      if (h.offerId) {
+        const of = run.shop.find(x => x.offerId === h.offerId);
+        if (of) of.sold = true;
+        run.gold -= h.cost;
+      }
+      run.placed.push({ uid: "bp_" + (run.uidSeq++), key: h.key, c, r, w: h.w, h: h.h, lv: h.lv || 1, cdProg: 0 });
+      run.holding = null;
+      run.log = `✅ 成功放入【${BP_ITEMS_DB[h.key].name}】！`;
+      if (typeof playSlotTone === "function") playSlotTone(660, 0.08, "triangle", 0.08);
+      renderBackpackUi();
+      return true;
+    }
+    window.placeHoldingAt = placeHoldingAt;
+
+    function autoPlaceSelectedBagItem() {
+      const run = window.__bpRun;
+      if (!run || !run.holding || run.inBattle) return false;
+      for (const [w, h] of [[run.holding.w, run.holding.h], [run.holding.h, run.holding.w]]) {
+        for (let r = 0; r < BP_ROWS; r++) {
+          for (let c = 0; c < BP_COLS; c++) {
+            if (canPlaceBagItem(run, c, r, w, h, null)) {
+              run.holding.w = w; run.holding.h = h;
+              return placeHoldingAt(c, r);
+            }
+          }
+        }
+      }
+      run.log = "🎒 背包滿了！點擊紫色按鈕【⚡ 答 1 題擴充 +2 背包格】即可騰出空間！";
+      renderBackpackUi();
+      return false;
+    }
+    window.autoPlaceSelectedBagItem = autoPlaceSelectedBagItem;
+
+    function clickPlacedBagItem(uid) {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return;
+      const idx = run.placed.findIndex(x => x.uid === uid);
+      if (idx === -1) return;
+      const it = run.placed[idx];
+      if (!run.holding) {
+        // Pick up to reposition!
+        run.placed.splice(idx, 1);
+        run.holding = { key: it.key, w: it.w, h: it.h, cost: 0, offerId: null, lv: it.lv };
+        run.log = `🖐️ 拿起【${BP_ITEMS_DB[it.key].name}】，點其他格子重新擺放或按旋轉 90°！`;
+        renderBackpackUi();
+      }
+    }
+    window.clickPlacedBagItem = clickPlacedBagItem;
+
+    function rerollBackpackShop(isFree) {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return;
+      if (!isFree) {
+        if (run.gold < 2) { run.log = "🪙 金幣不足 2G 無法刷新！"; renderBackpackUi(); return; }
+        run.gold -= 2;
+      }
+      run.shop = generateShopOffers();
+      run.log = isFree ? "✨ 免費刷新傳說商店成功！" : "🔄 已花費 2G 刷新鍛造商店！";
+      renderBackpackUi();
+    }
+    window.rerollBackpackShop = rerollBackpackShop;
+
+    function spawnBpFloat(txt, col, isBoss) {
+      const shell = document.getElementById("bpShell");
+      if (!shell) return;
+      const d = document.createElement("div");
+      d.className = "bp-float-txt";
+      d.style.left = isBoss ? "78%" : "60%";
+      d.style.top = "16%";
+      d.style.color = col || "#fde047";
+      d.textContent = txt;
+      shell.appendChild(d);
+      setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 850);
+    }
+
+    function startBackpackBattle() {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return;
+      if (run.placed.length === 0) {
+        run.log = "🎒 請先在背包放入至少 1 件裝備再開戰！";
+        renderBackpackUi();
+        return;
+      }
+      const rd = BP_ROUNDS[run.roundIdx] || BP_ROUNDS[0];
+      run.inBattle = true;
+      run.holding = null;
+      run.heroHp = run.heroMaxHp;
+      run.heroBlock = 0;
+      run.bossHp = rd.maxHp;
+      run.bossMaxHp = rd.maxHp;
+      run.bossBlock = 0;
+      run.bossCdProg = 0;
+      run.placed.forEach(it => it.cdProg = 0);
+      run.log = `⚔️ 第 ${rd.round} 戰開打！所有神裝自動連射中！`;
+      renderBackpackUi();
+
+      const syn = computeBagSynergies(run).map;
+      stopBackpackBattleLoop();
+      window.__bpBattleTimer = setInterval(() => {
+        const dt = 0.05;
+        // Player items fire
+        for (const it of run.placed) {
+          const tpl = BP_ITEMS_DB[it.key];
+          if (!tpl.cd) continue;
+          const s = syn[it.uid] || { dmgMult: 1, spdMult: 1, critPct: 10 };
+          it.cdProg += (dt * s.spdMult) / tpl.cd;
+          const bar = document.getElementById("bpCd_" + it.uid);
+          if (bar) bar.style.height = Math.min(100, Math.round(it.cdProg * 100)) + "%";
+          if (it.cdProg >= 1.0) {
+            it.cdProg -= 1.0;
+            const el = document.getElementById("bpItem_" + it.uid);
+            if (el) { el.classList.add("firing"); setTimeout(() => el.classList.remove("firing"), 140); }
+            if (tpl.dmg > 0) {
+              const isCrit = (Math.random() * 100) < s.critPct;
+              const dmg = Math.round(tpl.dmg * s.dmgMult * (isCrit ? 1.65 : 1.0));
+              let rem = dmg;
+              if (run.bossBlock > 0) { const ab = Math.min(run.bossBlock, rem); run.bossBlock -= ab; rem -= ab; }
+              run.bossHp = Math.max(0, run.bossHp - rem);
+              spawnBpFloat(isCrit ? `💥 CRIT -${dmg}!` : `-${dmg}`, isCrit ? "#fde047" : "#fb923c", true);
+              if (typeof playSlotTone === "function") playSlotTone(isCrit ? 760 : 520, 0.06, "triangle", 0.06);
+            }
+            if (tpl.block > 0) {
+              const blk = Math.round(tpl.block * s.dmgMult);
+              run.heroBlock += blk;
+              spawnBpFloat(`🛡️ +${blk}`, "#38bdf8", false);
+            }
+            if (tpl.heal > 0) {
+              const hl = Math.round(tpl.heal * s.dmgMult);
+              run.heroHp = Math.min(run.heroMaxHp, run.heroHp + hl);
+              spawnBpFloat(`💧 +${hl}`, "#4ade80", false);
+            }
+          }
+        }
+        // Boss attacks
+        run.bossCdProg += dt / rd.cd;
+        if (run.bossCdProg >= 1.0) {
+          run.bossCdProg -= 1.0;
+          let dmg = rd.atk;
+          const ab = Math.min(run.heroBlock, dmg);
+          run.heroBlock -= ab;
+          dmg -= ab;
+          run.heroHp = Math.max(0, run.heroHp - dmg);
+          spawnBpFloat(dmg > 0 ? `-${dmg}` : "🛡️ 格擋!", dmg > 0 ? "#f87171" : "#38bdf8", false);
+        }
+        updateBpHpBarsOnly(run);
+        if (run.bossHp <= 0) {
+          finishBackpackRound(run, true);
+        } else if (run.heroHp <= 0) {
+          finishBackpackRound(run, false);
+        }
+      }, 50);
+    }
+    window.startBackpackBattle = startBackpackBattle;
+
+    function finishBackpackRound(run, won) {
+      stopBackpackBattleLoop();
+      run.inBattle = false;
+      const rd = BP_ROUNDS[run.roundIdx] || BP_ROUNDS[0];
+      const ov = document.getElementById("bpOverlay");
+      if (won) {
+        const g = (userState && userState.gamification) || getDefaultGamification();
+        g.coins = (g.coins || 0) + rd.reward;
+        g.xp = (g.xp || 0) + rd.reward;
+        if (run.roundIdx >= 4) g.starrDrops = (g.starrDrops || 0) + 1;
+        if (typeof saveProgressState === "function") saveProgressState();
+        if (typeof updateGameHudValues === "function") updateGameHudValues();
+        const unlockedNow = unlockExtraBagCells(run, 2);
+        run.gold += 12;
+        run.shop = generateShopOffers();
+
+        if (run.roundIdx >= 4) {
+          if (ov) {
+            ov.style.display = "flex";
+            ov.innerHTML = `<div class="arc-modal-card" style="text-align:center;border-color:#4ade80;">
+              <div style="font-size:2.6rem;">🏆</div>
+              <div style="font-size:1.3rem;font-weight:900;color:#fde047;">5 連勝大滿貫！擊潰黃金哥布林戰車王！</div>
+              <div style="font-size:0.88rem;color:#86efac;margin:10px 0;font-weight:800;">🎁 總冠軍獎勵：+${rd.reward} 🪙 ＋ ${rd.reward} XP ＋ 1 顆 ⭐ 星妙驚喜！</div>
+              <div style="display:flex;gap:10px;justify-content:center;">
+                <button type="button" onclick="startNewBackpackRun()" style="background:#eab308;color:#0f172a;border:none;border-radius:12px;padding:9px 18px;font-weight:900;cursor:pointer;">🔄 開啟新一輪亂鬥</button>
+                <button type="button" onclick="closeBackpackBattlesModal()" style="background:#334155;color:#fff;border:none;border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;">返回主城</button>
+              </div></div>`;
+          }
+        } else {
+          run.roundIdx += 1;
+          const nxt = BP_ROUNDS[run.roundIdx];
+          run.bossHp = nxt.maxHp; run.bossMaxHp = nxt.maxHp;
+          run.heroHp = run.heroMaxHp; run.heroBlock = 0; run.bossBlock = 0;
+          run.log = `🏆 擊敗【${rd.name}】！獲得 +${rd.reward}🪙、+12G 商店金幣，並免費解鎖 +${unlockedNow} 格背包！`;
+        }
+      } else {
+        run.gold += 6;
+        run.heroHp = run.heroMaxHp; run.heroBlock = 0; run.bossHp = rd.maxHp; run.bossBlock = 0;
+        run.log = `💪 差一點點！獲得 +6G 補強金幣，重新擺放星標共振再挑戰【${rd.name}】！`;
+      }
+      renderBackpackUi();
+    }
+
+    // Honest Quiz -> Unlock +2 Backpack Cells + Free Shop Refresh + 4G!
+    function openBackpackQuizModal() {
+      const run = window.__bpRun;
+      if (!run || run.inBattle) return;
+      const subj = document.getElementById("bpSubjSelect")?.value || "all";
+      const pool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool(subj) : [];
+      let fresh = pool.filter(q => q && !window.__bpRecentQIds.has(q.id));
+      if (fresh.length === 0) { window.__bpRecentQIds.clear(); fresh = pool; }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      if (!chosen) return;
+      window.__bpRecentQIds.add(chosen.id);
+      run.quizSess = { card: buildShuffledQuestionCard(chosen), answered: false, isCorrect: false, pickedSlot: null, retryCard: null };
+      renderBackpackQuizOverlay(run);
+    }
+    window.openBackpackQuizModal = openBackpackQuizModal;
+
+    function renderBackpackQuizOverlay(run) {
+      const ov = document.getElementById("bpOverlay");
+      const s = run.quizSess;
+      if (!ov || !s) return;
+      const c = s.card;
+      ov.style.display = "flex";
+      const optsHtml = c.shuffledOpts.map(op => {
+        let bg = "rgba(15,23,42,0.95)", bd = "rgba(255,255,255,0.45)";
+        if (s.answered) {
+          if (op.isCorrect) { bg = "rgba(22,163,74,0.45)"; bd = "#4ade80"; }
+          else if (s.pickedSlot === op.slotIdx) { bg = "rgba(220,38,38,0.45)"; bd = "#f87171"; }
+        }
+        return `<button type="button" ${s.answered ? "disabled" : ""} onclick="answerBackpackQuiz(${op.slotIdx})"
+                  style="width:100%;text-align:left;background:${bg};color:#fff;border:2px solid ${bd};border-radius:10px;padding:9px 12px;font-size:0.86rem;font-weight:800;cursor:pointer;display:flex;gap:8px;">
+                  <span style="background:#fde047;color:#0f172a;border-radius:6px;padding:1px 7px;font-weight:900;">${op.label}</span>
+                  <span>${op.txt}</span></button>`;
+      }).join("");
+      const fbHtml = (s.answered && !s.isCorrect) ? `
+        <div style="margin-top:10px;background:rgba(220,38,38,0.28);border:1.5px solid #f87171;border-radius:10px;padding:9px 12px;">
+          <div style="font-weight:900;color:#fca5a5;">💪 答錯不擴充（0 獎勵），看懂詳解重洗選項再答一次！</div>
+          <div style="font-size:0.78rem;color:#fef08a;margin-top:4px;">📖 <strong>正確解析</strong>：${c.exp}</div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+            <button type="button" onclick="retryBackpackQuizNow()" style="background:#eab308;color:#0f172a;border:none;border-radius:9px;padding:7px 14px;font-weight:900;cursor:pointer;">🔄 我看懂了！再答一次</button>
+            <button type="button" onclick="closeBackpackQuizOverlay()" style="background:#475569;color:#fff;border:none;border-radius:9px;padding:7px 12px;font-weight:800;cursor:pointer;">返回背包</button>
+          </div>
+        </div>` : "";
+      ov.innerHTML = `<div class="arc-modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="background:#fde047;color:#0f172a;border-radius:99px;padding:2px 10px;font-size:0.75rem;font-weight:900;">⚡ 魔導背包擴充試煉（答對 +2格背包 ＋ 免費刷新 ＋ 4G）</span>
+          <button type="button" onclick="closeBackpackQuizOverlay()" style="background:#334155;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:0.95rem;font-weight:900;line-height:1.5;margin-bottom:10px;">${c.stem}</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">${optsHtml}</div>
+        ${fbHtml}
+      </div>`;
+    }
+
+    function answerBackpackQuiz(slotIdx) {
+      const run = window.__bpRun;
+      if (!run || !run.quizSess || run.quizSess.answered) return;
+      const s = run.quizSess;
+      const chosen = s.card.shuffledOpts.find(o => o.slotIdx === slotIdx);
+      if (!chosen) return;
+      s.answered = true; s.pickedSlot = slotIdx; s.isCorrect = !!chosen.isCorrect;
+      if (s.isCorrect) {
+        closeBackpackQuizOverlay();
+        const add = unlockExtraBagCells(run, 2);
+        run.gold += 4;
+        run.shop = generateShopOffers();
+        run.log = `⚡ 答題大成功！免費擴充 +${add} 格背包、刷新傳說商店並獲得 +4G！`;
+        renderBackpackUi();
+      } else {
+        const rawPool = (typeof getAllVerifiedQuestionsPool === "function") ? getAllVerifiedQuestionsPool("all") : [];
+        const origQ = rawPool.find(q => q.id === s.card.id);
+        s.retryCard = origQ ? buildShuffledQuestionCard(origQ) : s.card;
+        renderBackpackQuizOverlay(run);
+      }
+    }
+    window.answerBackpackQuiz = answerBackpackQuiz;
+
+    function retryBackpackQuizNow() {
+      const run = window.__bpRun;
+      if (!run || !run.quizSess || !run.quizSess.retryCard) return;
+      run.quizSess = { card: run.quizSess.retryCard, answered: false, isCorrect: false, pickedSlot: null, retryCard: null };
+      renderBackpackQuizOverlay(run);
+    }
+    window.retryBackpackQuizNow = retryBackpackQuizNow;
+
+    function closeBackpackQuizOverlay() {
+      const ov = document.getElementById("bpOverlay");
+      if (ov) ov.style.display = "none";
+      if (window.__bpRun) window.__bpRun.quizSess = null;
+    }
+    window.closeBackpackQuizOverlay = closeBackpackQuizOverlay;
+
+    function updateBpHpBarsOnly(run) {
+      const hh = document.getElementById("bpHeroHpTxt"), hf = document.getElementById("bpHeroHpFill"), hb = document.getElementById("bpHeroBlkTxt");
+      if (hh) hh.textContent = `${run.heroHp}/${run.heroMaxHp} HP`;
+      if (hf) hf.style.width = Math.round((run.heroHp / run.heroMaxHp) * 100) + "%";
+      if (hb) hb.textContent = `🛡️${run.heroBlock}`;
+      const bh = document.getElementById("bpBossHpTxt"), bf = document.getElementById("bpBossHpFill"), bb = document.getElementById("bpBossBlkTxt");
+      if (bh) bh.textContent = `${run.bossHp}/${run.bossMaxHp} HP`;
+      if (bf) bf.style.width = Math.round((run.bossHp / run.bossMaxHp) * 100) + "%";
+      if (bb) bb.textContent = `🛡️${run.bossBlock}`;
+    }
+
+    function renderBackpackUi() {
+      const run = window.__bpRun;
+      if (!run) return;
+      const rd = BP_ROUNDS[run.roundIdx] || BP_ROUNDS[0];
+      const rb = document.getElementById("bpRoundBadge");
+      if (rb) rb.textContent = `第 ${rd.round} / 5 戰｜${rd.name}`;
+      const gb = document.getElementById("bpGoldBadge");
+      if (gb) gb.textContent = `🪙 ${run.gold}G`;
+      const bn = document.getElementById("bpBossNameTxt");
+      if (bn) bn.textContent = rd.name;
+      updateBpHpBarsOnly(run);
+
+      const synInfo = computeBagSynergies(run);
+      const unlockedCount = run.unlocked.flat().filter(Boolean).length;
+      const sum = document.getElementById("bpStatsSummary");
+      if (sum) sum.textContent = `可用格 ${unlockedCount}/24｜已裝備 ${run.placed.length} 件｜⭐ 星標共振 ${synInfo.totalStars}`;
+
+      // Render 6x4 Grid + Placed Items
+      const stage = document.getElementById("bpGridStage");
+      if (stage) {
+        let cellsHtml = "";
+        for (let r = 0; r < BP_ROWS; r++) {
+          for (let c = 0; c < BP_COLS; c++) {
+            const unl = run.unlocked[r][c];
+            cellsHtml += `<div class="bp-cell ${unl ? 'unlocked' : 'locked'}" onclick="placeHoldingAt(${c},${r})">${unl ? '' : '🔒'}</div>`;
+          }
+        }
+        const itemsHtml = run.placed.map(it => {
+          const tpl = BP_ITEMS_DB[it.key];
+          const s = synInfo.map[it.uid] || { stars: 0 };
+          return `<div class="bp-placed-item ${it.lv >= 2 ? 'lv2' : ''} ${s.stars > 0 ? 'synergy-lit' : ''}" id="bpItem_${it.uid}"
+                    style="left:${it.c * BP_CELL + 3}px;top:${it.r * BP_CELL + 3}px;width:${it.w * BP_CELL - 6}px;height:${it.h * BP_CELL - 6}px;"
+                    onclick="event.stopPropagation();clickPlacedBagItem('${it.uid}')" title="${tpl.name} (${tpl.desc})">
+                    <img src="${tpl.img}" alt="${tpl.name}">
+                    <div class="bp-cd-fill" id="bpCd_${it.uid}"></div>
+                    <span class="bp-item-tag">${it.lv >= 2 ? '✨Lv2' : `${it.w}×${it.h}`}</span>
+                    ${s.stars > 0 ? `<span class="bp-syn-badge">⭐×${s.stars}</span>` : ''}
+                  </div>`;
+        }).join("");
+        stage.innerHTML = cellsHtml + itemsHtml;
+      }
+
+      // Holding banner & Merge button
+      const hb = document.getElementById("bpHoldingBanner");
+      if (hb) {
+        hb.textContent = run.holding
+          ? `🖐️ 手持：【${BP_ITEMS_DB[run.holding.key].name} (${run.holding.w}×${run.holding.h})】點格子擺放或按自動放入！`
+          : "👆 點右側商店選裝備，或點背包內裝備調整位置觸發 ⭐ 共振！";
+      }
+      const mb = document.getElementById("bpMergeBtn");
+      if (mb) mb.style.display = (!run.inBattle && !!findMergeablePair(run)) ? "inline-flex" : "none";
+
+      // Shop Grid
+      const sg = document.getElementById("bpShopGrid");
+      if (sg) {
+        sg.innerHTML = run.shop.map(of => {
+          const tpl = BP_ITEMS_DB[of.key];
+          const isSel = run.holding && run.holding.offerId === of.offerId;
+          return `<button type="button" class="bp-shop-card ${isSel ? 'selected' : ''}" ${of.sold || run.inBattle ? 'disabled' : ''} style="${of.sold ? 'opacity:0.35;' : ''}" onclick="selectShopOffer('${of.offerId}')">
+            <img src="${tpl.img}" alt="${tpl.name}">
+            <div style="min-width:0;">
+              <div style="font-size:0.78rem;font-weight:900;color:#fde047;">${tpl.name} <span style="color:#7dd3fc;">(${tpl.w}×${tpl.h})</span></div>
+              <div style="font-size:0.66rem;color:#cbd5e1;">${tpl.desc}</div>
+              <div style="font-size:0.72rem;font-weight:900;color:#4ade80;">${of.sold ? '已售出' : `🪙 ${tpl.cost}G`}</div>
+            </div>
+          </button>`;
+        }).join("");
+      }
+
+      const lg = document.getElementById("bpBattleLog");
+      if (lg) lg.textContent = run.log;
+      const fb = document.getElementById("bpFightBtn");
+      if (fb) {
+        fb.disabled = run.inBattle;
+        fb.textContent = run.inBattle ? "⚔️ 自動連射激戰中..." : `⚔️ 挑戰第 ${rd.round} 戰【${rd.name}】！`;
+      }
+    }
+    window.renderBackpackUi = renderBackpackUi;
+
+    // Auto-inject "🎒 背包亂鬥" into MMO Left-Side Guide & World Portal Atlas!
+    function injectBackpackLobbyEntries() {
+      const atlasGrid = document.querySelector("#worldPortalAtlasModal .world-atlas-grid");
+      if (atlasGrid && !document.getElementById("simBtnBackpackBattles")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "simBtnBackpackBattles";
+        btn.className = "world-atlas-card";
+        btn.style.borderColor = "#4ade80";
+        btn.onclick = () => { if (typeof closeWorldPortalAtlas === "function") closeWorldPortalAtlas(); openBackpackBattlesModal(); };
+        btn.innerHTML = `<span style="font-size:1.7rem;">🎒</span><div><div style="font-weight:900;color:#86efac;">星界背包亂鬥 (NEW!)</div><div style="font-size:0.7rem;color:#cbd5e1;">地端 AI 神裝拼圖＋星標共振</div></div>`;
+        atlasGrid.insertBefore(btn, atlasGrid.firstChild);
+      }
+      const sgGrid = document.querySelector(".mmo-sg-games-grid");
+      if (sgGrid && !document.getElementById("sgBtnBackpackBattles")) {
+        const sbtn = document.createElement("button");
+        sbtn.type = "button";
+        sbtn.id = "sgBtnBackpackBattles";
+        sbtn.className = "mmo-sg-game-btn featured";
+        sbtn.onclick = openBackpackBattlesModal;
+        sbtn.textContent = "🎒 背包亂鬥";
+        sgGrid.insertBefore(sbtn, sgGrid.firstChild);
+      }
+    }
+
+    if (typeof window.renderGameLobby === "function" && !window.renderGameLobby.__bpEntryWrapped) {
+      const _origRL = window.renderGameLobby;
+      const _wrappedRL = function() {
+        const ret = _origRL.apply(this, arguments);
+        injectBackpackLobbyEntries();
+        return ret;
+      };
+      _wrappedRL.__bpEntryWrapped = true;
+      window.renderGameLobby = _wrappedRL;
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectBackpackLobbyEntries);
+    else injectBackpackLobbyEntries();
+  })();
+  </script>
+<!-- BACKPACK_BATTLES_V1_JS_END -->
 </body>
 </html>
