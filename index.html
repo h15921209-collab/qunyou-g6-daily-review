@@ -12429,6 +12429,158 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
     }
 /* === LOBBY_V5_AND_HOWTO_CSS_END === */
+
+/* === INTERACTIVE_NOTES_LAB_V1_CSS_START === */
+    /* =========================================================================
+       🔬 INTERACTIVE_NOTES_LAB_V1 — 3Blue1Brown × Brilliant × PhET Visual Labs
+       ========================================================================= */
+    .vlab-card {
+      max-width: 980px;
+      margin: 10px auto 14px;
+      background: linear-gradient(155deg, #0b1120 0%, #17203a 55%, #1e1b4b 100%);
+      border: 2.5px solid rgba(253, 224, 71, 0.78);
+      border-radius: 20px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.55), inset 0 0 28px rgba(56, 189, 248, 0.12);
+    }
+    .vlab-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vlab-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vlab-tab {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .vlab-tab:hover { border-color: #fde047; color: #fff; }
+    .vlab-tab.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border-color: #fef08a;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
+    }
+    .vlab-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      background: #060b18;
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.7);
+    }
+    #vlabCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+    }
+    .vlab-formula-bridge {
+      margin-top: 10px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 12px;
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.5;
+    }
+    .vlab-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .vlab-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #e2e8f0;
+    }
+    .vlab-pill-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .vlab-pill-btn.on {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    .vlab-action-btn {
+      background: linear-gradient(135deg, #22c55e, #059669);
+      color: #fff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+    }
+    .vlab-poe-box {
+      margin-top: 10px;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.42), rgba(15, 23, 42, 0.88));
+      border: 2px solid rgba(192, 132, 252, 0.7);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .vlab-poe-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .vlab-poe-opt {
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .vlab-poe-opt:hover:not(:disabled) { border-color: #fde047; background: rgba(30, 58, 138, 0.85); }
+    .vlab-poe-opt:disabled { opacity: 0.55; cursor: not-allowed; }
+    @media (max-width: 640px) {
+      #vlabCanvas { height: 250px; }
+      .vlab-formula-bridge { font-size: 0.88rem; }
+    }
+/* === INTERACTIVE_NOTES_LAB_V1_CSS_END === */
 </style>
 </head>
 <body>
@@ -45878,5 +46030,754 @@ setPierBattleFocusLayout(false);
   })();
   </script>
 <!-- LOBBY_V5_AND_HOWTO_JS_END -->
+
+<!-- INTERACTIVE_NOTES_LAB_V1_JS_START -->
+  <script>
+  (function() {
+    /* =========================================================================
+       🔬 INTERACTIVE_NOTES_LAB_V1 — 6 Retina 60FPS Curriculum Concept Labs
+          + Color-Locked Formula Bridge + Anti-Mindless-Clicking POE Guardrails
+       ========================================================================= */
+    const LAB_SPECS = [
+      {
+        id: "intervals", week: "W15", tab: "🌳 植樹/爬樓梯(W15)",
+        title: "🌳 植樹／爬樓梯／敲鐘／圓形花圃 — 4合1間隔互動實驗室",
+        taskHint: "🎯 動手任務：將上方切換為【兩端都種】且【間隔數調到 5】，親眼數一數共有幾棵樹！",
+        poeQ: "看上方動畫：道路【兩端都種樹】，若共分成 5 個間隔，總共種了幾棵樹？（爬樓梯從 1 樓到 6 樓也是同樣道理！）",
+        poeOpts: [
+          { txt: "A. 6 棵樹（間隔數 5 ＋ 1）", ok: true },
+          { txt: "B. 5 棵樹（等於間隔數）", ok: false },
+          { txt: "C. 4 棵樹（間隔數 5 － 1）", ok: false }
+        ],
+        poeExp: "看動畫！每段金色間隔的頭尾都有樹，所以【兩端都種】永遠是「間隔數 ＋ 1 = 6 棵」！"
+      },
+      {
+        id: "electromagnet", week: "W16", tab: "🧲 電磁鐵模擬(W16)",
+        title: "🧲 厄斯特電流磁效應＆電磁鐵實驗室（PhET 物理互動）",
+        taskHint: "🎯 動手任務：打開通電開關、插入軟鐵棒並調整電池/線圈，讓電磁鐵吸起【12 根以上】迴紋針！",
+        poeQ: "看上方實驗動畫：如果想讓電磁鐵的磁力變得更強、吸起更多迴紋針，哪種做法有效？",
+        poeOpts: [
+          { txt: "A. 增加串聯電池數、增加線圈匝數、插入軟鐵棒", ok: true },
+          { txt: "B. 把電池反接就能讓磁力變成 3 倍", ok: false },
+          { txt: "C. 切斷電源開關並拔出軟鐵棒", ok: false }
+        ],
+        poeExp: "電池反接只會讓指北針【偏轉方向相反】（南北極互換），並不會增強磁力；增加串聯電池數、線圈數與插入軟鐵棒才會讓吸力暴增！"
+      },
+      {
+        id: "circle_pi", week: "W12", tab: "⭕ 圓周長3.14(W12)",
+        title: "⭕ 圓周長 3.14 滾輪展開動畫實驗室（Mathigon 原理）",
+        taskHint: "🎯 動手任務：點擊【▶ 滾動一圈展開！】按鈕，親眼見證圓周攤平後剛好落在 3.14 倍直徑！",
+        poeQ: "看上方滾輪展開動畫：當直徑為 10 公分的圓滾動完整 1 圈，展開後的圓周長約是多少公分？",
+        poeOpts: [
+          { txt: "A. 31.4 公分（直徑 × 3.14）", ok: true },
+          { txt: "B. 10 公分（等於直徑）", ok: false },
+          { txt: "C. 20 公分（直徑 × 2）", ok: false }
+        ],
+        poeExp: "不論圓有多大，滾動完整一圈攤平後的金色圓周永遠精準等於「直徑 × 3.14」！"
+      },
+      {
+        id: "sector_2r", week: "W13", tab: "🍕 扇形防漏2r(W13)",
+        title: "🍕 扇形周長「防忘記加 2r」拆解動畫實驗室（Brilliant 風格）",
+        taskHint: "🎯 動手任務：調整圓心角並點擊【▶ 分步拆解周長！】，看清楚紅色閃爍的兩條半徑！",
+        poeQ: "計算扇形「周長」時，算完外圍彎彎的藍色弧長之後，最後一定要加上什麼才不會被扣分？",
+        poeOpts: [
+          { txt: "A. 加上 2 條直直的半徑（＋ 2r）", ok: true },
+          { txt: "B. 不用加，弧長就是扇形周長", ok: false },
+          { txt: "C. 只要加 1 條半徑就好", ok: false }
+        ],
+        poeExp: "扇形周長是封閉外框一圈＝「藍色弧長 ＋ 兩條紅金半徑 (2r)」，90% 失分都是忘記加 2r！"
+      },
+      {
+        id: "scale_k2", week: "W14", tab: "📐 面積平方倍(W14)",
+        title: "📐 放大縮小比例尺與「面積 k² 平方倍」拼磚動畫",
+        taskHint: "🎯 動手任務：把放大倍率滑桿拉到【3 倍】，親眼數數看裡面塞進了幾塊原圖方磚！",
+        poeQ: "看上方拼磚動畫：當一個正方形的邊長放大為原來的 3 倍時，它的面積會變成原來的幾倍？",
+        poeOpts: [
+          { txt: "A. 9 倍（3 × 3 = 3²）", ok: true },
+          { txt: "B. 3 倍（跟邊長一樣）", ok: false },
+          { txt: "C. 6 倍（3 × 2）", ok: false }
+        ],
+        poeExp: "長變 3 倍、寬也變 3 倍，所以面積會鋪滿 3×3 = 9 塊原圖（平方倍）！"
+      },
+      {
+        id: "ratio_bars", week: "W11", tab: "📊 基準比較量(W11)",
+        title: "📊 基準量 × 比較量（母子和／母子差）積木對齊實驗室",
+        taskHint: "🎯 動手任務：把比較量倍數滑桿調整到【3 倍】，觀察母子和共幾份、母子差相差幾份！",
+        poeQ: "若哥哥的錢（比較量）是弟弟（基準量 1 份）的 3 倍，兩人「合計（母子和）」共有基準量的幾倍？",
+        poeOpts: [
+          { txt: "A. 4 倍（1 份 ＋ 3 份）", ok: true },
+          { txt: "B. 3 倍（只有比較量）", ok: false },
+          { txt: "C. 2 倍（3 份 － 1 份）", ok: false }
+        ],
+        poeExp: "看積木條！基準量是 1 份、比較量是 3 份，合起來（母子和）是 1+3=4 份，相差（母子差）才是 3-1=2 份！"
+      }
+    ];
+
+    window.__vlabState = {
+      activeId: "intervals",
+      rafId: null,
+      // Lab 1: Intervals
+      ivMode: "both", // both | one | none | circle | stairs | bell
+      ivGaps: 4,
+      // Lab 2: Electromagnet
+      emPower: true,
+      emReverse: false,
+      emBatteries: 2,
+      emCoils: 25,
+      emIronCore: true,
+      // Lab 3: Circle Pi
+      piDiam: 6,
+      piRollProg: 0,
+      piRolling: false,
+      // Lab 4: Sector +2r
+      secAngle: 90,
+      secStep: 0, // 0=full, 1=arc, 2=arc+2r flash
+      // Lab 5: Scale k^2
+      scaleK: 2,
+      // Lab 6: Ratio Bars
+      ratioK: 2.5,
+      // Task & POE state per labId
+      taskDone: {},
+      poeDone: {},
+      poeCooldownUntil: 0,
+      poeFeedback: ""
+    };
+
+    function getDefaultLabIdForWeek(wk) {
+      if (wk === "W11") return "ratio_bars";
+      if (wk === "W12") return "circle_pi";
+      if (wk === "W13") return "sector_2r";
+      if (wk === "W14") return "scale_k2";
+      if (wk === "W16") return "electromagnet";
+      return "intervals"; // W15 & W17 default
+    }
+
+    function checkLabTaskAchievement() {
+      const st = window.__vlabState;
+      const id = st.activeId;
+      let achieved = false;
+      if (id === "intervals" && st.ivMode === "both" && st.ivGaps === 5) achieved = true;
+      if (id === "electromagnet") {
+        const clips = computeEmClips(st);
+        if (clips >= 12) achieved = true;
+      }
+      if (id === "circle_pi" && st.piRollProg >= 0.98) achieved = true;
+      if (id === "sector_2r" && st.secStep >= 2) achieved = true;
+      if (id === "scale_k2" && st.scaleK === 3) achieved = true;
+      if (id === "ratio_bars" && Math.abs(st.ratioK - 3) < 0.05) achieved = true;
+
+      if (achieved && !st.taskDone[id]) {
+        st.taskDone[id] = true;
+        if (typeof playSlotTone === "function") playSlotTone(880, 0.14, "triangle", 0.09);
+        renderVlabPoeSection();
+      }
+    }
+
+    function computeEmClips(st) {
+      if (!st.emPower) return 0;
+      const base = st.emBatteries * (st.emCoils / 10);
+      return Math.min(20, Math.round(base * (st.emIronCore ? 2.1 : 0.7)));
+    }
+
+    window.selectNotesVisualLab = function(labId) {
+      window.__vlabState.activeId = labId;
+      window.__vlabState.poeFeedback = "";
+      renderNotesVisualLabPanel();
+    };
+
+    window.vlabUpdateParam = function(key, val) {
+      window.__vlabState[key] = val;
+      if (key === "piRollTrigger") {
+        window.__vlabState.piRollProg = 0;
+        window.__vlabState.piRolling = true;
+      }
+      if (key === "secStepTrigger") {
+        window.__vlabState.secStep = 1;
+        setTimeout(() => {
+          window.__vlabState.secStep = 2;
+          checkLabTaskAchievement();
+          renderVlabFormulaAndControls();
+        }, 700);
+      }
+      checkLabTaskAchievement();
+      renderVlabFormulaAndControls();
+    };
+
+    window.answerVlabPoe = function(optIdx) {
+      const st = window.__vlabState;
+      const now = Date.now();
+      if (now < st.poeCooldownUntil) return;
+      const spec = LAB_SPECS.find(x => x.id === st.activeId);
+      if (!spec) return;
+      const op = spec.poeOpts[optIdx];
+      if (!op) return;
+
+      if (op.ok) {
+        st.poeDone[spec.id] = true;
+        st.poeFeedback = `<span style="color:#4ade80;">🎉 完全正確！觀念徹底打通！${spec.poeExp}</span>`;
+        const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+        if (g) {
+          g.visualLabsDone = g.visualLabsDone || {};
+          if (!g.visualLabsDone[spec.id]) {
+            g.visualLabsDone[spec.id] = true;
+            g.coins = (g.coins || 0) + 30;
+            g.xp = (g.xp || 0) + 30;
+            if (typeof saveProgressState === "function") saveProgressState();
+            if (typeof updateGameHudValues === "function") updateGameHudValues();
+            if (typeof showRobloxBadgeToast === "function") {
+              showRobloxBadgeToast("🔬", "互動實驗室觀念通關！", "誠實動手觀察＋驗證成功！獲得 +30🪙 ＋ 考場觀念破防 BUFF！");
+            }
+          }
+        }
+        if (typeof playSlotTone === "function") {
+          playSlotTone(660, 0.08, "triangle", 0.09);
+          setTimeout(() => playSlotTone(990, 0.14, "triangle", 0.09), 90);
+        }
+        renderVlabPoeSection();
+      } else {
+        // Anti-mindless-clicking 2.5s cooldown!
+        st.poeCooldownUntil = now + 2500;
+        st.poeFeedback = `<span style="color:#fca5a5;">🛑 別急著猜喔！（冷卻 2.5 秒）請抬頭再看一次上方動畫：${spec.poeExp}</span>`;
+        if (typeof playSlotTone === "function") playSlotTone(220, 0.14, "sawtooth", 0.08);
+        renderVlabPoeSection();
+        setTimeout(() => {
+          if (Date.now() >= window.__vlabState.poeCooldownUntil) renderVlabPoeSection();
+        }, 2550);
+      }
+    };
+
+    function renderVlabFormulaAndControls() {
+      const st = window.__vlabState;
+      const fEl = document.getElementById("vlabFormulaBridge");
+      const cEl = document.getElementById("vlabControls");
+      if (!fEl || !cEl) return;
+
+      if (st.activeId === "intervals") {
+        const gaps = st.ivGaps;
+        let trees = gaps + 1, formulaDesc = `<span style="color:#4ade80;">🌳 棵數 (${trees})</span> ＝ <span style="color:#facc15;">🌈 間隔數 (${gaps})</span> ＋ <span style="color:#f472b6;">1（兩端都種）</span>`;
+        if (st.ivMode === "one") { trees = gaps; formulaDesc = `<span style="color:#4ade80;">🌳 棵數 (${trees})</span> ＝ <span style="color:#facc15;">🌈 間隔數 (${gaps})</span>（只種一端，一對一！）`; }
+        else if (st.ivMode === "none") { trees = Math.max(0, gaps - 1); formulaDesc = `<span style="color:#4ade80;">🌳 棵數 (${trees})</span> ＝ <span style="color:#facc15;">🌈 間隔數 (${gaps})</span> － <span style="color:#f87171;">1（兩端都不種）</span>`; }
+        else if (st.ivMode === "circle") { trees = gaps; formulaDesc = `<span style="color:#4ade80;">🌳 圓形花圃棵數 (${trees})</span> ＝ <span style="color:#facc15;">🌈 間隔數 (${gaps})</span>（頭尾相接不＋1！）`; }
+        else if (st.ivMode === "stairs") { const fl = gaps + 1; formulaDesc = `<span style="color:#38bdf8;">🪜 從 1 樓爬到 ${fl} 樓</span> ＝ 爬了 <span style="color:#facc15;">${gaps} 段樓梯</span>（樓層差 ${fl} － 1）！`; }
+        else if (st.ivMode === "bell") { const rings = gaps + 1; formulaDesc = `<span style="color:#fde047;">🔔 敲響 ${rings} 下鐘</span> ＝ 中間只有 <span style="color:#38bdf8;">${gaps} 個間隔時間</span>（敲數 － 1）！`; }
+        fEl.innerHTML = formulaDesc;
+        cEl.innerHTML = `
+          <div class="vlab-ctrl-group">題型切換：
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='both'?'on':''}" onclick="vlabUpdateParam('ivMode','both')">🌳 兩端都種</button>
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='one'?'on':''}" onclick="vlabUpdateParam('ivMode','one')">🌱 只種一端</button>
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='none'?'on':''}" onclick="vlabUpdateParam('ivMode','none')">🚫 兩端不種</button>
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='circle'?'on':''}" onclick="vlabUpdateParam('ivMode','circle')">⭕ 圓形花圃</button>
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='stairs'?'on':''}" onclick="vlabUpdateParam('ivMode','stairs')">🪜 爬樓梯</button>
+            <button type="button" class="vlab-pill-btn ${st.ivMode==='bell'?'on':''}" onclick="vlabUpdateParam('ivMode','bell')">🔔 敲鐘間隔</button>
+          </div>
+          <div class="vlab-ctrl-group">🌈 間隔數：<strong style="color:#fde047;">${gaps}</strong>
+            <input type="range" min="2" max="7" step="1" value="${gaps}" oninput="vlabUpdateParam('ivGaps', Number(this.value))" style="width:120px;accent-color:#facc15;">
+          </div>`;
+      } else if (st.activeId === "electromagnet") {
+        const clips = computeEmClips(st);
+        const dirTxt = !st.emPower ? "未通電（不偏轉）" : (st.emReverse ? "逆時針偏轉（N/S 極互換！）" : "順時針偏轉（安培右手定則）");
+        fEl.innerHTML = `<span style="color:#38bdf8;">🔋 串聯 ${st.emBatteries} 顆</span> × <span style="color:#f59e0b;">🌀 線圈 ${st.emCoils} 圈</span> ＋ <span style="color:#a78bfa;">${st.emIronCore?'🔩 軟鐵棒':'空心'}</span> ➔ <span style="color:#4ade80;">📎 吸起 ${clips} 根迴紋針</span> ｜ 🧭 ${dirTxt}`;
+        cEl.innerHTML = `
+          <button type="button" class="vlab-pill-btn ${st.emPower?'on':''}" onclick="vlabUpdateParam('emPower', !window.__vlabState.emPower)">${st.emPower?'⚡ 電源：通電中':'🔌 電源：斷開'}</button>
+          <button type="button" class="vlab-pill-btn ${st.emReverse?'on':''}" onclick="vlabUpdateParam('emReverse', !window.__vlabState.emReverse)">🔄 電池正負極反接</button>
+          <button type="button" class="vlab-pill-btn ${st.emIronCore?'on':''}" onclick="vlabUpdateParam('emIronCore', !window.__vlabState.emIronCore)">${st.emIronCore?'🔩 已插入軟鐵棒':'⬜ 未放軟鐵棒'}</button>
+          <div class="vlab-ctrl-group">🔋 電池：<strong style="color:#fde047;">${st.emBatteries}</strong><input type="range" min="1" max="3" step="1" value="${st.emBatteries}" oninput="vlabUpdateParam('emBatteries', Number(this.value))" style="width:76px;accent-color:#38bdf8;"></div>
+          <div class="vlab-ctrl-group">🌀 線圈：<strong style="color:#fb923c;">${st.emCoils}圈</strong><input type="range" min="10" max="50" step="10" value="${st.emCoils}" oninput="vlabUpdateParam('emCoils', Number(this.value))" style="width:90px;accent-color:#f97316;"></div>`;
+      } else if (st.activeId === "circle_pi") {
+        const cLen = (st.piDiam * 3.14).toFixed(2);
+        fEl.innerHTML = `<span style="color:#38bdf8;">🔵 直徑 (${st.piDiam} cm)</span> × <span style="color:#facc15;">π (3.14)</span> ＝ <span style="color:#4ade80;">✨ 展開圓周長 ${cLen} cm</span>`;
+        cEl.innerHTML = `
+          <div class="vlab-ctrl-group">🔵 調整直徑：<strong style="color:#38bdf8;">${st.piDiam} cm</strong><input type="range" min="4" max="10" step="1" value="${st.piDiam}" oninput="vlabUpdateParam('piDiam', Number(this.value))" style="width:110px;accent-color:#38bdf8;"></div>
+          <button type="button" class="vlab-action-btn" onclick="vlabUpdateParam('piRollTrigger', Date.now())">▶ 滾動一圈展開！</button>`;
+      } else if (st.activeId === "sector_2r") {
+        const r = 10;
+        const arc = (2 * r * 3.14 * (st.secAngle / 360)).toFixed(1);
+        const total = (Number(arc) + 2 * r).toFixed(1);
+        fEl.innerHTML = `扇形周長 ＝ <span style="color:#38bdf8;">藍色弧長 (${arc})</span> ＋ <span style="color:#f87171;">⚠️ 兩條紅金半徑 2r (${2*r})</span> ＝ <span style="color:#fde047;">${total} cm</span>`;
+        cEl.innerHTML = `
+          <div class="vlab-ctrl-group">🍕 圓心角：
+            ${[60, 90, 120, 180, 270].map(a => `<button type="button" class="vlab-pill-btn ${st.secAngle===a?'on':''}" onclick="vlabUpdateParam('secAngle',${a})">${a}°</button>`).join("")}
+          </div>
+          <button type="button" class="vlab-action-btn" onclick="vlabUpdateParam('secStepTrigger', Date.now())">▶ 分步拆解周長！</button>`;
+      } else if (st.activeId === "scale_k2") {
+        const k = st.scaleK;
+        fEl.innerHTML = `<span style="color:#38bdf8;">📏 邊長放大 ${k} 倍</span> ➔ <span style="color:#facc15;">🧩 面積鋪滿 ${k} × ${k} ＝ ${k*k} 塊原圖（${k}² 平方倍！）</span>`;
+        cEl.innerHTML = `
+          <div class="vlab-ctrl-group">🔍 放大倍率：<strong style="color:#fde047;">${k} 倍</strong>
+            <input type="range" min="1" max="3" step="1" value="${k}" oninput="vlabUpdateParam('scaleK', Number(this.value))" style="width:130px;accent-color:#facc15;">
+          </div>`;
+      } else if (st.activeId === "ratio_bars") {
+        const k = st.ratioK;
+        fEl.innerHTML = `<span style="color:#38bdf8;">🟦 基準量 (1份)</span> ＋ <span style="color:#facc15;">🟨 比較量 (${k}份)</span> ➔ <span style="color:#4ade80;">母子和 = ${(1+k).toFixed(1)} 份</span> ｜ <span style="color:#f472b6;">母子差 = ${Math.abs(k-1).toFixed(1)} 份</span>`;
+        cEl.innerHTML = `
+          <div class="vlab-ctrl-group">📊 比較量倍數：<strong style="color:#fde047;">${k} 倍</strong>
+            <input type="range" min="1.5" max="4" step="0.5" value="${k}" oninput="vlabUpdateParam('ratioK', Number(this.value))" style="width:140px;accent-color:#facc15;">
+          </div>`;
+      }
+    }
+
+    function renderVlabPoeSection() {
+      const st = window.__vlabState;
+      const box = document.getElementById("vlabPoeBox");
+      if (!box) return;
+      const spec = LAB_SPECS.find(x => x.id === st.activeId);
+      if (!spec) return;
+      const doneTask = !!st.taskDone[spec.id];
+      const donePoe = !!st.poeDone[spec.id] || !!(typeof userState !== "undefined" && userState && userState.gamification && userState.gamification.visualLabsDone && userState.gamification.visualLabsDone[spec.id]);
+      const cooling = Date.now() < st.poeCooldownUntil;
+
+      if (!doneTask && !donePoe) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.84rem;font-weight:900;color:#fde047;">${spec.taskHint}</span>
+            <span style="background:rgba(245,158,11,0.22);border:1px solid #f59e0b;color:#fde047;border-radius:99px;padding:2px 10px;font-size:0.72rem;font-weight:900;">⏳ 請先動手操作上方動畫解鎖驗收題</span>
+          </div>`;
+        return;
+      }
+      if (donePoe) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.86rem;font-weight:900;color:#4ade80;">✅ 本實驗室觀念已徹底打通（已入帳 +30🪙 與考場破防 BUFF）！</span>
+            <span style="font-size:0.76rem;color:#bae6fd;">${spec.poeExp}</span>
+          </div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:0.86rem;font-weight:900;color:#fde047;">🧠 實驗達成！1 題 POE 觀念驗收（答對領 +30🪙）：${spec.poeQ}</div>
+        <div class="vlab-poe-opts">
+          ${spec.poeOpts.map((op, i) => `<button type="button" class="vlab-poe-opt" ${cooling ? 'disabled' : ''} onclick="answerVlabPoe(${i})">${op.txt}</button>`).join("")}
+        </div>
+        ${st.poeFeedback ? `<div style="margin-top:7px;font-size:0.78rem;font-weight:800;">${st.poeFeedback}</div>` : ''}
+      `;
+    }
+
+    // 60FPS Retina 2x Canvas Renderer!
+    function drawVlabFrame(now) {
+      const cvs = document.getElementById("vlabCanvas");
+      if (!cvs || cvs.offsetParent === null) {
+        window.__vlabState.rafId = null;
+        return;
+      }
+      window.__vlabState.rafId = requestAnimationFrame(drawVlabFrame);
+
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = cvs.clientWidth || 860;
+      const ch = cvs.clientHeight || 310;
+      if (cvs.width !== Math.round(cw * dpr) || cvs.height !== Math.round(ch * dpr)) {
+        cvs.width = Math.round(cw * dpr);
+        cvs.height = Math.round(ch * dpr);
+      }
+      const ctx = cvs.getContext("2d");
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Rich cosmic chalkboard backdrop + subtle grid
+      const bg = ctx.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, "#091124");
+      bg.addColorStop(1, "#111b36");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = "rgba(148,163,184,0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < cw; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
+      for (let y = 0; y < ch; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
+
+      const st = window.__vlabState;
+      const t = now * 0.001;
+
+      if (st.activeId === "intervals") drawIntervalsLab(ctx, cw, ch, st, t);
+      else if (st.activeId === "electromagnet") drawElectromagnetLab(ctx, cw, ch, st, t);
+      else if (st.activeId === "circle_pi") drawCirclePiLab(ctx, cw, ch, st, t);
+      else if (st.activeId === "sector_2r") drawSector2rLab(ctx, cw, ch, st, t);
+      else if (st.activeId === "scale_k2") drawScaleK2Lab(ctx, cw, ch, st, t);
+      else if (st.activeId === "ratio_bars") drawRatioBarsLab(ctx, cw, ch, st, t);
+
+      ctx.restore();
+    }
+
+    function drawTreeIcon(ctx, x, y, num) {
+      ctx.fillStyle = "#92400e";
+      ctx.fillRect(x - 5, y - 24, 10, 24);
+      ctx.fillStyle = "#22c55e";
+      ctx.beginPath(); ctx.arc(x, y - 38, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#4ade80";
+      ctx.beginPath(); ctx.arc(x - 5, y - 43, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(num), x, y - 33);
+    }
+
+    function drawIntervalsLab(ctx, cw, ch, st, t) {
+      const gaps = st.ivGaps;
+      if (st.ivMode === "circle") {
+        const cx = cw / 2, cy = ch / 2 + 8, R = Math.min(cw, ch) * 0.34;
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        // Hopping glowing star along circle
+        const hopAng = (t * 1.1) % (Math.PI * 2);
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath(); ctx.arc(cx + Math.cos(hopAng) * R, cy + Math.sin(hopAng) * R, 8, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < gaps; i++) {
+          const a = (i / gaps) * Math.PI * 2 - Math.PI / 2;
+          const tx = cx + Math.cos(a) * R, ty = cy + Math.sin(a) * R;
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath(); ctx.arc(tx, ty, 15, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(String(i + 1), tx, ty + 5);
+          // Interval midpoint label
+          const ma = ((i + 0.5) / gaps) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif";
+          ctx.fillText(`段${i+1}`, cx + Math.cos(ma) * (R + 24), cy + Math.sin(ma) * (R + 24) + 4);
+        }
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`⭕ 封閉圓形：${gaps} 棵樹 ＝ ${gaps} 個間隔`, cx, cy + 5);
+        return;
+      }
+
+      if (st.ivMode === "stairs") {
+        const floors = gaps + 1;
+        const x0 = 90, x1 = cw - 90, y0 = ch - 45, y1 = 55;
+        const stepX = (x1 - x0) / gaps, stepY = (y0 - y1) / gaps;
+        for (let i = 0; i < gaps; i++) {
+          const sx = x0 + i * stepX, sy = y0 - i * stepY;
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + stepX, sy); ctx.lineTo(sx + stepX, sy - stepY); ctx.stroke();
+          ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(`第${i+1}段`, sx + stepX * 0.55, sy + 18);
+        }
+        for (let f = 0; f < floors; f++) {
+          const fx = x0 + f * stepX, fy = y0 - f * stepY;
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(fx, fy, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(`${f+1}F`, fx, fy + 4);
+        }
+        const prog = (t * 0.55) % gaps;
+        const idx = Math.floor(prog), frac = prog - idx;
+        const hx = x0 + (idx + frac) * stepX, hy = y0 - (idx + frac) * stepY - Math.sin(frac * Math.PI) * 18 - 18;
+        ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🦸", hx, hy);
+        return;
+      }
+
+      // Linear Road (both / one / none / bell)
+      const x0 = 75, x1 = cw - 75, roadY = ch - 78;
+      const segW = (x1 - x0) / gaps;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 10; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x0, roadY); ctx.lineTo(x1, roadY); ctx.stroke();
+
+      // Draw Golden Interval Arcs!
+      for (let i = 0; i < gaps; i++) {
+        const ax = x0 + i * segW, bx = ax + segW, mx = (ax + bx) / 2;
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ax + 6, roadY + 14); ctx.quadraticCurveTo(mx, roadY + 42, bx - 6, roadY + 14); ctx.stroke();
+        ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`間隔 ${i+1}`, mx, roadY + 46);
+      }
+
+      // Animated hopping star across each interval!
+      const hopP = (t * 0.9) % gaps;
+      const hi = Math.floor(hopP), hf = hopP - hi;
+      const starX = x0 + (hi + hf) * segW;
+      const starY = roadY - 68 - Math.sin(hf * Math.PI) * 34;
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(starX, starY, 8, 0, Math.PI * 2); ctx.fill();
+
+      // Draw Trees or Bells at valid posts
+      let num = 1;
+      for (let i = 0; i <= gaps; i++) {
+        const px = x0 + i * segW;
+        const show = (st.ivMode === "both" || st.ivMode === "bell") ? true : (st.ivMode === "one" ? i < gaps : (i > 0 && i < gaps));
+        if (show) {
+          if (st.ivMode === "bell") {
+            ctx.font = "28px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🔔", px, roadY - 22);
+            ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.fillText(`第${num}下`, px, roadY - 52);
+          } else {
+            drawTreeIcon(ctx, px, roadY - 2, num);
+          }
+          num++;
+        } else {
+          ctx.strokeStyle = "#f87171"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(px, roadY - 12, 10, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#fca5a5"; ctx.font = "900 11px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("不種", px, roadY - 28);
+        }
+      }
+    }
+
+    function drawElectromagnetLab(ctx, cw, ch, st, t) {
+      const cx = cw * 0.44, cy = ch * 0.44;
+      // Wire loop
+      ctx.strokeStyle = st.emPower ? "#f59e0b" : "#475569";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(cx - 170, cy - 72, 340, 144);
+
+      // Batteries on left
+      for (let b = 0; b < st.emBatteries; b++) {
+        const bx = cx - 188, by = cy - 46 + b * 36;
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(bx, by, 36, 26);
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 36, 26);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(st.emReverse ? "− +" : "+ −", bx + 18, by + 17);
+      }
+
+      // Glowing Electron Flow Beads!
+      if (st.emPower) {
+        const dir = st.emReverse ? -1 : 1;
+        for (let i = 0; i < 16; i++) {
+          const p = ((i / 16) + t * 0.35 * dir + 10) % 1;
+          let ex, ey;
+          if (p < 0.25) { ex = (cx - 170) + (p / 0.25) * 340; ey = cy - 72; }
+          else if (p < 0.5) { ex = cx + 170; ey = (cy - 72) + ((p - 0.25) / 0.25) * 144; }
+          else if (p < 0.75) { ex = (cx + 170) - ((p - 0.5) / 0.25) * 340; ey = cy + 72; }
+          else { ex = cx - 170; ey = (cy + 72) - ((p - 0.75) / 0.25) * 144; }
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Iron Core + Copper Coils on top bar
+      const coilX = cx - 75, coilW = 150;
+      if (st.emIronCore) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(coilX - 24, cy - 86, coilW + 48, 28);
+      }
+      const turns = Math.round(st.emCoils / 3.5);
+      ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 4;
+      for (let i = 0; i < turns; i++) {
+        const tx = coilX + (i / Math.max(1, turns - 1)) * coilW;
+        ctx.beginPath(); ctx.moveTo(tx, cy - 92); ctx.lineTo(tx + 5, cy - 52); ctx.stroke();
+      }
+
+      // Animated Magnetic Field Aura & Clinging Paperclips!
+      const clips = computeEmClips(st);
+      if (clips > 0) {
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 + Math.sin(t * 5) * 0.12})`;
+        ctx.lineWidth = 2;
+        for (let r = 1; r <= 3; r++) {
+          ctx.beginPath(); ctx.ellipse(cx, cy - 72, 90 + r * 22, 26 + r * 14, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        for (let c = 0; c < clips; c++) {
+          const px = cx - 55 + (c % 7) * 18;
+          const py = cy - 42 + Math.floor(c / 7) * 20 + Math.sin(t * 6 + c) * 1.5;
+          ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2.5;
+          ctx.strokeRect(px, py, 7, 14);
+        }
+      }
+
+      // Live Spring-Physics Compass on Right!
+      const cmpX = cw * 0.82, cmpY = ch * 0.5;
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.arc(cmpX, cmpY, 54, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3; ctx.stroke();
+      const targetAngle = !st.emPower ? 0 : (st.emReverse ? -1.15 : 1.15) * Math.min(1, 0.45 + clips / 20);
+      const jitter = st.emPower ? Math.sin(t * 8) * 0.04 : 0;
+      ctx.save();
+      ctx.translate(cmpX, cmpY);
+      ctx.rotate(targetAngle + jitter);
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(-8, 0); ctx.lineTo(8, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.moveTo(0, 40); ctx.lineTo(-8, 0); ctx.lineTo(8, 0); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#fde047"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("🧭 厄斯特指北針", cmpX, cmpY + 74);
+    }
+
+    function drawCirclePiLab(ctx, cw, ch, st, t) {
+      if (st.piRolling) {
+        st.piRollProg = Math.min(1, st.piRollProg + 0.014);
+        if (st.piRollProg >= 1) { st.piRolling = false; checkLabTaskAchievement(); }
+      }
+      const R = 36 + st.piDiam * 2.4;
+      const x0 = 95, lineY = ch - 68;
+      const dPx = R * 2;
+      const totalPx = dPx * 3.14;
+      const scaleFit = Math.min(1, (cw - 170) / totalPx);
+      const effR = R * scaleFit, effD = dPx * scaleFit, effTotal = totalPx * scaleFit;
+
+      // Number line ticks: 0d, 1d, 2d, 3d, 3.14d
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x0, lineY); ctx.lineTo(x0 + effTotal + 24, lineY); ctx.stroke();
+      [0, 1, 2, 3, 3.14].forEach(m => {
+        const tx = x0 + m * effD;
+        ctx.strokeStyle = m === 3.14 ? "#4ade80" : "#94a3b8"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(tx, lineY - 8); ctx.lineTo(tx, lineY + 8); ctx.stroke();
+        ctx.fillStyle = m === 3.14 ? "#4ade80" : "#cbd5e1"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(m === 3.14 ? "3.14d ✨" : `${m}d`, tx, lineY + 26);
+      });
+
+      // Peeled golden circumference ribbon
+      const curX = x0 + st.piRollProg * effTotal;
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(x0, lineY); ctx.lineTo(curX, lineY); ctx.stroke();
+
+      // Rolling Wheel
+      const wy = lineY - effR;
+      ctx.save();
+      ctx.translate(curX, wy);
+      ctx.rotate(st.piRollProg * Math.PI * 2);
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(0, 0, effR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-effR, 0); ctx.lineTo(effR, 0); ctx.stroke();
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(0, effR, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSector2rLab(ctx, cw, ch, st, t) {
+      const cx = cw / 2, cy = ch / 2 + 24, R = 105;
+      const startA = -Math.PI / 2 - (st.secAngle * Math.PI / 180) / 2;
+      const endA = startA + (st.secAngle * Math.PI / 180);
+
+      // Filled pizza sector
+      ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, startA, endA); ctx.closePath(); ctx.fill();
+
+      // Blue Arc
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(cx, cy, R, startA, endA); ctx.stroke();
+
+      // Flashing Red-Gold 2r Radii!
+      const pulse = st.secStep >= 2 ? (0.65 + Math.sin(t * 10) * 0.35) : 0.9;
+      ctx.strokeStyle = st.secStep >= 2 ? `rgba(248, 113, 113, ${pulse})` : "#facc15";
+      ctx.lineWidth = st.secStep >= 2 ? 9 : 6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(startA) * R, cy + Math.sin(startA) * R);
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(endA) * R, cy + Math.sin(endA) * R);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`圓心角 ${st.secAngle}°`, cx, cy + 36);
+      if (st.secStep >= 2) {
+        ctx.fillStyle = "#fca5a5"; ctx.font = "900 16px sans-serif";
+        ctx.fillText("⚠️ 千萬別忘記加上這 2 條紅線（+ 2r）！", cx, 36);
+      }
+    }
+
+    function drawScaleK2Lab(ctx, cw, ch, st, t) {
+      const k = st.scaleK, tile = 52;
+      // Original 1x1 on left
+      const ox = cw * 0.24 - tile / 2, oy = ch / 2 - tile / 2;
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(ox, oy, tile, tile);
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.strokeRect(ox, oy, tile, tile);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("原圖 1", ox + tile / 2, oy + tile / 2 + 5);
+
+      // Arrow
+      ctx.fillStyle = "#fde047"; ctx.font = "900 18px sans-serif";
+      ctx.fillText(`邊長 ×${k} ➔`, cw * 0.43, ch / 2 + 6);
+
+      // Scaled k x k grid on right
+      const gx = cw * 0.68 - (k * tile) / 2, gy = ch / 2 - (k * tile) / 2;
+      let n = 1;
+      for (let r = 0; r < k; r++) {
+        for (let c = 0; c < k; c++) {
+          const tx = gx + c * tile, ty = gy + r * tile;
+          ctx.fillStyle = (r + c) % 2 === 0 ? "#facc15" : "#fb923c";
+          ctx.fillRect(tx + 2, ty + 2, tile - 4, tile - 4);
+          ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif";
+          ctx.fillText(String(n++), tx + tile / 2, ty + tile / 2 + 5);
+        }
+      }
+    }
+
+    function drawRatioBarsLab(ctx, cw, ch, st, t) {
+      const unitW = Math.min(130, (cw - 200) / 4.2);
+      const x0 = 120;
+      // Base bar (1 unit)
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(x0, 75, unitW, 44);
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.strokeRect(x0, 75, unitW, 44);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("基準量 1 份", x0 + unitW / 2, 102);
+
+      // Comparison bar (k units)
+      const fullUnits = Math.floor(st.ratioK), half = st.ratioK - fullUnits;
+      for (let i = 0; i < fullUnits; i++) {
+        ctx.fillStyle = "#facc15"; ctx.fillRect(x0 + i * unitW, 155, unitW - 3, 44);
+        ctx.fillStyle = "#0f172a"; ctx.fillText(`第 ${i+1} 份`, x0 + i * unitW + unitW / 2, 182);
+      }
+      if (half > 0.01) {
+        ctx.fillStyle = "#fb923c"; ctx.fillRect(x0 + fullUnits * unitW, 155, unitW * half, 44);
+        ctx.fillStyle = "#0f172a"; ctx.fillText("0.5", x0 + fullUnits * unitW + (unitW * half) / 2, 182);
+      }
+      // Diff bracket
+      ctx.fillStyle = "#f472b6"; ctx.font = "900 14px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(`← 母子差：多出 ${(st.ratioK - 1).toFixed(1)} 份 →`, x0 + unitW + 8, 228);
+    }
+
+    function renderNotesVisualLabPanel() {
+      const host = document.getElementById("stageNotesChargeHost");
+      if (!host) return;
+      const stage = (typeof userState !== "undefined" && userState && userState.gameStage) || "lobby";
+      if (stage !== "notes") {
+        if (window.__vlabState.rafId) { cancelAnimationFrame(window.__vlabState.rafId); window.__vlabState.rafId = null; }
+        return;
+      }
+
+      let wrap = document.getElementById("notesVisualLabHost");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "notesVisualLabHost";
+        host.appendChild(wrap);
+      }
+      const st = window.__vlabState;
+      const spec = LAB_SPECS.find(x => x.id === st.activeId) || LAB_SPECS[0];
+
+      wrap.innerHTML = `
+        <div class="vlab-card">
+          <div class="vlab-top-row">
+            <div>
+              <div style="font-size:0.98rem;font-weight:900;color:#fde047;">${spec.title}</div>
+              <div style="font-size:0.72rem;color:#bae6fd;font-weight:700;">🔬 先動手操作動畫看懂原理（色彩鎖定公式），再寫考卷絕不靠瞎猜！</div>
+            </div>
+            <div class="vlab-tabs">
+              ${LAB_SPECS.map(l => `<button type="button" class="vlab-tab ${l.id === st.activeId ? 'active' : ''}" onclick="selectNotesVisualLab('${l.id}')">${l.tab}</button>`).join("")}
+            </div>
+          </div>
+          <div class="vlab-canvas-wrap"><canvas id="vlabCanvas"></canvas></div>
+          <div id="vlabFormulaBridge" class="vlab-formula-bridge"></div>
+          <div id="vlabControls" class="vlab-controls"></div>
+          <div id="vlabPoeBox" class="vlab-poe-box"></div>
+        </div>
+      `;
+      renderVlabFormulaAndControls();
+      renderVlabPoeSection();
+      if (!st.rafId) st.rafId = requestAnimationFrame(drawVlabFrame);
+    }
+    window.renderNotesVisualLabPanel = renderNotesVisualLabPanel;
+
+    // Hook renderNotesChargeBanner so Visual Lab auto-mounts & picks the active week's lab!
+    if (typeof window.renderNotesChargeBanner === "function" && !window.renderNotesChargeBanner.__vlabWrapped) {
+      const _origNotesBanner = window.renderNotesChargeBanner;
+      const _wrappedNotesBanner = function() {
+        const ret = _origNotesBanner.apply(this, arguments);
+        const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+        if (window.__vlabLastAutoWeek !== wk) {
+          window.__vlabLastAutoWeek = wk;
+          window.__vlabState.activeId = getDefaultLabIdForWeek(wk);
+        }
+        renderNotesVisualLabPanel();
+        return ret;
+      };
+      _wrappedNotesBanner.__vlabWrapped = true;
+      window.renderNotesChargeBanner = _wrappedNotesBanner;
+    }
+
+    // Anti-Spam Cloze Pacing Guard (prevents 3-second mindless clicking of all cloze spoilers!)
+    let __lastClozeClickAt = 0;
+    let __rapidClozeCount = 0;
+    document.addEventListener("click", (e) => {
+      const cl = e.target && e.target.closest ? e.target.closest(".cloze") : null;
+      if (!cl) return;
+      const now = Date.now();
+      if (now - __lastClozeClickAt < 750) {
+        __rapidClozeCount += 1;
+        if (__rapidClozeCount >= 3 && typeof showRobloxBadgeToast === "function") {
+          __rapidClozeCount = 0;
+          showRobloxBadgeToast("👀", "慢一點！看懂觀念再點喔！", "講義重點先看清楚（也可以玩上方互動動畫），考場才會拿滿分！");
+        }
+      } else {
+        __rapidClozeCount = 0;
+      }
+      __lastClozeClickAt = now;
+    }, true);
+  })();
+  </script>
+<!-- INTERACTIVE_NOTES_LAB_V1_JS_END -->
 </body>
 </html>
