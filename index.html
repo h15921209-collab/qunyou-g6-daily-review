@@ -12346,6 +12346,89 @@
       .bp-grid-stage { transform: scale(0.82); transform-origin: top center; margin-bottom: -48px; }
     }
 /* === BACKPACK_BATTLES_V1_CSS_END === */
+
+
+
+
+
+/* === LOBBY_V5_AND_HOWTO_CSS_START === */
+    /* =========================================================================
+       📖 GAME_HOWTO_GUIDE_V1 — Universal Non-Blocking How-to-Play Ribbon & Modal
+       ========================================================================= */
+    .game-howto-ribbon {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(30, 27, 75, 0.94), rgba(15, 23, 42, 0.94));
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.55);
+      padding: 5px 12px;
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .game-howto-pill {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border-radius: 99px;
+      padding: 1px 8px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .game-howto-detail-btn {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      border-radius: 99px;
+      padding: 2px 9px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .game-howto-detail-btn:hover { background: rgba(56, 189, 248, 0.4); color: #fff; }
+    @media (max-width: 520px) {
+      .game-howto-ribbon {
+        padding: 3px 8px;
+        font-size: 0.66rem;
+        flex-wrap: nowrap;
+      }
+      .game-howto-ribbon > div {
+        min-width: 0 !important;
+        overflow: hidden;
+      }
+      .game-howto-ribbon > div > span:last-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    #universalHowToModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10099;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 16px;
+    }
+    .howto-modal-card {
+      width: min(560px, 95vw);
+      background: linear-gradient(155deg, #0f172a, #1e1b4b);
+      border: 2.5px solid #fde047;
+      border-radius: 22px;
+      padding: 18px 20px;
+      color: #fff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+/* === LOBBY_V5_AND_HOWTO_CSS_END === */
 </style>
 </head>
 <body>
@@ -34101,7 +34184,10 @@ setPierBattleFocusLayout(false);
   <script src="assets/vendor/gltf_loader_r160.js"></script>
   <script src="assets/vendor/godot_kit_bundle.js"></script>
   <script src="assets/vendor/godot_mmo_town_bundle.js"></script>
-  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><script src="assets/3d_avatars/ai_3d_avatars_bundle.js"></script><!-- AI_3D_AVATARS_BUNDLE_TAG_END -->
+  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><script src="assets/3d_avatars/ai_3d_avatars_bundle.js"></script>
+  <!-- LOBBY_V5_TEXTURES_TAG_START --><script src="assets/lobby_v5/lobby_v5_textures_bundle.js"></script><!-- LOBBY_V5_TEXTURES_TAG_END -->
+  
+  <!-- AI_3D_AVATARS_BUNDLE_TAG_END -->
   
   <script>
     /* =========================================================================
@@ -45357,5 +45443,440 @@ setPierBattleFocusLayout(false);
   })();
   </script>
 <!-- BACKPACK_BATTLES_V1_JS_END -->
+
+
+
+
+
+<!-- LOBBY_V5_AND_HOWTO_JS_START -->
+  <!-- 📖 UNIVERSAL HOW-TO-PLAY DETAIL MODAL -->
+  <div id="universalHowToModal" onclick="if(event.target===this) closeUniversalHowTo()">
+    <div class="howto-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.16);padding-bottom:8px;margin-bottom:12px;">
+        <span id="uhtTitle" style="font-size:1.12rem;font-weight:900;color:#fde047;">📖 遊戲玩法說明</span>
+        <button type="button" onclick="closeUniversalHowTo()" style="background:#dc2626;color:#fff;border:none;border-radius:99px;padding:4px 12px;font-weight:900;cursor:pointer;">✕ 我知道了！</button>
+      </div>
+      <div id="uhtBody" style="display:flex;flex-direction:column;gap:9px;font-size:0.86rem;line-height:1.55;"></div>
+      <div style="text-align:right;margin-top:14px;">
+        <button type="button" onclick="closeUniversalHowTo()" style="background:linear-gradient(135deg,#22c55e,#059669);color:#fff;border:1.5px solid #bbf7d0;border-radius:12px;padding:8px 20px;font-size:0.88rem;font-weight:900;cursor:pointer;">🚀 開始遊玩！</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    /* =========================================================================
+       🌌 WORLD_LOBBY_V5_GRAND: 360° PAINTED CELESTIAL SKY DOME + ROYAL MARBLE
+          STARLIGHT PLAZA + 6 RUNE OBELISKS + 5 PORTAL AURORA BEAMS + PETALS
+       ========================================================================= */
+    function loadTexFromDataUri(uri) {
+      if (!uri || typeof THREE === "undefined") return null;
+      const img = new Image();
+      const tex = new THREE.Texture(img);
+      tex.colorSpace = THREE.SRGBColorSpace || undefined;
+      img.onload = () => { tex.needsUpdate = true; };
+      img.src = uri;
+      return tex;
+    }
+
+    function buildLobbyV5GrandVisuals(state) {
+      if (!state || !state.scene || state.v5GrandBuilt || typeof THREE === "undefined") return;
+      const texData = window.LOBBY_V5_TEXTURES;
+      if (!texData) return;
+      state.v5GrandBuilt = true;
+
+      const v5Group = new THREE.Group();
+      state.scene.add(v5Group);
+      state.v5Group = v5Group;
+
+      // 1. 360° Painted Celestial Sky Dome (Day / Sunset / Night!)
+      state.v5SkyTextures = {
+        day:    loadTexFromDataUri(texData.sky_celestial_day),
+        sunset: loadTexFromDataUri(texData.sky_celestial_sunset),
+        night:  loadTexFromDataUri(texData.sky_celestial_night)
+      };
+      const curSky = (typeof userState !== "undefined" && userState && userState.godotSkyPreset) || "day";
+      const skyMat = new THREE.MeshBasicMaterial({
+        map: state.v5SkyTextures[curSky] || state.v5SkyTextures.day,
+        side: THREE.BackSide,
+        fog: false,
+        depthWrite: false
+      });
+      const skyDome = new THREE.Mesh(new THREE.SphereGeometry(95, 48, 24), skyMat);
+      skyDome.position.set(0, -18, 0);
+      v5Group.add(skyDome);
+      state.v5SkyDome = skyDome;
+      state.v5SkyMat = skyMat;
+
+      // Soften fog so the breathtaking painted sky dome shines clearly!
+      if (state.scene.fog && state.scene.fog.isFogExp2) {
+        state.scene.fog.density = 0.0032;
+      } else if (state.scene.fog && state.scene.fog.isFog) {
+        state.scene.fog.near = 58;
+        state.scene.fog.far = 160;
+      }
+
+      // 2. Royal Celestial Marble & Gold Starlight Compass Plaza Floor!
+      const plazaTex = loadTexFromDataUri(texData.plaza_marble_mosaic);
+      const plazaMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(14.8, 64),
+        new THREE.MeshStandardMaterial({
+          map: plazaTex,
+          roughness: 0.32,
+          metalness: 0.16
+        })
+      );
+      plazaMesh.rotation.x = -Math.PI / 2;
+      plazaMesh.position.y = 0.088;
+      plazaMesh.receiveShadow = true;
+      v5Group.add(plazaMesh);
+      state.v5MarblePlaza = plazaMesh;
+
+      // Glowing Golden Starlight Outer Plaza Halo Ring
+      const haloRing = new THREE.Mesh(
+        new THREE.TorusGeometry(14.85, 0.15, 12, 80),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.92 })
+      );
+      haloRing.rotation.x = Math.PI / 2;
+      haloRing.position.y = 0.12;
+      v5Group.add(haloRing);
+      state.v5HaloRing = haloRing;
+
+      // 3. 6 Grand Glowing Arcane Rune Obelisks ringing the Royal Plaza!
+      state.v5Obelisks = [];
+      const obColors = [0x38bdf8, 0xfacc15, 0xf472b6, 0x4ade80, 0xa78bfa, 0xfb923c];
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2 + Math.PI / 6;
+        const ox = Math.cos(ang) * 14.3;
+        const oz = Math.sin(ang) * 14.3;
+        const og = new THREE.Group();
+        og.position.set(ox, 0, oz);
+        const col = obColors[i];
+
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.55, 0.72, 0.45, 6),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.35 })
+        );
+        base.position.y = 0.22;
+        const shaft = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.44, 3.6, 6),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.3, roughness: 0.3 })
+        );
+        shaft.position.y = 2.2;
+        const goldBand = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.06, 8, 24),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 })
+        );
+        goldBand.rotation.x = Math.PI / 2;
+        goldBand.position.y = 3.85;
+        const crystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.46, 0),
+          new THREE.MeshBasicMaterial({ color: col })
+        );
+        crystal.scale.set(0.75, 1.5, 0.75);
+        crystal.position.y = 4.9;
+        const beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.08, 0.26, 9.5, 10, 1, true),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+        );
+        beam.position.y = 9.5;
+        og.add(base, shaft, goldBand, crystal, beam);
+        v5Group.add(og);
+        state.v5Obelisks.push({ grp: og, crystal, phase: i * 1.1 });
+      }
+
+      // 4. 5 Portal Aurora Sky-Beams rising above every Portal!
+      state.v5PortalBeams = [];
+      if (state.portalObjs) {
+        state.portalObjs.forEach((p, idx) => {
+          const bCol = (p.spec && p.spec.color) ? p.spec.color : 0x38bdf8;
+          const pBeam = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 1.15, 14, 16, 1, true),
+            new THREE.MeshBasicMaterial({ color: bCol, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+          );
+          pBeam.position.set(p.spec.x, 7.0, p.spec.z);
+          v5Group.add(pBeam);
+          state.v5PortalBeams.push({ mesh: pBeam, phase: idx * 0.9 });
+        });
+      }
+
+      // 5. 60 Floating Golden Star-Petals spiraling across the Sky-Kingdom!
+      const petalCount = 60;
+      const pPos = new Float32Array(petalCount * 3);
+      for (let i = 0; i < petalCount; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 3 + Math.random() * 16;
+        pPos[i * 3]     = Math.cos(a) * r;
+        pPos[i * 3 + 1] = 0.8 + Math.random() * 10;
+        pPos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const petals = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xfef08a, size: 0.34, transparent: true, opacity: 0.9 }));
+      v5Group.add(petals);
+      state.v5GoldenPetals = petals;
+    }
+
+    // Sync Sky Dome Texture when user switches Day / Sunset / Night!
+    if (typeof window.applyGodotSkyEnvironment === "function" && !window.applyGodotSkyEnvironment.__v5SkyWrapped) {
+      const _origSky = window.applyGodotSkyEnvironment;
+      const _wrappedSky = function(preset) {
+        const ret = _origSky.apply(this, arguments);
+        const eng = window.__lobby3dEngine;
+        if (eng && eng.v5SkyMat && eng.v5SkyTextures) {
+          const key = (preset === "sunset" || preset === "night") ? preset : "day";
+          eng.v5SkyMat.map = eng.v5SkyTextures[key] || eng.v5SkyTextures.day;
+          eng.v5SkyMat.needsUpdate = true;
+          if (eng.scene && eng.scene.fog && eng.scene.fog.isFogExp2) eng.scene.fog.density = 0.0042;
+        }
+        return ret;
+      };
+      _wrappedSky.__v5SkyWrapped = true;
+      window.applyGodotSkyEnvironment = _wrappedSky;
+    }
+
+    // Animate V5 Sky Dome, Obelisks, Portal Beams & Petals inside stepGodotHubPhysics!
+    if (typeof window.stepGodotHubPhysics === "function" && !window.stepGodotHubPhysics.__v5GrandWrapped) {
+      const _origStep5 = window.stepGodotHubPhysics;
+      const _wrappedStep5 = function(state, dt, now) {
+        buildLobbyV5GrandVisuals(state);
+        const ret = _origStep5.apply(this, arguments);
+        const t = now * 0.001;
+        try {
+          if (state.v5SkyDome) state.v5SkyDome.rotation.y = t * 0.008;
+          if (state.v5Obelisks) {
+            state.v5Obelisks.forEach(ob => {
+              ob.crystal.rotation.y = t * 1.4 + ob.phase;
+              ob.crystal.position.y = 4.9 + Math.sin(t * 2.1 + ob.phase) * 0.28;
+            });
+          }
+          if (state.v5PortalBeams) {
+            state.v5PortalBeams.forEach(pb => {
+              pb.mesh.material.opacity = 0.13 + Math.sin(t * 2.4 + pb.phase) * 0.05;
+            });
+          }
+          if (state.v5GoldenPetals) {
+            state.v5GoldenPetals.rotation.y = -t * 0.06;
+            state.v5GoldenPetals.position.y = Math.sin(t * 1.1) * 0.4;
+          }
+        } catch (e) {}
+        return ret;
+      };
+      _wrappedStep5.__v5GrandWrapped = true;
+      window.stepGodotHubPhysics = _wrappedStep5;
+    }
+
+    /* =========================================================================
+       📖 GAME_HOWTO_GUIDE_V1 — Clear How-to-Play Ribbons for ALL 10 Games!
+       ========================================================================= */
+    const ALL_10_GAMES_HOWTO = {
+      backpackBattlesModal: {
+        title: "🎒 星界背包亂鬥・神裝共振",
+        short: "① 買裝備擺進 6×4 格子（可旋轉 90°） ｜ ② 寶石／懷錶放武器旁觸發 ⭐ 共振、同武相鄰融合 Lv.2 ｜ ③ 按【開戰】自動連射，答 1 題免費擴充 +2 格背包！",
+        steps: [
+          "🛒 <b>第 1 步（選購與擺放）</b>：點右側商店選裝備，點左側空格擺放，或點【🔄 旋轉 90°】／【✨ 自動放入】。",
+          "⭐ <b>第 2 步（星標共振與 Lv.2 合成）</b>：把💎紅寶石（+30%傷/+35%暴）與⏱️懷錶（+40%速）擺在武器旁邊；兩把相同武器相鄰時按【⚒️ 融合進化 Lv.2】！",
+          "⚔️ <b>第 3 步（自動連射與答題擴充）</b>：按【開戰】看武器自動齊發！空間不夠時點紫色【⚡ 答 1 題擴充 +2 格背包】！"
+        ]
+      },
+      arcanaDeckModal: {
+        title: "🃏 星界秘境・浮空卡牌酒館 Deluxe",
+        short: "① 點底部扇形手牌出招疊加 Balatro 連擊倍率 ｜ ② 善用右上 3 瓶免費藥水與戰後篝火 ｜ ③ 隨時點【⚡ 答 1 題・星界超載】+2能量+2抽牌+金卡升階！",
+        steps: [
+          "🃏 <b>第 1 步（連擊出牌）</b>：每回合有 3 點星界能量，點底部手牌攻擊或架盾，攻擊牌會觸發頂部【烈焰小丑】推進連擊倍率！",
+          "⚡ <b>第 2 步（星界超載與淨化詛咒）</b>：能量不夠就點中央【⚡ 答 1 題・星界超載】！Act 3 時空古龍塞入紅框詛咒牌時，點它答對 1 題反噬 55 真傷！",
+          "🔥 <b>第 3 步（戰後篝火構築）</b>：過關後可 3 選 1 神卡、鍛造金卡、刪弱牌或領取全新 Balatro 小丑遺物！"
+        ]
+      },
+      dqRpg3dModal: {
+        title: "⚔️ 勇者星願傳說 3D（類勇者鬥惡龍）",
+        short: "① 左下選【攻擊／咒文／防禦】下達回合指令 ｜ ② 施放【✨ 咒文】答對 1 題必出 0 MP ×2.8 倍會心一擊 ｜ ③ 頂部可一鍵切換交響樂／8-bit 音樂！",
+        steps: [
+          "⚔️ <b>第 1 步（經典回合指令）</b>：於左下指令窗選擇【攻擊】、【✨ 咒文】或【防禦】，4 人小隊輪流討伐 3D 史萊姆與魔王！",
+          "⚡ <b>第 2 步（答題必殺大咒文）</b>：選擇【✨ 咒文】並答對 1 題課綱題，立即 0 MP 觸發【會心一擊 ×2.8 倍暴擊】與 3D 天雷／爆炎特效！",
+          "🎻 <b>第 3 步（雙模配樂與升級）</b>：頂部可隨時切換交響樂團／8-bit 紅白機音樂，擊敗魔王觸發經典升級號角！"
+        ]
+      },
+      godotNativeWorldModal: {
+        title: "🎮 原生 Godot 4.3 3D 樂園",
+        short: "① WASD / 方向鍵移動、空白鍵跳躍頂觀念磚 ｜ ② 頂部按鈕切換 3D 主城／諸神競技場／釣魚港 ｜ ③ 答對觀念題立即孵出 3D 寵物夥伴！",
+        steps: [
+          "🕹️ <b>第 1 步（自由探索）</b>：使用鍵盤 WASD 或方向鍵在真實 Godot 4.3 物理引擎中自由奔跑與跳躍。",
+          "🥚 <b>第 2 步（答題孵蛋＆互動）</b>：靠近發光機關或問號磚觸發課綱題，答對立即領取金幣並在 3D 世界孵出寵物！",
+          "⚔️ <b>第 3 步（多場景切換）</b>：點擊遊戲內上方選單即可秒切 3D Boss Raid 與航海漁港。"
+        ]
+      },
+      bossRaid3dModal: {
+        title: "👹 3D 諸神競技場 Boss Raid",
+        short: "① WASD 移動自動射擊，按空白鍵／閃避躲紅圈充能大招 ｜ ② 魔王 50% 血開聖盾時點【答題破盾】 ｜ ③ 答對召喚星辰軌道砲轟碎聖盾！",
+        steps: [
+          "🏃 <b>第 1 步（走位與極限閃避）</b>：操控角色閃開地面紅色危險圈，完美閃避可瞬間充能大招條！",
+          "🛡️ <b>第 2 步（破除 50% 知識聖盾）</b>：當魔王開啟無敵聖盾時，點擊【⚡ 答題破盾】，答對立即召喚星辰軌道砲擊碎護盾！",
+          "👑 <b>第 3 步（3 關魔王連戰）</b>：依序擊敗 3 大 3D 機甲魔王開啟黃金勝利寶箱！"
+        ]
+      },
+      animeMergeModal: {
+        title: "🌸 蘇菲亞星願合成屋 3D",
+        short: "① 左右移動瞄準，點擊落下 3D 萌球 ｜ ② 兩顆相同萌球相撞合體進化拿高分 ｜ ③ 點【⚡ 答題狂熱魔法】答對清除小廢球並開雙倍狂熱！",
+        steps: [
+          "🎯 <b>第 1 步（瞄準落球）</b>：左右移動滑鼠或手指決定落點，點擊把萌球投入星空玻璃盒。",
+          "✨ <b>第 2 步（連鎖合體進化）</b>：兩顆相同等級萌球相撞會自動合成更大更可愛的高階球並爆發星光特效！",
+          "🔥 <b>第 3 步（答題狂熱清場）</b>：快滿出來時點【⚡ 答題狂熱魔法】，答對立刻消滅場上最小顆萌球並啟動狂熱加分！"
+        ]
+      },
+      snipeAnimalsModal: {
+        title: "🎯 奇獸狙擊 3D（Snipe for Animals）",
+        short: "① 拖曳狙擊鏡瞄準草叢珍稀奇獸，點擊發射捕捉 ｜ ② 連對 3 題解鎖超遠射程與彩虹骰子 ｜ ③ 遇傳說神獸聖盾答對 1 題即可收服入展示欄！",
+        steps: [
+          "🔭 <b>第 1 步（開鏡瞄準）</b>：在 3D 荒野畫面移動狙擊鏡鎖定移動中的奇獸，按下射擊即可收服！",
+          "🎲 <b>第 2 步（答題強化射程）</b>：點擊答題提升狙擊射程，連對 3 題更可觸發彩虹幸運骰召喚神話級神獸！",
+          "🐾 <b>第 3 步（展示欄保護）</b>：最喜歡的傳說奇獸可移入展示欄，賣出背包時絕不會誤賣！"
+        ]
+      },
+      fishingPierModal: {
+        title: "🎣 3D 航海漁港（Fisch 垂釣大賽）",
+        short: "① 點【拋竿垂釣】等魚咬鉤 ｜ ② 按住收線鈕讓白條穩穩停在綠色魚區拉起大魚 ｜ ③ 答對漂流瓶觀念題賺高級魚餌，解鎖海盜船釣深海神魚！",
+        steps: [
+          "🎣 <b>第 1 步（拋竿與拉鋸 QTE）</b>：點擊拋竿後，按住／放開收線按鈕控制力量條追著游動的魚兒直到進度條 100%！",
+          "🍾 <b>第 2 步（漂流瓶觀念題賺魚餌）</b>：點擊港邊漂流瓶或【答題賺餌】分頁，答對 5 題直接送稀有金餌與鮮蝦！",
+          "🏴‍☠️ <b>第 3 步（升級海盜船＆水族箱）</b>：把稀有神魚放進水族箱展示（不會被一鍵賣出），存錢買海盜船出海獵殺巨魚！"
+        ]
+      },
+      bloomguardModal: {
+        title: "🌱 Bloomguard 1.0 3D 淨化花園",
+        short: "① WASD 移動＋空白鍵跳躍，對準地面白圈連踩淨化魔物 ｜ ② 空中按重壓觸發範圍衝擊波 ｜ ③ 破盾淨化瘴氣核心賺星光種子升級血量！",
+        steps: [
+          "🦘 <b>第 1 步（連踩彈跳）</b>：跳起後看準地面白色落點環踩在魔物頭上，可連續彈跳不斷 combo！",
+          "💥 <b>第 2 步（空中重壓 Ground-Slam）</b>：在空中按下重壓技能快速俯衝震飛周圍魔物！",
+          "🌺 <b>第 3 步（淨化核心）</b>：擊碎瘴氣核心護盾即可通關，用星光種子永久提升勇者最大血量！"
+        ]
+      },
+      dungeonCampaignModal: {
+        title: "🏰 16-bit 地下城冒險（Phaser 3）",
+        short: "① 方向鍵／螢幕按鈕橫向跳躍閃避與攻擊 ｜ ② 遇魔王護盾時答對課綱題即可破盾斬殺 ｜ ③ 奪下 3 星評價解鎖下一關與星妙驚喜！",
+        steps: [
+          "🏃 <b>第 1 步（橫向動作闖關）</b>：左右移動與跳躍穿越 16-bit 地牢陷阱並擊退沿途魔物。",
+          "🛡️ <b>第 2 步（答題破盾斬殺）</b>：關卡魔王開啟知識護盾時，答對 1 題立刻粉碎護盾造成巨額傷害！",
+          "⭐ <b>第 3 步（三星解鎖新關）</b>：過關依表現獲得 1～3 顆星與星妙驚喜大獎！"
+        ]
+      }
+    };
+    window.ALL_10_GAMES_HOWTO = ALL_10_GAMES_HOWTO;
+
+    window.openUniversalHowTo = function(modalId) {
+      const info = ALL_10_GAMES_HOWTO[modalId];
+      if (!info) return;
+      const m = document.getElementById("universalHowToModal");
+      const tt = document.getElementById("uhtTitle");
+      const bd = document.getElementById("uhtBody");
+      if (!m || !tt || !bd) return;
+      tt.textContent = `📖 ${info.title} — 完整玩法說明`;
+      bd.innerHTML = info.steps.map(s => `<div style="background:rgba(30,41,59,0.85);border:1px solid rgba(125,211,252,0.35);border-radius:12px;padding:10px 12px;">${s}</div>`).join("");
+      m.style.display = "flex";
+    };
+    window.closeUniversalHowTo = function() {
+      const m = document.getElementById("universalHowToModal");
+      if (m) m.style.display = "none";
+    };
+
+    function ensureHowToRibbonInModal(modalId) {
+      const info = ALL_10_GAMES_HOWTO[modalId];
+      const modal = document.getElementById(modalId);
+      if (!info || !modal) return;
+      if (modal.querySelector(`.game-howto-ribbon[data-game="${modalId}"]`)) return;
+
+      // Find the inner shell / card container inside the modal
+      const shell = modal.firstElementChild || modal;
+      const rib = document.createElement("div");
+      rib.className = "game-howto-ribbon";
+      rib.setAttribute("data-game", modalId);
+      rib.innerHTML = `
+        <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:220px;">
+          <span class="game-howto-pill">📖 玩法</span>
+          <span style="color:#fef08a;">${info.short}</span>
+        </div>
+        <button type="button" class="game-howto-detail-btn" onclick="openUniversalHowTo('${modalId}')">📖 完整圖解</button>
+      `;
+      // Insert right after the header bar if one exists, else at top of shell
+      if (shell.children && shell.children.length >= 2) {
+        shell.insertBefore(rib, shell.children[1]);
+      } else {
+        shell.insertBefore(rib, shell.firstChild);
+      }
+    }
+    window.ensureHowToRibbonInModal = ensureHowToRibbonInModal;
+
+    // Auto-inject How-to-Play Ribbons into ALL 10 game modals whenever opened!
+    const OPEN_HOOKS = [
+      ["openBackpackBattlesModal",  "backpackBattlesModal"],
+      ["openArcanaDeckModal",       "arcanaDeckModal"],
+      ["openDqRpg3dModal",          "dqRpg3dModal"],
+      ["openGodotNativeWorld",      "godotNativeWorldModal"],
+      ["openBossRaid3dModal",       "bossRaid3dModal"],
+      ["openAnimeMergeModal",       "animeMergeModal"],
+      ["openSnipeAnimalsModal",     "snipeAnimalsModal"],
+      ["openFishingPierModal",      "fishingPierModal"],
+      ["openBloomguardModal",       "bloomguardModal"],
+      ["openDungeonCampaignModal",  "dungeonCampaignModal"]
+    ];
+    OPEN_HOOKS.forEach(([fnName, modalId]) => {
+      const orig = window[fnName];
+      if (typeof orig === "function" && !orig.__howtoWrapped) {
+        const wrapped = function() {
+          const ret = orig.apply(this, arguments);
+          try { ensureHowToRibbonInModal(modalId); } catch (e) {}
+          return ret;
+        };
+        wrapped.__howtoWrapped = true;
+        window[fnName] = wrapped;
+      }
+    });
+
+    // Also attach helpful gameplay tooltips onto every button in the MMO Left-Side Guide!
+    function enrichSideGuideTooltips() {
+      const tips = {
+        "背包亂鬥": "擺格子＋⭐星標共振＋自動連射對決",
+        "星界牌館": "連擊出牌疊倍率＋答題星界超載",
+        "勇者傳說": "經典回合制 RPG＋答題會心大咒文",
+        "Godot樂園": "原生 Godot 4.3 3D 跑跳頂磚孵蛋",
+        "3D打魔王": "閃紅圈充能大招＋答題軌道砲破盾",
+        "星願合成": "落下萌球連鎖合體＋答題狂熱清場",
+        "奇獸狙擊": "開鏡狙擊奇獸＋連對解鎖彩虹神獸",
+        "3D 漁港": "拋竿拉力 QTE＋解鎖海盜船釣巨魚",
+        "花園 3D": "連踩彈跳＋重壓衝擊波淨化魔物",
+        "地下城": "16-bit 橫向闖關＋答題破盾拿三星"
+      };
+      document.querySelectorAll(".mmo-sg-game-btn").forEach(btn => {
+        const txt = btn.textContent || "";
+        for (const [k, v] of Object.entries(tips)) {
+          if (txt.includes(k)) { btn.title = `📖 玩法：${v}`; break; }
+        }
+      });
+      const atlasBtn = document.getElementById("worldAtlasFabBtn");
+      if (atlasBtn && atlasBtn.innerHTML.includes("9款")) {
+        atlasBtn.innerHTML = atlasBtn.innerHTML.replace("9款", "10款");
+      }
+      const sgPanel = document.querySelector(".mmo-side-guide-panel");
+      if (sgPanel) {
+        sgPanel.querySelectorAll("div").forEach(d => {
+          if (d.textContent && d.textContent.trim() === "🎮 9 大秘境小遊戲直達") {
+            d.textContent = "🎮 10 大秘境小遊戲直達";
+          }
+        });
+      }
+    }
+    if (typeof window.renderGameLobby === "function" && !window.renderGameLobby.__howtoTipWrapped) {
+      const _origRL5 = window.renderGameLobby;
+      const _wrappedRL5 = function() {
+        const ret = _origRL5.apply(this, arguments);
+        enrichSideGuideTooltips();
+        return ret;
+      };
+      _wrappedRL5.__howtoTipWrapped = true;
+      window.renderGameLobby = _wrappedRL5;
+    }
+  })();
+  </script>
+<!-- LOBBY_V5_AND_HOWTO_JS_END -->
 </body>
 </html>
