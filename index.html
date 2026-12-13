@@ -13005,7 +13005,585 @@
       .starchart-node-name { font-size: 0.65rem; }
     }
 /* === LOBBY_V6_HOYO_UX_CSS_END === */
-  </style>
+  /* === DOUYIN_V6_VISUAL_CSS_START === */
+:root {
+  --dy-yellow: #ffd43b;
+  --dy-yellow-dark: #d97706;
+  --dy-orange: #ff7a2f;
+  --dy-orange-dark: #c2410c;
+  --dy-sky: #38bdf8;
+  --dy-sky-dark: #0284c7;
+  --dy-mint: #2ee59d;
+  --dy-mint-dark: #059669;
+  --dy-pink: #ff5ca8;
+  --dy-pink-dark: #be185d;
+  --dy-purple: #a855f7;
+  --dy-purple-dark: #6b21a8;
+  --dy-cream: #fffdf5;
+  --dy-ink: #1e293b;
+}
+
+/* 1. Declutter Left 15-Button Text Wall on Desktop/Mobile Lobby!
+      Keep DOM intact for legacy hooks, but hide cluttered panel by default in favor of HD Cover Wall */
+#gameLobbyScreen .mmo-side-guide-panel {
+  display: none !important;
+}
+
+/* 2. Juicy 3D Glossy Cartoon-Vinyl Button Style (Eggy Party x Nintendo) */
+.dy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2.5px solid #ffffff;
+  border-radius: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(15, 23, 42, 0.55), 0 0 8px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.15s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dy-btn::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8%;
+  right: 8%;
+  height: 38%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.05) 100%);
+  pointer-events: none;
+}
+.dy-btn:hover {
+  transform: translateY(-2px) scale(1.035);
+  filter: brightness(1.06);
+}
+.dy-btn:active {
+  transform: translateY(3px) scale(0.95);
+}
+.dy-btn-sky {
+  background: linear-gradient(180deg, #60d5ff 0%, #0ea5e9 100%);
+  box-shadow: 0 5px 0 #0369a1, 0 10px 20px rgba(14, 165, 233, 0.38);
+}
+.dy-btn-orange {
+  background: linear-gradient(180deg, #ff9f43 0%, #f97316 100%);
+  box-shadow: 0 5px 0 #c2410c, 0 10px 20px rgba(249, 115, 22, 0.42);
+}
+.dy-btn-mint {
+  background: linear-gradient(180deg, #5ef2b6 0%, #10b981 100%);
+  box-shadow: 0 5px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.38);
+}
+.dy-btn-pink {
+  background: linear-gradient(180deg, #ff85c0 0%, #ec4899 100%);
+  box-shadow: 0 5px 0 #9d174d, 0 10px 20px rgba(236, 72, 153, 0.40);
+}
+.dy-btn-gold {
+  background: linear-gradient(180deg, #ffe259 0%, #f59e0b 100%);
+  box-shadow: 0 5px 0 #b45309, 0 10px 20px rgba(245, 158, 11, 0.42);
+  color: #451a03;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.65);
+}
+.dy-btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 42%;
+  height: 150%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.58) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  animation: dyBtnSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes dyBtnSweep {
+  0%, 62% { left: -65%; }
+  100%    { left: 135%; }
+}
+
+/* 3. Lobby Bottom 4-Icon Juicy Cartoon Dock (Replaces dull legacy bottom pills visually) */
+#dyLobbyMainDock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 950;
+  display: none;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 26px;
+  background: rgba(255, 253, 245, 0.88);
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(15, 23, 42, 0.22), 0 16px 36px rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(10px);
+  max-width: calc(100vw - 170px);
+}
+#dyLobbyMainDock.show { display: flex; }
+.dy-dock-btn {
+  padding: 7px 14px 8px 10px;
+  font-size: 0.88rem;
+  min-height: 52px;
+}
+.dy-dock-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 3px 8px rgba(15,23,42,0.28);
+  flex-shrink: 0;
+}
+.dy-dock-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.dy-dock-sub {
+  font-size: 0.65rem;
+  opacity: 0.94;
+  font-weight: 800;
+  text-shadow: none;
+}
+.dy-red-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #ff4d4f, #dc2626);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(220,38,38,0.65);
+  animation: dyPulseDot 1.3s ease-in-out infinite;
+}
+@keyframes dyPulseDot {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+/* Hide redundant legacy bottom center pair inside lobby when our Juicy Dock is active */
+#gameLobbyScreen .gd-hud-bottom-center {
+  display: none !important;
+}
+
+/* 4. HD Game Cover Wall Modal (Douyin Arcade Hub) */
+#dyArcadeWallModal, #dyCheckinModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+#dyArcadeWallModal.open, #dyCheckinModal.open { display: flex; }
+
+.dy-modal-card {
+  width: min(980px, 96vw);
+  max-height: 90vh;
+  background: linear-gradient(180deg, #fffdf5 0%, #eff6ff 100%);
+  border: 4px solid #ffffff;
+  border-radius: 30px;
+  box-shadow: 0 10px 0 #cbd5e1, 0 26px 60px rgba(15, 23, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #1e293b;
+}
+.dy-modal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #ec4899 100%);
+  color: #fff;
+  border-bottom: 3px solid rgba(255,255,255,0.65);
+}
+.dy-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(15,23,42,0.4);
+}
+.dy-modal-close {
+  background: linear-gradient(180deg, #ff6b6b, #dc2626);
+  color: #fff;
+  border: 2.5px solid #fff;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 0 #991b1b;
+  cursor: pointer;
+}
+.dy-modal-close:active { transform: translateY(2px); }
+
+.dy-arcade-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  overflow-y: auto;
+}
+.dy-game-card {
+  position: relative;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 6px 0 #cbd5e1, 0 12px 22px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s;
+}
+.dy-game-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #38bdf8;
+}
+.dy-game-card:active { transform: translateY(2px) scale(0.97); }
+.dy-game-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #bae6fd, #fbcfe8);
+  overflow: hidden;
+}
+.dy-game-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dy-game-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.3);
+}
+.dy-game-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dy-game-name {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+.dy-game-desc {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.35;
+}
+
+/* 5. 7-Day Flexible Check-in Grid */
+.dy-checkin-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.dy-ci-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 10px 8px;
+  background: #ffffff;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 5px 0 #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+.dy-ci-card.day7 {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #fbbf24 100%);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #d97706;
+}
+.dy-ci-card.claimed {
+  background: #dcfce7;
+  border-color: #4ade80;
+  box-shadow: 0 4px 0 #16a34a;
+  opacity: 0.88;
+}
+.dy-ci-card.today-ready {
+  border-color: #f97316;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  box-shadow: 0 5px 0 #ea580c, 0 0 0 4px rgba(251, 146, 60, 0.35);
+}
+.dy-ci-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(15,23,42,0.18);
+}
+
+/* 6. Coin Burst Particle Layer */
+.dy-coin-particle {
+  position: fixed;
+  z-index: 100000;
+  pointer-events: none;
+  font-size: 1.4rem;
+  font-weight: 900;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+/* Mobile Responsive Adjustments (Zero overlap with #heroFishingPill and jump button) */
+@media (max-width: 720px) {
+  #dyLobbyMainDock {
+    bottom: 10px;
+    left: 10px;
+    right: 76px;
+    transform: none;
+    max-width: none;
+    padding: 6px 8px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .dy-dock-btn {
+    flex: 1;
+    padding: 5px 4px;
+    min-height: 46px;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 15px;
+    font-size: 0.70rem;
+  }
+  .dy-dock-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .dy-dock-text { align-items: center; }
+  .dy-dock-sub { display: none; }
+  .dy-checkin-grid { grid-template-columns: repeat(2, 1fr); }
+  .dy-ci-card.day7 { grid-column: span 2; }
+  .dy-arcade-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
+}
+/* === DOUYIN_V6_VISUAL_CSS_END === */
+/* === NOTES_V6_DOUYIN_CSS_START === */
+/* Bright Eggy-Party x Nintendo Glossy Cartoon Card Styling for Visual Notes Lab */
+#notesVisualLabHost {
+  background: linear-gradient(180deg, #fffdf5 0%, #f0f9ff 58%, #e0f2fe 100%) !important;
+  border: 3.5px solid #ffffff !important;
+  border-radius: 26px !important;
+  box-shadow: 0 8px 0 #93c5fd, 0 18px 40px rgba(14, 165, 233, 0.22) !important;
+  color: #0f172a !important;
+  padding: 12px 14px !important;
+}
+#notesVisualLabHost .v3-daily-header {
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 60%, #a855f7 100%) !important;
+  border: 2.5px solid #ffffff !important;
+  border-radius: 18px !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 4px 0 #4338ca !important;
+  color: #ffffff !important;
+}
+#notesVisualLabHost .vlab-title,
+#notesVisualLabHost .v3-daily-topic {
+  color: #ffffff !important;
+  text-shadow: 0 1.5px 0 rgba(15, 23, 42, 0.35);
+}
+#notesVisualLabHost .v3-step-card {
+  background: #ffffff !important;
+  border: 2.5px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 0 #cbd5e1 !important;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#notesVisualLabHost .v3-step-card.active {
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 4px 0 #d97706 !important;
+}
+#notesVisualLabHost .v3-step-card.done {
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 4px 0 #15803d !important;
+}
+#notesVisualLabHost .v3-step-card .v3-step-title,
+#notesVisualLabHost .v3-step-card .v3-step-sub,
+#notesVisualLabHost .v3-step-card div {
+  color: #0f172a !important;
+}
+#notesVisualLabHost .v3-daily-header span {
+  color: #ffffff !important;
+}
+#notesVisualLabHost > div[style*="color:#fde047"] {
+  color: #0f172a !important;
+}
+#notesVisualLabHost .vlab-canvas-wrap {
+  border: 3.5px solid #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 0 #94a3b8, 0 12px 24px rgba(15, 23, 42, 0.18) !important;
+  overflow: hidden;
+}
+#notesVisualLabHost .vlab-formula-bridge {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+  border: 2.5px solid #38bdf8 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #0369a1 !important;
+  padding: 9px 12px !important;
+}
+#notesVisualLabHost .vlab-controls {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 2.5px solid #bae6fd !important;
+  border-radius: 16px !important;
+  padding: 8px 10px !important;
+  color: #0f172a !important;
+}
+#notesVisualLabHost .vlab-ctrl-group {
+  color: #1e293b !important;
+  font-weight: 900 !important;
+}
+#notesVisualLabHost .vlab-pill-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 0 #94a3b8 !important;
+  font-weight: 900 !important;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+#notesVisualLabHost .vlab-pill-btn:active { transform: translateY(2px) scale(0.96) !important; }
+#notesVisualLabHost .vlab-pill-btn.on {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 3px 0 #0369a1 !important;
+}
+#notesVisualLabHost .vlab-poe-box {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%) !important;
+  border: 3px solid #fb923c !important;
+  border-radius: 20px !important;
+  box-shadow: 0 5px 0 #ea580c !important;
+  color: #1e293b !important;
+  padding: 12px 14px !important;
+}
+#notesVisualLabHost .vlab-poe-opt {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 2.5px solid #fdba74 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #f97316 !important;
+  font-weight: 900 !important;
+  padding: 10px 12px !important;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+#notesVisualLabHost .vlab-poe-opt:hover {
+  transform: translateY(-2px) !important;
+  background: #fef9c3 !important;
+}
+#notesVisualLabHost .vlab-poe-opt:active { transform: translateY(2px) scale(0.97) !important; }
+
+/* Villain Taunt Speech Bubble above Canvas */
+#vlabVillainTauntBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #fef3c7 0%, #ffedd5 100%);
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 4px 0 #d97706;
+  color: #451a03;
+}
+#vlabVillainTauntBar.busted {
+  background: linear-gradient(90deg, #dcfce7 0%, #bbf7d0 100%);
+  border-color: #22c55e;
+  box-shadow: 0 4px 0 #15803d;
+  color: #14532d;
+}
+.v6-taunt-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(15,23,42,0.22);
+  flex-shrink: 0;
+}
+.v6-speak-btn {
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #1d4ed8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v6-speak-btn:active { transform: translateY(2px); }
+
+/* First-Step Ghost Hand Cue */
+.v6-ghost-hand {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 1.05rem;
+  animation: v6GhostPoke 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes v6GhostPoke {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-4px, -3px) scale(1.18); }
+}
+
+/* Mobile First-Fold Optimization (ensure canvas top <= 360px on 390x844) */
+@media (max-width: 640px) {
+  body.stage-notes .hud-top-bar,
+  body.stage-notes #topBroadcastBar,
+  body.stage-notes #pastMakeupBanner {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+  }
+  #notesVisualLabHost {
+    padding: 8px 9px !important;
+    border-radius: 20px !important;
+  }
+  #notesVisualLabHost .v3-daily-header {
+    padding: 6px 9px !important;
+    margin-bottom: 6px !important;
+  }
+  #vlabVillainTauntBar {
+    padding: 6px 9px !important;
+    margin-bottom: 6px !important;
+    gap: 8px;
+  }
+  .v6-taunt-avatar { width: 34px; height: 34px; border-radius: 10px; }
+}
+/* === NOTES_V6_DOUYIN_CSS_END === */
+</style>
 </head>
 <body>
 
@@ -48107,5 +48685,1209 @@ setPierBattleFocusLayout(false);
   })();
   </script>
 <!-- LOBBY_V6_HOYO_UX_JS_END -->
+<!-- DOUYIN_V6_VISUAL_JS_START -->
+  <!-- 🎮 V6 DOUYIN-STYLE 4-ICON JUICY CARTOON LOBBY DOCK -->
+  <div id="dyLobbyMainDock">
+    <button type="button" id="dyDockCheckinBtn" class="dy-btn dy-btn-gold dy-dock-btn" onclick="openDyCheckinModal()">
+      <img class="dy-dock-icon" src="assets/ui_v6/icon_checkin_gift.webp" alt="簽到">
+      <span class="dy-dock-text"><span>每日簽到</span><span class="dy-dock-sub" id="dyDockCheckinSub">領免費券</span></span>
+      <span class="dy-red-dot" id="dyDockCheckinDot" style="display:none;">領!</span>
+    </button>
+    <button type="button" id="dyDockNotesBtn" class="dy-btn dy-btn-sky dy-dock-btn" onclick="warpToGameStage('notes')">
+      <img class="dy-dock-icon" src="assets/ui_v6/icon_notes_book.webp" alt="講義">
+      <span class="dy-dock-text"><span>互動講義</span><span class="dy-dock-sub" id="dyDockNotesSub">打臉拿券</span></span>
+    </button>
+    <button type="button" id="dyDockQuizBtn" class="dy-btn dy-btn-orange dy-btn-shine dy-dock-btn" onclick="warpToGameStage('quiz')">
+      <img class="dy-dock-icon" src="assets/ui_v6/icon_quiz_sword.webp" alt="考卷">
+      <span class="dy-dock-text"><span>魔王考卷</span><span class="dy-dock-sub" id="dyDockQuizSub">闖關拿獎</span></span>
+    </button>
+    <button type="button" id="dyDockArcadeBtn" class="dy-btn dy-btn-pink dy-dock-btn" onclick="openDyArcadeWall()">
+      <img class="dy-dock-icon" src="assets/ui_v6/icon_arcade_pad.webp" alt="遊樂場">
+      <span class="dy-dock-text"><span>遊樂場</span><span class="dy-dock-sub">12款神作</span></span>
+    </button>
+  </div>
+
+  <!-- 🃏 V6 HD GAME COVER WALL MODAL -->
+  <div id="dyArcadeWallModal" onclick="if(event.target===this) closeDyArcadeWall()">
+    <div class="dy-modal-card">
+      <div class="dy-modal-hdr">
+        <div class="dy-modal-title">
+          <img src="assets/ui_v6/icon_arcade_pad.webp" style="width:36px;height:36px;border-radius:10px;border:2px solid #fff;" alt="">
+          <div>
+            <div>🎮 秘境遊樂場・爆款神作大廳</div>
+            <div style="font-size:0.72rem;font-weight:700;opacity:0.92;">點選任一張高清封面卡片，立即開玩！（破完今日講義還送免費盲盒券喔！）</div>
+          </div>
+        </div>
+        <button type="button" class="dy-modal-close" onclick="closeDyArcadeWall()">✕ 關閉</button>
+      </div>
+      <div class="dy-arcade-grid" id="dyArcadeGrid"></div>
+    </div>
+  </div>
+
+  <!-- 🎁 V6 7-DAY FLEXIBLE CHECK-IN CHEST MODAL -->
+  <div id="dyCheckinModal" onclick="if(event.target===this) closeDyCheckinModal()">
+    <div class="dy-modal-card" style="width:min(760px,96vw);">
+      <div class="dy-modal-hdr" style="background:linear-gradient(90deg,#f59e0b 0%,#f97316 55%,#ec4899 100%);">
+        <div class="dy-modal-title">
+          <img src="assets/ui_v6/icon_checkin_gift.webp" style="width:36px;height:36px;border-radius:10px;border:2px solid #fff;" alt="">
+          <div>
+            <div>🎁 7 日冒險寶箱簽到（漏簽不歸零！）</div>
+            <div style="font-size:0.72rem;font-weight:700;opacity:0.95;" id="dyCheckinSubTitle">累計登入 7 天就送傳說 SR 金券＋300 金幣！</div>
+          </div>
+        </div>
+        <button type="button" class="dy-modal-close" onclick="closeDyCheckinModal()">✕ 關閉</button>
+      </div>
+      <div id="dyCheckinStepsBar" style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 0;font-size:0.76rem;font-weight:900;"></div>
+      <div class="dy-checkin-grid" id="dyCheckinGrid"></div>
+      <div style="padding:0 16px 16px;display:flex;justify-content:center;">
+        <button type="button" id="dyCheckinClaimBtn" class="dy-btn dy-btn-orange dy-btn-shine" style="padding:12px 32px;font-size:1rem;" onclick="claimDyDailyCheckin()">🎁 立即領取今日簽到獎勵！</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    /* =========================================================================
+       🎨 DOUYIN V6 VISUAL OVERHAUL & RETENTION ENGINE
+       - HD Game Cover Wall (12 Cards with real Key Art)
+       - 7-Day Flexible Check-in Chest (never resets on missed day)
+       - 3D Lobby Center Haze Cleanup
+       - Real 1.5x Quiz Coin BUFF Hook from Notes Lab Completion
+       ========================================================================= */
+
+    const DY_ARCADE_GAMES = [
+      { id: "backpack", name: "星界背包亂鬥", tag: "🔥 超人氣", tagCol: "#ef4444", img: "assets/backpack_battles/bg_forge_arena.png", desc: "排兵佈陣合成神裝，5 回合爽打哥布林國王！", act: () => { if (typeof openBackpackBattlesModal === "function") openBackpackBattlesModal(); } },
+      { id: "dq_rpg",   name: "勇者傳說 3D",  tag: "⚔️ 回合RPG", tagCol: "#f97316", img: "assets/ui_v6/cover_dq_rpg.webp", desc: "經典勇者鬥惡龍 3D 復刻！放必殺技打史萊姆與巨龍！", act: () => { if (typeof openDqRpg3dModal === "function") openDqRpg3dModal(); } },
+      { id: "arcana",   name: "星界牌館",     tag: "🃏 肉鴿卡牌", tagCol: "#8b5cf6", img: "assets/arcana_deck/bg_starlight_tavern.png", desc: "構築超強卡牌連擊，一回合秒殺時空巨龍！", act: () => { if (typeof openArcanaDeckModal === "function") openArcanaDeckModal(); } },
+      { id: "boss3d",   name: "3D 打魔王",    tag: "👹 爽快動作", tagCol: "#dc2626", img: "assets/ui_v6/cover_boss_raid.webp", desc: "閃避紅圈、蓄力爆擊，聯手討伐巨型機甲魔王！", act: () => { if (typeof openBossRaid3dModal === "function") openBossRaid3dModal(); } },
+      { id: "fisch",    name: "3D 蔚藍漁港",  tag: "🎣 深海巨獸", tagCol: "#0284c7", img: "assets/fisch/F_COLOSSAL_SQUID.png", desc: "拋竿捲線釣傳說巨魷與深海神魚，賣魚賺爆金幣！", act: () => { if (typeof openFishingPierModal === "function") openFishingPierModal(); } },
+      { id: "snipe",    name: "奇獸狙擊樂園", tag: "🎯 神槍手",   tagCol: "#10b981", img: "assets/ui_v6/cover_snipe.webp", desc: "瞄準調皮羊駝與狐狸靶心，連擊刷高分！", act: () => { if (typeof openSnipeAnimalsModal === "function") openSnipeAnimalsModal(); } },
+      { id: "godot",    name: "3D 糖果樂園",  tag: "🏃 跑酷探索", tagCol: "#0ea5e9", img: "assets/ui_v6/cover_godot_park.webp", desc: "跳上雲端浮島吃金幣，探索原生 3D 奇幻遊樂園！", act: () => { if (typeof openGodotNativeWorld === "function") openGodotNativeWorld(); } },
+      { id: "merge",    name: "星願合成屋",   tag: "🌸 解壓合成", tagCol: "#ec4899", img: "assets/brainrot/P_DRAGON.png", desc: "兩兩合成進化超萌神獸，停不下來的解壓快感！", act: () => { if (typeof openAnimeMergeModal === "function") openAnimeMergeModal(); } },
+      { id: "gacha",    name: "盲盒軍火庫",   tag: "🎁 抽神裝",   tagCol: "#f59e0b", img: "assets/ui_v6/icon_chest_gold.webp", desc: "用講義與簽到拿到的盲盒券，狂抽 SSR 寵物與武器！", act: () => { if (typeof openRewardModal === "function") openRewardModal("gacha"); } },
+      { id: "wardrobe", name: "3D 變身衣櫃",  tag: "🦸 7款造型",  tagCol: "#6366f1", img: "assets/3d_avatars/turnarounds/lumina_turnaround.png", desc: "隨時切換 3D 帥氣勇者造型，在大廳 360° 炫耀！", act: () => { if (typeof openAvatarWardrobeModal === "function") openAvatarWardrobeModal(); } },
+      { id: "dungeon",  name: "破關地下城",   tag: "🏰 10大關",   tagCol: "#7c3aed", img: "assets/hitgames/BOSS_1X1X1X1.png", desc: "率領最強裝備與寵物遠征地下城，爆刷稀有戰利品！", act: () => { if (typeof openDungeonCampaignModal === "function") openDungeonCampaignModal(); } },
+      { id: "dailyq",   name: "每日任務賞金", tag: "📋 領金幣",   tagCol: "#059669", img: "assets/ui_v6/icon_coin_3d.webp", desc: "做家事、運動、答題領大寶箱，每天輕鬆拿滿獎勵！", act: () => { if (typeof openDailyQuestsModal === "function") openDailyQuestsModal(); } }
+    ];
+
+    const DY_CHECKIN_REWARDS = [
+      { day: 1, title: "第 1 天", rewardTxt: "+80 金幣",        coins: 80,  tickets: 0, sr: 0, img: "assets/ui_v6/icon_coin_3d.webp" },
+      { day: 2, title: "第 2 天", rewardTxt: "盲盒券 ×1",       coins: 0,   tickets: 1, sr: 0, img: "assets/ui_v6/icon_ticket_3d.webp" },
+      { day: 3, title: "第 3 天", rewardTxt: "+120 金幣",       coins: 120, tickets: 0, sr: 0, img: "assets/ui_v6/icon_coin_3d.webp" },
+      { day: 4, title: "第 4 天", rewardTxt: "盲盒券 ×1 +60🪙", coins: 60,  tickets: 1, sr: 0, img: "assets/ui_v6/icon_ticket_3d.webp" },
+      { day: 5, title: "第 5 天", rewardTxt: "+180 金幣",       coins: 180, tickets: 0, sr: 0, img: "assets/ui_v6/icon_coin_3d.webp" },
+      { day: 6, title: "第 6 天", rewardTxt: "盲盒券 ×2",       coins: 0,   tickets: 2, sr: 0, img: "assets/ui_v6/icon_ticket_3d.webp" },
+      { day: 7, title: "🌟 第 7 天終極大獎", rewardTxt: "傳說 SR 金券 ×1 ＋ 300 金幣", coins: 300, tickets: 0, sr: 1, img: "assets/ui_v6/icon_chest_gold.webp" }
+    ];
+
+    function getTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${dd}`;
+    }
+
+    function ensureCheckinState() {
+      if (typeof userState === "undefined" || !userState) return null;
+      if (!userState.gamification) userState.gamification = (typeof getDefaultGamification === "function") ? getDefaultGamification() : {};
+      const g = userState.gamification;
+      if (!g.dailyCheckin || typeof g.dailyCheckin !== "object") {
+        g.dailyCheckin = { cycleCount: 0, lastClaimDate: "", totalDays: 0 };
+      }
+      return g.dailyCheckin;
+    }
+
+    window.spawnDyCoinBurst = function(originX, originY, count) {
+      const n = count || 12;
+      const sx = originX || window.innerWidth * 0.5;
+      const sy = originY || window.innerHeight * 0.5;
+      const emojis = ["🪙", "✨", "⭐", "💎"];
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement("div");
+        el.className = "dy-coin-particle";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = sx + "px";
+        el.style.top = sy + "px";
+        el.style.opacity = "1";
+        document.body.appendChild(el);
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+        const dist = 70 + Math.random() * 110;
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist - 60;
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px) scale(1.25)`;
+          el.style.opacity = "0";
+        });
+        setTimeout(() => el.remove(), 800);
+      }
+    };
+
+    window.openDyArcadeWall = function() {
+      const modal = document.getElementById("dyArcadeWallModal");
+      const grid = document.getElementById("dyArcadeGrid");
+      if (!modal || !grid) return;
+      grid.innerHTML = DY_ARCADE_GAMES.map((g, idx) => `
+        <div class="dy-game-card" onclick="launchDyArcadeGame(${idx})">
+          <div class="dy-game-thumb-wrap">
+            <img class="dy-game-thumb" src="${g.img}" alt="${g.name}" loading="lazy">
+            <span class="dy-game-badge" style="background:${g.tagCol};">${g.tag}</span>
+          </div>
+          <div class="dy-game-body">
+            <div class="dy-game-name">${g.name}</div>
+            <div class="dy-game-desc">${g.desc}</div>
+          </div>
+        </div>
+      `).join("");
+      modal.classList.add("open");
+      if (typeof playSlotTone === "function") playSlotTone(520, 0.08, "triangle", 0.07);
+    };
+
+    window.closeDyArcadeWall = function() {
+      const modal = document.getElementById("dyArcadeWallModal");
+      if (modal) modal.classList.remove("open");
+    };
+
+    window.launchDyArcadeGame = function(idx) {
+      const g = DY_ARCADE_GAMES[idx];
+      closeDyArcadeWall();
+      if (g && typeof g.act === "function") g.act();
+    };
+
+    window.openDyCheckinModal = function() {
+      const modal = document.getElementById("dyCheckinModal");
+      if (!modal) return;
+      renderDyCheckinModal();
+      modal.classList.add("open");
+      if (typeof playSlotTone === "function") playSlotTone(580, 0.08, "triangle", 0.07);
+    };
+
+    window.closeDyCheckinModal = function() {
+      const modal = document.getElementById("dyCheckinModal");
+      if (modal) modal.classList.remove("open");
+    };
+
+    function renderDyCheckinModal() {
+      const ci = ensureCheckinState();
+      const grid = document.getElementById("dyCheckinGrid");
+      const btn = document.getElementById("dyCheckinClaimBtn");
+      const stepsBar = document.getElementById("dyCheckinStepsBar");
+      const subTitle = document.getElementById("dyCheckinSubTitle");
+      if (!ci || !grid) return;
+
+      const today = getTodayIso();
+      const claimedToday = (ci.lastClaimDate === today);
+      const doneInCycle = ci.cycleCount || 0; // 0..6 (resets to 0 after claiming day 7)
+      const nextIdx = claimedToday ? -1 : doneInCycle;
+
+      if (subTitle) {
+        subTitle.textContent = `已累計簽到 ${ci.totalDays || 0} 天｜本輪進度 ${doneInCycle} / 7 天（漏簽絕不歸零！）`;
+      }
+
+      if (stepsBar) {
+        const g = (userState && userState.gamification) || {};
+        const wk = (userState && userState.activeWeek) || "W11";
+        const dk = (userState && userState.activeKey) || "mon";
+        const dayTag = `${wk}_${dk}`;
+        const hasLabBuff = (g.labQuizBuffDay === dayTag);
+        const graded = (typeof isCurrentSheetGraded === "function") ? isCurrentSheetGraded() : false;
+        stepsBar.innerHTML = `
+          <span style="padding:4px 10px;border-radius:99px;background:${claimedToday?'#dcfce7':'#fef3c7'};color:${claimedToday?'#166534':'#92400e'};border:1.5px solid ${claimedToday?'#4ade80':'#f59e0b'};">${claimedToday?'✅':'①'} 每日簽到</span>
+          <span style="padding:4px 10px;border-radius:99px;background:${hasLabBuff?'#dcfce7':'#e0f2fe'};color:${hasLabBuff?'#166534':'#075985'};border:1.5px solid ${hasLabBuff?'#4ade80':'#38bdf8'};">${hasLabBuff?'✅':'②'} 講義打臉領盲盒券+1.5xBUFF</span>
+          <span style="padding:4px 10px;border-radius:99px;background:${graded?'#dcfce7':'#ffedd5'};color:${graded?'#166534':'#9a3412'};border:1.5px solid ${graded?'#4ade80':'#fb923c'};">${graded?'✅':'③'} 魔王考卷領加倍金幣</span>
+        `;
+      }
+
+      grid.innerHTML = DY_CHECKIN_REWARDS.map((r, i) => {
+        const isClaimed = i < doneInCycle;
+        const isReady = (i === nextIdx);
+        const cls = `dy-ci-card ${r.day===7?'day7':''} ${isClaimed?'claimed':''} ${isReady?'today-ready':''}`;
+        const badge = isClaimed
+          ? `<span style="background:#16a34a;color:#fff;padding:1px 8px;border-radius:99px;font-size:0.65rem;font-weight:900;">✅ 已領</span>`
+          : (isReady ? `<span style="background:#f97316;color:#fff;padding:1px 8px;border-radius:99px;font-size:0.65rem;font-weight:900;">🔥 今日可領</span>` : `<span style="color:#64748b;font-size:0.65rem;font-weight:800;">待解鎖</span>`);
+        return `
+          <div class="${cls}">
+            <div style="font-size:0.74rem;font-weight:900;color:#0f172a;">${r.title}</div>
+            <img class="dy-ci-img" src="${r.img}" alt="${r.title}">
+            <div style="font-size:0.78rem;font-weight:900;color:#b45309;">${r.rewardTxt}</div>
+            ${badge}
+          </div>
+        `;
+      }).join("");
+
+      if (btn) {
+        if (claimedToday) {
+          btn.disabled = true;
+          btn.style.opacity = "0.65";
+          btn.textContent = "✅ 今日獎勵已領取！明天再來拿下一格大獎！";
+        } else {
+          btn.disabled = false;
+          btn.style.opacity = "1";
+          const rw = DY_CHECKIN_REWARDS[Math.min(doneInCycle, 6)];
+          btn.textContent = `🎁 立即領取【${rw.title}】：${rw.rewardTxt}！`;
+        }
+      }
+    }
+
+    window.claimDyDailyCheckin = function() {
+      const ci = ensureCheckinState();
+      if (!ci) return;
+      const today = getTodayIso();
+      if (ci.lastClaimDate === today) return;
+
+      const idx = Math.min(ci.cycleCount || 0, 6);
+      const rw = DY_CHECKIN_REWARDS[idx];
+      const g = userState.gamification;
+      if (rw.coins) g.coins = (g.coins || 0) + rw.coins;
+      if (rw.tickets) g.gachaTickets = (g.gachaTickets || 0) + rw.tickets;
+      if (rw.sr) g.srGoldTickets = (g.srGoldTickets || 0) + rw.sr;
+
+      ci.lastClaimDate = today;
+      ci.totalDays = (ci.totalDays || 0) + 1;
+      ci.cycleCount = (idx + 1 >= 7) ? 0 : (idx + 1);
+
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateGameHudValues === "function") updateGameHudValues();
+      if (typeof playSlotTone === "function") {
+        playSlotTone(660, 0.09, "triangle", 0.1);
+        setTimeout(() => playSlotTone(880, 0.12, "triangle", 0.1), 90);
+        setTimeout(() => playSlotTone(1175, 0.18, "triangle", 0.11), 180);
+      }
+      spawnDyCoinBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 16);
+      if (typeof showRobloxBadgeToast === "function") {
+        showRobloxBadgeToast("🎁", `簽到成功！【${rw.title}】`, `獲得 ${rw.rewardTxt}！累計簽到 ${ci.totalDays} 天！`);
+      }
+      renderDyCheckinModal();
+      syncDyLobbyDock();
+    };
+
+    function syncDyLobbyDock() {
+      const dock = document.getElementById("dyLobbyMainDock");
+      if (!dock) return;
+      const lobby = document.getElementById("gameLobbyScreen");
+      const stage = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "lobby";
+      const lobbyVis = !!(lobby && getComputedStyle(lobby).display !== "none" && stage === "lobby");
+      dock.classList.toggle("show", lobbyVis);
+
+      if (lobbyVis) {
+        const ci = ensureCheckinState();
+        const dot = document.getElementById("dyDockCheckinDot");
+        const sub = document.getElementById("dyDockCheckinSub");
+        if (ci && dot) {
+          const canClaim = (ci.lastClaimDate !== getTodayIso());
+          dot.style.display = canClaim ? "flex" : "none";
+          if (sub) sub.textContent = canClaim ? "可領大獎!" : `已簽 ${ci.totalDays || 0}天`;
+        }
+        const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+        const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W11";
+        const dk = (typeof userState !== "undefined" && userState && userState.activeKey) || "mon";
+        const qSub = document.getElementById("dyDockQuizSub");
+        if (qSub && g) {
+          qSub.textContent = (g.labQuizBuffDay === `${wk}_${dk}`) ? "⚡1.5x金幣中" : "闖關拿獎";
+        }
+      }
+    }
+
+    // 3D Lobby Center Haze Cleanup: slim down oversized yellow central fountain particles/beam so hero stays crisp
+    function purifyLobby3dHaze() {
+      const eng = window.__lobby3dEngine;
+      if (!eng || !eng.scene || eng.__dyV6Purified) return;
+      eng.__dyV6Purified = true;
+      try {
+        eng.scene.traverse(obj => {
+          if (obj.isPoints && obj.material && obj.material.size && obj.material.size >= 0.35) {
+            obj.material.size = 0.14;
+            obj.material.opacity = 0.55;
+            obj.material.needsUpdate = true;
+          }
+          if (obj.isMesh && obj.geometry && obj.geometry.type === "CylinderGeometry" && obj.material && obj.material.transparent) {
+            const pos = obj.position;
+            if (Math.hypot(pos.x, pos.z) < 2.0 && obj.material.opacity >= 0.12) {
+              obj.material.opacity = 0.06;
+              obj.material.needsUpdate = true;
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
+    // Hook awardDailyStampAndPoints so completing today's Notes Lab gives a REAL 1.5x Quiz Coin BUFF!
+    function hookQuizBuffReward() {
+      if (typeof window.awardDailyStampAndPoints === "function" && !window.awardDailyStampAndPoints.__dyV6BuffWrapped) {
+        const orig = window.awardDailyStampAndPoints;
+        const wrapped = function() {
+          const rw = orig.apply(this, arguments);
+          try {
+            const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+            const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W11";
+            const dk = (typeof userState !== "undefined" && userState && userState.activeKey) || "mon";
+            const dayTag = `${wk}_${dk}`;
+            if (g && rw && rw.coins > 0 && g.labQuizBuffDay === dayTag) {
+              g.labQuizBuffAppliedDays = g.labQuizBuffAppliedDays || {};
+              if (!g.labQuizBuffAppliedDays[dayTag]) {
+                g.labQuizBuffAppliedDays[dayTag] = true;
+                const bonus = Math.ceil(rw.coins * 0.5);
+                g.coins = (g.coins || 0) + bonus;
+                rw.coins += bonus;
+                rw.labBuffBonus = bonus;
+                if (typeof saveProgressState === "function") saveProgressState();
+                if (typeof showRobloxBadgeToast === "function") {
+                  showRobloxBadgeToast("⚡", "講義破防 BUFF 生效！金幣 ×1.5 倍！", `因為先通關今日互動講義，本場考卷額外爆賺 +${bonus} 🪙！`);
+                }
+              }
+            }
+          } catch (e) {}
+          return rw;
+        };
+        wrapped.__dyV6BuffWrapped = true;
+        window.awardDailyStampAndPoints = wrapped;
+      }
+    }
+
+    setInterval(() => {
+      syncDyLobbyDock();
+      purifyLobby3dHaze();
+      hookQuizBuffReward();
+    }, 400);
+    setTimeout(() => {
+      syncDyLobbyDock();
+      purifyLobby3dHaze();
+      hookQuizBuffReward();
+    }, 150);
+  })();
+  </script>
+<!-- DOUYIN_V6_VISUAL_JS_END -->
+<!-- NOTES_V6_DOUYIN_JS_START -->
+  <script>
+  (function() {
+    /* =========================================================================
+       🚀 NOTES V6 GAMIFIED POLISH & RETENTION ENGINE
+       - Villain Misconception Taunt + Bust VFX + Web Speech API Read-Aloud
+       - 30 Strictly Grounded Daily Question Variants (3 per lab x 10 labs)
+       - Daily-Scoped Rewards (visualLabsDailyDone[wk_day_lab])
+       - 3-Level Progressive Hints (replaces 2.5s lockout) + Combo Bonus
+       - Daily Lab Treasure Chest -> Free Gacha Ticket x1 + Real 1.5x Quiz BUFF
+       ========================================================================= */
+
+    const V6_LAB_CONTENT = {
+      intervals: {
+        boss: "😈 惡作劇小魔王 Seek",
+        taunt: "哈哈！從 1 樓爬到 5 樓當然是爬 5 段樓梯，兩端都種樹也一定跟間隔一樣多啦！",
+        busted: "💥 哇啊啊被打臉了！原來爬到 N 樓只爬 (N－1) 段，兩端都種才是間隔＋1！",
+        firstStep: "🎯 第一步：點選上方【兩端都種】並把間隔滑桿拉到 5，當場打臉魔王！",
+        variants: [
+          {
+            q: "道路全長分成 5 個相等間隔，「兩端都種樹」時一共會種幾棵樹？",
+            opts: [
+              { txt: "A. 4 棵（間隔－1）", ok: false },
+              { txt: "B. 5 棵（跟間隔一樣）", ok: false },
+              { txt: "C. 6 棵（間隔＋1）", ok: true }
+            ],
+            hints: [
+              "💡 提示 1：抬頭數數看畫布上「兩端都種」時，樹比間隔多 1 棵還是少 1 棵？",
+              "💡 提示 2：排除 4 棵！因為頭尾兩端都有種，開頭多 1 棵。",
+              "💡 提示 3：公式是「棵數 ＝ 間隔數 ＋ 1」，所以 5 ＋ 1 ＝ 6 棵！"
+            ],
+            exp: "兩端都種：棵數 ＝ 間隔數 ＋ 1（5＋1＝6 棵）。"
+          },
+          {
+            q: "從 1 樓爬樓梯到 5 樓，中間一共爬了幾段樓梯？",
+            opts: [
+              { txt: "A. 4 段（5－1）", ok: true },
+              { txt: "B. 5 段（直接看樓層）", ok: false },
+              { txt: "C. 6 段（5＋1）", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：把上方題型切到【爬樓梯】，看 1F 到 5F 中間有幾段黃色階梯。",
+              "💡 提示 2：1 樓不用爬，從 1F→2F 才算第 1 段！",
+              "💡 提示 3：樓層差公式「5 － 1 ＝ 4 段」！"
+            ],
+            exp: "爬樓梯從 1 樓到 N 樓，總段數 ＝ N － 1（5－1＝4 段）。"
+          },
+          {
+            q: "圓形花圃周圍分成 6 個相等間隔種樹（頭尾相接），一共種幾棵樹？",
+            opts: [
+              { txt: "A. 5 棵（間隔－1）", ok: false },
+              { txt: "B. 6 棵（棵數＝間隔數）", ok: true },
+              { txt: "C. 7 棵（間隔＋1）", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到【圓形】模式觀察，頭尾相接後還會多出一棵嗎？",
+              "💡 提示 2：圓形沒有端點，每 1 棵樹剛好配 1 個間隔。",
+              "💡 提示 3：封閉圓形「棵數 ＝ 間隔數」，所以 6 個間隔就是 6 棵！"
+            ],
+            exp: "圓形花圃頭尾相接：棵數 ＝ 間隔數（6 棵）。"
+          }
+        ]
+      },
+      scale_k2: {
+        boss: "😈 像素大魔王 1x1x1x1",
+        taunt: "哼！正方形邊長放大 3 倍，面積當然也只是放大 3 倍而已吧！",
+        busted: "💥 什麼？！面積居然暴增成 3×3＝9 倍！我的幾何護盾碎掉了！",
+        firstStep: "🎯 第一步：把放大倍率滑桿拉到 ×3，親眼看格子暴增打臉魔王！",
+        variants: [
+          {
+            q: "正方形的邊長變為原來的 3 倍，它的「面積」會變為原來的幾倍？",
+            opts: [
+              { txt: "A. 3 倍", ok: false },
+              { txt: "B. 6 倍", ok: false },
+              { txt: "C. 9 倍（3×3）", ok: true }
+            ],
+            hints: [
+              "💡 提示 1：看畫布右側放大後的格子總數，橫的變 3 格、直的也變 3 格！",
+              "💡 提示 2：面積是「邊長 × 邊長」，不是直接乘 2 喔。",
+              "💡 提示 3：倍率平方：3 × 3 ＝ 9 倍！"
+            ],
+            exp: "相似圖形邊長變 k 倍，面積變 k×k 倍（3×3＝9 倍）。"
+          },
+          {
+            q: "若把圓的半徑放大為原來的 2 倍，圓面積會變為原來的幾倍？",
+            opts: [
+              { txt: "A. 2 倍", ok: false },
+              { txt: "B. 4 倍（2×2）", ok: true },
+              { txt: "C. 8 倍", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：圓面積 ＝ 半徑 × 半徑 × 3.14，兩個半徑都變 2 倍！",
+              "💡 提示 2：2 倍的平方是多少呢？",
+              "💡 提示 3：2 × 2 ＝ 4 倍！"
+            ],
+            exp: "半徑變 2 倍，圓面積變 2×2＝4 倍。"
+          },
+          {
+            q: "甲、乙兩正方形的「面積比」是 1 : 9，那麼它們的「邊長比」是多少？",
+            opts: [
+              { txt: "A. 1 : 3", ok: true },
+              { txt: "B. 1 : 9", ok: false },
+              { txt: "C. 1 : 81", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：這題反過來問！哪個數字自己乘自己會等於 9？",
+              "💡 提示 2：面積比 ＝ 邊長比的平方，所以要反推回邊長。",
+              "💡 提示 3：因為 3 × 3 ＝ 9，所以邊長比是 1 : 3！"
+            ],
+            exp: "面積比 1:9 反推邊長比為 1:3（因為 3×3＝9）。"
+          }
+        ]
+      },
+      circle_pi: {
+        boss: "😈 圓滾滾魔王 Dough King",
+        taunt: "圓周長跟直徑沒什麼關係吧？展開來大概才 2 倍直徑而已！",
+        busted: "💥 驚呆了！不管圓多大，滾一圈永遠是直徑的 3.14 倍！",
+        firstStep: "🎯 第一步：拉動【展開進度】滑桿到 100%，讓圓滾一圈量出 3.14 倍！",
+        variants: [
+          {
+            q: "把圓滾動展開一圈，圓周長大約是「直徑」的幾倍？",
+            opts: [
+              { txt: "A. 2 倍", ok: false },
+              { txt: "B. 3.14 倍（圓周率 π）", ok: true },
+              { txt: "C. 6.28 倍", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：把畫布上的輪子滾到 100%，看底下刻度停在 3d 再多一點點！",
+              "💡 提示 2：6.28 是「半徑」的倍數，這題問的是「直徑」喔！",
+              "💡 提示 3：圓周長 ＝ 直徑 × 3.14，所以是 3.14 倍！"
+            ],
+            exp: "圓周長 ÷ 直徑 ＝ 圓周率 ≈ 3.14。"
+          },
+          {
+            q: "大圓的直徑是小圓的 2 倍，大圓的「圓周率」會變大嗎？",
+            opts: [
+              { txt: "A. 不變，永遠大約是 3.14", ok: true },
+              { txt: "B. 變成 6.28", ok: false },
+              { txt: "C. 變成 4 倍", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：試著改變畫布上的直徑滑桿，看看圓周率數字有沒有變？",
+              "💡 提示 2：圓周率是「比值」，大圓周長與直徑同時變大，比值不變！",
+              "💡 提示 3：任何大小的圓，圓周率永遠不變（約 3.14）！"
+            ],
+            exp: "圓周率是定值，不隨圓的大小改變，永遠約 3.14。"
+          },
+          {
+            q: "已知一個圓的「半徑」是 5 公分，求它的圓周長列式應為？",
+            opts: [
+              { txt: "A. 5 × 3.14", ok: false },
+              { txt: "B. 5 × 2 × 3.14", ok: true },
+              { txt: "C. 5 × 5 × 3.14", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：題目給的是「半徑」，求圓周長需要先變成「直徑」！",
+              "💡 提示 2：5 × 5 × 3.14 是求「圓面積」，不是圓周長喔！",
+              "💡 提示 3：直徑 ＝ 半徑 × 2，所以圓周長 ＝ 5 × 2 × 3.14！"
+            ],
+            exp: "圓周長 ＝ 直徑 × 3.14 ＝ 半徑 × 2 × 3.14。"
+          }
+        ]
+      },
+      sector_2r: {
+        boss: "😈 披薩怪盜 Figure",
+        taunt: "扇形周長就是弧長而已啦，旁邊那兩條半徑不用加進去吧！",
+        busted: "💥 哎呀被抓包！扇形周長一定要【弧長 ＋ 半徑 × 2】才封得起來！",
+        firstStep: "🎯 第一步：把步驟按鈕依序點到【③ 加上2條半徑】，拆穿披薩怪盜的陷阱！",
+        variants: [
+          {
+            q: "計算「扇形周長」時，除了圓弧長之外，還必須加上什麼才正確？",
+            opts: [
+              { txt: "A. 不用再加任何邊", ok: false },
+              { txt: "B. 加上 1 條半徑", ok: false },
+              { txt: "C. 加上 2 條半徑（半徑×2）", ok: true }
+            ],
+            hints: [
+              "💡 提示 1：看畫布上點到步驟 ③ 時，亮起紅光的直邊有幾條？",
+              "💡 提示 2：周長要繞圖形外圍一整圈，切開的披薩有兩側直邊！",
+              "💡 提示 3：扇形周長 ＝ 弧長 ＋ 半徑 × 2！"
+            ],
+            exp: "扇形周長 ＝ 弧長 ＋ 半徑 × 2（最常忘記加 2 條半徑！）。"
+          },
+          {
+            q: "圓心角 90° 的扇形，占整個圓的幾分之幾？",
+            opts: [
+              { txt: "A. 1/2 圓", ok: false },
+              { txt: "B. 1/4 圓", ok: true },
+              { txt: "C. 3/4 圓", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：整個圓的圓心角是 360°，把 90° ÷ 360° 約分！",
+              "💡 提示 2：90 × 4 ＝ 360。",
+              "💡 提示 3：90° / 360° ＝ 1/4 圓！"
+            ],
+            exp: "90° ÷ 360° ＝ 1/4 圓。"
+          },
+          {
+            q: "圓心角 270° 的扇形（佔 3/4 圓），它的面積公式是？",
+            opts: [
+              { txt: "A. 半徑 × 半徑 × 3.14 × 3/4", ok: true },
+              { txt: "B. 直徑 × 3.14 × 3/4", ok: false },
+              { txt: "C. 半徑 × 2 × 3.14", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：這題問的是「面積」，先想整個圓面積怎麼算？",
+              "💡 提示 2：直徑 × 3.14 是周長，圓面積要用半徑 × 半徑 × 3.14！",
+              "💡 提示 3：扇形面積 ＝ 半徑 × 半徑 × 3.14 × (270/360＝3/4)！"
+            ],
+            exp: "扇形面積 ＝ 整圓面積 × (圓心角/360°) ＝ 半徑×半徑×3.14×3/4。"
+          }
+        ]
+      },
+      ratio_bars: {
+        boss: "😈 亂算積木怪 Warden",
+        taunt: "哥哥的錢是弟弟的 3 倍，兩個人合起來當然就是 3 倍啦！幹嘛還要加 1 份？",
+        busted: "💥 積木對不齊了！原來弟弟是基準量 1 份，合起來（母子和）是 1＋3＝4 份，相差（母子差）是 3－1＝2 份！",
+        firstStep: "🎯 第一步：把比較量倍數拉到 3 倍，親眼看積木條算出母子和與母子差！",
+        variants: [
+          {
+            q: "哥哥的錢（比較量）是弟弟（基準量 1 份）的 3 倍，兩人「合計（母子和）」共有基準量的幾倍？",
+            opts: [
+              { txt: "A. 2 倍（3 份 － 1 份）", ok: false },
+              { txt: "B. 3 倍（只有比較量）", ok: false },
+              { txt: "C. 4 倍（1 份 ＋ 3 份）", ok: true }
+            ],
+            hints: [
+              "💡 提示 1：看畫布上的積木條，基準量佔 1 格、比較量佔 3 格，合起來共幾格？",
+              "💡 提示 2：2 倍是「相差（母子差）」，題目問的是「合計（母子和）」喔！",
+              "💡 提示 3：母子和公式＝基準量 × (1 ＋ 倍數) ＝ 1 ＋ 3 ＝ 4 倍！"
+            ],
+            exp: "母子和：基準量(1份) ＋ 比較量(3份) ＝ 4 份。"
+          },
+          {
+            q: "若比較量是基準量的 3 倍，兩人的「相差（母子差）」相當於基準量的幾倍？",
+            opts: [
+              { txt: "A. 2 倍（3 份 － 1 份）", ok: true },
+              { txt: "B. 3 倍", ok: false },
+              { txt: "C. 4 倍（1 份 ＋ 3 份）", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：比較量 3 格比基準量 1 格多出幾格？",
+              "💡 提示 2：求相差要用減法，不是加法喔！",
+              "💡 提示 3：母子差公式＝(倍數 － 1) ＝ 3 － 1 ＝ 2 倍！"
+            ],
+            exp: "母子差：比較量(3份) － 基準量(1份) ＝ 2 份。"
+          },
+          {
+            q: "小明（基準量）有 100 元，姊姊的錢是他的 3 倍，兩人共有幾元？",
+            opts: [
+              { txt: "A. 300 元", ok: false },
+              { txt: "B. 400 元（100 × (1＋3)）", ok: true },
+              { txt: "C. 200 元", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：先算兩人合起來共有幾份（1 份 ＋ 3 份 ＝ 4 份）！",
+              "💡 提示 2：300 元只是姊姊一個人的錢，還要加上小明的 100 元！",
+              "💡 提示 3：100 × (1 ＋ 3) ＝ 400 元！"
+            ],
+            exp: "母子和 ＝ 基準量 × (1＋倍數) ＝ 100 × 4 ＝ 400 元。"
+          }
+        ]
+      },
+      electromagnet: {
+        boss: "😈 機甲魔王 Mecha Robot",
+        taunt: "把線圈裡的軟鐵棒換成木棒一樣能吸迴紋針，電池反接磁極也不會變啦！",
+        busted: "💥 滋滋滋短路了！原來只有軟鐵棒能大幅增強磁力，電流反接真的會讓指北針反轉！",
+        firstStep: "🎯 第一步：把電池調到 2 顆＋線圈 60 圈並切【反接】，測試指北針反轉！",
+        variants: [
+          {
+            q: "關於電磁鐵磁力強弱，哪一種操作可以「明顯增強」磁力？",
+            opts: [
+              { txt: "A. 把軟鐵棒換成木棒或銅棒", ok: false },
+              { txt: "B. 增加電池串聯顆數與線圈匝數", ok: true },
+              { txt: "C. 把兩顆電池改為並聯", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：在畫布上切看看【串聯】vs【並聯】，再切【軟鐵棒】vs【銅棒】！",
+              "💡 提示 2：電池並聯電壓不變（吸力跟 1 顆一樣）；銅棒與木棒不能磁化。",
+              "💡 提示 3：增加串聯電池數、增加線圈匝數、放入軟鐵棒，磁力才會大增！"
+            ],
+            exp: "電磁鐵增強三要素：串聯更多電池、增加線圈圈數、放入軟鐵棒。"
+          },
+          {
+            q: "（N06 雙重變因考點）若把電池「反接」同時把電線從指北針「上方移到下方」，指北針偏轉方向會？",
+            opts: [
+              { txt: "A. 負負得正，方向維持不變！", ok: true },
+              { txt: "B. 變成完全不偏轉", ok: false },
+              { txt: "C. 一定會反轉", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：在畫布同時點【反接】＋【指北針下方】，看紅色磁針指向哪一邊！",
+              "💡 提示 2：單獨改一項會反轉，但兩項同時改會反轉兩次！",
+              "💡 提示 3：反轉兩次等於回到原方向（負負得正，維持不變）！"
+            ],
+            exp: "電流方向與電線位置同時改變＝雙重反轉＝負負得正，偏轉方向不變。"
+          },
+          {
+            q: "下列哪一種線圈軸心材料放入通電線圈後，最能明顯吸起大量迴紋針？",
+            opts: [
+              { txt: "A. 木棒", ok: false },
+              { txt: "B. 銅棒", ok: false },
+              { txt: "C. 軟鐵棒", ok: true }
+            ],
+            hints: [
+              "💡 提示 1：用畫布下方按鈕把軸心分別切到木棒、銅棒、軟鐵棒試吸看看！",
+              "💡 提示 2：銅雖然導電，但它不是磁性物質，無法被磁化增強磁場。",
+              "💡 提示 3：只有「軟鐵棒」容易磁化也容易消磁，是最佳電磁鐵軸心！"
+            ],
+            exp: "軟鐵棒能被通電線圈強烈磁化，大幅提升電磁鐵磁力。"
+          }
+        ]
+      },
+      science_river_mohs: {
+        boss: "😈 岩漿怪獸 Ender Dragon",
+        taunt: "滑石跟金剛石硬度差不多吧！而且河水越到下游石頭一定越大顆！",
+        busted: "💥 轟隆隆！原來滑石最軟(1)金剛石最硬(10)，下游鵝卵石才是最圓滑細小的！",
+        firstStep: "🎯 第一步：切到【摩氏硬度刮擦】選 10 號金剛石按下【開始互刮】，打臉怪獸！",
+        variants: [
+          {
+            q: "用摩氏硬度 10 的金剛石去刮硬度 7 的石英，哪一個會留下刮痕？",
+            opts: [
+              { txt: "A. 較軟的石英會被刮出痕跡", ok: true },
+              { txt: "B. 較硬的金剛石會被刮出痕跡", ok: false },
+              { txt: "C. 兩者都不會有痕跡", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：在畫布上把硬度 A/B 調成金剛石與石英，點【開始互刮】觀察！",
+              "💡 提示 2：口訣：「硬的刮傷軟的」！",
+              "💡 提示 3：石英硬度(7) < 金剛石(10)，所以較軟的石英會留下刮痕！"
+            ],
+            exp: "摩氏硬度口訣：硬度大者可刮傷硬度小者（滑石1最軟，金剛石10最硬）。"
+          },
+          {
+            q: "河流從上游到下游，河床石頭的形狀與大小會如何變化？",
+            opts: [
+              { txt: "A. 下游石頭最大、稜角最尖銳", ok: false },
+              { txt: "B. 上游大且有稜角 ➔ 下游變小且圓滑（鵝卵石/泥沙）", ok: true },
+              { txt: "C. 上中下游石頭都一模一樣", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到【河流三段】模式，看流速箭頭與石頭大小變化！",
+              "💡 提示 2：上游水流急、搬運力強，石頭一路滾動碰撞被磨圓磨小。",
+              "💡 提示 3：上游巨石有稜角 ➔ 中游圓石 ➔ 下游細沙與圓滑鵝卵石！"
+            ],
+            exp: "河流侵蝕搬運沉積：上游流速快石大稜角多；下游流速慢沉積細沙與圓石。"
+          },
+          {
+            q: "（N01/N02 地層與岩石）岩石受長期風化、侵蝕、搬運、沉積並膠結後形成的是？",
+            opts: [
+              { txt: "A. 火成岩", ok: false },
+              { txt: "B. 沉積岩（如砂岩、頁岩、石灰岩）", ok: true },
+              { txt: "C. 變質岩", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：注意題目關鍵字「搬運、沉積、膠結」！",
+              "💡 提示 2：火成岩是岩漿冷卻，變質岩是高溫高壓變質。",
+              "💡 提示 3：一層層堆積膠結形成的是「沉積岩」（常含化石與層理）！"
+            ],
+            exp: "風化侵蝕搬運沉積膠結形成沉積岩（砂岩、頁岩、石灰岩）。"
+          }
+        ]
+      },
+      chinese_rhetoric: {
+        boss: "😈 錯字妖怪 Figure",
+        taunt: "「水波映出山色、清風吹來」只是普通白描啦，哪有什麼感官摹寫跟修辭！",
+        busted: "💥 哎呦被拆穿了！誇飾、視覺摹寫、映襯比喻全都被你用螢光筆抓出來了！",
+        firstStep: "🎯 第一步：點選上方【誇飾法】並開啟【修辭透視螢光筆】，抓出課文修辭！",
+        variants: [
+          {
+            q: "第 10 課透過極度誇張的描寫把平凡道具寫得神乎其技，主要運用了哪種修辭？",
+            opts: [
+              { txt: "A. 誇飾法（並結合視覺摹寫）", ok: true },
+              { txt: "B. 設問法", ok: false },
+              { txt: "C. 頂真法", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到畫布上的【誇飾法（第10課）】卡片看看重點標記！",
+              "💡 提示 2：把現象極度放大、超出常理來製造驚奇效果。",
+              "💡 提示 3：就是「誇飾法」（結合生動的視覺摹寫）！"
+            ],
+            exp: "C08 第 10 課重點：運用誇飾法與視覺摹寫展現奇幻畫面感。"
+          },
+          {
+            q: "第 7 課將截然不同的事物或情境放在一起對照，凸顯鮮明差異，屬於哪種修辭？",
+            opts: [
+              { txt: "A. 類疊法", ok: false },
+              { txt: "B. 映襯法（對比凸顯）", ok: true },
+              { txt: "C. 呼告法", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到【映襯／比喻（第7課）】卡片觀察對比結構！",
+              "💡 提示 2：把相反或差異大的兩個面向並列「對照襯托」。",
+              "💡 提示 3：這是「映襯法」！"
+            ],
+            exp: "C05 第 7 課重點：透過映襯與比喻深化文章情感張力。"
+          },
+          {
+            q: "第 11 課描寫景物時，把看到的色彩、聽到的聲音、感受到的微風細膩寫出，屬於？",
+            opts: [
+              { txt: "A. 感官摹寫（視覺／聽覺／觸覺）", ok: true },
+              { txt: "B. 諧音雙關", ok: false },
+              { txt: "C. 倒裝句", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：看題目裡的「看、聽、感受」對應五官感受！",
+              "💡 提示 2：把五官體會到的細節描繪出來讓讀者身歷其境。",
+              "💡 提示 3：這就是「感官摹寫」！"
+            ],
+            exp: "C09 第 11 課重點：善用多重感官摹寫兼映襯，借物抒情。"
+          }
+        ]
+      },
+      social_taiwan: {
+        boss: "😈 排碳怪獸 Warden",
+        taunt: "都市柏油路和工廠越多越涼快啦！台灣經濟轉型根本沒變過！",
+        busted: "💥 哇太熱了！都市熱島效應真的要靠綠地、大眾運輸與再生能源來降溫！",
+        firstStep: "🎯 第一步：把時代切到【現代轉型】再切【綠能減碳】，看熱島指標變化！",
+        variants: [
+          {
+            q: "都市柏油路與冷氣廢熱集中，造成市區氣溫明顯高於郊區的現象稱為什麼？",
+            opts: [
+              { txt: "A. 溫室效應", ok: false },
+              { txt: "B. 都市熱島效應", ok: true },
+              { txt: "C. 梅雨滯留", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：看畫布右側的「🌡️ 熱島指標」從農村涼爽飆升到哪裡？",
+              "💡 提示 2：像一座被涼爽郊區包圍的「熱島」！",
+              "💡 提示 3：稱為「都市熱島效應」！"
+            ],
+            exp: "S01–S07 社會重點：建築密集與廢熱造成都市熱島效應，需靠綠化與綠能緩解。"
+          },
+          {
+            q: "台灣產業發展的歷史演進順序，下列何者正確？",
+            opts: [
+              { txt: "A. 農業時期 ➔ 工業加工出口 ➔ 高科技與綠能永續", ok: true },
+              { txt: "B. 高科技 ➔ 工業 ➔ 農業", ok: false },
+              { txt: "C. 一直都是重工業沒有改變", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：依序點擊畫布下方 3 個時代按鈕觀察演變！",
+              "💡 提示 2：早期以糖米農業為主，接著輕工業／十大建設，現代轉向半導體與永續。",
+              "💡 提示 3：正確順序為「農業 ➔ 工業 ➔ 高科技與綠能永續」！"
+            ],
+            exp: "台灣經濟由農業起步，歷經工業化與加工出口，邁向高科技與永續綠能。"
+          },
+          {
+            q: "面對氣候變遷與能源轉型，下列哪一項屬於「潔淨再生能源」？",
+            opts: [
+              { txt: "A. 燃煤發電", ok: false },
+              { txt: "B. 太陽能與離岸風力發電", ok: true },
+              { txt: "C. 柴油發電機", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到【綠能減碳】時代，看看畫布上出現了哪兩種發電設施？",
+              "💡 提示 2：燃煤與柴油都會排放大量二氧化碳，不是再生能源。",
+              "💡 提示 3：太陽能與風力發電屬於潔淨再生能源！"
+            ],
+            exp: "太陽能與風力發電為再生能源，有助減少碳排並緩解熱島與暖化。"
+          }
+        ]
+      },
+      english_food_phonics: {
+        boss: "😈 亂拼怪獸 1x1x1x1",
+        taunt: "英文問「你想要吃什麼」直接講 What you want 就好，主詞第三人稱也不用加 s 啦！",
+        busted: "💥 Oh no! 原來要有禮貌點餐用 What would you like? 第三人稱單數動詞要加 s/es！",
+        firstStep: "🎯 第一步：切換下方主題並點選主詞/動詞積木，組出正確英文句子！",
+        variants: [
+          {
+            q: "在餐廳禮貌詢問對方「您想要吃什麼？」，最道地的句型是？",
+            opts: [
+              { txt: "A. What would you like to eat?", ok: true },
+              { txt: "B. What you eating?", ok: false },
+              { txt: "C. Where is you eat?", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到畫布【飲食點餐】模式，看上方組合好的黃金句型！",
+              "💡 提示 2：would like 比 want 更有禮貌喔。",
+              "💡 提示 3：標準句型是「What would you like to eat?」！"
+            ],
+            exp: "E01–E06 重點：What would you like to eat? / I would like..."
+          },
+          {
+            q: "詢問「現在幾點了？」以及回答「7 點 30 分」，哪一組正確？",
+            opts: [
+              { txt: "A. What time is it? / It is seven thirty.", ok: true },
+              { txt: "B. How many time? / I am seven thirty.", ok: false },
+              { txt: "C. Who time is it? / They are seven thirty.", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：切到【日常作息】模式，看時間問句用哪個疑問詞！",
+              "💡 提示 2：回答時間主詞要用虛主詞 It。",
+              "💡 提示 3：What time is it? ➔ It is seven thirty."
+            ],
+            exp: "詢問時間：What time is it? 回答用 It is..."
+          },
+          {
+            q: "主詞是第三人稱單數（He / She）時，現在簡單式句子何者正確？",
+            opts: [
+              { txt: "A. He go to school at 7:00.", ok: false },
+              { txt: "B. He goes to school at 7:00.", ok: true },
+              { txt: "C. He going to school at 7:00.", ok: false }
+            ],
+            hints: [
+              "💡 提示 1：注意主詞是 He（第三人稱單數）！",
+              "💡 提示 2：現在簡單式遇到 He / She / It，動詞字尾要加 s 或 es。",
+              "💡 提示 3：go 遇到第三人稱單數要變成 goes ➔ He goes to school at 7:00."
+            ],
+            exp: "第三人稱單數（He/She/It）現在簡單式動詞須加 s/es（go ➔ goes）。"
+          }
+        ]
+      }
+    };
+
+    function getDayTag() {
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+      const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+      return `${wk}_${ak}`;
+    }
+
+    function getVariantIndexForLab(labId, swapOffset) {
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+      const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+      const dayMap = { mon: 0, tue: 1, wed: 2, thu: 0, fri: 1, sat: 2, sun: 0 };
+      const wkNum = parseInt(String(wk).replace(/\D/g, ""), 10) || 15;
+      const base = (wkNum + (dayMap[ak] || 0)) % 3;
+      return (base + (swapOffset || 0)) % 3;
+    }
+
+    function isDailyLabDone(labId) {
+      const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+      const st = window.__vlabState || {};
+      const dayTag = getDayTag();
+      if (st.__v6LastDayTag && st.__v6LastDayTag !== dayTag) {
+        st.poeDone = {};
+        st.v6WrongCount = {};
+        st.v6HintLevel = {};
+      }
+      st.__v6LastDayTag = dayTag;
+      const key = `${dayTag}_${labId}`;
+      if (st.v6DailyDone && st.v6DailyDone[key]) return true;
+      if (g && g.visualLabsDailyDone && g.visualLabsDailyDone[key]) return true;
+      if (st.poeDone && st.poeDone[labId]) return true;
+      return false;
+    }
+
+    window.speakV6LabText = function(text, isEng) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text || "").replace(/[😈💥🎯💡⚡🎁🔥]/g, ""));
+        u.lang = isEng ? "en-US" : "zh-TW";
+        u.rate = isEng ? 0.92 : 1.04;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+
+    function ensureTauntBar(labId) {
+      const wrap = document.getElementById("notesVisualLabHost");
+      const canvasWrap = wrap ? wrap.querySelector(".vlab-canvas-wrap") : document.querySelector(".vlab-canvas-wrap");
+      if (!canvasWrap || !canvasWrap.parentNode) return;
+      let bar = document.getElementById("vlabVillainTauntBar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "vlabVillainTauntBar";
+        canvasWrap.parentNode.insertBefore(bar, canvasWrap);
+      }
+      const cfg = V6_LAB_CONTENT[labId] || V6_LAB_CONTENT.intervals;
+      const st = window.__vlabState || {};
+      const busted = !!(st.taskDone && st.taskDone[labId]) || isDailyLabDone(labId);
+      bar.classList.toggle("busted", busted);
+      const isEng = (labId === "english_food_phonics");
+      const msg = busted ? cfg.busted : cfg.taunt;
+      const stepHint = busted ? "✅ 實驗條件達成！快點下方驗收題領金幣！" : `${cfg.firstStep}<span class="v6-ghost-hand">👈</span>`;
+      bar.innerHTML = `
+        <img class="v6-taunt-avatar" src="assets/ui_v6/icon_boss_taunt.webp" alt="Boss">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.78rem;font-weight:900;">${cfg.boss}：${msg}</div>
+          <div style="font-size:0.72rem;font-weight:800;margin-top:2px;color:${busted?'#166534':'#9a3412'};">${stepHint}</div>
+        </div>
+        <button type="button" class="v6-speak-btn" onclick="speakV6LabText(${JSON.stringify(msg)}, ${isEng})">🔊 朗讀</button>
+      `;
+    }
+
+    function getCurrentVariant(labId) {
+      const st = window.__vlabState || {};
+      st.v6SwapOffset = st.v6SwapOffset || {};
+      const cfg = V6_LAB_CONTENT[labId] || V6_LAB_CONTENT.intervals;
+      const vIdx = getVariantIndexForLab(labId, st.v6SwapOffset[labId] || 0);
+      return cfg.variants[vIdx] || cfg.variants[0];
+    }
+
+    window.claimV6DailyLabChest = function() {
+      const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+      if (!g) return;
+      const dayTag = getDayTag();
+      g.labDailyChestClaimed = g.labDailyChestClaimed || {};
+      if (g.labDailyChestClaimed[dayTag]) return;
+
+      g.labDailyChestClaimed[dayTag] = true;
+      g.gachaTickets = (g.gachaTickets || 0) + 1;
+      g.labQuizBuffDay = dayTag;
+      if (typeof saveProgressState === "function") saveProgressState();
+      if (typeof updateGameHudValues === "function") updateGameHudValues();
+      if (typeof playSlotTone === "function") {
+        playSlotTone(660, 0.09, "triangle", 0.1);
+        setTimeout(() => playSlotTone(880, 0.12, "triangle", 0.1), 90);
+        setTimeout(() => playSlotTone(1175, 0.2, "triangle", 0.12), 180);
+      }
+      if (typeof spawnDyCoinBurst === "function") spawnDyCoinBurst(window.innerWidth * 0.5, window.innerHeight * 0.55, 18);
+      if (typeof showRobloxBadgeToast === "function") {
+        showRobloxBadgeToast("🎁", "今日特訓大寶箱開啟！", "獲得 🎟️ 免費盲盒券 ×1 ＋ ⚡ 今日考場 1.5 倍金幣 BUFF！");
+      }
+      renderV6PoeOverride();
+    };
+
+    function renderV6PoeOverride() {
+      const st = window.__vlabState;
+      const box = document.getElementById("vlabPoeBox");
+      if (!st || !box) return;
+      const labId = st.activeId || "intervals";
+      ensureTauntBar(labId);
+
+      const doneTask = !!(st.taskDone && st.taskDone[labId]);
+      const doneToday = isDailyLabDone(labId);
+      const v = getCurrentVariant(labId);
+      const isEng = (labId === "english_food_phonics");
+
+      st.v6WrongCount = st.v6WrongCount || {};
+      st.v6HintLevel = st.v6HintLevel || {};
+      const wk = (typeof userState !== "undefined" && userState && userState.activeWeek) || "W15";
+      const ak = (typeof userState !== "undefined" && userState && userState.activeKey) || "wed";
+      const dayTag = `${wk}_${ak}`;
+      const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : {};
+      const isReview = Array.isArray(g.labReviewQueue) && g.labReviewQueue.includes(labId);
+
+      if (!doneTask && !doneToday) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.84rem;font-weight:900;color:#9a3412;">${isReview ? '🔥【復仇挑戰】' : '⚡'} 先動手拉動上方互動動畫打臉反派，即解鎖今日驗收題（+40🪙）！</span>
+            <span style="background:#f97316;color:#fff;border-radius:99px;padding:3px 11px;font-size:0.72rem;font-weight:900;box-shadow:0 2px 0 #c2410c;">⏳ 等待打臉中</span>
+          </div>`;
+        return;
+      }
+
+      if (doneToday) {
+        const plan = (typeof window.getDailyLabPlan === "function") ? window.getDailyLabPlan(wk, ak) : { labs: [labId] };
+        const allDailyDone = plan.labs.every(id => isDailyLabDone(id));
+        const nextPending = plan.labs.find(id => !isDailyLabDone(id));
+        const chestClaimed = !!(g.labDailyChestClaimed && g.labDailyChestClaimed[dayTag]);
+
+        if (allDailyDone && !chestClaimed) {
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="assets/ui_v6/icon_chest_gold.webp" style="width:52px;height:52px;border-radius:14px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(217,119,6,0.4);" alt="寶箱">
+                <div>
+                  <div style="font-size:0.95rem;font-weight:900;color:#b45309;">🎉 今日全部講義通關！特訓大寶箱已解鎖！</div>
+                  <div style="font-size:0.78rem;font-weight:800;color:#78350f;">立即開啟必得：🎟️ 免費盲盒券 ×1 ＋ ⚡ 今日考卷 1.5 倍金幣 BUFF！</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" id="v6ClaimDailyChestBtn" class="dy-btn dy-btn-gold dy-btn-shine" style="padding:10px 16px;font-size:0.86rem;" onclick="claimV6DailyLabChest()">🎁 開啟今日特訓寶箱！</button>
+                <button type="button" id="v3AllDoneQuizBtn" class="dy-btn dy-btn-orange" style="padding:10px 14px;font-size:0.84rem;" onclick="enterGameStage('quiz')">⚔️ 立刻進考卷 ➔</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const nextBtn = nextPending
+          ? `<button type="button" class="dy-btn dy-btn-sky" style="padding:8px 16px;font-size:0.84rem;" onclick="selectNotesVisualLab('${nextPending}')">➡️ 挑戰下一座講義怪</button>`
+          : `<button type="button" id="v3AllDoneQuizBtn" class="dy-btn dy-btn-orange dy-btn-shine" style="padding:9px 18px;font-size:0.86rem;" onclick="enterGameStage('quiz')">⚔️ 帶著 1.5x 金幣 BUFF 進考卷！</button>`;
+
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:0.9rem;font-weight:900;color:#15803d;">✅ 今日已成功打臉通關！（${chestClaimed ? '⚡ 1.5x 考場金幣 BUFF 已啟動！' : '繼續打臉下一站領特訓寶箱！'}）</div>
+              <div style="font-size:0.78rem;color:#334155;font-weight:800;margin-top:2px;">${v.exp}</div>
+            </div>
+            ${nextBtn}
+          </div>`;
+        return;
+      }
+
+      const hLv = st.v6HintLevel[labId] || 0;
+      const hintHtml = hLv > 0
+        ? `<div id="v6ProgressiveHintBox" style="margin-top:8px;padding:8px 11px;border-radius:12px;background:#fef9c3;border:2px solid #facc15;color:#713f12;font-size:0.78rem;font-weight:900;">
+            ${v.hints.slice(0, Math.min(hLv, 3)).map(h => `<div>${h}</div>`).join("")}
+            <div style="font-size:0.7rem;color:#9a3412;margin-top:3px;">（不鎖按鈕！馬上再選一次：${hLv >= 3 ? '已看第 3 級提示，答對領半額 +20🪙' : '答對仍可領滿額 +40🪙'}）</div>
+          </div>`
+        : "";
+
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div id="v6PoeQuestionText" style="font-size:0.88rem;font-weight:900;color:#9a3412;">${isReview ? '🔥 復仇題' : '🧠 破案驗收題'}（答對領 +40🪙）：${v.q}</div>
+          <button type="button" class="v6-speak-btn" onclick="speakV6LabText(${JSON.stringify(v.q)}, ${isEng})">🔊 唸題目</button>
+        </div>
+        <div class="vlab-poe-opts">
+          ${v.opts.map((op, i) => `<button type="button" class="vlab-poe-opt" onclick="answerVlabPoe(${i})">${op.txt}</button>`).join("")}
+        </div>
+        ${hintHtml}
+      `;
+    }
+
+    // Override answerVlabPoe with V6 Daily-Scoped + 3-Level Progressive Hints + Combo + Variant Swap
+    window.answerVlabPoe = function(optIdx) {
+      const st = window.__vlabState;
+      if (!st) return;
+      const labId = st.activeId || "intervals";
+      const v = getCurrentVariant(labId);
+      const op = v.opts[optIdx];
+      if (!op) return;
+
+      st.v6WrongCount = st.v6WrongCount || {};
+      st.v6HintLevel = st.v6HintLevel || {};
+      st.v6SwapOffset = st.v6SwapOffset || {};
+      st.v6DailyDone = st.v6DailyDone || {};
+
+      const g = (typeof userState !== "undefined" && userState && userState.gamification) ? userState.gamification : null;
+      const dayKey = `${getDayTag()}_${labId}`;
+
+      if (op.ok) {
+        const usedLv3Hint = (st.v6HintLevel[labId] || 0) >= 3;
+        const baseReward = usedLv3Hint ? 20 : 40;
+        st.v6Combo = usedLv3Hint ? 0 : ((st.v6Combo || 0) + 1);
+        const comboBonus = (!usedLv3Hint && st.v6Combo >= 2) ? Math.min(20, (st.v6Combo - 1) * 10) : 0;
+        const totalCoins = baseReward + comboBonus;
+
+        st.poeDone[labId] = true;
+        st.v6DailyDone[dayKey] = true;
+        st.v6HintLevel[labId] = 0;
+        st.v6WrongCount[labId] = 0;
+
+        if (g) {
+          g.visualLabsDone = g.visualLabsDone || {};
+          g.visualLabsDailyDone = g.visualLabsDailyDone || {};
+          g.visualLabsDone[labId] = true;
+          if (!g.visualLabsDailyDone[dayKey]) {
+            g.visualLabsDailyDone[dayKey] = true;
+            g.coins = (g.coins || 0) + totalCoins;
+            g.xp = (g.xp || 0) + 30;
+            if (Array.isArray(g.labReviewQueue)) {
+              g.labReviewQueue = g.labReviewQueue.filter(x => x !== labId);
+            }
+            if (typeof saveProgressState === "function") saveProgressState();
+            if (typeof updateGameHudValues === "function") updateGameHudValues();
+            if (typeof showRobloxBadgeToast === "function") {
+              const comboTxt = comboBonus > 0 ? `（含 🔥${st.v6Combo}連擊 +${comboBonus}🪙）` : "";
+              showRobloxBadgeToast("💥", "迷思擊破！打臉成功！", `獲得 +${totalCoins}🪙${comboTxt}！全破今日講義再領免費盲盒券！`);
+            }
+          }
+        }
+        if (typeof spawnDyCoinBurst === "function") spawnDyCoinBurst(window.innerWidth * 0.5, window.innerHeight * 0.65, 14);
+        if (typeof playSlotTone === "function") {
+          playSlotTone(660, 0.08, "triangle", 0.09);
+          setTimeout(() => playSlotTone(990, 0.14, "triangle", 0.09), 90);
+        }
+        if (typeof window.renderNotesVisualLabPanel === "function") window.renderNotesVisualLabPanel();
+        renderV6PoeOverride();
+        if (typeof renderNotesChargeBanner === "function") renderNotesChargeBanner();
+      } else {
+        st.v6Combo = 0;
+        st.v6WrongCount[labId] = (st.v6WrongCount[labId] || 0) + 1;
+        st.v6HintLevel[labId] = Math.min(3, (st.v6HintLevel[labId] || 0) + 1);
+        // After 3 wrong guesses, swap to another grounded variant to prevent blind guessing
+        if (st.v6WrongCount[labId] >= 3) {
+          st.v6WrongCount[labId] = 0;
+          st.v6HintLevel[labId] = 1;
+          st.v6SwapOffset[labId] = ((st.v6SwapOffset[labId] || 0) + 1) % 3;
+        }
+        if (g) {
+          g.labReviewQueue = Array.isArray(g.labReviewQueue) ? g.labReviewQueue : [];
+          if (!g.labReviewQueue.includes(labId)) g.labReviewQueue.push(labId);
+          if (typeof saveProgressState === "function") saveProgressState();
+        }
+        if (typeof playSlotTone === "function") playSlotTone(240, 0.12, "triangle", 0.07);
+        renderV6PoeOverride();
+      }
+    };
+
+    // Hook into renderNotesVisualLabPanel & vlabUpdateParam so V6 Taunt + Poe Box stay synced
+    function attachV6NotesHooks() {
+      if (typeof window.renderNotesVisualLabPanel === "function" && !window.renderNotesVisualLabPanel.__v6DouyinWrapped) {
+        const orig = window.renderNotesVisualLabPanel;
+        const wrapped = function() {
+          const ret = orig.apply(this, arguments);
+          renderV6PoeOverride();
+          return ret;
+        };
+        wrapped.__v6DouyinWrapped = true;
+        window.renderNotesVisualLabPanel = wrapped;
+      }
+      if (typeof window.vlabUpdateParam === "function" && !window.vlabUpdateParam.__v6DouyinWrapped) {
+        const origU = window.vlabUpdateParam;
+        const wrappedU = function() {
+          const ret = origU.apply(this, arguments);
+          renderV6PoeOverride();
+          return ret;
+        };
+        wrappedU.__v6DouyinWrapped = true;
+        window.vlabUpdateParam = wrappedU;
+      }
+      if (typeof window.selectNotesVisualLab === "function" && !window.selectNotesVisualLab.__v6DouyinWrapped) {
+        const origS = window.selectNotesVisualLab;
+        const wrappedS = function() {
+          const ret = origS.apply(this, arguments);
+          renderV6PoeOverride();
+          return ret;
+        };
+        wrappedS.__v6DouyinWrapped = true;
+        window.selectNotesVisualLab = wrappedS;
+      }
+    }
+
+    // Track body.stage-notes class for mobile first-fold compaction
+    function syncStageNotesClass() {
+      const stg = (typeof userState !== "undefined" && userState && userState.gameStage) ? userState.gameStage : "";
+      document.body.classList.toggle("stage-notes", stg === "notes");
+    }
+
+    setInterval(() => {
+      attachV6NotesHooks();
+      syncStageNotesClass();
+      if (document.getElementById("notesVisualLabHost") && !document.getElementById("vlabVillainTauntBar")) {
+        renderV6PoeOverride();
+      }
+    }, 350);
+    setTimeout(() => { attachV6NotesHooks(); syncStageNotesClass(); renderV6PoeOverride(); }, 200);
+  })();
+  </script>
+<!-- NOTES_V6_DOUYIN_JS_END -->
 </body>
 </html>
