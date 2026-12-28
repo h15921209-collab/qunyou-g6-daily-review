@@ -1,19 +1,16 @@
 /* ============================================================================
- * gba_rpg_lobby.js
- * Classic Dragon Quest / Pokemon GBA-style 2D RPG Lobby + Turn-Based Battle
- * Powered by Phaser 3.80.1 (CANVAS, pixelArt:true, roundPixels:true, 32px tilemap)
- * - 100% bound to REAL userState, Firebase RTDB sync, Login/PIN, Lv.999,
- *   XP, Coins, Tickets, Inventory/Items, Daily Quests, Notes Gate & 433Q Drill.
- * - Independent Turn-Based Battle Mode: does NOT deduct exam scores; correct
- *   answers grant REAL XP & Coins saved to userState + Firebase!
+ * gba_rpg_lobby.js (HD-2D Octopath Traveler / Dragon Quest XI Edition)
+ * - Uses breathtaking HD-2D WebP art (assets/hd2d/village_map.webp, battle_bg.webp,
+ *   6 cutout monster WebPs + hero battle WebP — 640 KB total!)
+ * - Clickable landmark pins + smooth keyboard/tap hero walking across the village
+ * - Epic HD-2D turn-based battle modal (independent challenge, grants REAL XP/Coins)
  * - 3-Mode Smart BGM: Lobby (Roblox chill) / Battle (Boss RPG) / Focus (Lo-Fi)
+ * - 100% bound to REAL userState, Firebase RTDB sync, Login/PIN, Lv.999 & Items!
  * ============================================================================ */
 (function () {
   "use strict";
   if (window.__gbaRpgLobbyLoaded) return;
   window.__gbaRpgLobbyLoaded = true;
-
-  var TILE = 32, MAP_W = 24, MAP_H = 16, VIEW_W = 640, VIEW_H = 384;
 
   /* ===== 3-Mode Smart BGM Manager ===== */
   var BGM_LOBBY = [
@@ -32,7 +29,7 @@
     return BGM_LOBBY[bgmIdx % BGM_LOBBY.length];
   }
   function syncBgmUi() {
-    var b = document.getElementById("gbaBgmBtn"), t = document.getElementById("gbaBgmTxt");
+    var b = document.getElementById("hdBgmBtn"), t = document.getElementById("hdBgmTxt");
     if (!b || !t) return;
     if (bgmMuted) { b.classList.add("muted"); t.textContent = "音樂關"; }
     else { b.classList.remove("muted"); t.textContent = curBgm().label; }
@@ -69,57 +66,10 @@
   document.addEventListener("pointerdown", function () { if (!bgmUnlocked) { bgmUnlocked = true; if (!bgmMuted) applyBgm(true); } }, { once: true, passive: true });
   document.addEventListener("keydown", function () { if (!bgmUnlocked) { bgmUnlocked = true; if (!bgmMuted) applyBgm(true); } }, { once: true, passive: true });
 
-  /* ===== Tilemap & 14 Spaced NPCs ===== */
-  var MAP_STR = [
-    "777777777777777777777777",
-    "7088800000AAA00000999007",
-    "70BBB00000BGB00000BBB007",
-    "70BDB00000BFB00000BDB007",
-    "700300003333333000030007",
-    "700333333000003333330027",
-    "760300603000003060030227",
-    "70030000300H003000030227",
-    "709990003333333000EEE227",
-    "70BBB0003000003000BBB007",
-    "70BDB0003000003000BDB007",
-    "700300003333333000030067",
-    "7223333330AAA03333330447",
-    "7222206030BGB03060004447",
-    "722200003333333000004447",
-    "777777777777777777777777",
-  ];
-  var CHAR_MAP = { "0":0,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"A":10,"B":11,"D":12,"H":13,"E":14,"F":15,"G":11 };
-  var MAP_DATA = MAP_STR.map(function (row, y) {
-    return row.split("").map(function (ch, x) {
-      if (y === 2 && x === 11) return 11;
-      if (y === 3 && x === 11) return 15;
-      if (y === 13 && x === 11) return 12;
-      return CHAR_MAP[ch] !== undefined ? CHAR_MAP[ch] : 0;
-    });
-  });
-  var SOLID_TILES = [4, 5, 7, 8, 9, 10, 11, 13, 14];
-
-  var NPC_DEFS = [
-    { id: "daily",   name: "📅 每日關卡板", x: 9,  y: 5,  frame: 36, desc: "查看今日 3 項每日關卡任務與連續天數！", actionLabel: "📅 打開每日關卡", action: function () { callSafe("openDailyQuestsModal"); } },
-    { id: "notes",   name: "📖 講義充能師", x: 13, y: 5,  frame: 35, desc: "第一關：完成今日魔法講義與翻卡，音樂自動切換為輕柔 Lo-Fi！", actionLabel: "📖 進入今日講義", action: function () { setBgmMode("focus"); callSafe("enterGameStage", "notes"); } },
-    { id: "quiz",    name: "⚔️ 魔王考場官", x: 11, y: 6,  frame: 33, desc: "第二關：挑戰今日魔王考場，賺真實 XP、金幣與扭蛋券！", actionLabel: "⚔️ 進入魔王考場", action: function () { setBgmMode("focus"); callSafe("enterGameStage", "quiz"); } },
-    { id: "drill",   name: "🎯 選科特訓師", x: 14, y: 7,  frame: 34, desc: "433 題不重複洗牌選科特訓！自由挑社會/自然/國語/數學/英語！", actionLabel: "🎯 開始 433 題選科特訓", action: function () { setBgmMode("focus"); callSafe("openDrill"); } },
-    { id: "shop",    name: "🛒 商店抽卡師", x: 8,  y: 7,  frame: 22, desc: "用賺來的金幣與抽獎券抽獎兌換獎勵！", actionLabel: "🛒 打開商店／抽卡", action: function () { callSafe("openRewardModal", "shop"); } },
-    { id: "armory",  name: "🎒 裝備稱號師", x: 8,  y: 9,  frame: 23, desc: "管理武器、防具、寵物、造型與 Lv.999 榮耀稱號！", actionLabel: "🎒 打開物品／裝備庫", action: function () { callSafe("openRewardModal", "armory"); } },
-    { id: "account", name: "👤 帳號密碼官", x: 14, y: 9,  frame: 32, desc: "檢視目前登入帳號、PIN 密碼切換與 Firebase 雲端同步！", actionLabel: "👤 帳號登入／切換", action: function () { callSafe("openAccountModal", "login", false); } },
-    { id: "nurse",   name: "💖 回復噴泉",   x: 11, y: 9,  frame: 37, desc: "村莊中央愛心噴泉！勇者精神補滿，隨時再去高草叢挑戰獨立戰鬥！", actionLabel: "⚔️ 立即遇怪開戰", action: function () { startBattle("mixed", 5, false); } },
-    { id: "social",  name: "🌏 社會老師",   x: 3,  y: 4,  frame: 16, desc: "社會康軒單元 3～4（100 題）！要跟迷思史萊姆來一場獨立回合制對決嗎？", actionLabel: "⚔️ 對決社會迷思史萊姆", action: function () { startBattle("social", 5, false); } },
-    { id: "science", name: "🔬 自然博士",   x: 19, y: 4,  frame: 17, desc: "自然南一單元 3～4（100 題）！挑戰結晶岩石怪賺真實 XP 與金幣！", actionLabel: "⚔️ 對決結晶岩石怪", action: function () { startBattle("science", 5, false); } },
-    { id: "chinese", name: "📖 國語老師",   x: 3,  y: 11, frame: 18, desc: "國語南一第 7～12 課（81 題）！打敗錯字小幽靈賺真實 XP 與金幣！", actionLabel: "⚔️ 對決錯字小幽靈", action: function () { startBattle("chinese", 5, false); } },
-    { id: "english", name: "🔤 英語老師",   x: 19, y: 11, frame: 20, desc: "英語 Super Fun 7（60 題）！擊敗亂拼小蝠，Let's fight!", actionLabel: "⚔️ 對決亂拼小蝠", action: function () { startBattle("english", 5, false); } },
-    { id: "math",    name: "📐 數學老師",   x: 11, y: 14, frame: 19, desc: "數學翰林單元 5～8（92 題，無圓面積）！挑戰算式魔像！", actionLabel: "⚔️ 對決算式魔像", action: function () { startBattle("math", 5, false); } },
-    { id: "gym",     name: "👑 魔王道館",   x: 11, y: 4,  frame: 21, desc: "獨立挑戰模式：20 題五科混合【暗黑大魔王】！不扣原考場分數，答對賺真實 XP 與金幣！", actionLabel: "👑 挑戰暗黑大魔王 (20題)", action: function () { startBattle("mixed", 20, true); } },
-  ];
-
   function callSafe(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
     if (typeof window[fn] === "function") {
-      try { return window[fn].apply(window, args); } catch (e) { console.warn("[GBA-RPG]", fn, e); }
+      try { return window[fn].apply(window, args); } catch (e) { console.warn("[HD2D]", fn, e); }
     }
     if (fn === "openDrill") window.location.href = "g6_subject_drill.html";
     return null;
@@ -157,7 +107,6 @@
     };
   }
 
-  /* ===== Award REAL XP & Coins (Independent Challenge Mode — never touches exam scores!) ===== */
   function grantRealBattleReward(dxp, dcoins) {
     try {
       if (typeof window.userState === "undefined" || !window.userState) return false;
@@ -168,31 +117,37 @@
       if (typeof window.saveProgressState === "function") window.saveProgressState(false);
       syncHud();
       return true;
-    } catch (e) {
-      console.warn("[GBA-RPG] reward save warn:", e);
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
-  /* ===== Lazy 433-Question Bank Loader ===== */
+  /* ===== Map Landmarks precisely aligned to assets/hd2d/village_map.webp ===== */
+  var LANDMARKS = [
+    { id: "boss",    x: 50, y: 17, cls: "gold",   icon: "👑", label: "魔王道館", sub: "20題Boss", desc: "前方就是黃金王城【期末大考魔王道館】！挑戰獨立 20 題五科混合【暗黑龍王】，不扣原考場分數，贏取真實 XP 與金幣！", actLabel: "👑 挑戰暗黑龍王 (20題)", act: function () { startBattle("mixed", 20, true); } },
+    { id: "social",  x: 24, y: 31, cls: "red",    icon: "🌏", label: "社會地球村", sub: "100題", desc: "紅瓦屋【社會地球村】（康軒單元 3～4，100 題）！要跟水晶史萊姆展開回合制對決嗎？", actLabel: "⚔️ 對決水晶史萊姆", act: function () { startBattle("social", 5, false); } },
+    { id: "science", x: 74, y: 31, cls: "blue",   icon: "🔬", label: "自然實驗室", sub: "100題", desc: "藍瓦屋【自然實驗室】（南一單元 3～4，100 題）！挑戰苔岩翡翠魔像賺真實 XP！", actLabel: "⚔️ 對決苔岩魔像", act: function () { startBattle("science", 5, false); } },
+    { id: "daily",   x: 50, y: 47, cls: "amber",  icon: "📅", label: "每日關卡", sub: "中央廣場", desc: "陽光噴泉中央廣場！查看今日 3 項每日關卡任務與連續挑戰獎勵。", actLabel: "📅 打開每日關卡", act: function () { callSafe("openDailyQuestsModal"); } },
+    { id: "notes",   x: 34, y: 51, cls: "sky",    icon: "📖", label: "魔法講義", sub: "第一關", desc: "進入今日動畫講義與翻卡關卡，背景音樂自動切換為輕柔 Lo-Fi！", actLabel: "📖 進入今日講義", act: function () { setBgmMode("focus"); callSafe("enterGameStage", "notes"); } },
+    { id: "quiz",    x: 66, y: 51, cls: "rose",   icon: "⚔️", label: "魔王考場", sub: "第二關", desc: "進入今日正式魔王考場，完成今日挑戰賺取真實 XP、金幣與扭蛋券！", actLabel: "⚔️ 進入魔王考場", act: function () { setBgmMode("focus"); callSafe("enterGameStage", "quiz"); } },
+    { id: "chinese", x: 21, y: 66, cls: "green",  icon: "📖", label: "國語書本屋", sub: "81題", desc: "綠瓦屋【國語書本屋】（南一第 7～12 課，81 題）！與提燈書靈來一場回合制對決！", actLabel: "⚔️ 對決提燈書靈", act: function () { startBattle("chinese", 5, false); } },
+    { id: "english", x: 80, y: 66, cls: "teal",   icon: "🔤", label: "英語字母屋", sub: "60題", desc: "青瓦屋【英語字母屋】（Super Fun 7，60 題）！擊敗星芒奧術蝠吧！", actLabel: "⚔️ 對決星芒奧術蝠", act: function () { startBattle("english", 5, false); } },
+    { id: "math",    x: 50, y: 84, cls: "gold",   icon: "📐", label: "數學幾何殿", sub: "92題", desc: "金頂學院【數學幾何殿】（翰林單元 5～8，無圓面積，92 題）！挑戰黃金齒輪魔像！", actLabel: "⚔️ 對決黃金齒輪魔像", act: function () { startBattle("math", 5, false); } },
+    { id: "wild",    x: 91, y: 42, cls: "wild",   icon: "🌿", label: "草叢遇怪", sub: "隨機", desc: "東側陽光草地！走進這裡會隨機遇見各科魔物，贏得真實 XP 與金幣！", actLabel: "⚔️ 立即隨機遇怪", act: function () { var s = ["social","science","chinese","math","english"]; startBattle(s[Math.floor(Math.random()*s.length)], 5, false); } },
+  ];
+
+  /* ===== Lazy 433-Question Bank ===== */
   var qBank = null;
   function loadQuestions() {
     if (qBank) return Promise.resolve(qBank);
-    return fetch("assets/pixel_rpg/q433.json")
-      .then(function (r) { return r.json(); })
-      .then(function (arr) { qBank = arr; return arr; });
+    return fetch("assets/pixel_rpg/q433.json").then(function (r) { return r.json(); }).then(function (a) { qBank = a; return a; });
   }
   function shuffle(a) {
     a = a.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
   function pickDeck(all, subj, count) {
     var pool = subj === "mixed" ? all : all.filter(function (q) { return q.subject === subj; });
-    var key = "g6gba_seen_" + subj;
+    var key = "g6hd2d_seen_" + subj;
     var seen = [];
     try { seen = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
     var seenSet = new Set(seen);
@@ -204,31 +159,16 @@
     return picked;
   }
 
-  /* ===== Turn-Based Battle Engine (Dragon Quest / Pokemon GBA style) ===== */
+  /* ===== HD-2D Turn-Based Battle Engine ===== */
   var MONS = {
-    social:  { name: "迷思史萊姆", idx: 0 },
-    science: { name: "結晶岩石怪", idx: 1 },
-    chinese: { name: "錯字小幽靈", idx: 2 },
-    math:    { name: "算式魔像",   idx: 3 },
-    english: { name: "亂拼小蝠",   idx: 4 },
-    mixed:   { name: "暗黑大魔王", idx: 5 },
+    social:  { name: "水晶史萊姆",   img: "assets/hd2d/mon_slime.webp" },
+    science: { name: "苔岩翡翠魔像", img: "assets/hd2d/mon_rock.webp" },
+    chinese: { name: "提燈書靈幽幽", img: "assets/hd2d/mon_ghost.webp" },
+    math:    { name: "黃金齒輪魔像", img: "assets/hd2d/mon_math.webp" },
+    english: { name: "星芒奧術蝠",   img: "assets/hd2d/mon_bat.webp" },
+    mixed:   { name: "暗黑水晶龍王", img: "assets/hd2d/mon_boss.webp" },
   };
   var battle = null;
-  var monsterImg = new Image();
-  monsterImg.src = "assets/pixel_rpg/gba_monsters.png";
-
-  function drawMonFrame(cvId, idx) {
-    var cv = document.getElementById(cvId);
-    if (!cv) return;
-    var c = cv.getContext("2d");
-    c.imageSmoothingEnabled = false;
-    c.clearRect(0, 0, 64, 64);
-    if (monsterImg.complete && monsterImg.naturalWidth > 0) {
-      c.drawImage(monsterImg, idx * 64, 0, 64, 64, 0, 0, 64, 64);
-    } else {
-      monsterImg.onload = function () { drawMonFrame(cvId, idx); };
-    }
-  }
 
   function startBattle(subj, count, isBoss) {
     closeDialog();
@@ -241,441 +181,359 @@
         enemyHp: deck.length * 20, enemyMaxHp: deck.length * 20,
         xpEarned: 0, coinsEarned: 0, isBoss: !!isBoss, mon: mon, answered: false
       };
-      var modal = document.getElementById("gbaBattleModal");
+      var modal = document.getElementById("hdBattleModal");
       if (!modal) return;
-      document.getElementById("gbaBTitle").textContent = isBoss ? "👑 魔王道館・獨立挑戰（20題）" : "⚔️ 野生【" + mon.name + "】出現了！";
-      document.getElementById("gbaBResult").style.display = "none";
-      document.getElementById("gbaBQBox").style.display = "block";
-      document.getElementById("gbaBOpts").style.display = "grid";
-      drawMonFrame("gbaEnemyCv", mon.idx);
-      drawMonFrame("gbaHeroCv", 6);
+      document.getElementById("hdBTitle").textContent = isBoss ? "👑 王城決戰・暗黑水晶龍王 (20題)" : "⚔️ 遭遇【" + mon.name + "】！";
+      document.getElementById("hdEnemyImg").src = mon.img;
+      document.getElementById("hdBResult").style.display = "none";
+      document.getElementById("hdBQBox").style.display = "block";
+      document.getElementById("hdBOpts").style.display = "grid";
       modal.classList.add("show");
-      renderBattleTurn();
-    }).catch(function () {
-      window.location.href = "g6_subject_drill.html";
-    });
+      renderTurn();
+    }).catch(function () { window.location.href = "g6_subject_drill.html"; });
   }
 
   function syncBattleBars() {
     if (!battle) return;
-    var snap = readSnap();
-    document.getElementById("gbaEName").textContent = battle.mon.name;
-    document.getElementById("gbaEProg").textContent = Math.min(battle.idx + 1, battle.deck.length) + "/" + battle.deck.length;
-    var ep = Math.max(0, Math.round(battle.enemyHp / battle.enemyMaxHp * 100));
-    document.getElementById("gbaEHp").style.width = ep + "%";
-    document.getElementById("gbaHName").textContent = snap.displayName + " Lv." + snap.lv;
-    document.getElementById("gbaHHpTxt").textContent = battle.heroHp + "/" + battle.heroMaxHp;
-    document.getElementById("gbaHHp").style.width = Math.max(0, Math.round(battle.heroHp / battle.heroMaxHp * 100)) + "%";
+    var s = readSnap();
+    document.getElementById("hdEName").textContent = battle.mon.name;
+    document.getElementById("hdEProg").textContent = Math.min(battle.idx + 1, battle.deck.length) + " / " + battle.deck.length;
+    document.getElementById("hdEHp").style.width = Math.max(0, Math.round(battle.enemyHp / battle.enemyMaxHp * 100)) + "%";
+    document.getElementById("hdHName").textContent = s.displayName + " Lv." + s.lv;
+    document.getElementById("hdHHpTxt").textContent = battle.heroHp + "/" + battle.heroMaxHp;
+    document.getElementById("hdHHp").style.width = Math.max(0, Math.round(battle.heroHp / battle.heroMaxHp * 100)) + "%";
   }
 
-  function renderBattleTurn() {
+  function renderTurn() {
     battle.answered = false;
     var q = battle.deck[battle.idx];
     syncBattleBars();
-    document.getElementById("gbaBLog").textContent = "第 " + (battle.idx + 1) + "/" + battle.deck.length + " 回合！答對發動攻擊賺真實 XP 與金幣（不扣原考場分數）";
-    document.getElementById("gbaBQ").innerHTML = "<span class='gba-unit-tag'>" + (q.unit || battle.subj) + "</span> " + q.q;
-    document.getElementById("gbaBExp").style.display = "none";
-    document.getElementById("gbaBNext").style.display = "none";
+    document.getElementById("hdBLog").textContent = "第 " + (battle.idx + 1) + " 回合！答對發動斬擊賺真實 XP 與金幣（獨立模式・不扣原考場分數）";
+    document.getElementById("hdBQ").innerHTML = "<span class='hd-unit'>" + (q.unit || battle.subj) + "</span> " + q.q;
+    document.getElementById("hdBExp").style.display = "none";
+    document.getElementById("hdBNext").style.display = "none";
     var opts = shuffle(q.options.map(function (t, i) { return { t: t, ok: i === q.ans - 1 }; }));
-    var box = document.getElementById("gbaBOpts");
+    var box = document.getElementById("hdBOpts");
     box.innerHTML = "";
     opts.forEach(function (o, i) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "gba-opt";
+      btn.className = "hd-opt";
       btn.dataset.ok = o.ok ? "1" : "0";
-      btn.innerHTML = "①②③④"[i] + " " + o.t;
-      btn.onclick = function () { answerBattle(btn, o, q); };
+      btn.innerHTML = "<span class='hd-ok'>" + "①②③④"[i] + "</span> " + o.t;
+      btn.onclick = function () { answerTurn(btn, o, q); };
       box.appendChild(btn);
     });
   }
 
-  function answerBattle(btn, opt, q) {
+  function answerTurn(btn, opt, q) {
     if (!battle || battle.answered) return;
     battle.answered = true;
-    document.querySelectorAll("#gbaBOpts .gba-opt").forEach(function (b) {
+    document.querySelectorAll("#hdBOpts .hd-opt").forEach(function (b) {
       b.disabled = true;
       if (b.dataset.ok === "1") b.classList.add("right");
     });
-    var hs = document.getElementById("gbaHeroCv"), es = document.getElementById("gbaEnemyCv");
+    var hs = document.getElementById("hdHeroImg"), es = document.getElementById("hdEnemyImg");
     if (opt.ok) {
       battle.score++;
       battle.enemyHp = Math.max(0, battle.enemyHp - 20);
       battle.xpEarned += 10; battle.coinsEarned += 15;
       grantRealBattleReward(10, 15);
       hs.classList.add("lunge"); es.classList.add("hit");
-      setTimeout(function () { hs.classList.remove("lunge"); es.classList.remove("hit"); }, 220);
-      document.getElementById("gbaBLog").textContent = "💥 效果拔群！勇者獲得 +10 XP、+15🪙（已同步原存檔）";
+      setTimeout(function () { hs.classList.remove("lunge"); es.classList.remove("hit"); }, 260);
+      document.getElementById("hdBLog").textContent = "✨ 聖光斬擊命中！獲得 +10 XP、+15 金幣（已同步原帳號存檔）";
     } else {
       btn.classList.add("wrong");
       battle.heroHp = Math.max(0, battle.heroHp - 18);
-      es.classList.add("lunge"); hs.classList.add("hit");
-      setTimeout(function () { es.classList.remove("lunge"); hs.classList.remove("hit"); }, 220);
-      document.getElementById("gbaBLog").textContent = "💢 被【" + battle.mon.name + "】反擊 -18 HP！（不影響原本考場分數）";
+      es.classList.add("lunge-left"); hs.classList.add("hit");
+      setTimeout(function () { es.classList.remove("lunge-left"); hs.classList.remove("hit"); }, 260);
+      document.getElementById("hdBLog").textContent = "💥 【" + battle.mon.name + "】發動反擊 -18 HP！（不影響原考場分數）";
     }
     syncBattleBars();
-    var exp = document.getElementById("gbaBExp");
+    var exp = document.getElementById("hdBExp");
     exp.innerHTML = (opt.ok ? "🎉 答對了！" : "💡 正確答案：<b>" + q.options[q.ans - 1] + "</b><br>") + (q.exp || "");
     exp.style.display = "block";
     var end = battle.heroHp <= 0 || battle.idx + 1 >= battle.deck.length;
-    var nb = document.getElementById("gbaBNext");
-    nb.textContent = end ? "🏆 查看戰鬥結算" : "下一回合 ➔";
+    var nb = document.getElementById("hdBNext");
+    nb.textContent = end ? "🏆 戰鬥結算" : "下一回合 ➔";
     nb.style.display = "flex";
-    nb.onclick = function () {
-      if (end) finishBattle();
-      else { battle.idx++; renderBattleTurn(); }
-    };
+    nb.onclick = function () { if (end) finishBattle(); else { battle.idx++; renderTurn(); } };
   }
 
   function finishBattle() {
-    var bonusXp = battle.score * 2;
-    var bonusCoins = battle.isBoss ? 50 : 10;
-    battle.xpEarned += bonusXp; battle.coinsEarned += bonusCoins;
-    grantRealBattleReward(bonusXp, bonusCoins);
-    document.getElementById("gbaBQBox").style.display = "none";
-    document.getElementById("gbaBOpts").style.display = "none";
-    document.getElementById("gbaBExp").style.display = "none";
-    document.getElementById("gbaBNext").style.display = "none";
-    var res = document.getElementById("gbaBResult");
-    res.style.display = "block";
-    res.innerHTML =
-      "<div style='font-size:1.6rem;font-weight:900;color:#b45309'>🏆 " + (battle.heroHp <= 0 ? "勇者撤退回村！" : "戰鬥勝利！") + "</div>" +
-      "<p style='font-weight:800;margin:8px 0'>答對 " + battle.score + " / " + battle.deck.length + " 題｜本場共賺取 <b>+" + battle.xpEarned + " XP</b>、<b>+" + battle.coinsEarned + "🪙</b>（已存檔至原帳號）</p>" +
-      "<button type='button' class='gba-btn mint' style='padding:10px 22px' onclick='window.GbaRpgLobby.closeBattle()'>🏡 返回冒險村</button>";
+    var bx = battle.score * 2, bc = battle.isBoss ? 50 : 10;
+    battle.xpEarned += bx; battle.coinsEarned += bc;
+    grantRealBattleReward(bx, bc);
+    document.getElementById("hdBQBox").style.display = "none";
+    document.getElementById("hdBOpts").style.display = "none";
+    document.getElementById("hdBExp").style.display = "none";
+    document.getElementById("hdBNext").style.display = "none";
+    var r = document.getElementById("hdBResult");
+    r.style.display = "block";
+    r.innerHTML =
+      "<div style='font-size:1.65rem;font-weight:900;color:#fde68a;margin-bottom:6px'>🏆 " + (battle.heroHp <= 0 ? "勇者凱旋撤退！" : "討伐成功！") + "</div>" +
+      "<p style='color:#f8fafc;font-weight:700;margin:8px 0 14px'>答對 " + battle.score + " / " + battle.deck.length + " 題｜共獲得 <b style='color:#fde68a'>+" + battle.xpEarned + " XP</b>、<b style='color:#6ee7b7'>+" + battle.coinsEarned + " 金幣</b>（已寫入原存檔）</p>" +
+      "<button type='button' class='hd-btn gold' style='padding:11px 26px;font-size:1rem' onclick='window.GbaRpgLobby.closeBattle()'>🏡 返回冒險村莊</button>";
   }
 
   function closeBattle() {
-    var m = document.getElementById("gbaBattleModal");
+    var m = document.getElementById("hdBattleModal");
     if (m) m.classList.remove("show");
     battle = null;
     setBgmMode("lobby");
     syncHud();
   }
 
-  /* ===== Shell HTML & Crisp GBA Styles ===== */
+  /* ===== Hero Map Marker smooth position (keyboard + tap) ===== */
+  var heroPos = { x: 50, y: 58 };
+  var activeLandmark = null;
+
+  function moveHeroTo(px, py) {
+    heroPos.x = Math.max(8, Math.min(92, px));
+    heroPos.y = Math.max(18, Math.min(88, py));
+    var el = document.getElementById("hdMapHero");
+    if (el) { el.style.left = heroPos.x + "%"; el.style.top = heroPos.y + "%"; }
+  }
+
+  function openDialog(lm) {
+    activeLandmark = lm;
+    moveHeroTo(lm.x, Math.min(88, lm.y + 6));
+    document.getElementById("hdDlgName").textContent = lm.icon + " " + lm.label;
+    document.getElementById("hdDlgTxt").textContent = lm.desc;
+    var acts = document.getElementById("hdDlgActs");
+    acts.innerHTML = "";
+    var b1 = document.createElement("button");
+    b1.type = "button"; b1.className = "hd-btn gold"; b1.textContent = lm.actLabel;
+    b1.onclick = function () { closeDialog(); lm.act(); };
+    var b2 = document.createElement("button");
+    b2.type = "button"; b2.className = "hd-btn ghost"; b2.textContent = "稍後再來";
+    b2.onclick = closeDialog;
+    acts.appendChild(b1); acts.appendChild(b2);
+    document.getElementById("hdDlg").classList.add("show");
+  }
+  function closeDialog() {
+    activeLandmark = null;
+    var d = document.getElementById("hdDlg");
+    if (d) d.classList.remove("show");
+  }
+
+  /* ===== Styles (Octopath Traveler / DQ11 Warm Gold & Slate Parchment) ===== */
   function injectStyles() {
-    if (document.getElementById("gbaRpgStyles")) return;
+    if (document.getElementById("hd2dStyles")) return;
     var st = document.createElement("style");
-    st.id = "gbaRpgStyles";
+    st.id = "hd2dStyles";
     st.textContent =
-      ".gba-root{max-width:980px;margin:0 auto;padding:8px 10px 28px;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#1f2937;}" +
-      ".gba-root *,.gba-modal *{box-sizing:border-box;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}" +
-      ".gba-hud{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#fffdf6;border:3.5px solid #2b2438;border-radius:12px;padding:7px 11px;margin-bottom:8px;box-shadow:inset 0 0 0 2px #f1e3c4,0 4px 0 #7a9c72;}" +
-      ".gba-hud-l,.gba-hud-r{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}" +
-      ".gba-lv{background:#ffd85c;border:2.5px solid #2b2438;border-radius:7px;padding:2px 8px;font-weight:900;font-size:.92rem;}" +
-      ".gba-title{background:#fde7f0;border:2px solid #2b2438;border-radius:7px;padding:2px 7px;font-weight:800;font-size:.76rem;color:#9d2455;}" +
-      ".gba-pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #2b2438;border-radius:7px;padding:2px 7px;font-weight:900;font-size:.78rem;}" +
-      ".gba-xpbar{width:54px;height:8px;background:#e5e7eb;border:1.5px solid #2b2438;border-radius:4px;overflow:hidden;display:inline-block;}" +
-      ".gba-xpbar>i{display:block;height:100%;background:#f59e0b;width:0%;}" +
-      ".gba-btn{border:2.5px solid #2b2438;border-radius:9px;padding:6px 10px;font-weight:900;font-size:.8rem;color:#1f2937;background:#ffd85c;box-shadow:0 3px 0 #c78a14;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:transform .08s ease;}" +
-      ".gba-btn:active{transform:scale(.94);}" +
-      ".gba-btn.sky{background:#7dd3fc;box-shadow:0 3px 0 #1e88c9;}" +
-      ".gba-btn.mint{background:#6ee7b7;box-shadow:0 3px 0 #1f9d73;}" +
-      ".gba-btn.pink{background:#ff9bb8;box-shadow:0 3px 0 #cc4b76;}" +
-      ".gba-btn.purple{background:#c4b5fd;box-shadow:0 3px 0 #7454d1;}" +
-      ".gba-btn.white{background:#fff;box-shadow:0 3px 0 #cbd5e1;}" +
-      ".gba-btn.muted{color:#94a3b8;background:#f1f5f9;box-shadow:0 3px 0 #cbd5e1;}" +
-      ".gba-stage{position:relative;background:#2b2438;border:4.5px solid #2b2438;border-radius:14px;overflow:hidden;box-shadow:0 5px 0 #7a9c72;aspect-ratio:20/12;}" +
-      "#gbaPhaserHost{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#6cc05c;}" +
-      "#gbaPhaserHost canvas{image-rendering:pixelated !important;image-rendering:crisp-edges !important;max-width:100%;max-height:100%;touch-action:none;}" +
-      ".gba-zone{position:absolute;top:8px;left:8px;background:rgba(43,36,56,.9);color:#ffd85c;border:2px solid #fff;border-radius:7px;padding:3px 9px;font-weight:900;font-size:.78rem;pointer-events:none;z-index:5;}" +
-      ".gba-tip{position:absolute;top:8px;right:8px;background:#fffdf6;border:2.5px solid #2b2438;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.78rem;display:none;cursor:pointer;z-index:6;}" +
-      ".gba-tip.show{display:block;}" +
-      ".gba-dlg{position:absolute;left:10px;right:10px;bottom:10px;background:#fffdf6;border:3.5px solid #2b2438;border-radius:12px;padding:10px 12px;display:none;z-index:10;box-shadow:inset 0 0 0 2px #cbd5e1;}" +
-      ".gba-dlg.show{display:block;}" +
-      ".gba-dlg-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}" +
-      ".gba-dlg-name{background:#2b2438;color:#ffd85c;padding:2px 9px;border-radius:5px;font-weight:900;font-size:.82rem;}" +
-      ".gba-dlg-txt{font-weight:800;font-size:.92rem;line-height:1.45;margin-bottom:8px;}" +
-      ".gba-dlg-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}" +
-      ".gba-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;background:#fffdf6;border:3.5px solid #2b2438;border-radius:12px;padding:8px 12px;box-shadow:inset 0 0 0 2px #f1e3c4,0 4px 0 #7a9c72;}" +
-      ".gba-dpad{display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:38px 38px 38px;gap:3px;}" +
-      ".gba-dp{border:2.5px solid #2b2438;border-radius:7px;background:#374151;color:#fff;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:none;}" +
-      ".gba-dp.c{background:#1f2937;border-radius:50%;pointer-events:none;}" +
-      ".gba-qgrid{flex:1;min-width:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}" +
-      ".gba-ab{display:flex;align-items:center;gap:10px;}" +
-      ".gba-ab-btn{width:54px;height:54px;border-radius:50%;border:3.5px solid #2b2438;font-size:1.1rem;font-weight:900;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}" +
-      ".gba-ab-btn small{font-size:.58rem;margin-top:2px;}" +
-      ".gba-ab-btn.a{background:#ef4444;box-shadow:0 3px 0 #991b1b;}" +
-      ".gba-ab-btn.b{background:#f59e0b;color:#1f2937;box-shadow:0 3px 0 #b45309;margin-top:12px;}" +
-      /* GBA Turn-Based Battle Modal */
-      ".gba-modal{position:fixed;inset:0;background:rgba(30,24,42,.74);z-index:99990;display:none;align-items:center;justify-content:center;padding:10px;overflow-y:auto;}" +
-      ".gba-modal.show{display:flex;}" +
-      ".gba-card{width:min(760px,96vw);max-height:92vh;overflow-y:auto;background:#fffdf6;border:4px solid #2b2438;border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 3px #f1e3c4;}" +
-      ".gba-arena{position:relative;height:185px;border:3.5px solid #2b2438;border-radius:12px;background:linear-gradient(180deg,#87d6fb 0%,#d7f5a8 62%,#76c968 100%);overflow:hidden;margin:10px 0;}" +
-      ".gba-plat{position:absolute;border-radius:50%;background:rgba(66,142,60,.45);border:2px solid rgba(46,102,42,.4);}" +
-      ".gba-plat.e{width:140px;height:36px;top:86px;right:20px;}" +
-      ".gba-plat.h{width:150px;height:38px;bottom:8px;left:18px;}" +
-      ".gba-ehud,.gba-hhud{position:absolute;background:#fffdf6;border:3px solid #2b2438;border-radius:9px;padding:5px 10px;min-width:195px;}" +
-      ".gba-ehud{top:10px;left:10px;}.gba-hhud{bottom:10px;right:10px;}" +
-      ".gba-nrow{display:flex;justify-content:space-between;font-weight:900;font-size:.84rem;gap:8px;}" +
-      ".gba-hpbar{height:10px;background:#e5e7eb;border:2px solid #2b2438;border-radius:4px;overflow:hidden;margin-top:4px;}" +
-      ".gba-hpbar>i{display:block;height:100%;background:#22c55e;width:100%;transition:width .22s ease;}" +
-      ".gba-spr{position:absolute;width:104px;height:104px;image-rendering:pixelated;transition:transform .16s ease,opacity .16s ease;}" +
-      ".gba-spr.e{top:10px;right:36px;}.gba-spr.h{bottom:10px;left:40px;}" +
-      ".gba-spr.hit{transform:translateX(10px);opacity:.4;}" +
-      ".gba-spr.lunge{transform:translate(22px,-8px) scale(1.08);}" +
-      ".gba-log{background:#2b2438;color:#ffd85c;border-radius:8px;padding:7px 12px;font-weight:900;font-size:.86rem;margin-bottom:8px;}" +
-      ".gba-q{font-size:1.02rem;font-weight:900;line-height:1.5;margin:6px 0 8px;}" +
-      ".gba-unit-tag{background:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:5px;font-size:.78rem;}" +
-      ".gba-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}" +
-      ".gba-opt{text-align:left;border:3px solid #2b2438;background:#fff;border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #cbd5e1;}" +
-      ".gba-opt.right{background:#dcfce7;border-color:#15803d;}.gba-opt.wrong{background:#ffe4e6;border-color:#be123c;}" +
-      ".gba-exp{display:none;background:#fffbeb;border:2.5px solid #d97706;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:.86rem;font-weight:700;line-height:1.5;}" +
-      "@media (max-width:700px){.gba-qgrid{grid-template-columns:repeat(2,1fr);}.gba-opts{grid-template-columns:1fr;}}";
+      ".hd-root{max-width:1120px;margin:0 auto;padding:10px 12px 26px;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;color:#f8fafc;}" +
+      ".hd-root *,.hd-modal *{box-sizing:border-box;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}" +
+      /* Ornate DQ11/Octopath Dark-Gold HUD */
+      ".hd-hud{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:linear-gradient(180deg,#2b211a,#1b1410);border:2px solid #d4a657;border-radius:14px;padding:8px 14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,0.35);}" +
+      ".hd-hl,.hd-hr{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}" +
+      ".hd-acc{background:#3b2d22;border:1.5px solid #e0b96a;color:#fef3c7;border-radius:9px;padding:4px 10px;font-weight:900;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}" +
+      ".hd-lv{background:linear-gradient(180deg,#fcd34d,#d97706);color:#1c1917;border-radius:8px;padding:3px 9px;font-weight:900;font-size:.9rem;}" +
+      ".hd-title{color:#fde68a;font-size:.8rem;font-weight:800;padding:2px 6px;border-left:2px solid #785d37;}" +
+      ".hd-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(212,166,87,0.45);border-radius:8px;padding:3px 8px;font-size:.82rem;font-weight:800;color:#fef9c3;display:inline-flex;align-items:center;gap:4px;}" +
+      ".hd-xpbar{width:64px;height:7px;background:#3f3126;border-radius:99px;overflow:hidden;display:inline-block;}" +
+      ".hd-xpbar>i{display:block;height:100%;background:#f59e0b;width:0%;}" +
+      ".hd-btn{border:1.5px solid #d4a657;border-radius:10px;padding:7px 12px;font-weight:900;font-size:.83rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .1s ease;}" +
+      ".hd-btn:active{transform:scale(0.95);}" +
+      ".hd-btn.gold{background:linear-gradient(180deg,#fbbf24,#d97706);color:#1c1917;border-color:#fef08a;}" +
+      ".hd-btn.blue{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;border-color:#93c5fd;}" +
+      ".hd-btn.rose{background:linear-gradient(180deg,#f43f5e,#be123c);color:#fff;border-color:#fda4af;}" +
+      ".hd-btn.mint{background:linear-gradient(180deg,#10b981,#047857);color:#fff;border-color:#6ee7b7;}" +
+      ".hd-btn.ghost{background:#2d2219;color:#fde68a;border-color:#a17d45;}" +
+      ".hd-btn.muted{color:#9ca3af;background:#26201b;border-color:#574838;}" +
+      /* HD-2D Full-Bleed Village Stage */
+      ".hd-map-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:3px solid #d4a657;box-shadow:0 10px 28px rgba(0,0,0,0.45);background:#2d3a24;}" +
+      ".hd-map-img{width:100%;height:100%;object-fit:cover;display:block;}" +
+      /* Warm golden drifting sun motes (6 elements max -> 60 FPS!) */
+      ".hd-mote{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,244,184,0.85);box-shadow:0 0 8px rgba(255,220,120,0.9);pointer-events:none;animation:hdFloat 6s ease-in-out infinite;will-change:transform,opacity;}" +
+      "@keyframes hdFloat{0%,100%{transform:translateY(0) scale(0.8);opacity:0.45;}50%{transform:translateY(-22px) scale(1.2);opacity:0.95;}}" +
+      /* Interactive Landmark Pins */
+      ".hd-pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(27,20,16,0.9);border:2px solid #e0b96a;color:#fef3c7;font-weight:900;font-size:.82rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.45);transition:transform .14s ease,border-color .14s ease;white-space:nowrap;z-index:4;}" +
+      ".hd-pin:hover{transform:translate(-50%,-54%) scale(1.06);border-color:#fef08a;}" +
+      ".hd-pin small{background:rgba(212,166,87,0.28);color:#fde68a;padding:1px 6px;border-radius:999px;font-size:.7rem;}" +
+      ".hd-pin.gold{border-color:#fbbf24;background:rgba(66,38,10,0.92);}" +
+      ".hd-pin.wild{border-color:#4ade80;background:rgba(16,48,24,0.9);}" +
+      /* Walking Hero Badge on Map */
+      ".hd-map-hero{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:54px;height:54px;pointer-events:none;z-index:5;transition:left .22s ease,top .22s ease;}" +
+      ".hd-map-hero img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,0.55));animation:hdBob 1.8s ease-in-out infinite;}" +
+      "@keyframes hdBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}" +
+      /* Classic JRPG Dialog Box */
+      ".hd-dlg{position:absolute;left:16px;right:16px;bottom:14px;background:linear-gradient(180deg,rgba(36,26,18,0.96),rgba(20,14,10,0.98));border:2.5px solid #e0b96a;border-radius:14px;padding:12px 16px;display:none;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,0.6);}" +
+      ".hd-dlg.show{display:block;}" +
+      ".hd-dlg-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}" +
+      ".hd-dlg-name{color:#fcd34d;font-weight:900;font-size:1rem;}" +
+      ".hd-dlg-txt{color:#f8fafc;font-size:.94rem;font-weight:600;line-height:1.5;margin-bottom:10px;}" +
+      ".hd-dlg-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}" +
+      /* Compact Bottom Quick Bar */
+      ".hd-dock{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px;}" +
+      /* Epic HD-2D Turn-Based Battle Modal */
+      ".hd-modal{position:fixed;inset:0;background:rgba(12,9,7,0.82);z-index:99990;display:none;align-items:center;justify-content:center;padding:10px;overflow-y:auto;}" +
+      ".hd-modal.show{display:flex;}" +
+      ".hd-card{width:min(860px,96vw);max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#261c15,#18110c);border:3px solid #d4a657;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.7);color:#f8fafc;}" +
+      ".hd-arena{position:relative;width:100%;aspect-ratio:16/8.2;border-radius:14px;overflow:hidden;border:2.5px solid #e0b96a;background:#1e293b;margin:10px 0;}" +
+      ".hd-arena-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}" +
+      ".hd-hero-spr{position:absolute;left:10%;bottom:4%;height:68%;max-width:34%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,0.55));transition:transform .2s ease,opacity .2s ease;z-index:3;}" +
+      ".hd-enemy-spr{position:absolute;right:10%;bottom:16%;height:66%;max-width:36%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,0.55));animation:hdIdle 2.2s ease-in-out infinite;transition:transform .2s ease,opacity .2s ease;z-index:3;}" +
+      "@keyframes hdIdle{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}" +
+      ".hd-hero-spr.lunge{transform:translate(65px,-18px) scale(1.08);}" +
+      ".hd-enemy-spr.lunge-left{transform:translate(-65px,10px) scale(1.08);}" +
+      ".hd-hero-spr.hit,.hd-enemy-spr.hit{opacity:0.4;transform:scale(0.95);}" +
+      ".hd-ehud,.hd-hhud{position:absolute;background:rgba(24,18,13,0.92);border:2px solid #e0b96a;border-radius:10px;padding:6px 12px;min-width:210px;z-index:5;}" +
+      ".hd-ehud{top:10px;left:12px;}.hd-hhud{bottom:10px;right:12px;}" +
+      ".hd-nrow{display:flex;justify-content:space-between;font-weight:900;font-size:.86rem;color:#fef3c7;gap:10px;}" +
+      ".hd-hpbar{height:10px;background:#3f3126;border-radius:99px;overflow:hidden;margin-top:5px;border:1px solid #a17d45;}" +
+      ".hd-hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);width:100%;transition:width .25s ease;}" +
+      ".hd-log{background:rgba(255,255,255,0.07);border:1.5px solid #a17d45;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.88rem;color:#fde68a;margin-bottom:8px;}" +
+      ".hd-q{font-size:1.05rem;font-weight:800;line-height:1.55;margin:6px 0 10px;color:#fff;}" +
+      ".hd-unit{background:#3b2d22;border:1px solid #d4a657;color:#fde68a;padding:2px 8px;border-radius:6px;font-size:.78rem;margin-right:4px;}" +
+      ".hd-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}" +
+      ".hd-opt{text-align:left;background:#2a2018;border:2px solid #8a6c3e;color:#f8fafc;border-radius:11px;padding:11px 13px;font-size:.94rem;font-weight:700;cursor:pointer;transition:transform .08s ease,border-color .12s ease;}" +
+      ".hd-opt:hover:not(:disabled){border-color:#fde68a;background:#3a2b1f;}" +
+      ".hd-opt.right{background:#064e3b;border-color:#34d399;color:#ecfdf5;}" +
+      ".hd-opt.wrong{background:#7f1d1d;border-color:#f87171;color:#fef2f2;}" +
+      ".hd-exp{display:none;background:#2d2217;border:1.5px solid #fbbf24;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:.88rem;color:#fef3c7;line-height:1.5;}" +
+      "@media (max-width:860px){.hd-dock{grid-template-columns:repeat(3,1fr);}.hd-pin{padding:3px 7px;font-size:.7rem;}.hd-pin small{display:none;}}" +
+      "@media (max-width:600px){.hd-opts{grid-template-columns:1fr;}.hd-ehud,.hd-hhud{min-width:140px;padding:4px 8px;}}";
     document.head.appendChild(st);
   }
 
-  function buildShellHTML() {
+  function buildHTML() {
+    var pinsHtml = LANDMARKS.map(function (lm) {
+      return "<button type='button' class='hd-pin " + lm.cls + "' data-lm='" + lm.id + "' style='left:" + lm.x + "%;top:" + lm.y + "%'>" +
+        lm.icon + " " + lm.label + " <small>" + lm.sub + "</small></button>";
+    }).join("");
+    var motesHtml = [
+      [14,22,0],[28,44,1.2],[46,28,2.1],[62,56,0.7],[76,24,1.8],[86,62,2.7]
+    ].map(function (m) {
+      return "<span class='hd-mote' style='left:" + m[0] + "%;top:" + m[1] + "%;animation-delay:" + m[2] + "s'></span>";
+    }).join("");
     return (
-      '<div id="gbaRpgRoot" class="gba-root">' +
-        '<header class="gba-hud">' +
-          '<div class="gba-hud-l">' +
-            '<button type="button" class="gba-pill" id="gbaAccBtn" style="cursor:pointer;background:#e0f2fe">👤 <b id="gbaName">讀取中</b></button>' +
-            '<span class="gba-lv" id="gbaLv">Lv.1</span>' +
-            '<span class="gba-title" id="gbaTitle">見習小書生</span>' +
-            '<span class="gba-pill">⭐ <span class="gba-xpbar"><i id="gbaXpFill"></i></span> <b id="gbaXp">0</b></span>' +
-            '<span class="gba-pill">🪙 <b id="gbaCoins">0</b></span>' +
-            '<span class="gba-pill">🎫 <b id="gbaTk">0</b></span>' +
-            '<span class="gba-pill">🎒 <b id="gbaItems">0</b></span>' +
-            '<span class="gba-pill">🔥 <b id="gbaStreak">0</b>天</span>' +
-          '</div>' +
-          '<div class="gba-hud-r">' +
-            '<button type="button" class="gba-btn sky" id="gbaBgmBtn">🎵 <span id="gbaBgmTxt">Brookhaven</span></button>' +
-            '<button type="button" class="gba-btn white" id="gbaNextBgmBtn">⏭ 換曲</button>' +
-            '<button type="button" class="gba-btn pink" id="gbaWildBtn">⚔️ 遇怪挑戰</button>' +
-          '</div>' +
-        '</header>' +
-        '<main class="gba-stage">' +
-          '<div id="gbaPhaserHost"></div>' +
-          '<div class="gba-zone" id="gbaZone">🏡 新甲勇者村</div>' +
-          '<button type="button" class="gba-tip" id="gbaTip">💬 按 [A] 對話</button>' +
-          '<div class="gba-dlg" id="gbaDlg">' +
-            '<div class="gba-dlg-hdr"><span class="gba-dlg-name" id="gbaDlgName">NPC</span><button type="button" class="gba-btn white" id="gbaDlgClose" style="padding:2px 8px">✕</button></div>' +
-            '<div class="gba-dlg-txt" id="gbaDlgTxt"></div>' +
-            '<div class="gba-dlg-acts" id="gbaDlgActs"></div>' +
-          '</div>' +
-        '</main>' +
-        '<section class="gba-ctrl">' +
-          '<div class="gba-dpad">' +
-            '<div></div><button type="button" class="gba-dp" data-dir="up">▲</button><div></div>' +
-            '<button type="button" class="gba-dp" data-dir="left">◀</button><div class="gba-dp c"></div><button type="button" class="gba-dp" data-dir="right">▶</button>' +
-            '<div></div><button type="button" class="gba-dp" data-dir="down">▼</button><div></div>' +
-          '</div>' +
-          '<div class="gba-qgrid">' +
-            '<button type="button" class="gba-btn mint" onclick="openDailyQuestsModal()">📅 <span id="gbaDailyLbl">每日關卡</span></button>' +
-            '<button type="button" class="gba-btn sky" onclick="window.GbaRpgLobby.setBgmMode(\'focus\');enterGameStage(\'notes\')">📖 今日講義</button>' +
-            '<button type="button" class="gba-btn" onclick="window.GbaRpgLobby.setBgmMode(\'focus\');enterGameStage(\'quiz\')">⚔️ 魔王考場</button>' +
-            '<button type="button" class="gba-btn pink" onclick="window.GbaRpgLobby.setBgmMode(\'focus\');location.href=\'g6_subject_drill.html\'">🎯 選科433題</button>' +
-            '<button type="button" class="gba-btn purple" onclick="openRewardModal(\'armory\')">🎒 物品裝備</button>' +
-            '<button type="button" class="gba-btn" onclick="openRewardModal(\'shop\')">🛒 抽卡商店</button>' +
-            '<button type="button" class="gba-btn white" onclick="openAccountModal(\'login\',false)">👤 帳號密碼</button>' +
-            '<button type="button" class="gba-btn white" onclick="window.GbaRpgLobby.startBattle(\'mixed\',20,true)">👑 挑戰魔王</button>' +
-          '</div>' +
-          '<div class="gba-ab">' +
-            '<button type="button" class="gba-ab-btn b" id="gbaBtnB">B<small>關卡</small></button>' +
-            '<button type="button" class="gba-ab-btn a" id="gbaBtnA">A<small>對話</small></button>' +
-          '</div>' +
-        '</section>' +
-      '</div>' +
-      '<div class="gba-modal" id="gbaBattleModal">' +
-        '<div class="gba-card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            '<h2 id="gbaBTitle" style="margin:0;font-size:1.08rem">⚔️ 遇怪戰鬥</h2>' +
-            '<button type="button" class="gba-btn white" onclick="window.GbaRpgLobby.closeBattle()">🏃 逃跑回村</button>' +
-          '</div>' +
-          '<div class="gba-arena">' +
-            '<div class="gba-plat e"></div><div class="gba-plat h"></div>' +
-            '<div class="gba-ehud"><div class="gba-nrow"><span id="gbaEName">迷思史萊姆</span><span id="gbaEProg">1/5</span></div><div class="gba-hpbar"><i id="gbaEHp"></i></div></div>' +
-            '<canvas class="gba-spr e" id="gbaEnemyCv" width="64" height="64"></canvas>' +
-            '<canvas class="gba-spr h" id="gbaHeroCv" width="64" height="64"></canvas>' +
-            '<div class="gba-hhud"><div class="gba-nrow"><span id="gbaHName">勇者</span><span id="gbaHHpTxt">100/100</span></div><div class="gba-hpbar"><i id="gbaHHp"></i></div></div>' +
-          '</div>' +
-          '<div class="gba-log" id="gbaBLog"></div>' +
-          '<div id="gbaBQBox"><div class="gba-q" id="gbaBQ"></div></div>' +
-          '<div class="gba-opts" id="gbaBOpts"></div>' +
-          '<div class="gba-exp" id="gbaBExp"></div>' +
-          '<button type="button" class="gba-btn sky" id="gbaBNext" style="display:none;width:100%;padding:11px;margin-top:10px;font-size:1rem">下一回合 ➔</button>' +
-          '<div id="gbaBResult" style="display:none;text-align:center;margin-top:10px"></div>' +
-        '</div>' +
-      '</div>'
+      "<div id='gbaRpgRoot' class='hd-root'>" +
+        "<header class='hd-hud'>" +
+          "<div class='hd-hl'>" +
+            "<button type='button' class='hd-acc' id='hdAccBtn'>👤 <b id='hdName'>讀取中</b></button>" +
+            "<span class='hd-lv' id='hdLv'>Lv.1</span>" +
+            "<span class='hd-title' id='hdTitle'>見習小書生</span>" +
+            "<span class='hd-pill'>⭐ <span class='hd-xpbar'><i id='hdXpFill'></i></span> <b id='hdXp'>0</b></span>" +
+            "<span class='hd-pill'>🪙 <b id='hdCoins'>0</b></span>" +
+            "<span class='hd-pill'>🎫 <b id='hdTk'>0</b></span>" +
+            "<span class='hd-pill'>🎒 <b id='hdItems'>0</b></span>" +
+            "<span class='hd-pill'>🔥 <b id='hdStreak'>0</b>天</span>" +
+          "</div>" +
+          "<div class='hd-hr'>" +
+            "<button type='button' class='hd-btn blue' id='hdBgmBtn'>🎵 <span id='hdBgmTxt'>Brookhaven</span></button>" +
+            "<button type='button' class='hd-btn ghost' id='hdNextBgmBtn'>⏭ 換曲</button>" +
+            "<button type='button' class='hd-btn rose' id='hdWildBtn'>⚔️ 隨機遇怪</button>" +
+          "</div>" +
+        "</header>" +
+
+        "<main class='hd-map-wrap' id='hdMapWrap'>" +
+          "<img class='hd-map-img' src='assets/hd2d/village_map.webp' alt='HD-2D 冒險村莊'>" +
+          motesHtml +
+          pinsHtml +
+          "<div class='hd-map-hero' id='hdMapHero'><img src='assets/hd2d/hero_battle.webp' alt='勇者'></div>" +
+          "<div class='hd-dlg' id='hdDlg'>" +
+            "<div class='hd-dlg-hdr'><span class='hd-dlg-name' id='hdDlgName'></span><button type='button' class='hd-btn ghost' id='hdDlgClose' style='padding:2px 9px'>✕</button></div>" +
+            "<div class='hd-dlg-txt' id='hdDlgTxt'></div>" +
+            "<div class='hd-dlg-acts' id='hdDlgActs'></div>" +
+          "</div>" +
+        "</main>" +
+
+        "<nav class='hd-dock'>" +
+          "<button type='button' class='hd-btn mint' onclick='openDailyQuestsModal()'>📅 <span id='hdDailyLbl'>每日關卡</span></button>" +
+          "<button type='button' class='hd-btn blue' onclick=\"window.GbaRpgLobby.setBgmMode('focus');enterGameStage('notes')\">📖 魔法講義</button>" +
+          "<button type='button' class='hd-btn rose' onclick=\"window.GbaRpgLobby.setBgmMode('focus');enterGameStage('quiz')\">⚔️ 魔王考場</button>" +
+          "<button type='button' class='hd-btn gold' onclick=\"window.GbaRpgLobby.setBgmMode('focus');location.href='g6_subject_drill.html'\">🎯 選科433題</button>" +
+          "<button type='button' class='hd-btn ghost' onclick=\"openRewardModal('armory')\">🎒 裝備物品</button>" +
+          "<button type='button' class='hd-btn ghost' onclick=\"openRewardModal('shop')\">🛒 抽卡商店</button>" +
+        "</nav>" +
+      "</div>" +
+
+      "<div class='hd-modal' id='hdBattleModal'>" +
+        "<div class='hd-card'>" +
+          "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'>" +
+            "<h2 id='hdBTitle' style='margin:0;font-size:1.12rem;color:#fde68a'>⚔️ 遭遇魔物</h2>" +
+            "<button type='button' class='hd-btn ghost' onclick='window.GbaRpgLobby.closeBattle()'>🏃 撤退回村</button>" +
+          "</div>" +
+          "<div class='hd-arena'>" +
+            "<img class='hd-arena-bg' src='assets/hd2d/battle_bg.webp' alt='戰鬥競技場'>" +
+            "<div class='hd-ehud'><div class='hd-nrow'><span id='hdEName'>水晶史萊姆</span><span id='hdEProg'>1/5</span></div><div class='hd-hpbar'><i id='hdEHp'></i></div></div>" +
+            "<img class='hd-enemy-spr' id='hdEnemyImg' src='assets/hd2d/mon_slime.webp' alt='魔物'>" +
+            "<img class='hd-hero-spr' id='hdHeroImg' src='assets/hd2d/hero_battle.webp' alt='勇者'>" +
+            "<div class='hd-hhud'><div class='hd-nrow'><span id='hdHName'>勇者</span><span id='hdHHpTxt'>100/100</span></div><div class='hd-hpbar'><i id='hdHHp'></i></div></div>" +
+          "</div>" +
+          "<div class='hd-log' id='hdBLog'></div>" +
+          "<div id='hdBQBox'><div class='hd-q' id='hdBQ'></div></div>" +
+          "<div class='hd-opts' id='hdBOpts'></div>" +
+          "<div class='hd-exp' id='hdBExp'></div>" +
+          "<button type='button' class='hd-btn gold' id='hdBNext' style='display:none;width:100%;padding:12px;margin-top:10px;font-size:1rem'>下一回合 ➔</button>" +
+          "<div id='hdBResult' style='display:none;text-align:center;margin-top:10px'></div>" +
+        "</div>" +
+      "</div>"
     );
   }
-
-  var game = null, sceneRef = null, activeDlg = null, vDir = { up: false, down: false, left: false, right: false };
-  var grassSteps = 0, lastTx = -1, lastTy = -1;
 
   function syncHud() {
     var s = readSnap();
     var set = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
-    set("gbaName", s.displayName);
-    set("gbaLv", "Lv." + s.lv + (s.lv >= 999 ? " MAX" : ""));
-    set("gbaTitle", s.title);
-    set("gbaXp", s.xp.toLocaleString());
-    set("gbaCoins", s.coins.toLocaleString());
-    set("gbaTk", s.tickets);
-    set("gbaItems", s.itemsTotal);
-    set("gbaStreak", s.streak);
-    set("gbaDailyLbl", s.dailyLabel);
-    var fill = document.getElementById("gbaXpFill");
+    set("hdName", s.displayName);
+    set("hdLv", "Lv." + s.lv + (s.lv >= 999 ? " MAX" : ""));
+    set("hdTitle", s.title);
+    set("hdXp", s.xp.toLocaleString());
+    set("hdCoins", s.coins.toLocaleString());
+    set("hdTk", s.tickets);
+    set("hdItems", s.itemsTotal);
+    set("hdStreak", s.streak);
+    set("hdDailyLbl", s.dailyLabel);
+    var fill = document.getElementById("hdXpFill");
     if (fill) fill.style.width = s.pct + "%";
     syncBgmUi();
     return s;
   }
 
-  function openDialog(npc) {
-    activeDlg = npc;
-    var dlg = document.getElementById("gbaDlg"); if (!dlg) return;
-    document.getElementById("gbaDlgName").textContent = npc.name;
-    document.getElementById("gbaDlgTxt").textContent = npc.desc;
-    var acts = document.getElementById("gbaDlgActs"); acts.innerHTML = "";
-    var b1 = document.createElement("button"); b1.type = "button"; b1.className = "gba-btn mint"; b1.textContent = npc.actionLabel;
-    b1.onclick = function () { closeDialog(); npc.action(); };
-    var b2 = document.createElement("button"); b2.type = "button"; b2.className = "gba-btn white"; b2.textContent = "稍後再來";
-    b2.onclick = closeDialog;
-    acts.appendChild(b1); acts.appendChild(b2);
-    dlg.classList.add("show");
-  }
-  function closeDialog() {
-    activeDlg = null;
-    var dlg = document.getElementById("gbaDlg"); if (dlg) dlg.classList.remove("show");
-  }
-  function zoneOf(tx, ty) {
-    if (ty <= 4 && tx >= 9 && tx <= 13) return "👑 期末魔王道館";
-    if (tx <= 6 && ty <= 6) return "🌏 社會地球村";
-    if (tx >= 17 && ty <= 6) return "🔬 自然實驗室";
-    if (tx <= 6 && ty >= 8 && ty <= 12) return "📖 國語書本屋";
-    if (tx >= 17 && ty >= 8 && ty <= 12) return "🔤 英語字母屋";
-    if (ty >= 12 && tx >= 9 && tx <= 13) return "📐 數學幾何屋";
-    if (MAP_DATA[ty] && MAP_DATA[ty][tx] === 2) return "🌿 高草叢（隨機遇怪區）";
-    return "🏡 新甲勇者村";
-  }
-
-  function createGame(host) {
-    if (typeof window.Phaser === "undefined") return null;
-    return new Phaser.Game({
-      type: Phaser.CANVAS, parent: host, width: VIEW_W, height: VIEW_H,
-      backgroundColor: "#6cc05c", pixelArt: true, antialias: false, roundPixels: true,
-      physics: { default: "arcade", arcade: { debug: false } },
-      scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      scene: {
-        preload: function () {
-          this.load.spritesheet("gba32", "assets/pixel_rpg/gba_rpg_sheet.png", { frameWidth: TILE, frameHeight: TILE });
-        },
-        create: function () {
-          sceneRef = this;
-          var map = this.make.tilemap({ data: MAP_DATA, tileWidth: TILE, tileHeight: TILE });
-          var ts = map.addTilesetImage("gba32", "gba32", TILE, TILE, 0, 0);
-          var layer = map.createLayer(0, ts, 0, 0);
-          layer.setCollision(SOLID_TILES);
-          if (!this.anims.exists("w-down")) {
-            this.anims.create({ key: "w-down",  frames: [{ key: "gba32", frame: 16 }, { key: "gba32", frame: 17 }], frameRate: 7, repeat: -1 });
-            this.anims.create({ key: "w-up",    frames: [{ key: "gba32", frame: 18 }, { key: "gba32", frame: 19 }], frameRate: 7, repeat: -1 });
-            this.anims.create({ key: "w-left",  frames: [{ key: "gba32", frame: 20 }, { key: "gba32", frame: 21 }], frameRate: 7, repeat: -1 });
-            this.anims.create({ key: "w-right", frames: [{ key: "gba32", frame: 22 }, { key: "gba32", frame: 23 }], frameRate: 7, repeat: -1 });
-          }
-          NPC_DEFS.forEach(function (n) {
-            var px = n.x * TILE + 16, py = n.y * TILE + 16;
-            if (n.id !== "gym") {
-              var sp = this.add.sprite(px, py, "gba32", n.frame).setInteractive({ useHandCursor: true });
-              sp.on("pointerdown", function () { openDialog(n); });
-            } else {
-              this.add.zone(px, py, TILE, TILE).setInteractive({ useHandCursor: true }).on("pointerdown", function () { openDialog(n); });
-            }
-            this.add.text(px, py - 21, n.name, {
-              fontFamily: "'PingFang TC','Microsoft JhengHei',sans-serif", fontSize: "10px", fontStyle: "bold",
-              color: n.id === "gym" ? "#ffd85c" : "#ffffff", backgroundColor: "rgba(43,36,56,0.9)", padding: { x: 4, y: 1 }
-            }).setOrigin(0.5);
-          }, this);
-          var hero = this.physics.add.sprite(11 * TILE + 16, 8 * TILE + 16, "gba32", 16);
-          hero.body.setSize(20, 18); hero.body.setOffset(6, 12); hero.setCollideWorldBounds(true);
-          this.physics.world.setBounds(0, 0, MAP_W * TILE, MAP_H * TILE);
-          this.physics.add.collider(hero, layer);
-          this.hero = hero;
-          this.cameras.main.setBounds(0, 0, MAP_W * TILE, MAP_H * TILE);
-          this.cameras.main.startFollow(hero, true, 0.16, 0.16);
-          this.cameras.main.roundPixels = true;
-          this.cursors = this.input.keyboard.createCursorKeys();
-          this.wasd = this.input.keyboard.addKeys("W,A,S,D,E,SPACE,ENTER");
-          this.nearby = null;
-        },
-        update: function () {
-          if (!this.hero) return;
-          var locked = !!activeDlg || !!battle ||
-            document.querySelector(".modal-overlay[style*='flex'],#accountModal[style*='flex'],#rewardModal[style*='flex']");
-          var vx = 0, vy = 0, spd = 140;
-          if (!locked) {
-            if (this.cursors.left.isDown || this.wasd.A.isDown || vDir.left) vx = -spd;
-            else if (this.cursors.right.isDown || this.wasd.D.isDown || vDir.right) vx = spd;
-            if (this.cursors.up.isDown || this.wasd.W.isDown || vDir.up) vy = -spd;
-            else if (this.cursors.down.isDown || this.wasd.S.isDown || vDir.down) vy = spd;
-          }
-          if (vx && vy) { vx *= 0.707; vy *= 0.707; }
-          this.hero.setVelocity(vx, vy);
-          if (Math.abs(vx) > Math.abs(vy)) this.hero.anims.play(vx < 0 ? "w-left" : "w-right", true);
-          else if (vy !== 0) this.hero.anims.play(vy < 0 ? "w-up" : "w-down", true);
-          else this.hero.anims.stop();
-
-          var tx = Math.floor(this.hero.x / TILE), ty = Math.floor(this.hero.y / TILE);
-          if (tx !== lastTx || ty !== lastTy) {
-            lastTx = tx; lastTy = ty;
-            var z = document.getElementById("gbaZone"); if (z) z.textContent = zoneOf(tx, ty);
-            if (MAP_DATA[ty] && MAP_DATA[ty][tx] === 2 && !locked) {
-              grassSteps++;
-              if (grassSteps >= 3 && Math.random() < 0.55) {
-                grassSteps = 0;
-                var subjs = ["social", "science", "chinese", "math", "english"];
-                startBattle(subjs[Math.floor(Math.random() * subjs.length)], 5, false);
-              }
-            } else grassSteps = 0;
-          }
-          var best = null, bd = 54, hx = this.hero.x, hy = this.hero.y;
-          NPC_DEFS.forEach(function (n) {
-            var d = Math.hypot(n.x * TILE + 16 - hx, n.y * TILE + 16 - hy);
-            if (d < bd) { bd = d; best = n; }
-          });
-          this.nearby = best;
-          var tip = document.getElementById("gbaTip");
-          if (tip) {
-            if (best && !activeDlg && !battle) { tip.textContent = "💬 按 [A] " + best.name; tip.classList.add("show"); }
-            else tip.classList.remove("show");
-          }
-          if (!locked && (Phaser.Input.Keyboard.JustDown(this.wasd.E) || Phaser.Input.Keyboard.JustDown(this.wasd.SPACE) || Phaser.Input.Keyboard.JustDown(this.wasd.ENTER))) {
-            if (best) openDialog(best);
-          }
-        }
-      }
-    });
-  }
-
   function wire() {
-    var root = document.getElementById("gbaRpgRoot"); if (!root) return;
-    root.querySelectorAll(".gba-dp[data-dir]").forEach(function (b) {
-      var d = b.getAttribute("data-dir");
-      b.addEventListener("pointerdown", function (e) { e.preventDefault(); vDir[d] = true; });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, function () { vDir[d] = false; }); });
+    document.querySelectorAll(".hd-pin[data-lm]").forEach(function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute("data-lm");
+        var lm = LANDMARKS.find(function (x) { return x.id === id; });
+        if (lm) openDialog(lm);
+      };
     });
-    document.getElementById("gbaBtnA").onclick = function () {
-      if (activeDlg) { var f = document.querySelector("#gbaDlgActs button"); if (f) f.click(); }
-      else if (sceneRef && sceneRef.nearby) openDialog(sceneRef.nearby);
+    var wrap = document.getElementById("hdMapWrap");
+    if (wrap) {
+      wrap.onclick = function (e) {
+        if (e.target.closest(".hd-pin") || e.target.closest(".hd-dlg")) return;
+        var rect = wrap.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width * 100;
+        var py = (e.clientY - rect.top) / rect.height * 100;
+        moveHeroTo(px, py);
+      };
+    }
+    document.getElementById("hdDlgClose").onclick = closeDialog;
+    document.getElementById("hdAccBtn").onclick = function () { callSafe("openAccountModal", "login", false); };
+    document.getElementById("hdBgmBtn").onclick = toggleMute;
+    document.getElementById("hdNextBgmBtn").onclick = nextTrack;
+    document.getElementById("hdWildBtn").onclick = function () {
+      var s = ["social","science","chinese","math","english"];
+      startBattle(s[Math.floor(Math.random()*s.length)], 5, false);
     };
-    document.getElementById("gbaBtnB").onclick = function () { if (activeDlg) closeDialog(); else callSafe("openDailyQuestsModal"); };
-    document.getElementById("gbaTip").onclick = function () { if (sceneRef && sceneRef.nearby) openDialog(sceneRef.nearby); };
-    document.getElementById("gbaDlgClose").onclick = closeDialog;
-    document.getElementById("gbaAccBtn").onclick = function () { callSafe("openAccountModal", "login", false); };
-    document.getElementById("gbaBgmBtn").onclick = toggleMute;
-    document.getElementById("gbaNextBgmBtn").onclick = nextTrack;
-    document.getElementById("gbaWildBtn").onclick = function () {
-      var subjs = ["social", "science", "chinese", "math", "english"];
-      startBattle(subjs[Math.floor(Math.random() * subjs.length)], 5, false);
-    };
+    window.addEventListener("keydown", function (e) {
+      if (battle || activeLandmark) return;
+      var k = e.key.toLowerCase(), step = 4;
+      if (k === "arrowup" || k === "w") moveHeroTo(heroPos.x, heroPos.y - step);
+      else if (k === "arrowdown" || k === "s") moveHeroTo(heroPos.x, heroPos.y + step);
+      else if (k === "arrowleft" || k === "a") moveHeroTo(heroPos.x - step, heroPos.y);
+      else if (k === "arrowright" || k === "d") moveHeroTo(heroPos.x + step, heroPos.y);
+    });
   }
 
   function mount(el) {
-    var box = el || document.getElementById("gameLobbyScreen"); if (!box) return;
+    var box = el || document.getElementById("gameLobbyScreen");
+    if (!box) return;
     injectStyles();
-    if (!document.getElementById("gbaRpgRoot")) { box.innerHTML = buildShellHTML(); wire(); }
-    var host = document.getElementById("gbaPhaserHost");
-    if (host && (!game || !host.querySelector("canvas"))) { game = createGame(host); }
+    if (!document.getElementById("gbaRpgRoot")) { box.innerHTML = buildHTML(); wire(); }
     setBgmMode("lobby");
     syncHud();
   }
@@ -684,12 +542,7 @@
     mount: mount, syncHud: syncHud, setBgmMode: setBgmMode, toggleMute: toggleMute, nextTrack: nextTrack,
     startBattle: startBattle, closeBattle: closeBattle,
     getState: function () {
-      return {
-        engine: "Phaser " + (window.Phaser ? window.Phaser.VERSION : "missing"),
-        style: "Dragon Quest / Pokemon GBA 2D RPG",
-        bgmMode: bgmMode, bgmTrack: curBgm().id, inBattle: !!battle,
-        player: readSnap()
-      };
+      return { style: "HD-2D Octopath / DQ11 RPG", bgmMode: bgmMode, bgmTrack: curBgm().id, inBattle: !!battle, player: readSnap() };
     }
   };
   window.syncGbaRpgHud = syncHud;
