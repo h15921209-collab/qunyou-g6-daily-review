@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>小六勇者像素大冒險 2D RPG｜Lv.999・433題・平板60FPS</title>
+<title>小六勇者像素大冒險 2D RPG｜每日關卡・433題・選科特訓・Lv.999</title>
 <style>
   :root{
     --ink:#24202e;
@@ -69,6 +69,20 @@
   .px-btn.mint{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
   .px-btn.pink{background:var(--pink);box-shadow:0 3px 0 var(--pink-d)}
   .px-btn.white{background:#fff;box-shadow:0 3px 0 #cbd5e1}
+  .px-btn.purple{background:var(--purple);box-shadow:0 3px 0 var(--purple-d)}
+
+  /* Daily Stage Mission Checklist */
+  .daily-hero{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    background:#fff3c4;border:3px solid var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:10px;
+  }
+  .daily-mission{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    border:3px solid var(--ink);border-radius:10px;background:#fff;padding:10px 12px;margin-bottom:8px;
+  }
+  .daily-mission.done{background:#ecfdf5;border-color:var(--green-d)}
+  .daily-mission .dm-txt{font-weight:900;font-size:.92rem;line-height:1.4}
+  .daily-mission .dm-sub{font-size:.78rem;color:#475569;font-weight:700}
 
   /* Main Gameboy/GBA Stage Frame */
   .stage-wrap{
@@ -269,8 +283,9 @@
       <span class="stat-pill">🧪 <b id="hudPotions">1</b></span>
     </div>
     <div class="hud-right">
-      <button class="px-btn sky" id="quickMenuBtn">🗺️ 傳送／選科</button>
-      <a class="px-btn white" href="index.html">🏰 回完整版</a>
+      <button class="px-btn mint" id="dailyStageBtn">📅 每日關卡 <span id="hudDailyBadge" style="background:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 6px;font-size:.74rem">0/3</span></button>
+      <a class="px-btn pink" id="drillLinkBtn" href="g6_subject_drill.html">🎯 選科特訓</a>
+      <button class="px-btn sky" id="quickMenuBtn">🗺️ 傳送／狀態</button>
     </div>
   </header>
 
@@ -371,6 +386,29 @@
     <div class="b-exp" id="bExp"></div>
     <button class="px-btn sky" id="bNextBtn" style="display:none;width:100%;justify-content:center;padding:11px;margin-top:10px;font-size:1rem">下一回合 ➔</button>
     <div id="bResultBox" style="display:none;text-align:center;margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- Daily Stage Modal (每日關卡・每日限定獎勵) -->
+<div class="modal-bg" id="dailyModal">
+  <div class="modal-card" style="width:min(620px,96vw)">
+    <div class="modal-hdr">
+      <h2 id="dailyTitle">📅 今日每日關卡</h2>
+      <button class="px-btn white" onclick="closeDailyModal()">✕ 返回地圖</button>
+    </div>
+    <div class="daily-hero">
+      <div>
+        <div id="dailyTheme" style="font-weight:900;font-size:1rem;color:#92400e">今日主題</div>
+        <div id="dailyDateLine" style="font-size:.8rem;font-weight:800;color:#78350f"></div>
+      </div>
+      <div class="stat-pill" id="dailyStreakPill">🔥 連續 0 天</div>
+    </div>
+    <div id="dailyMissionList"></div>
+    <button class="px-btn" id="dailyClaimBtn" style="width:100%;justify-content:center;padding:12px;font-size:1rem;margin-top:6px" disabled>🎁 完成 3 項任務領取每日寶箱 (+100XP/+50🪙/+1🧪)</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <a class="px-btn pink" href="g6_subject_drill.html" style="flex:1;justify-content:center">🎯 前往 433 題選科特訓</a>
+      <button class="px-btn purple" onclick="closeDailyModal();startBattle('mixed',20,true)" style="flex:1;justify-content:center">👑 挑戰期末大考 20 題</button>
+    </div>
   </div>
 </div>
 
@@ -601,6 +639,7 @@ const SOLID = new Set([4, 7, 8, 9, 10, 11, 14]);
 /* ===== 8 Interactive Pixel NPCs + Final Exam Gym ===== */
 const NPCS = [
   { id:"mayor",   name:"👴 冒險村長",    x:10, y:7,  sprite:13, role:"mayor",   lines:["歡迎來到『新甲像素冒險村』！四處走走找 5 位科目老師領魔法講義卡吧！","走進深綠高草叢會遇到野生迷思怪，答對就能攻擊升級！一路衝到 Lv.999！"] },
+  { id:"daily",   name:"📅 每日關卡板",  x:12, y:7,  sprite:13, role:"daily",   lines:["歡迎查看『今日每日關卡』！完成今日 3 項冒險任務就能開啟每日寶箱領 +100 XP、+50🪙 和 +1🧪 藥水喔！"] },
   { id:"nurse",   name:"💖 回復護士",    x:9,  y:9,  sprite:15, role:"heal",    lines:["辛苦啦小勇者！讓我幫你把 HP 補到全滿，精神百倍再出發！"] },
   { id:"shop",    name:"🏪 道具店員",    x:13, y:8,  sprite:14, role:"shop",    lines:["歡迎光臨！答題賺來的金幣可以買『🧪 回復藥水 (30🪙)』或『🍬 雙倍XP糖果 (50🪙)』！"] },
   { id:"social",  name:"🌏 社會老師",    x:3,  y:5,  sprite:8,  role:"subject", subj:"social",  zone:"社會地球村", lines:["你好！我是社會老師，這裡有康軒單元3～4共 100 題！","先翻完我的 6 張魔法講義卡，再來挑戰社會怪獸吧！"] },
@@ -804,6 +843,11 @@ function renderDialogButtons(){
     box.innerHTML = `
       <button class="px-btn sky" onclick="closeDialog();openNotesForSubject('${n.subj}')">📖 看講義卡解鎖測驗</button>
       <button class="px-btn white" onclick="closeDialog()">待會再來</button>`;
+  } else if (n.role === "daily") {
+    box.innerHTML = `
+      <button class="px-btn mint" onclick="closeDialog();openDailyModal()">📅 打開今日每日關卡</button>
+      <a class="px-btn pink" href="g6_subject_drill.html">🎯 選科特訓</a>
+      <button class="px-btn white" onclick="closeDialog()">待會再來</button>`;
   } else if (n.role === "gym") {
     box.innerHTML = `
       <button class="px-btn pink" onclick="closeDialog();startBattle('mixed',20,true)">👑 挑戰 20 題魔王道館！</button>
@@ -870,6 +914,126 @@ function interactAction(){
   }
 }
 
+/* ===== Daily Stage System (每日關卡・persisted per day in localStorage) ===== */
+const DAILY_PLAN = [
+  { subj:"mixed",   label:"星期日・五科綜合總複習" },
+  { subj:"chinese", label:"星期一・國語修辭課文衝刺" },
+  { subj:"math",    label:"星期二・數學幾何比例挑戰" },
+  { subj:"science", label:"星期三・自然實驗探究關" },
+  { subj:"social",  label:"星期四・社會人文地球村" },
+  { subj:"english", label:"星期五・英語句型發音派對" },
+  { subj:"mixed",   label:"星期六・五科綜合挑戰日" },
+];
+const SUBJ_NAMES = { social:"社會", science:"自然", chinese:"國語", math:"數學", english:"英語", mixed:"五科綜合" };
+function getTodayKey(){
+  const d = new Date();
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function getTodayPlan(){
+  const d = new Date();
+  return { dateStr:getTodayKey(), weekday:d.getDay(), ...DAILY_PLAN[d.getDay()] };
+}
+function loadDailyState(){
+  const key = "g6rpg_daily_" + getTodayKey();
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) return JSON.parse(raw);
+  } catch(e){}
+  return { notesDone:false, quizDone:false, battleDone:false, claimed:false };
+}
+function saveDailyState(st){
+  try { localStorage.setItem("g6rpg_daily_" + getTodayKey(), JSON.stringify(st)); } catch(e){}
+  syncDailyBadge();
+}
+function getStreak(){
+  try { return Math.max(0, parseInt(localStorage.getItem("g6rpg_daily_streak")||"0",10)||0); } catch(e){ return 0; }
+}
+function syncDailyBadge(){
+  const st = loadDailyState();
+  const doneCnt = (st.notesDone?1:0) + (st.quizDone?1:0) + (st.battleDone?1:0);
+  const el = $("hudDailyBadge");
+  if (!el) return;
+  if (st.claimed) { el.textContent = "3/3✅"; el.style.background = "#bbf7d0"; }
+  else if (doneCnt === 3) { el.textContent = "🎁可領"; el.style.background = "#fde68a"; }
+  else { el.textContent = `${doneCnt}/3`; el.style.background = "#fff"; }
+}
+window.openDailyModal = function(){
+  const plan = getTodayPlan();
+  const st = loadDailyState();
+  const noteTarget = plan.subj === "mixed" ? "social" : plan.subj;
+  $("dailyTitle").textContent = "📅 今日每日關卡";
+  $("dailyTheme").textContent = `🌟 ${plan.label}`;
+  $("dailyDateLine").textContent = `日期：${plan.dateStr}｜總題庫 ${QUESTIONS.length} 題（不重複洗牌）`;
+  $("dailyStreakPill").textContent = `🔥 連續 ${getStreak()} 天`;
+  const missions = [
+    {
+      done: st.notesDone,
+      title: `📖 任務①：翻完今日【${SUBJ_NAMES[noteTarget]}】魔法講義卡`,
+      sub: "未全部點開不算通過，完成立即獲得 +30 XP！",
+      btnText: st.notesDone ? "✅ 已完成" : "📖 去翻講義卡",
+      action: `closeDailyModal();openNotesForSubject('${noteTarget}')`
+    },
+    {
+      done: st.quizDone,
+      title: "⚔️ 任務②：完成今日【每日 10 題】混科關卡",
+      sub: "系統自動挑選不重複的 10 題，打完即通關！",
+      btnText: st.quizDone ? "✅ 已完成" : "⚔️ 立即開打 10 題",
+      action: `closeDailyModal();startBattle('mixed',10,false,true)`
+    },
+    {
+      done: st.battleDone,
+      title: "🌿 任務③：打敗 1 隻野生怪獸或完成任一場測驗",
+      sub: "去高草叢遇怪，或挑戰任一科目老師／魔王道館皆可！",
+      btnText: st.battleDone ? "✅ 已完成" : "🌿 飛去高草叢遇怪",
+      action: `closeDailyModal();warpTo(20,7,'right');triggerWildEncounter()`
+    }
+  ];
+  $("dailyMissionList").innerHTML = missions.map(m => `
+    <div class="daily-mission ${m.done ? 'done' : ''}">
+      <div>
+        <div class="dm-txt">${m.done ? '✅ ' : '⬜ '}${m.title}</div>
+        <div class="dm-sub">${m.sub}</div>
+      </div>
+      <button class="px-btn ${m.done ? 'white' : 'sky'}" onclick="${m.action}">${m.btnText}</button>
+    </div>
+  `).join("");
+  const allDone = st.notesDone && st.quizDone && st.battleDone;
+  const btn = $("dailyClaimBtn");
+  if (st.claimed) {
+    btn.disabled = true;
+    btn.textContent = "✅ 今日每日寶箱已領取！明天再來挑戰吧！";
+  } else if (allDone) {
+    btn.disabled = false;
+    btn.textContent = "🎁 立即領取每日寶箱 (+100XP / +50🪙 / +1🧪)";
+    btn.onclick = () => {
+      st.claimed = true;
+      heroCoins += 50;
+      heroPotions += 1;
+      try {
+        const lastDay = localStorage.getItem("g6rpg_daily_last_claim");
+        const streak = getStreak();
+        const yday = new Date(Date.now() - 86400000);
+        const yStr = `${yday.getFullYear()}-${String(yday.getMonth()+1).padStart(2,"0")}-${String(yday.getDate()).padStart(2,"0")}`;
+        const nextStreak = lastDay === yStr ? streak + 1 : (lastDay === getTodayKey() ? streak : 1);
+        localStorage.setItem("g6rpg_daily_streak", String(nextStreak));
+        localStorage.setItem("g6rpg_daily_last_claim", getTodayKey());
+      } catch(e){}
+      saveRpgState();
+      saveDailyState(st);
+      gainXp(100);
+      popStars(window.innerWidth/2, window.innerHeight/2, 14, ["🎁","🎉","⭐","🪙","✨"]);
+      openDailyModal();
+    };
+  } else {
+    btn.disabled = true;
+    const left = (st.notesDone?0:1) + (st.quizDone?0:1) + (st.battleDone?0:1);
+    btn.textContent = `🔒 還差 ${left} 項每日任務解鎖寶箱 (+100XP/+50🪙/+1🧪)`;
+  }
+  $("dailyModal").classList.add("show");
+};
+window.closeDailyModal = () => $("dailyModal").classList.remove("show");
+
 /* ===== Strict Magic Flip Notes Gate (Untouched -> Locked!) ===== */
 let notesCurSubj = "social";
 window.openNotesForSubject = function(subj){
@@ -889,7 +1053,12 @@ window.openNotesForSubject = function(subj){
     $("notesCount").textContent = `已點開 ${opened}/${cards.length}`;
     $("notesBar").style.width = (cards.length ? Math.round(opened/cards.length*100) : 0) + "%";
     const done = cards.length > 0 && opened >= cards.length;
-    if (done && !xpGiven) { xpGiven = true; gainXp(30); }
+    if (done && !xpGiven) {
+      xpGiven = true;
+      gainXp(30);
+      const dst = loadDailyState();
+      if (!dst.notesDone) { dst.notesDone = true; saveDailyState(dst); }
+    }
     $("notesState").textContent = done ? "✅ 講義全部通過！" : "🔒 尚未通過";
     const btn = $("notesStartQuizBtn");
     btn.disabled = !done;
@@ -965,14 +1134,14 @@ function drawBattleSprite(canvasId, spriteIdx){
   if (sheetReady) c.drawImage(sheet, spriteIdx * 32, 32, 32, 32, 0, 0, 32, 32);
 }
 
-function startBattle(subj, count, isBoss){
+function startBattle(subj, count, isBoss, isDaily){
   const deck = buildDeck(subj, count);
   const mon = isBoss ? MONSTERS.mixed : (MONSTERS[subj] || MONSTERS.social);
   battle = {
-    subj, deck, idx:0, score:0, wrongs:[], answered:false, isBoss:!!isBoss,
+    subj, deck, idx:0, score:0, wrongs:[], answered:false, isBoss:!!isBoss, isDaily:!!isDaily,
     mon, enemyHp:deck.length*20, enemyMaxHp:deck.length*20
   };
-  $("battleTitle").textContent = isBoss ? "👑 期末大考道館・魔王戰！" : `⚔️ 遇見野生【${mon.name}】！`;
+  $("battleTitle").textContent = isBoss ? "👑 期末大考道館・魔王戰！" : (isDaily ? "📅 今日每日關卡・10 題挑戰！" : `⚔️ 遇見野生【${mon.name}】！`);
   $("bResultBox").style.display = "none";
   $("bOpts").style.display = "grid";
   $("bQuestion").style.display = "block";
@@ -1083,6 +1252,11 @@ function finishBattle(){
   const ko = heroHp <= 0;
   if (ko) { heroHp = heroMaxHp; player.x = 10; player.y = 9; }
   gainXp(battle.score * 2);
+  const dst = loadDailyState();
+  let dChanged = false;
+  if (!dst.battleDone) { dst.battleDone = true; dChanged = true; }
+  if (battle.isDaily && !dst.quizDone) { dst.quizDone = true; dChanged = true; }
+  if (dChanged) saveDailyState(dst);
   $("bOpts").style.display = "none";
   $("bQuestion").style.display = "none";
   $("bExp").style.display = "none";
@@ -1104,6 +1278,8 @@ function openQuickModal(){
   const lv = levelOf(heroXp);
   $("quickAuraLine").textContent = `目前稱號：${titleForLevel(lv)}｜${auraForLevel(lv)}（總題庫 ${QUESTIONS.length} 題）`;
   const targets = [
+    { lbl:"📅 今日每日關卡",        fn:"closeQuickModal();openDailyModal()" },
+    { lbl:"🎯 433 題選科特訓",      href:"g6_subject_drill.html" },
     { lbl:"🌏 社會老師 (100題)", x:3, y:6, dir:"up" },
     { lbl:"🔬 自然博士 (100題)", x:17, y:6, dir:"up" },
     { lbl:"📖 國語老師 (81題)",  x:3, y:13, dir:"up" },
@@ -1113,9 +1289,11 @@ function openQuickModal(){
     { lbl:"🌿 高草叢遇怪",        x:20, y:7, dir:"right" },
     { lbl:"💖 村莊回復點",        x:9, y:8, dir:"down" },
   ];
-  $("quickWarpGrid").innerHTML = targets.map((t,i) =>
-    `<button class="px-btn white" style="justify-content:center;padding:10px" onclick="warpTo(${t.x},${t.y},'${t.dir}')">${t.lbl}</button>`
-  ).join("");
+  $("quickWarpGrid").innerHTML = targets.map((t,i) => {
+    if (t.href) return `<a class="px-btn pink" style="justify-content:center;padding:10px" href="${t.href}">${t.lbl}</a>`;
+    if (t.fn) return `<button class="px-btn mint" style="justify-content:center;padding:10px" onclick="${t.fn}">${t.lbl}</button>`;
+    return `<button class="px-btn white" style="justify-content:center;padding:10px" onclick="warpTo(${t.x},${t.y},'${t.dir}')">${t.lbl}</button>`;
+  }).join("");
   $("quickModal").classList.add("show");
 }
 window.closeQuickModal = () => $("quickModal").classList.remove("show");
@@ -1128,6 +1306,7 @@ window.warpTo = (x, y, dir) => {
 function isAnyModalOpen(){
   return $("notesModal").classList.contains("show") ||
          $("battleModal").classList.contains("show") ||
+         $("dailyModal").classList.contains("show") ||
          $("quickModal").classList.contains("show");
 }
 
@@ -1139,7 +1318,7 @@ window.addEventListener("keydown", e => {
   else if (k === "arrowleft" || k === "a") { e.preventDefault(); movePlayer("left"); }
   else if (k === "arrowright" || k === "d") { e.preventDefault(); movePlayer("right"); }
   else if (k === " " || k === "enter" || k === "z") { e.preventDefault(); interactAction(); }
-  else if (k === "escape") { closeDialog(); closeQuickModal(); }
+  else if (k === "escape") { closeDialog(); closeQuickModal(); closeDailyModal(); }
 });
 
 let holdTimer = null;
@@ -1166,15 +1345,18 @@ $("btnB").onclick = () => {
   else if (!isAnyModalOpen()) openQuickModal();
 };
 $("quickMenuBtn").onclick = openQuickModal;
+$("dailyStageBtn").onclick = openDailyModal;
 
 /* Expose clean test/debug API */
 window.__g6PixelRpg = {
-  movePlayer, interactAction, openNotesForSubject, startBattle, triggerWildEncounter,
+  movePlayer, interactAction, openNotesForSubject, openDailyModal, startBattle, triggerWildEncounter,
   warpTo, levelOf, xpForLevel, titleForLevel, gainXp,
+  getDailyState: loadDailyState,
   getState: () => ({ x:player.x, y:player.y, dir:player.dir, hp:heroHp, xp:heroXp, lv:levelOf(heroXp), coins:heroCoins, qCount:QUESTIONS.length, dialogActive:dialogState.active, inBattle:!!battle })
 };
 
 updateHud();
+syncDailyBadge();
 </script>
 </body>
 </html>
