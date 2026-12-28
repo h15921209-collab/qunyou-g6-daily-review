@@ -34782,9 +34782,7 @@ setPierBattleFocusLayout(false);
 
 
   <!-- ==================== 🏰 PHASER3_DUNGEON_ENGINE_V1 ==================== -->
-  <script src="assets/vendor/phaser.min.js"></script>
-<script>window.__phaser2DLobbyMode=true;window.THREE=window.THREE||{};</script>
-<script src="assets/pixel_rpg/phaser_lobby_2d.js"></script>
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/phaser.min.js -->
 
   <div class="allstar-modal-backdrop" id="dungeonCampaignModal" style="backdrop-filter:none;background:rgba(2,6,23,0.95);" onclick="if(event.target===this)closeDungeonCampaignModal()">
     <div class="allstar-modal-card" style="max-width:820px;border-color:#fde047;">
@@ -35380,12 +35378,12 @@ setPierBattleFocusLayout(false);
 
 
   <!-- ==================== 🏝️ GODOT_OVERWORLD_HUB_V2 (Official Godot 4 Starter Kit GLB + ACES Sky + Concept Blocks) ==================== -->
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/three.min.js -->
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/gltf_loader_r160.js -->
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_kit_bundle.js -->
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_mmo_town_bundle.js -->
-  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/3d_avatars/ai_3d_avatars_bundle.js -->
-  <!-- LOBBY_V5_TEXTURES_TAG_START --><!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/lobby_v5/lobby_v5_textures_bundle.js --><!-- LOBBY_V5_TEXTURES_TAG_END -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/three.min.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/gltf_loader_r160.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_kit_bundle.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_mmo_town_bundle.js -->
+  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/3d_avatars/ai_3d_avatars_bundle.js -->
+  <!-- LOBBY_V5_TEXTURES_TAG_START --><!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/lobby_v5/lobby_v5_textures_bundle.js --><!-- LOBBY_V5_TEXTURES_TAG_END -->
   
   <!-- AI_3D_AVATARS_BUNDLE_TAG_END -->
   
@@ -36732,7 +36730,7 @@ setPierBattleFocusLayout(false);
   </script>
 
   <!-- ==================== ⛵ GODOT_FISCH_3D_HARBOR_V2 (Official Kenney CC0 Pirate & Watercraft GLB Harbor + 3D Concept Bottles) ==================== -->
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_fisch_bundle.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_fisch_bundle.js -->
   <script>
     /* =========================================================================
        ⛵ GODOT_FISCH_3D_HARBOR_V2
@@ -39643,7 +39641,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_boss_raid_bundle.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_boss_raid_bundle.js -->
   <script>
     /* =========================================================================
        👹 GODOT_BOSS_RAID_3D_V1 — 3D Action Boss Raid Engine (Three.js r160)
@@ -40857,7 +40855,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_anime_bundle.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_anime_bundle.js -->
   <script>
     /* =========================================================================
        🌸 GODOT_ANIME_MERGE_3D_V1 — Sophia's Anime Starry Merge 3D (Godot VFX)
@@ -42195,7 +42193,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR TABLET 2D PIXEL LOBBY] assets/vendor/godot_snipe_bundle.js -->
+  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_snipe_bundle.js -->
   <script>
     /* =========================================================================
        🎯 SNIPE_FOR_ANIMALS_3D_V1 — Roblox Snipe for Animals 3D Mini-Game
@@ -50671,91 +50669,83 @@ setPierBattleFocusLayout(false);
 })();
 
 </script>
-<!-- G6_PHASER_2D_PIXEL_LOBBY_START -->
-<style id="g6Phaser2dTabletSafeCss">
-  /* Tablet zero-crash performance guard: disable expensive blur compositing */
-  html, body { background: #d9f2d0 !important; }
+<script>window.THREE=window.THREE||{};</script>
+<script src="assets/switch_lobby/switch_lobby.js"></script>
+<!-- G6_SWITCH_LIGHT_LOBBY_START -->
+<style id="g6SwitchLightTabletCss">
+  html, body { background: #f4f6f9 !important; }
   #gameLobbyScreen, #gameLobbyScreen *,
   .modal-overlay, .modal-card, .reward-modal-card, .dy-modal-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  /* Hide legacy 3D-only / redundant floating buttons that overlap the Phaser 2D lobby */
-  #daptoperLobbyNpcPill, #dyLobbyMainDock, #lobbyV6QuickBar, #lobby3dMount, #lobbyMiniMapCanvas, #mmoSideGuidePanel, #g6LiteBtn, #g6DrillBtn {
+  /* Hide legacy 3D-only / redundant floating pills so the Switch lobby stays spotless */
+  #daptoperLobbyNpcPill, #dyLobbyMainDock, #lobbyV6QuickBar, #lobby3dMount,
+  #lobbyMiniMapCanvas, #mmoSideGuidePanel, #g6LiteBtn, #g6DrillBtn, #robloxBottomHotbar {
     display: none !important;
   }
   #gameLobbyScreen {
-    background: #d9f2d0 !important;
+    background: #f4f6f9 !important;
     padding: 0 !important;
-    min-height: calc(100vh - 64px);
-  }
-  /* Crisp pixel rendering for the Phaser 2D canvas */
-  #pxPhaserHost canvas {
-    image-rendering: pixelated !important;
-    image-rendering: crisp-edges !important;
-  }
-  /* Keep legacy bottom hotbar clean and usable, zero backdrop blur */
-  #robloxBottomHotbar {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(36,32,46,0.96) !important;
-    border-top: 3px solid #ffd966 !important;
+    min-height: 100vh;
   }
 </style>
 <script>
 (function(){
-  if (window.__g6PhaserLobbyWired) return;
-  window.__g6PhaserLobbyWired = true;
-  window.__phaser2DLobbyMode = true;
+  if (window.__g6SwitchLobbyWired) return;
+  window.__g6SwitchLobbyWired = true;
+  window.__switchLobbyMode = true;
+  window.THREE = window.THREE || {};
 
-  // 1) Completely bypass heavy 3D WebGL lobby engine on tablets
+  // Disable heavy 3D WebGL lobby hooks
   window.initLobby3dEngineOnce = function(){ return null; };
   window.mountOrSyncLobby3dHub = function(){
-    if (window.PhaserPixelLobby && typeof window.PhaserPixelLobby.syncHud === "function") {
-      window.PhaserPixelLobby.syncHud();
+    if (window.SwitchLobby && typeof window.SwitchLobby.syncHud === "function") {
+      window.SwitchLobby.syncHud();
     }
   };
   window.syncLobby3dCanvasSize = function(){};
   window.stepGodotHubPhysics = function(){};
   window.purifyLobby3dHaze = function(){};
 
-  // 2) Override renderGameLobby() so #gameLobbyScreen renders the real Phaser 3 2D Pixel RPG Lobby
-  //    while keeping 100% of real userState, Firebase RTDB sync, Login/PIN, Lv.999, XP, Coins, Items!
+  // Replace renderGameLobby() with clean Nintendo Switch card lobby
   window.renderGameLobby = function(){
     var box = document.getElementById("gameLobbyScreen");
     if (!box) return;
-    if (window.PhaserPixelLobby && typeof window.PhaserPixelLobby.mount === "function") {
-      window.PhaserPixelLobby.mount(box);
+    if (window.SwitchLobby && typeof window.SwitchLobby.mount === "function") {
+      window.SwitchLobby.mount(box);
     }
   };
 
-  // 3) Hook saveProgressState & login/pull flows so the Phaser HUD immediately reflects
-  //    real level, XP, coins, tickets, items & daily progress (NEVER resets to Lv.1!)
   function wrapSync(fnName){
     var orig = window[fnName];
-    if (typeof orig !== "function" || orig.__pxWrapped) return;
+    if (typeof orig !== "function" || orig.__swWrapped) return;
     var wrapped = function(){
       var res = orig.apply(this, arguments);
       try {
+        if (fnName === "enterGameStage" && arguments[0] && window.SwitchLobby) {
+          var stg = arguments[0];
+          window.SwitchLobby.switchBgmMode(stg === "lobby" ? "lobby" : "focus");
+        }
         if (res && typeof res.then === "function") {
-          res.then(function(){ if (window.syncPhaserLobbyHud) window.syncPhaserLobbyHud(); });
-        } else if (window.syncPhaserLobbyHud) {
-          window.syncPhaserLobbyHud();
+          res.then(function(){ if (window.syncSwitchLobbyHud) window.syncSwitchLobbyHud(); });
+        } else if (window.syncSwitchLobbyHud) {
+          window.syncSwitchLobbyHud();
         }
       } catch(e){}
       return res;
     };
-    wrapped.__pxWrapped = true;
+    wrapped.__swWrapped = true;
     window[fnName] = wrapped;
   }
 
-  function bootstrapPhaserLobby(){
+  function bootstrapSwitchLobby(){
     wrapSync("saveProgressState");
     wrapSync("pullStateFromCloud");
     wrapSync("loginAccount");
     wrapSync("logoutAccount");
     wrapSync("registerAccount");
-    // Ensure lobby mounts if we are in lobby stage
+    wrapSync("enterGameStage");
     try {
       var st = (typeof userState !== "undefined" && userState) ? userState.gameStage : "lobby";
       if (!st || st === "lobby") {
@@ -50767,20 +50757,20 @@ setPierBattleFocusLayout(false);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(bootstrapPhaserLobby, 60); });
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(bootstrapSwitchLobby, 40); });
   } else {
-    setTimeout(bootstrapPhaserLobby, 60);
+    setTimeout(bootstrapSwitchLobby, 40);
   }
   window.addEventListener("load", function(){
     setTimeout(function(){
-      if (window.syncPhaserLobbyHud) window.syncPhaserLobbyHud();
-      if (!document.getElementById("pxLobbyRoot") && document.getElementById("gameLobbyScreen")) {
+      if (window.syncSwitchLobbyHud) window.syncSwitchLobbyHud();
+      if (!document.getElementById("swLobbyRoot") && document.getElementById("gameLobbyScreen")) {
         window.renderGameLobby();
       }
-    }, 180);
+    }, 150);
   });
 })();
 </script>
-<!-- G6_PHASER_2D_PIXEL_LOBBY_END -->
+<!-- G6_SWITCH_LIGHT_LOBBY_END -->
 </body>
 </html>
