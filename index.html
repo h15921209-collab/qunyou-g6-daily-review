@@ -34782,7 +34782,9 @@ setPierBattleFocusLayout(false);
 
 
   <!-- ==================== 🏰 PHASER3_DUNGEON_ENGINE_V1 ==================== -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/phaser.min.js -->
+  <script src="assets/vendor/phaser.min.js"></script>
+<script>window.THREE=window.THREE||{};</script>
+<script src="assets/pixel_rpg/gba_rpg_lobby.js"></script>
 
   <div class="allstar-modal-backdrop" id="dungeonCampaignModal" style="backdrop-filter:none;background:rgba(2,6,23,0.95);" onclick="if(event.target===this)closeDungeonCampaignModal()">
     <div class="allstar-modal-card" style="max-width:820px;border-color:#fde047;">
@@ -35378,12 +35380,12 @@ setPierBattleFocusLayout(false);
 
 
   <!-- ==================== 🏝️ GODOT_OVERWORLD_HUB_V2 (Official Godot 4 Starter Kit GLB + ACES Sky + Concept Blocks) ==================== -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/three.min.js -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/gltf_loader_r160.js -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_kit_bundle.js -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_mmo_town_bundle.js -->
-  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/3d_avatars/ai_3d_avatars_bundle.js -->
-  <!-- LOBBY_V5_TEXTURES_TAG_START --><!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/lobby_v5/lobby_v5_textures_bundle.js --><!-- LOBBY_V5_TEXTURES_TAG_END -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/three.min.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/gltf_loader_r160.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_kit_bundle.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_mmo_town_bundle.js -->
+  <!-- AI_3D_AVATARS_BUNDLE_TAG_START --><!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/3d_avatars/ai_3d_avatars_bundle.js -->
+  <!-- LOBBY_V5_TEXTURES_TAG_START --><!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/lobby_v5/lobby_v5_textures_bundle.js --><!-- LOBBY_V5_TEXTURES_TAG_END -->
   
   <!-- AI_3D_AVATARS_BUNDLE_TAG_END -->
   
@@ -36730,7 +36732,7 @@ setPierBattleFocusLayout(false);
   </script>
 
   <!-- ==================== ⛵ GODOT_FISCH_3D_HARBOR_V2 (Official Kenney CC0 Pirate & Watercraft GLB Harbor + 3D Concept Bottles) ==================== -->
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_fisch_bundle.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_fisch_bundle.js -->
   <script>
     /* =========================================================================
        ⛵ GODOT_FISCH_3D_HARBOR_V2
@@ -39641,7 +39643,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_boss_raid_bundle.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_boss_raid_bundle.js -->
   <script>
     /* =========================================================================
        👹 GODOT_BOSS_RAID_3D_V1 — 3D Action Boss Raid Engine (Three.js r160)
@@ -40855,7 +40857,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_anime_bundle.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_anime_bundle.js -->
   <script>
     /* =========================================================================
        🌸 GODOT_ANIME_MERGE_3D_V1 — Sophia's Anime Starry Merge 3D (Godot VFX)
@@ -42193,7 +42195,7 @@ setPierBattleFocusLayout(false);
     </div>
   </div>
 
-  <!-- [DISABLED FOR SWITCH LIGHT LOBBY] assets/vendor/godot_snipe_bundle.js -->
+  <!-- [DISABLED FOR GBA 2D RPG LOBBY] assets/vendor/godot_snipe_bundle.js -->
   <script>
     /* =========================================================================
        🎯 SNIPE_FOR_ANIMALS_3D_V1 — Roblox Snipe for Animals 3D Mini-Game
@@ -50669,108 +50671,71 @@ setPierBattleFocusLayout(false);
 })();
 
 </script>
-<script>window.THREE=window.THREE||{};</script>
-<script src="assets/switch_lobby/switch_lobby.js"></script>
-<!-- G6_SWITCH_LIGHT_LOBBY_START -->
-<style id="g6SwitchLightTabletCss">
-  html, body { background: #f4f6f9 !important; }
+<!-- G6_GBA_RPG_LOBBY_START -->
+<style id="g6GbaRpgTabletCss">
+  html, body { background: #d4ecd0 !important; }
   #gameLobbyScreen, #gameLobbyScreen *,
   .modal-overlay, .modal-card, .reward-modal-card, .dy-modal-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  /* Hide legacy 3D-only / redundant floating pills so the Switch lobby stays spotless */
   #daptoperLobbyNpcPill, #dyLobbyMainDock, #lobbyV6QuickBar, #lobby3dMount,
   #lobbyMiniMapCanvas, #mmoSideGuidePanel, #g6LiteBtn, #g6DrillBtn, #robloxBottomHotbar {
     display: none !important;
   }
-  #gameLobbyScreen {
-    background: #f4f6f9 !important;
-    padding: 0 !important;
-    min-height: 100vh;
-  }
+  #gameLobbyScreen { background: #d4ecd0 !important; padding: 0 !important; min-height: 100vh; }
 </style>
 <script>
 (function(){
-  if (window.__g6SwitchLobbyWired) return;
-  window.__g6SwitchLobbyWired = true;
-  window.__switchLobbyMode = true;
+  if (window.__g6GbaRpgWired) return;
+  window.__g6GbaRpgWired = true;
   window.THREE = window.THREE || {};
-
-  // Disable heavy 3D WebGL lobby hooks
   window.initLobby3dEngineOnce = function(){ return null; };
-  window.mountOrSyncLobby3dHub = function(){
-    if (window.SwitchLobby && typeof window.SwitchLobby.syncHud === "function") {
-      window.SwitchLobby.syncHud();
-    }
-  };
+  window.mountOrSyncLobby3dHub = function(){ if (window.GbaRpgLobby) window.GbaRpgLobby.syncHud(); };
   window.syncLobby3dCanvasSize = function(){};
   window.stepGodotHubPhysics = function(){};
   window.purifyLobby3dHaze = function(){};
 
-  // Replace renderGameLobby() with clean Nintendo Switch card lobby
   window.renderGameLobby = function(){
     var box = document.getElementById("gameLobbyScreen");
-    if (!box) return;
-    if (window.SwitchLobby && typeof window.SwitchLobby.mount === "function") {
-      window.SwitchLobby.mount(box);
-    }
+    if (box && window.GbaRpgLobby) window.GbaRpgLobby.mount(box);
   };
 
-  function wrapSync(fnName){
-    var orig = window[fnName];
-    if (typeof orig !== "function" || orig.__swWrapped) return;
-    var wrapped = function(){
+  function wrap(name){
+    var orig = window[name];
+    if (typeof orig !== "function" || orig.__gbaWrapped) return;
+    var w = function(){
       var res = orig.apply(this, arguments);
       try {
-        if (fnName === "enterGameStage" && arguments[0] && window.SwitchLobby) {
-          var stg = arguments[0];
-          window.SwitchLobby.switchBgmMode(stg === "lobby" ? "lobby" : "focus");
+        if (name === "enterGameStage" && arguments[0] && window.GbaRpgLobby) {
+          window.GbaRpgLobby.setBgmMode(arguments[0] === "lobby" ? "lobby" : "focus");
         }
-        if (res && typeof res.then === "function") {
-          res.then(function(){ if (window.syncSwitchLobbyHud) window.syncSwitchLobbyHud(); });
-        } else if (window.syncSwitchLobbyHud) {
-          window.syncSwitchLobbyHud();
-        }
+        if (res && typeof res.then === "function") res.then(function(){ if (window.syncGbaRpgHud) window.syncGbaRpgHud(); });
+        else if (window.syncGbaRpgHud) window.syncGbaRpgHud();
       } catch(e){}
       return res;
     };
-    wrapped.__swWrapped = true;
-    window[fnName] = wrapped;
+    w.__gbaWrapped = true;
+    window[name] = w;
   }
 
-  function bootstrapSwitchLobby(){
-    wrapSync("saveProgressState");
-    wrapSync("pullStateFromCloud");
-    wrapSync("loginAccount");
-    wrapSync("logoutAccount");
-    wrapSync("registerAccount");
-    wrapSync("enterGameStage");
+  function boot(){
+    ["saveProgressState","pullStateFromCloud","loginAccount","logoutAccount","registerAccount","enterGameStage"].forEach(wrap);
     try {
       var st = (typeof userState !== "undefined" && userState) ? userState.gameStage : "lobby";
-      if (!st || st === "lobby") {
-        window.renderGameLobby();
-      }
-    } catch(e) {
-      window.renderGameLobby();
-    }
+      if (!st || st === "lobby") window.renderGameLobby();
+    } catch(e) { window.renderGameLobby(); }
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(bootstrapSwitchLobby, 40); });
-  } else {
-    setTimeout(bootstrapSwitchLobby, 40);
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 50); });
+  else setTimeout(boot, 50);
   window.addEventListener("load", function(){
     setTimeout(function(){
-      if (window.syncSwitchLobbyHud) window.syncSwitchLobbyHud();
-      if (!document.getElementById("swLobbyRoot") && document.getElementById("gameLobbyScreen")) {
-        window.renderGameLobby();
-      }
-    }, 150);
+      if (window.syncGbaRpgHud) window.syncGbaRpgHud();
+      if (!document.getElementById("gbaRpgRoot") && document.getElementById("gameLobbyScreen")) window.renderGameLobby();
+    }, 160);
   });
 })();
 </script>
-<!-- G6_SWITCH_LIGHT_LOBBY_END -->
+<!-- G6_GBA_RPG_LOBBY_END -->
 </body>
 </html>
